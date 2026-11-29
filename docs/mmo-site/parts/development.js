@@ -1,0 +1,104 @@
+/* 버러우바운드 탭을 보고 있을 때만 게임 영상을 재생한다. */
+(function(){
+  const panel = document.getElementById("p-development");
+  const player = panel.querySelector(".bb-player");
+  const video = document.getElementById("bb-film");
+  const toggle = document.getElementById("bb-toggle");
+  const mute = document.getElementById("bb-mute");
+  const full = document.getElementById("bb-full");
+  const seek = player.querySelector(".bb-slider");
+  const time = player.querySelector(".bb-time");
+  const chapters = Array.from(panel.querySelectorAll(".bb-chapters [data-sec]"));
+  const icons = Object.fromEntries(Array.from(player.querySelectorAll("[data-icon]"), icon => [icon.dataset.icon, icon]));
+  let wantsPlayback = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pendingSeek = null;
+
+  function format(seconds){
+    const whole = Math.floor(seconds);
+    return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+  }
+
+  function updateControls(){
+    const paused = video.paused || video.ended;
+    icons.play.toggleAttribute("hidden", !paused);
+    icons.pause.toggleAttribute("hidden", paused);
+    icons.sound.toggleAttribute("hidden", video.muted);
+    icons.mute.toggleAttribute("hidden", !video.muted);
+    toggle.ariaLabel = paused ? (video.ended ? "다시 재생" : "재생") : "일시 정지";
+    mute.ariaLabel = video.muted ? "소리 켜기" : "소리 끄기";
+    full.ariaLabel = document.fullscreenElement === player ? "전체 화면 닫기" : "전체 화면";
+    for (const button of [toggle, mute, full]) button.title = button.ariaLabel;
+
+    const duration = Number.isFinite(video.duration) ? video.duration : Number(seek.max);
+    const position = pendingSeek ?? video.currentTime;
+    seek.max = duration;
+    seek.value = position;
+    seek.setAttribute("aria-valuetext", format(position));
+    time.textContent = format(position) + " / " + format(Math.round(duration));
+    let current = chapters[0];
+    for (const chapter of chapters) {
+      if (Number(chapter.dataset.sec) <= position + .035) current = chapter;
+    }
+    for (const chapter of chapters) chapter.setAttribute("aria-current", String(chapter === current));
+  }
+
+  function syncPlayback(){
+    if (panel.hidden || document.hidden || !wantsPlayback) {
+      video.pause();
+    } else {
+      video.play().catch(updateControls);
+    }
+  }
+
+  function seekTo(seconds){
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+      video.currentTime = seconds;
+    } else {
+      pendingSeek = seconds;
+      video.preload = "metadata";
+    }
+    updateControls();
+  }
+
+  function togglePlayback(){
+    wantsPlayback = video.paused || video.ended;
+    if (video.ended) seekTo(0);
+    syncPlayback();
+  }
+
+  toggle.addEventListener("click", togglePlayback);
+  video.addEventListener("click", togglePlayback);
+  mute.addEventListener("click", () => { video.muted = !video.muted; });
+  seek.addEventListener("input", () => seekTo(Number(seek.value)));
+  full.hidden = !player.requestFullscreen && !video.webkitEnterFullscreen;
+  full.addEventListener("click", () => {
+    if (document.fullscreenElement === player) document.exitFullscreen().catch(updateControls);
+    else if (player.requestFullscreen) player.requestFullscreen().catch(updateControls);
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  });
+  for (const chapter of chapters) {
+    chapter.addEventListener("click", () => {
+      seekTo(Number(chapter.dataset.sec));
+      wantsPlayback = true;
+      syncPlayback();
+    });
+  }
+  video.addEventListener("loadedmetadata", () => {
+    if (pendingSeek !== null) {
+      video.currentTime = pendingSeek;
+      pendingSeek = null;
+    }
+    updateControls();
+  });
+  for (const event of ["timeupdate", "play", "pause", "volumechange", "seeked"]) {
+    video.addEventListener(event, updateControls);
+  }
+  video.addEventListener("ended", () => { wantsPlayback = false; updateControls(); });
+  document.addEventListener("fullscreenchange", updateControls);
+  document.addEventListener("visibilitychange", syncPlayback);
+  new MutationObserver(syncPlayback).observe(panel, {attributes:true, attributeFilter:["hidden"]});
+  video.controls = false;
+  player.querySelector(".bb-controls").hidden = false;
+  updateControls();
+  syncPlayback();
+})();

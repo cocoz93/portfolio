@@ -20,6 +20,7 @@
 <!--#include optimization.css -->
 <!--#include mo.css -->
 <!--#include intro.css -->
+<!--#include development.css -->
 </style>
 </head>
 <body>
@@ -39,6 +40,7 @@
       <button class="tab act" data-tab="mmo" role="tab" aria-selected="true"><b>MMORPG</b><span>2D 탑뷰 · 존 방식</span></button>
       <button class="tab" data-tab="mo" role="tab" aria-selected="false"><b>NOX 서버</b><span>MO · 정품 클라 접속</span></button>
       <button class="tab" data-tab="shooter" role="tab" aria-selected="false"><b>슈팅 서버</b><span>MO · 언리얼 Lyra 클라</span></button>
+      <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>개발 중</b><span>게임 프로토타입</span></button>
       <button class="tab" data-tab="misc" role="tab" aria-selected="false"><b>링크 모음</b><span>GitHub · Notion</span></button>
     </nav>
     <!-- 스택 한 줄(C++17 · Windows IOCP)이 여기 있었다. 뺀 까닭은 줄이 안 맞아서다 —
@@ -104,6 +106,7 @@
 <!--#include panel-mo.html -->
 
 <!--#include panel-shooter.html -->
+<!--#include panel-development.html -->
 
   <!-- 링크 모음 — 이 페이지 밖으로 나가는 문. 순서는 '이 프로젝트 것(소스·설계문서) 먼저, 그 밖은 뒤' 다.
        한때 여기 스택 노트와 천장 수치가 같이 있었는데 둘 다 뺐다 — 스택은 탭줄 오른쪽 메타
@@ -216,6 +219,7 @@
 <!--#include mo.js -->
 
 <!--#include intro.js -->
+<!--#include development.js -->
 </script>
 <!-- 옛 2-2 안전성 계단(safe-scene.js · client.js)과 그 편집기 mmo-safe-edit.html 은 지웠다(2026-10-23).
      되살릴 때는 git 이력에서 셋을 같이 꺼내고 이 자리에 include 두 줄을 다시 넣는다. -->

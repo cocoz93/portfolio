@@ -52,7 +52,7 @@
   function syncHash(){
     if(!booted) return;
     const h = (top==="mmo")   ? (sub==="intro" ? "" : sub)
-            :                   top;
+            : top==="development" ? "burrowbound" : top;
     history.replaceState(null, "", h ? "#"+h : location.pathname+location.search);
   }
   /* 1-2 판 셋을 한 화면씩(2026-11-20) — 넓은 화면(기둥이 있는 1280 이상)에서는 병목 지도 · 핵심 최적화 · 실서버 화면 중
@@ -109,6 +109,7 @@
     document.getElementById("p-intro").hidden = !(top==="mmo" && sub==="intro");
     document.getElementById("p-mo").hidden    = (top!=="mo");
     document.getElementById("p-shooter").hidden = (top!=="shooter");
+    document.getElementById("p-development").hidden = (top!=="development");
     document.getElementById("p-misc").hidden  = (top!=="misc");
     if(window.__optimizationVisibility)window.__optimizationVisibility(top==="mmo"&&sub==="bneck");
     /* 구조도 화면으로 올 때마다 구역 강조는 전체로 — 켜 둔 구역을 들고 다니지 않는다 */
@@ -135,24 +136,36 @@
   tabs.forEach(function(t){ t.addEventListener("click",function(){ top=t.getAttribute("data-tab"); paint(); }); });
   subs.forEach(function(t){ t.addEventListener("click",function(){ top="mmo"; sub=t.getAttribute("data-sub"); paint(); }); });
   /* 해시 딥링크 — #bneck 은 하위 탭이라 상위까지 같이 열어 준다 */
-  const h0=(location.hash||"").replace("#","");
-  let toOpt=false, toRender=false;
-  if(h0==="intro"||h0==="build"||h0==="bneck"){ top="mmo"; sub=h0; }
-  /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
-  else if(h0==="content"){ top="mmo"; sub="intro"; }
-  /* 옛 1-3 주소(#optimization · #optimization-<그림>)는 1-2 를 열고 핵심 최적화 판까지 내려 준다 */
-  else if(h0==="optimization"||h0.indexOf("optimization-")===0){ top="mmo"; sub="bneck"; toOpt=true; }
-  else if(h0==="mo"||h0==="shooter"||h0==="misc"){ top=h0; }
-  /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
-     전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
-  else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="bneck"; toRender=true; }
-  paint();
-  /* 넓은 화면은 그 판 하나를 바로 연다(showBn). 좁은 화면은 이어 붙은 쪽에서 그 판까지 내린다 —
-     글꼴·그림이 다 얹힌 뒤에 내려야 자리가 안 어긋난다 */
-  if(toRender && !showBn("p-crender", true)) addEventListener("load", function(){
-    document.getElementById("p-crender").scrollIntoView({block:"start"}); });
-  if(toOpt && !showBn("p-optimization", true)) addEventListener("load", function(){
-    document.getElementById("p-optimization").scrollIntoView({block:"start"}); });
+  function readAddress(){
+    const h0=(location.hash||"").replace("#","");
+    top="mmo"; sub="intro";
+    let toOpt=false, toRender=false;
+    if(h0==="intro"||h0==="build"||h0==="bneck"){ top="mmo"; sub=h0; }
+    /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
+    else if(h0==="content"){ top="mmo"; sub="intro"; }
+    /* 옛 1-3 주소(#optimization · #optimization-<그림>)는 1-2 를 열고 핵심 최적화 판까지 내려 준다 */
+    else if(h0==="optimization"||h0.indexOf("optimization-")===0){ top="mmo"; sub="bneck"; toOpt=true; }
+    else if(h0==="development" || h0==="burrowbound"){ top="development"; }
+    else if(h0==="mo"||h0==="shooter"||h0==="misc"){ top=h0; }
+    /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
+       전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
+    else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="bneck"; toRender=true; }
+    paint();
+    /* 넓은 화면은 그 판 하나를 바로 연다(showBn). 좁은 화면은 이어 붙은 쪽에서 그 판까지 내린다 —
+       글꼴·그림이 다 얹힌 뒤에 내려야 자리가 안 어긋난다 */
+    const target=toRender ? "p-crender" : toOpt ? "p-optimization" : "";
+    if(target && !showBn(target, true)){
+      const scrollToTarget=()=>document.getElementById(target).scrollIntoView({block:"start"});
+      if(document.readyState==="complete") scrollToTarget();
+      else addEventListener("load", scrollToTarget, {once:true});
+    }
+  }
+  readAddress();
+  addEventListener("hashchange", function(){
+    booted=false;
+    readAddress();
+    booted=true;
+  });
   booted=true;   /* 여기서부터는 사람이 탭을 누른 것이므로 주소를 따라가게 한다 */
 
 })();
@@ -230,8 +243,8 @@
 (function(){
   const side=document.getElementById("side"); if(!side) return;
   const wrap=document.querySelector(".wrap");
-  const SUB={mmo:"subtabs", mo:"mosub", shooter:"shsub"};      /* 상위 탭 → 그 하위 줄 */
-  const LIST={mmo:"p-intro", mo:"p-mo", shooter:"p-shooter"};  /* 상위 탭 → 소개 판 목록이 든 판 */
+  const SUB={mmo:"subtabs", mo:"mosub", shooter:"shsub", development:"devsub"};      /* 상위 탭 → 그 하위 줄 */
+  const LIST={mmo:"p-intro", mo:"p-mo", shooter:"p-shooter", development:"p-development"};  /* 상위 탭 → 소개 판 목록이 든 판 */
   const SECT={bneck:[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"],["p-crender","실서버 화면"]]};   /* MMORPG 하위 → 그 쪽의 판 차례 */
   const pairs=[], grps=[], spies=[];
   let folded=null;   /* 접어 둔 상위 탭(원래 단추) — 켜진 탭에서만 뜻이 있다(sync) */
@@ -376,7 +389,7 @@
    - 움직임 줄이기 설정이면 아무것도 안 한다. */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)");
-  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-misc,.mo-pane,.sh-pane,.gi-card";
+  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-development,#p-misc,.mo-pane,.sh-pane,.gi-card";
   function vis(){ return [].slice.call(document.querySelectorAll(TGT)).filter(function(e){ return e.getClientRects().length>0; }); }
   let before=null;
   function run(){
