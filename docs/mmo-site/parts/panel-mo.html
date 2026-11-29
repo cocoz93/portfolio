@@ -64,24 +64,25 @@
           <!-- 11-27 사용자 「개요는그냥 두고, 저 옆에 카드쪽 글자좀 줄이자」 — 1536×740 에서 카드가 844px 로 창 밖이었다.
                글: 문단의 「그 위에 로그인 · 로비 · 랭크 매칭 · 전적」(02 · 03 칸이 영상으로 보임) · 직업 줄을 한 줄씩 · 저작권 줄 압축.
                줄 사이: 슈팅 · MMORPG 개요 카드와 같은 .gi-dense(intro.css) -->
+          <!-- 11-29 밤 카드 글 — 제목 「Nox 정품 클라에 자체 서버를」(사용자) · 한 줄 소개 「리슨 서버(방장 PC) → 서버-클라 구조」(사용자 「리슨서버 -> 서버-클라 개념」 · 「(방장 PC)」 는 덧붙임) · 세 직업 줄 → 「한 일」 넷(게임 서버 = 사용자 「C++로 별도 서버 구현」 · 대전 · 계정 · 채팅은 11-17 컨텐츠 조사 · 맵 · 몬스터는 맵 장치 작업) · 「게임 서버 — 주문 판정…」 줄 뺌 · 320방+ → 416방(11-18 측정 — 게임 스레드 1개 30분 통과) · 사용자 「전체적으로좀.. 핵심위주로 짧게」 -->
           <article class="gi-card gi-lead gi-dense">
             <div class="gi-k">녹스 Nox · 2000 · 웨스트우드 쿼터뷰 액션 RPG</div>
-            <h3 class="gi-h">2000년 정품 클라를<br>내 서버에</h3>
-            <p>방장 PC 한 대가 판 하나를 맡던 멀티를, 서버 한 대가 방 여러 개를 받게 넓혔다.</p>
-            <!-- 직업 줄 — 직업 소개 세부(.gi-sub)와 같은 차례(11-25 판은 그 편을 트는 동안 .on · 11-26 걷음). 항목 안 띄어쓰기는 &nbsp; 로 묶어 「 · 」 자리에서만 줄이 바뀐다 -->
-            <div class="mo-k">세 직업</div>
+            <h3 class="gi-h">Nox 정품 클라에<br>자체 서버를</h3>
+            <p>리슨 서버(방장 PC) → 서버-클라 구조</p>
+            <!-- 한 일 줄(11-29 밤 · 옛 직업 줄 자리 — 직업은 01 직업 칸에 있다 · 짜임은 옛 직업 줄 .mo-jobs 그대로). 항목 안 띄어쓰기는 &nbsp; 로 묶어 「 · 」 자리에서만 줄이 바뀐다 -->
+            <div class="mo-k">한 일</div>
             <ul class="mo-jobs">
-              <li><b>전사</b><span>방패로&nbsp;되튕기기 · 외침&nbsp;기절 · 워해머</span></li>
-              <li><b>위저드</b><span>불&nbsp;고리 · 얼음&nbsp;벽 · 번개 · 반사&nbsp;방어막</span></li>
-              <li><b>소환술사</b><span>늑대&nbsp;무리 · 매혹 · 복수의&nbsp;주먹</span></li>
+              <li><b>게임&nbsp;서버</b><span>C++로&nbsp;별도&nbsp;서버&nbsp;구현</span></li>
+              <li><b>대전</b><span>로비 · 랭크&nbsp;매칭 · 전적&nbsp;검색</span></li>
+              <li><b>계정&nbsp;·&nbsp;채팅</b><span>런처&nbsp;로그인 · 귓속말 · 한글&nbsp;채팅</span></li>
+              <li><b>맵&nbsp;·&nbsp;몬스터</b><span>승강기 · 가시 · 미믹 · 몬스터&nbsp;주문</span></li>
             </ul>
-            <div class="sv"><b>게임 서버</b> — 주문 판정 · 몬스터 움직임 · 피해 계산</div>
             <div class="gi-num">
-              <div><b>320<i>방+</i></b><span>동시 방 · 부하 도구 상한에서 멈춤</span></div>
-              <div><b>−59<i>%</i></b><span>틱 합 · 병목 7차례</span></div>
+              <div><b>416<i>방</i></b><span>동시 방 · 스레드 1개</span></div>
+              <div><b>−59<i>%</i></b><span>처리 시간 · 7차례 개선</span></div>
             </div>
-            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/Nox_MatchServer" target="_blank" rel="noopener">GitHub ↗</a><span class="mo-dm">영상 속 다른 플레이어 · 로비 방 = 촬영용 더미</span></div>
-            <p class="gi-fine">「Nox」는 EA 상표 · 저작권 Westwood Studios(2000). EA와 관계없는 비공식 학습 프로젝트로, 배포 · 운영하지 않습니다.</p>
+            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/Nox_MatchServer" target="_blank" rel="noopener">GitHub ↗</a><span class="mo-dm">다른 플레이어 · 로비 방 = 촬영용 더미</span></div>
+            <p class="gi-fine">「Nox」 EA 상표 · Westwood Studios(2000) 저작권 · EA와 무관한 비공식 학습 프로젝트(배포 · 운영 안 함)</p>
           </article>
           <!-- 01 직업 소개 — 글 없는 카드(11-26 부터 카드 칸째 감춤 · mo.css). 세부 차례 = 개요 카드 직업 줄 차례 · 아이콘은 직접 그린 24칸 선 그림(방패 · 번개 · 발자국) -->
           <article class="gi-card gi-bare" id="mo-job-card" hidden>
