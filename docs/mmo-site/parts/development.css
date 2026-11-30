@@ -32,7 +32,37 @@
 .bb-controls{gap:5px;padding:0 5px}
 .bb-chapters{gap:0 8px}
 .bb-chapters button{font-size:.79rem}}
-.derby-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin:18px 0 0;padding:15px 0 0;border-top:1px solid #38404c}
-.derby-rules dt{font-weight:700;color:var(--ink)}
-.derby-rules dd{margin:5px 0 0;font-size:.91rem;line-height:1.65;color:#bdc9da;word-break:keep-all}
-@media(max-width:650px){.derby-rules{grid-template-columns:1fr;gap:14px}.derby-rules dd{margin-top:2px}}
+#dev-snowball-derby{container-type:inline-size;max-width:min(1500px,max(850px,calc((100svh - 248px)*1.77778 + 220px)))}
+.derby-stage{display:grid;grid-template-columns:minmax(0,1fr) 200px;grid-template-areas:"film history" "note note";gap:12px 18px;align-items:start}
+.derby-stage .bb-player{grid-area:film;min-width:0}
+.derby-history{grid-area:history;align-self:stretch;min-width:0}
+.derby-history ol{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:6px;height:100%;list-style:none;margin:0;padding:0}
+.derby-history li{min-height:0}
+.derby-history button{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;width:100%;height:100%;padding:7px 10px 9px;text-align:left;background:#19202b;border:1px solid #454d5d;border-radius:5px;color:#fff}
+.derby-history img,.derby-history button::before{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.derby-history img{object-fit:cover}
+.derby-history button::before{content:"";z-index:0;background:linear-gradient(90deg,rgba(8,12,20,.77),rgba(8,12,20,.40) 62%,rgba(8,12,20,.05))}
+.derby-history time,.derby-history span{position:relative}
+.derby-history time{font:600 .7rem/1.1 var(--mono);letter-spacing:.025em;color:#e0eaf4}
+.derby-history span{font-weight:700;font-size:.91rem;line-height:1.25;word-break:keep-all;text-shadow:0 1px 3px #121722}
+.derby-history button:hover,.derby-history button[aria-current=true]{border-color:#80cefc}
+.derby-history button[aria-current=true]{box-shadow:inset 0 0 0 1px #80cefc}
+.derby-history button::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#83d3ff;transform:scaleX(0);transform-origin:left;transition:transform .18s linear}
+.derby-history button[aria-current=true]::after{transform:scaleX(var(--chapter-progress,0))}
+.derby-history button[data-past]::after{transform:scaleX(1);opacity:.55}
+.derby-note{grid-area:note;margin:0;min-height:1.6em;color:#c4d3e1;font-size:.94rem;line-height:1.55;word-break:keep-all}
+@container(max-width:819px){
+  .derby-stage{grid-template-columns:1fr;grid-template-areas:"film" "note" "history";gap:10px}
+  .derby-history ol{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;height:auto}
+  .derby-history button{min-height:74px}
+}
+@container(max-width:539px){
+  .derby-history ol{grid-template-columns:1fr;gap:4px}
+  .derby-history button{display:grid;grid-template-columns:68px 3.1em minmax(0,1fr);align-items:center;gap:10px;min-height:46px;padding:0 8px 0 0;background:#151c27}
+  .derby-history img{position:static;width:68px;height:44px;z-index:0}
+  .derby-history button::before{display:none}
+  .derby-history time{color:#adc4d9}
+  .derby-history button[aria-current=true]{background:#1b2a39}
+  .derby-history button::after{height:2px}
+}
+@media(prefers-reduced-motion:reduce){.derby-history button::after{transition:none}}

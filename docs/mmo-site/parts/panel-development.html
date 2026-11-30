@@ -19,17 +19,27 @@
 <article id="dev-snowball-derby" class="bb-theatre" data-duration="16" hidden aria-label="스노우볼 더비 게임플레이">
 <header><div class="bb-titleline"><h1>스노우볼 더비</h1><span class="bb-byline" lang="en">SNOWBALL DERBY</span></div>
 <p class="bb-intro">꼴찌가 옆 레일의 선두를 눈사람으로 만드는 6인 눈싸움 레이스</p></header>
-<div class="bb-player"><video id="derby-film" width="1280" height="720" preload="none" controls playsinline muted data-silent poster="media/snowball-derby-poster.webp?v=4bb51ae396" aria-label="두 주자의 눈덩이에 선두가 멈추고 3등이 추월하는 스노우볼 더비 경기 영상, 한글 자막" src="media/snowball-derby-gameplay.mp4?v=9c5c4c8fe4"></video></div>
-<nav class="bb-chapters" aria-label="스노우볼 더비 장면 선택">
-<button type="button" data-sec="0">3등의 역전</button>
-<button type="button" data-sec="5">달릴까, 뭉칠까?</button>
-<button type="button" data-sec="7.55">조준 보정</button>
-<button type="button" data-sec="11.2">매번 다른 상대</button></nav>
-<dl class="derby-rules">
-<div><dt>쉬운 조준</dt><dd>상대 근처를 클릭하면 달릴 위치까지 조준을 도와줘요. AI 주자는 자기보다 앞선 상대를 노려요.</dd></div>
-<div><dt>눈 한 발의 대가</dt><dd>눈을 뭉치려면 잠깐 멈춰야 해요. 세 바퀴를 달리는 동안, 눈 한 발을 챙길지 지금 순위를 지킬지 고르세요.</dd></div>
-<div><dt>매 경기 달라지는 기술 조합</dt><dd>내 주자를 고르면 AI 상대 다섯은 무작위로 뽑혀요. 토리는 구르고 팽이는 배로 미끄러져요.</dd></div>
-</dl>
+<div class="derby-stage">
+<div class="bb-player"><video id="derby-film" width="1280" height="720" preload="none" controls playsinline muted data-silent poster="media/snowball-derby-poster.webp?v=4bb51ae396" aria-label="스노우볼 더비 6인 경기 영상" src="media/snowball-derby-gameplay.mp4?v=9c673eb935"></video></div>
+<nav class="derby-history" aria-label="경기 장면 기록"><ol>
+<li><button type="button" data-sec="0" data-note="AI는 자기보다 앞선 주자를 노려요. 꼴찌인 하루도 옆 레일의 선두에게 눈을 던집니다." aria-current="true">
+<img src="media/snowball-derby-scenes/target.webp" width="400" height="225" alt="" loading="lazy">
+<time datetime="PT0S">0:00</time><span>꼴찌의 눈덩이</span></button></li>
+<li><button type="button" data-sec="2.8" data-note="눈덩이 두 발에 선두 가람이 눈사람이 됩니다. 그사이 빨간 모자 송이가 왕관을 가져가요.">
+<img src="media/snowball-derby-scenes/lead.webp" width="400" height="225" alt="" loading="lazy">
+<time datetime="PT2.8S">0:02</time><span>3등 송이의 역전</span></button></li>
+<li><button type="button" data-sec="5" data-note="세 바퀴를 달리는 레이스예요. 보니가 눈을 뭉치려고 잠깐 멈추자 가람이 앞질러요.">
+<img src="media/snowball-derby-scenes/pack.webp" width="400" height="225" alt="" loading="lazy">
+<time datetime="PT5S">0:05</time><span>눈 한 발의 대가</span></button></li>
+<li><button type="button" data-sec="7.55" data-note="상대 근처를 클릭하면 달릴 위치까지 조준을 도와줘요. 보니가 앞서가는 가람을 맞힙니다.">
+<img src="media/snowball-derby-scenes/aim.webp" width="400" height="225" alt="" loading="lazy">
+<time datetime="PT7.55S">0:07</time><span>달리는 상대 조준</span></button></li>
+<li><button type="button" data-sec="11.2" data-note="두 경기 모두 내 주자는 팽이예요. 상대 다섯은 무작위로 뽑혀서 마주치는 고유 기술도 달라져요.">
+<img src="media/snowball-derby-scenes/lineup.webp" width="400" height="225" alt="" loading="lazy">
+<time datetime="PT11.2S">0:11</time><span>매번 달라지는 상대</span></button></li>
+</ol></nav>
+<p class="derby-note">AI는 자기보다 앞선 주자를 노려요. 꼴찌인 하루도 옆 레일의 선두에게 눈을 던집니다.</p>
+</div>
 </article>
 <template id="dev-playback-controls"><div class="bb-controls" aria-label="재생 조절" hidden><button type="button" class="bb-btn" data-control="toggle" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="play"><path d="m8 5 10 7-10 7Z" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" hidden data-icon="pause"><path d="M8.5 5v14M15.5 5v14" stroke-width="3.5"/></svg></button>
 <input type="range" class="bb-slider" aria-label="재생 위치" min="0" max="39.725" step=".1" value="0"><span class="bb-time">0:00 / 0:40</span>

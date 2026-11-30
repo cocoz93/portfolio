@@ -11,7 +11,8 @@ document.querySelectorAll("#p-development .bb-theatre").forEach(function(theatre
   mute.hidden = video.hasAttribute("data-silent");
   const seek = player.querySelector(".bb-slider");
   const time = player.querySelector(".bb-time");
-  const chapters = Array.from(theatre.querySelectorAll(".bb-chapters [data-sec]"));
+  const chapters = Array.from(theatre.querySelectorAll("nav [data-sec]"));
+  const historyNote = theatre.querySelector(".derby-note");
   const icons = Object.fromEntries(Array.from(player.querySelectorAll("[data-icon]"), icon => [icon.dataset.icon, icon]));
   seek.max = theatre.dataset.duration;
   let wantsPlayback = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +44,18 @@ document.querySelectorAll("#p-development .bb-theatre").forEach(function(theatre
     for (const chapter of chapters) {
       if (Number(chapter.dataset.sec) <= position + .035) current = chapter;
     }
-    for (const chapter of chapters) chapter.setAttribute("aria-current", String(chapter === current));
+    for (const chapter of chapters) {
+      chapter.setAttribute("aria-current", String(chapter === current));
+      if (historyNote) chapter.toggleAttribute("data-past", Number(chapter.dataset.sec) < Number(current.dataset.sec));
+    }
+    if (historyNote) {
+      const next = chapters[chapters.indexOf(current) + 1];
+      const start = Number(current.dataset.sec);
+      const end = next ? Number(next.dataset.sec) : duration;
+      const progress = end > start ? Math.max(0, Math.min(1, (position - start) / (end - start))) : 0;
+      current.style.setProperty("--chapter-progress", progress.toFixed(3));
+      if (historyNote.textContent !== current.dataset.note) historyNote.textContent = current.dataset.note;
+    }
   }
 
   function syncPlayback(){
