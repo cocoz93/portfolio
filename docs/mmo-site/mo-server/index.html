@@ -119,33 +119,50 @@
     <section class="mo-pane" id="mo-build" hidden><header class="tech-heading"><h2>전체 구조</h2><a href="#nox/bottleneck" class="jump">병목 개선으로 이동 ↓</a></header>
       <div class="ms">
         <div class="ms-fig">
-          <svg viewBox="0 0 1180 600" role="img" aria-label="녹스 서버 전체 구조">
-            <path class="ln" d="M250 120 H430 V95 H520"/>
-            <text class="lb m" x="330" y="110">HTTPS</text>
-            <path class="ln" d="M150 160 V300"/>
-            <text class="lb" x="160" y="238">실행</text>
-            <path class="ln" d="M250 345 H430 V230 H520"/>
-            <path class="ln" d="M430 345 V355 H520"/>
-            <path class="ln" d="M250 360 H400 V490 H520"/>
-            <text class="lb m" x="436" y="222">TCP</text>
-            <text class="lb m" x="436" y="346">TCP</text>
-            <text class="lb m" x="436" y="482">UDP</text>
+          <!-- 12-01 평면 구역도 + 흐름 핀(사용자 「B+ 지도 + MMO 병목식 핀 · 카드」). 핀(.pin)을 누르면 그 단계(data-s)에 든 상자 · 선만 남고 나머지는 흐려진다 — tech.js.
+               선 이름 = 하는 일, 포트는 작게(.pt). 게임 서버 ↔ 로비(4010 · 127.0.0.1)는 Nox_MatchServer lobby_main.cpp 머리 「게임 서버 연결」 줄 -->
+          <svg viewBox="0 0 1000 640" role="img" aria-label="녹스 서버 전체 구조">
+            <rect class="zn zn-c" x="10" y="10" width="200" height="470" rx="14"/><text class="gh" x="22" y="466" font-size="40">CLIENT</text>
+            <rect class="zn zn-l" x="315" y="10" width="325" height="400" rx="14"/><text class="gh" x="326" y="160" font-size="40">LOBBY</text>
+            <rect class="zn zn-d" x="670" y="10" width="320" height="220" rx="14"/><text class="gh" x="690" y="216" font-size="40">DATABASE</text>
+            <rect class="zn zn-g" x="290" y="440" width="700" height="190" rx="14"/><text class="gh" x="306" y="474" font-size="34">GAME</text>
 
-            <path class="ln" d="M800 95 H880 V245 H930"/>
-            <path class="ln" d="M800 230 H930"/>
-            <path class="ln" d="M800 355 H880 V245"/>
+            <g class="lg" data-s="1"><path class="ln" d="M190 98 H262 V83 H340"/><text class="lb do" x="241" y="70">로그인</text><text class="lb pt" x="205" y="120">HTTPS 8443</text></g>
+            <g class="lg" data-s="1"><path class="ln" d="M110 136 V330"/><text class="lb do" x="120" y="240">실행</text></g>
+            <g class="lg" data-s=""><path class="ln" d="M165 330 V208 H340"/><text class="lb do" x="241" y="200">귓속말</text><text class="lb pt" x="241" y="230">4020</text></g>
+            <g class="lg" data-s="2"><path class="ln" d="M190 355 H340"/><text class="lb do" x="241" y="344">로비 입장</text><text class="lb pt" x="228" y="378">4005→4000</text></g>
+            <g class="lg" data-s="4"><path class="ln" d="M110 416 V540 H340"/><text class="lb do" x="158" y="532">게임 입장</text><text class="lb pt" x="158" y="562">UDP 18590</text></g>
+            <g class="lg" data-s="3 5"><path class="ln" d="M470 371 V480"/><text class="lb do" x="488" y="424">방 만들기 · 판 결과</text><text class="lb pt" x="488" y="446">4010 · 내부</text></g>
+            <g class="lg" data-s="1"><path class="ln" d="M600 83 H655"/></g>
+            <g class="lg" data-s=""><path class="ln" d="M600 208 H655"/></g>
+            <g class="lg" data-s="5"><path class="ln" d="M600 333 H655"/></g>
+            <g class="lg" data-s="1 5"><path class="ln" d="M655 83 V333 M655 105 H740"/></g>
 
-            <g class="nd" data-n="launcher"><rect class="box" x="50" y="80" width="200" height="80" rx="12"/><text x="150" y="116" text-anchor="middle" font-size="22">런처</text><text class="s m" x="150" y="143" text-anchor="middle" font-size="14">WebView2</text></g>
-            <g class="nd" data-n="client"><rect class="box" x="50" y="300" width="200" height="90" rx="12"/><text x="150" y="338" text-anchor="middle" font-size="22">정품 클라</text><text class="s" x="150" y="366" text-anchor="middle" font-size="14">2000년판 + DLL</text></g>
+            <g class="fl-lit">
+              <path data-s="1" d="M190 98 H262 V83 H340 M600 83 H655 V105 H740 M110 136 V330"/>
+              <path data-s="2" d="M190 355 H340"/>
+              <path data-s="3" d="M470 371 V480"/>
+              <path data-s="4" d="M110 416 V540 H340"/>
+              <path data-s="5" d="M470 480 V371 M600 333 H655 V105 H740"/>
+            </g>
 
-            <g class="nd" data-n="auth"><rect class="box" x="520" y="55" width="280" height="80" rx="12"/><text x="660" y="91" text-anchor="middle" font-size="21">로그인 서버</text><text class="s m" x="660" y="118" text-anchor="middle" font-size="14">HTTPS</text></g>
-            <g class="nd" data-n="lobby"><rect class="box" x="520" y="190" width="280" height="80" rx="12"/><text x="660" y="226" text-anchor="middle" font-size="21">라우터 → 로비</text><text class="s m" x="660" y="253" text-anchor="middle" font-size="14">TCP 4005 → 4000</text></g>
-            <g class="nd" data-n="chat"><rect class="box" x="520" y="315" width="280" height="80" rx="12"/><text x="660" y="351" text-anchor="middle" font-size="21">채팅 서버</text><text class="s" x="660" y="378" text-anchor="middle" font-size="14">TCP 4020 · 귓속말</text></g>
-            <g class="nd" data-n="game"><rect class="box" x="520" y="440" width="560" height="130" rx="12"/><text x="550" y="478" font-size="22">게임 서버</text><text class="s" x="550" y="504" font-size="14">UDP 18590 · 30Hz 고정 틱</text>
-              <rect class="room" x="770" y="462" width="44" height="34" rx="5"/><rect class="room" x="822" y="462" width="44" height="34" rx="5"/><rect class="room" x="874" y="462" width="44" height="34" rx="5"/><rect class="room" x="926" y="462" width="44" height="34" rx="5"/><rect class="room" x="978" y="462" width="44" height="34" rx="5"/>
-              <rect class="room" x="770" y="510" width="44" height="34" rx="5"/><rect class="room" x="822" y="510" width="44" height="34" rx="5"/><rect class="room" x="874" y="510" width="44" height="34" rx="5"/><rect class="room" x="926" y="510" width="44" height="34" rx="5"/><text class="s" x="1000" y="533" text-anchor="middle" font-size="14">방 N</text></g>
-            <g class="nd" data-n="db"><rect class="box" x="930" y="200" width="200" height="90" rx="12"/><text x="1030" y="238" text-anchor="middle" font-size="22">MySQL</text><text class="s" x="1030" y="265" text-anchor="middle" font-size="14">계정 · 점수 · 전적</text></g>
+            <g class="nd" data-n="launcher" data-s="1"><rect class="box" x="30" y="60" width="160" height="76" rx="12"/><text x="110" y="94" text-anchor="middle" font-size="21">런처</text><text class="s m" x="110" y="120" text-anchor="middle" font-size="14">WebView2</text></g>
+            <g class="nd" data-n="client" data-s="1 2 4"><rect class="box" x="30" y="330" width="160" height="86" rx="12"/><text x="110" y="366" text-anchor="middle" font-size="21">정품 클라</text><text class="s" x="110" y="393" text-anchor="middle" font-size="14">2000년판 + DLL</text></g>
+            <g class="nd" data-n="auth" data-s="1"><rect class="box" x="340" y="45" width="260" height="76" rx="12"/><text x="470" y="79" text-anchor="middle" font-size="20">로그인 서버</text><text class="s" x="470" y="105" text-anchor="middle" font-size="14">가입 · 토큰 발급</text></g>
+            <g class="nd" data-n="chat" data-s=""><rect class="box" x="340" y="170" width="260" height="76" rx="12"/><text x="470" y="204" text-anchor="middle" font-size="20">채팅 서버</text><text class="s" x="470" y="230" text-anchor="middle" font-size="14">로비와 따로 뜬 프로세스</text></g>
+            <g class="nd" data-n="lobby" data-s="2 3 5"><rect class="box" x="340" y="295" width="260" height="76" rx="12"/><text x="470" y="329" text-anchor="middle" font-size="20">라우터 → 로비</text><text class="s" x="470" y="355" text-anchor="middle" font-size="14">방 관리 · 랭크 매칭</text></g>
+            <g class="nd" data-n="db" data-s="1 5"><rect class="box" x="740" y="60" width="200" height="90" rx="12"/><text x="840" y="98" text-anchor="middle" font-size="22">MySQL</text><text class="s" x="840" y="125" text-anchor="middle" font-size="14">계정 · 점수 · 전적</text></g>
+            <g class="nd" data-n="game" data-s="3 4 5"><rect class="box" x="340" y="480" width="610" height="120" rx="12"/><text x="370" y="520" font-size="22">게임 서버</text><text class="s" x="370" y="547" font-size="14">30Hz 고정 틱 · 스레드 1개</text>
+              <rect class="room" x="620" y="500" width="44" height="34" rx="5"/><rect class="room" x="672" y="500" width="44" height="34" rx="5"/><rect class="room" x="724" y="500" width="44" height="34" rx="5"/><rect class="room" x="776" y="500" width="44" height="34" rx="5"/><rect class="room" x="828" y="500" width="44" height="34" rx="5"/><rect class="room" x="880" y="500" width="44" height="34" rx="5"/>
+              <rect class="room" x="620" y="546" width="44" height="34" rx="5"/><rect class="room" x="672" y="546" width="44" height="34" rx="5"/><rect class="room" x="724" y="546" width="44" height="34" rx="5"/><rect class="room" x="776" y="546" width="44" height="34" rx="5"/><rect class="room" x="828" y="546" width="44" height="34" rx="5"/><text class="s" x="905" y="569" text-anchor="middle" font-size="14">방 N</text></g>
+
+            <g class="pin" data-s="1" transform="translate(224 64)"><circle r="14"/><text y="5.5">1</text></g>
+            <g class="pin" data-s="2" transform="translate(224 338)"><circle r="14"/><text y="5.5">2</text></g>
+            <g class="pin" data-s="3" transform="translate(470 418)"><circle r="14"/><text y="5.5">3</text></g>
+            <g class="pin" data-s="4" transform="translate(138 526)"><circle r="14"/><text y="5.5">4</text></g>
+            <g class="pin" data-s="5" transform="translate(655 270)"><circle r="14"/><text y="5.5">5</text></g>
           </svg>
+          <p class="fl-leg"><span><i>1</i>~<i>5</i> 한 판의 흐름 — 누르면 그 길만 남는다</span><span>작은 숫자 = 포트</span></p>
         </div>
         <div class="mo-card" id="ms-card"></div>
       </div>
@@ -269,5 +286,6 @@
 </main></div>
 <script src="player.js"></script>
 <script src="../parts/mo.js"></script>
+<script src="tech.js"></script>
 <script src="menu.js"></script>
 </body></html>

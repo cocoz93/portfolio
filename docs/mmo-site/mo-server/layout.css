@@ -160,3 +160,56 @@ body[data-project=shooter] .mo-group::before{background-image:linear-gradient(90
   .preview-shell .gi-play dl{grid-template-columns:auto 1fr;gap:5px}
   .tech-heading .jump{font-size:12px}
 }
+
+/* ── 구조 · 개선(12-01 사용자 「B+ 지도 + MMO 병목식 핀 · 카드」) — 그림 | 카드, 막대 | 카드를 한 줄에.
+   mo.css 는 1280~1460 에서 한 칸으로 접는다(본 사이트는 왼쪽 기둥이 300) — 시안은 기둥이 240 이라 1000 이상이면 두 칸 ── */
+@media(min-width:1000px){
+  #mo-build .ms{grid-template-columns:minmax(0,1fr) clamp(280px,24vw,340px)}
+  #mo-bneck .mb{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,380px)}
+  #mo-bneck .mb-r{padding:5px 8px}
+}
+#mo-build .ms-fig{padding:8px}
+/* 구역 바닥 — 색은 MMORPG 구조도와 같은 뜻(클라 회청 · 로비 파랑 · 게임 주황 · DB 초록), 글자는 바닥 위 큰 흐린 글자 */
+.ms-fig .zn{stroke-width:1.2}
+.ms-fig .zn-c{fill:rgba(132,150,179,.06);stroke:rgba(132,150,179,.28)}
+.ms-fig .zn-l{fill:rgba(108,199,255,.05);stroke:rgba(108,199,255,.25)}
+.ms-fig .zn-g{fill:rgba(255,182,72,.05);stroke:rgba(255,182,72,.28)}
+.ms-fig .zn-d{fill:rgba(87,214,148,.05);stroke:rgba(87,214,148,.25)}
+.ms-fig .gh{font-family:var(--sans);font-weight:900;letter-spacing:.06em;fill:#fff;opacity:.06;pointer-events:none}
+/* 선 이름 = 하는 일(.do) · 포트는 작게(.pt) */
+.ms-fig .lb.do{fill:var(--ink);font-weight:700;font-size:17px}
+.ms-fig .lb.pt{font-family:var(--mono);font-size:14px;fill:var(--mut)}
+/* 흐름 — 고른 단계 밖은 흐리고, 그 길에는 점이 흐른다(.fl-lit 의 path 방향 = 흐르는 방향) */
+.ms-fig .fl-lit path{fill:none;stroke:var(--net);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 15;opacity:0;animation:flDot .9s linear infinite;pointer-events:none}
+.ms-fig.flow .fl-lit path.in{opacity:1}
+.ms-fig.flow .lg.in .ln{stroke:var(--net);stroke-width:3}
+.ms-fig.flow .lg:not(.in),.ms-fig.flow .nd:not(.in){opacity:.26}
+.ms-fig.flow .nd.in rect.box{stroke:var(--net);fill:#16263a}
+@keyframes flDot{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.ms-fig .fl-lit path{animation:none;stroke-dasharray:none;stroke-width:3}}
+.ms-fig .pin{cursor:pointer}
+.ms-fig .pin:focus{outline:none}
+.ms-fig .pin circle{fill:var(--sunk);stroke:var(--net);stroke-width:2}
+.ms-fig .pin text{fill:var(--net);font-family:var(--mono);font-weight:700;font-size:15px;text-anchor:middle}
+.ms-fig .pin:hover circle,.ms-fig .pin:focus-visible circle{fill:#16263a}
+.ms-fig .pin.on circle{fill:var(--net)}
+.ms-fig .pin.on text{fill:var(--sunk)}
+.fl-leg{display:flex;gap:18px;flex-wrap:wrap;margin:6px 6px 2px;font-size:.8rem;color:var(--dim)}
+.fl-leg i{display:inline-grid;place-items:center;width:17px;height:17px;border:1.5px solid var(--net);border-radius:50%;font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--net);margin:0 3px;vertical-align:-3px}
+/* 카드 아래 이전 · 다음(구조 흐름 · 병목 차수 같이) — MMORPG 병목 지도 카드 꼴 */
+.fl-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.fl-nav.one{grid-template-columns:1fr}
+.fl-nav button{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px;font-size:.84rem;font-weight:700;color:var(--ink)}
+.fl-nav button:last-child:not(:first-child){text-align:right}
+.fl-nav button:hover{border-color:var(--net)}
+.fl-nav small{display:block;color:var(--dim);font-weight:600;font-size:.74rem;margin-bottom:3px}
+/* 병목 카드 머리 — 둥근 눈금(그 차수 변화율) · 큰 틱 합 */
+.bk-hd{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.bk-ring{width:104px;height:104px;flex:none}
+.bk-ring line{stroke-width:3.2;stroke-linecap:round}
+.bk-ring text{font-family:var(--sans);font-weight:800;font-size:17px;text-anchor:middle}
+.bk-hd .t small{display:block;font-family:var(--mono);font-size:.76rem;color:var(--net);margin-bottom:4px}
+.bk-hd .t b{font-size:1.35rem;color:#fff;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.bk-big{font-size:.9rem;color:var(--mut);margin:0 0 14px}
+.bk-big s{color:var(--dim)}
+.bk-big b{font-size:2rem;color:#fff;font-weight:800;margin:0 4px}
