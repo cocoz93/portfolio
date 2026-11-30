@@ -21,8 +21,11 @@
     const sourceLinks = overview.querySelector('.gi-links');
     const credits = overview.querySelector('.gi-fine');
     const gameRules = overview.querySelector('.gi-play dl');
-    overview.classList.add('media-summary');
-    overview.innerHTML = cardContent;
+    /* cardContent 가 null 이면 마크업 카드 글을 그대로 둔다 — 녹스 카드는 사용자가 확정한 문구(panel-mo.html 머리 주석 · 11-29)라 갈아 끼우지 않는다 */
+    if (cardContent) {
+      overview.classList.add('media-summary');
+      overview.innerHTML = cardContent;
+    }
     const controls = document.createElement('div');
     controls.className = 'video-groups';
     controls.setAttribute('role', 'group');
@@ -69,6 +72,56 @@
         sound.textContent = video.muted ? '소리 켜기' : '소리 끄기';
       });
     }
+    /* 장면 띠 — 대전 영상 아래 여섯 칸(칸마다 장면 사진 · 시각 · 화면 한 줄, 지금 칸의 서버 한 줄은 띠 아래 .mo-dt).
+       세부(.gi-sub)에 차례 줄(.mo-steps · panel-mo.html)이 있을 때만 띄운다. 칸 켜기 · 막대(--p) · 누르면 그 시각으로는 parts/mo.js 흐름 카드와 같은 규칙.
+       mo.js 의 흐름 카드 코드는 여기서 못 쓴다 — 이 파일이 대전 카드(#mo-vs-card)를 떼어 내 mo.js 가 일찍 끝나고, 되살리면 소리 단추 클릭이 두 번 걸린다 */
+    const strip = document.createElement('div');
+    strip.className = 'clip-steps';
+    strip.hidden = true;
+    frame.after(strip);
+    const stepDetail = document.createElement('p');
+    stepDetail.className = 'mo-dt';
+    const stepParts = new Map();   // 세부 → [차례 줄, 작은 글] — 줄을 띠로 옮기면 세부에서 빠지므로 처음 볼 때 붙잡아 둔다
+    let steps = [], lastStep = null, raf = 0;
+    function markStep() {
+      if (strip.hidden || !steps.length) return;
+      const t = video.currentTime;
+      let k = 0;
+      steps.forEach((b,i) => { if (t >= +b.dataset.t) k = i; });
+      steps.forEach((b,i) => {
+        b.classList.toggle('on',i===k);
+        b.classList.toggle('done',i<k);
+        if (i === k) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+      });
+      const a = +steps[k].dataset.t, e = k + 1 < steps.length ? +steps[k + 1].dataset.t : (video.duration || a);
+      steps[k].style.setProperty('--p',(e > a ? Math.max(0,Math.min(1,(t - a) / (e - a))) * 100 : 0).toFixed(2) + '%');
+      if (lastStep !== steps[k]) {
+        lastStep = steps[k];
+        const small = steps[k].querySelector('small');
+        stepDetail.innerHTML = small ? small.innerHTML : '';
+        stepDetail.classList.remove('in'); void stepDetail.offsetWidth; stepDetail.classList.add('in');
+      }
+    }
+    function stepLoop() { raf = 0; markStep(); if (!strip.hidden && !video.paused) raf = requestAnimationFrame(stepLoop); }
+    ['timeupdate','seeked','loadedmetadata'].forEach(n => video.addEventListener(n,markStep));
+    video.addEventListener('playing',() => { if (!raf) raf = requestAnimationFrame(stepLoop); });
+    function showSteps(item) {
+      if (!stepParts.has(item)) {
+        const list = item.querySelector('.mo-steps');
+        if (list) list.querySelectorAll('button').forEach(b => b.addEventListener('click',() => {
+          video.currentTime = +b.dataset.t;
+          play();
+          markStep();
+        }));
+        stepParts.set(item,[list,item.querySelector('.mo-fine')]);
+      }
+      const [list,fine] = stepParts.get(item);
+      strip.hidden = !list;
+      steps = list ? [...list.querySelectorAll('button')] : [];
+      lastStep = null;
+      if (list) strip.replaceChildren(list,stepDetail,...(fine ? [fine] : []));
+      markStep();
+    }
     const buttons = [...overview.querySelectorAll('[data-video-group]')];
     function play() { if (!video.hidden) video.play().catch(() => {}); }
     function selectClip(group, index, fromButton) {
@@ -87,6 +140,7 @@
       } else if (fromButton) video.currentTime = 0;
       video.loop = group !== 'jobs';
       video.setAttribute('aria-label', data.alt);
+      showSteps(sources[group][index]);
       [...clips.children].forEach((button,i) => {
         button.classList.toggle('act',i===index);
         button.setAttribute('aria-pressed',String(i===index));
@@ -122,11 +176,7 @@
     }).observe(frame);
     selectGroup('overview',false);
   }
-  setupPlayer('mo', 'nox', [['overview','개요 영상'],['jobs','직업 영상'],['matches','대전 영상']], `
-    <div class="gi-k">NOX · 쿼터뷰 액션 RPG</div>
-    <h3>정품 클라이언트에 붙인<br>C++ 대전 서버</h3>
-    <p>방장 PC가 맡던 대전을 자체 서버로 옮기고, 로비·랭크 매칭·전적 검색을 구현했습니다.</p>
-    <div class="media-results"><span><b>동시 416방</b>게임 스레드 1개</span><span><b>틱 처리 시간 59% 감소</b>64방 부하 측정</span></div>`);
+  setupPlayer('mo', 'nox', [['overview','개요 영상'],['jobs','직업 영상'],['matches','대전 영상']], null);
   setupPlayer('sh', 'shooter', [['overview','개요 영상'],['movement','이동 영상'],['combat','전투 영상']], `
     <div class="gi-k">MO_Shooter · 언리얼 Lyra</div>
     <h3>Lyra와 연동한<br>C++ 슈팅 서버</h3>

@@ -69,8 +69,27 @@ body[data-project=shooter] .mo-group::before{background-image:linear-gradient(90
 .match-rules summary{cursor:pointer;width:fit-content}
 .match-rules dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:9px 0 0}
 .match-rules dd{margin:0;color:var(--ink)}
+/* 장면 띠(대전 영상 · player.js) — 사진 칸 짜임은 parts/mo.css .mo-steps 를 그대로 쓰고, 그쪽이 .gi-card 안으로만 거는 서버 한 줄 · 작은 글을 여기서 건다 */
+.clip-steps .mo-steps{margin-top:0}
+.clip-steps .mo-dt{display:none}
+.clip-steps .mo-fine{margin:6px 0 0;font-size:.8rem;line-height:1.55;color:var(--dim)}
+@media(min-width:861px){
+  .clip-steps .mo-dt{display:block;margin:8px 0 0;font-size:.9rem;line-height:1.5;color:var(--mut);min-height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .clip-steps .mo-dt b{color:var(--ink);font-weight:700}
+  .clip-steps .mo-dt.in{animation:moIn .35s ease}
+}
+/* 녹스도 슈팅처럼 카드를 영상 옆에 — 1280~1460 에서 카드와 영상 고르기 단추가 첫 화면 밖(1440×900 에서 917px 아래)으로 밀렸다.
+   띠는 영상 아래 같은 칸, 카드는 두 줄을 걸친다. 둘째 줄을 1fr 로 둬야 카드가 영상보다 길 때 남는 높이가 영상 줄로 안 가서 띠가 영상에 붙어 있다 */
 @media(min-width:1000px){
-  #sh-intro #sh-intro-overview .media-fixed{display:grid;width:auto;max-width:none;margin:0;grid-template-columns:minmax(0,1fr) clamp(278px,24vw,400px)}
+  :is(#sh-intro #sh-intro-overview,#mo-intro #mo-intro-overview) .media-fixed{display:grid;width:auto;max-width:none;margin:0;grid-template-columns:minmax(0,1fr) clamp(278px,24vw,400px)}
+  /* 녹스 카드는 「한 일」 네 줄이 있어 슈팅 카드보다 길다 — 24vw(1280 에서 307)면 줄이 접혀 카드가 887px 로 800 창을 넘었다. 최소 330 이면 한 줄씩 든다 */
+  #mo-intro #mo-intro-overview .media-fixed{grid-template-columns:minmax(0,1fr) clamp(330px,27vw,400px);grid-template-rows:auto 1fr}
+  #mo-intro #mo-intro-overview .media-fixed > .gi-fr{grid-column:1;grid-row:1}
+  #mo-intro #mo-intro-overview .media-fixed > .clip-steps{grid-column:1;grid-row:2}
+  #mo-intro #mo-intro-overview .media-fixed > .gi-cards{grid-column:2;grid-row:1 / span 2}
+  /* 브라우저를 90% 로 줄인 것처럼(12-01 사용자 「화면이 너무 큰 거 같은데 약간만 · 정사각형 화면 · 옆에 카드도 · 스크롤 90% 정도 느낌」) —
+     zoom 이 글자 · 칸(px)을, width 가 차지 폭을 줄인다. 왼쪽 끝은 슈팅 · 구조 판과 같은 자리라 오른쪽이 빈다 */
+  #mo-intro #mo-intro-overview .media-fixed{zoom:.9;width:90%}
 }
 .preview-shell .panel{margin-top:0}
 .preview-shell :is(.mo-band,.gi-band){margin-top:40px}
