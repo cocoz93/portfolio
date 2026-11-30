@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MO 서버 · 포트폴리오 시안</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../parts/common.css">
+<link rel="stylesheet" href="../parts/mo.css">
+<link rel="stylesheet" href="../parts/intro.css">
+<link rel="stylesheet" href="layout.css"></head>
+<body><div class="preview-shell"><div class="compact-menu"><button type="button" aria-expanded="false" aria-controls="portfolio-rail">메뉴</button></div>
+  <button class="rail-backdrop" type="button" tabindex="-1" aria-label="메뉴 닫기" hidden></button>
+  <nav class="rail" id="portfolio-rail" aria-label="포트폴리오">
+  <button type="button" class="drawer-close">메뉴 닫기</button>
+  <a class="top-link" href="../index.html">MMORPG</a>
+  <div class="mo-group"><button type="button" class="mo-label" aria-expanded="true" aria-controls="project-list">MO 서버<span>NOX · 슈팅</span></button>
+  <div id="project-list"><div class="project" data-project="nox"><button type="button" class="project-name" aria-expanded="false" aria-controls="nox-views">NOX 서버</button>
+        <div class="project-views" id="nox-views" hidden>
+          <button type="button" data-view="intro">게임 소개</button>
+          <button type="button" data-view="tech">구조·개선</button>
+        </div></div><div class="project" data-project="shooter"><button type="button" class="project-name" aria-expanded="false" aria-controls="shooter-views">슈팅 서버</button>
+        <div class="project-views" id="shooter-views" hidden>
+          <button type="button" data-view="intro">게임 소개</button>
+          <button type="button" data-view="tech">구조·개선</button>
+        </div></div></div></div>
+  <a class="top-link" href="../index.html#burrowbound">개발 중</a><a class="top-link" href="../index.html#misc">링크 모음</a></nav><main>
+  <section class="panel" id="p-mo" role="tabpanel" hidden>
+
+
+    <div class="mo-band">
+
+
+
+
+
+
+
+
+
+
+    <section class="mo-pane" id="mo-intro">
+      <div class="gi" style="--gi-ar:4/3">
+        <div class="gi-list">
+          <div class="gi-g"><span class="gi-k">게임</span>
+            <button type="button" class="gi-it act" data-img="../media/mo-match.jpg" data-vid="../media/mo-match.mp4" data-alt="녹스 개요 영상 — 로비 방 250(사람 찬 방 · 판 중이라 닫힌 방) · 랭크 매칭 성공 창 · 동굴에서 숲으로 오르는 승강기 · 오우거 전쟁 · 깃발 뺏기 · 전사 Orb · 한 방 난전 · 솟는 바닥 가시 · 회전 가시 · 용암 승강기 · 가시 블록 · 판을 밟으면 거대한 주먹에 맞아 죽음 · 비밀벽 · 상자를 열어 줍고 미믹과 싸움 · 순간이동 마법진 · 튕기는 공 · 보라 레이저 · 순간이동으로 달아나는 비홀더 · 언데드 지하로 내려가는 승강기 — 해골 · 좀비가 에워쌈 · 큰 골렘에게 쓰러짐 · 정품 클라 화면 그대로 · 게임 소리만">개요</button>
+            <button type="button" class="gi-it" data-img="../media/mo-job-logo.jpg" data-alt="세 직업 소개 영상"><i>01</i>직업</button>
+            <button type="button" class="gi-it" data-img="../media/mo-normal.jpg" data-alt="일반 대전 · 랭크 매칭 영상"><i>02</i>대전</button>
+          </div>
+        </div>
+        <div class="gi-fr"><img src="../media/mo-match.jpg" alt="녹스 개요 영상 — 로비 방 250(사람 찬 방 · 판 중이라 닫힌 방) · 랭크 매칭 성공 창 · 동굴에서 숲으로 오르는 승강기 · 오우거 전쟁 · 깃발 뺏기 · 전사 Orb · 한 방 난전 · 솟는 바닥 가시 · 회전 가시 · 용암 승강기 · 가시 블록 · 판을 밟으면 거대한 주먹에 맞아 죽음 · 비밀벽 · 상자를 열어 줍고 미믹과 싸움 · 순간이동 마법진 · 튕기는 공 · 보라 레이저 · 순간이동으로 달아나는 비홀더 · 언데드 지하로 내려가는 승강기 — 해골 · 좀비가 에워쌈 · 큰 골렘에게 쓰러짐 · 정품 클라 화면 그대로 · 게임 소리만" width="1280" height="960" loading="lazy">
+          <button type="button" class="mo-snd" aria-pressed="false" hidden>소리 켜기</button>
+        </div>
+        <div class="gi-cards">
+
+
+          <article class="gi-card gi-lead gi-dense">
+            <div class="gi-k">녹스 Nox · 2000 · 웨스트우드 쿼터뷰 액션 RPG</div>
+            <h3 class="gi-h">Nox 정품 클라에<br>자체 서버를</h3>
+            <p>리슨 서버(방장 PC) → 서버-클라 구조</p>
+
+            <div class="mo-k">한 일</div>
+            <ul class="mo-jobs">
+              <li><b>게임&nbsp;서버</b><span>C++로&nbsp;별도&nbsp;서버&nbsp;구현</span></li>
+              <li><b>대전</b><span>로비 · 랭크&nbsp;매칭 · 전적&nbsp;검색</span></li>
+              <li><b>계정&nbsp;·&nbsp;채팅</b><span>런처&nbsp;로그인 · 귓속말 · 한글&nbsp;채팅</span></li>
+              <li><b>맵&nbsp;·&nbsp;몬스터</b><span>승강기 · 가시 · 미믹 · 몬스터&nbsp;주문</span></li>
+            </ul>
+            <div class="gi-num">
+              <div><b>416<i>방</i></b><span>동시 방 · 스레드 1개</span></div>
+              <div><b>−59<i>%</i></b><span>처리 시간 · 7차례 개선</span></div>
+            </div>
+            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/Nox_MatchServer" target="_blank" rel="noopener">GitHub ↗</a><span class="mo-dm">다른 플레이어 · 로비 방 = 촬영용 더미</span></div>
+            <p class="gi-fine">「Nox」 EA 상표 · Westwood Studios(2000) 저작권 · EA와 무관한 비공식 학습 프로젝트(배포 · 운영 안 함)</p>
+          </article>
+
+          <article class="gi-card gi-bare" id="mo-job-card" hidden>
+            <div class="gi-sub" data-label="전사" data-img="../media/mo-job-warrior.jpg" data-vid="../media/mo-job-warrior.mp4" data-alt="전사 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/><path d="M12 7.5v9M8.5 11h7"/></svg></div>
+            <div class="gi-sub" data-label="위저드" data-img="../media/mo-job-wizard.jpg" data-vid="../media/mo-job-wizard.mp4" data-alt="위저드 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></svg></div>
+            <div class="gi-sub" data-label="소환술사" data-img="../media/mo-job-conjurer.jpg" data-vid="../media/mo-job-conjurer.mp4" data-alt="소환술사 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="4.4" ry="3.6"/><circle cx="5.6" cy="10.6" r="1.9"/><circle cx="9.4" cy="6.4" r="1.9"/><circle cx="14.6" cy="6.4" r="1.9"/><circle cx="18.4" cy="10.6" r="1.9"/></svg></div>
+          </article>
+
+          <article class="gi-card" id="mo-vs-card" hidden>
+            <div class="gi-sub mo-flow" data-label="일반 대전" data-img="../media/mo-normal.jpg" data-vid="../media/mo-normal.mp4" data-alt="일반 대전 영상 — 런처 로그인부터 두 클라가 같은 방에 들어가기까지"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.4"/><path d="M16 14.1c2.4-.2 4.4 1.5 4.9 4.9"/></svg>
+              <div class="mo-hd">
+                <div class="gi-k">02 · 대전</div>
+                <h3>일반 대전</h3>
+                <p>방을 만들고, 목록에서 골라 들어간다.</p>
+              </div>
+              <ol class="mo-steps">
+                <li><button type="button" data-t="0"><img class="mo-th" src="../media/mo-normal-s1.jpg" alt="" width="320" height="180" loading="lazy"><i>0:00</i><span>런처 로그인 → 게임 시작</span><small><b>로그인 서버</b> — HTTPS 계정 확인 · 서명한 토큰</small></button></li>
+                <li><button type="button" data-t="7.8"><img class="mo-th" src="../media/mo-normal-s2.jpg" alt="" width="320" height="180" loading="lazy"><i>0:07</i><span>대화방</span><small><b>라우터 → 로비</b> — 토큰으로 자동 로그인</small></button></li>
+                <li><button type="button" data-t="12.5"><img class="mo-th" src="../media/mo-normal-s3.jpg" alt="" width="320" height="180" loading="lazy"><i>0:12</i><span>방 목록</span><small><b>로비</b> — 게임 서버들이 알린 방을 모음</small></button></li>
+                <li><button type="button" data-t="32.3"><img class="mo-th" src="../media/mo-normal-s4.jpg" alt="" width="320" height="180" loading="lazy"><i>0:32</i><span>클라2 방 만들기</span><small><b>로비</b> — 방이 가장 적은 게임 서버에</small></button></li>
+                <li><button type="button" data-t="46"><img class="mo-th" src="../media/mo-normal-s5.jpg" alt="" width="320" height="180" loading="lazy"><i>0:46</i><span>클라1 목록에 새 방이 저절로</span><small><b>로비</b> — 바뀌면 알림(1초에 한 번까지) · 접속용 DLL이 갱신</small></button></li>
+                <li><button type="button" data-t="51"><img class="mo-th" src="../media/mo-normal-s6.jpg" alt="" width="320" height="180" loading="lazy"><i>0:51</i><span>클라1 입장 → 게임</span><small><b>게임 서버</b> — UDP 18590 한 대가 방 여럿</small></button></li>
+              </ol>
+              <p class="mo-dt"></p>
+              <p class="mo-fine">ld001~ld100 = 촬영용 더미 방(방만 알리는 스크립트 · 입장 불가) · 메뉴 기다림은 편집으로 자름</p>
+            </div>
+            <div class="gi-sub mo-flow" data-label="랭크 매칭" data-img="../media/mo-ranked.jpg" data-vid="../media/mo-ranked.mp4" data-alt="랭크 매칭 영상 — 두 화면 수락 창 · 1:1 · 점수 증감 · 전적 검색" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6M10 17h4"/></svg>
+              <div class="mo-hd">
+                <div class="gi-k">02 · 대전</div>
+                <h3>랭크 매칭</h3>
+                <p>줄 서기 → 수락 → 1:1 → 점수 · 전적.</p>
+              </div>
+              <ol class="mo-steps">
+                <li><button type="button" data-t="0"><img class="mo-th" src="../media/mo-ranked-s1.jpg" alt="" width="320" height="180" loading="lazy"><i>0:00</i><span>두 사람 랭크 매칭</span><small><b>로비</b> — 줄에 세움</small></button></li>
+                <li><button type="button" data-t="23"><img class="mo-th" src="../media/mo-ranked-s2.jpg" alt="" width="320" height="180" loading="lazy"><i>0:23</i><span>매칭 성공 → 둘&nbsp;다 수락</span><small><b>로비</b> — 둘을 묶고 수락 10초를 잼</small></button></li>
+                <li><button type="button" data-t="29.5"><img class="mo-th" src="../media/mo-ranked-s3.jpg" alt="" width="320" height="180" loading="lazy"><i>0:29</i><span>랭크 방 1:1</span><small><b>로비 → 게임 서버</b> — 방을 만들고 맵은 후보 중 무작위</small></button></li>
+                <li><button type="button" data-t="40"><img class="mo-th" src="../media/mo-ranked-s4.jpg" alt="" width="320" height="180" loading="lazy"><i>0:40</i><span>판 끝 — 랭크 상승 · 하락</span><small><b>게임 서버 → 로비 → MySQL</b> — 점수 · 전적을 한 트랜잭션으로</small></button></li>
+                <li><button type="button" data-t="52"><img class="mo-th" src="../media/mo-ranked-s5.jpg" alt="" width="320" height="180" loading="lazy"><i>0:52</i><span>대전 기록 +9&nbsp;·&nbsp;−9</span><small><b>MySQL</b> — 한 판이 두 계정에 같이</small></button></li>
+                <li><button type="button" data-t="68"><img class="mo-th" src="../media/mo-ranked-s6.jpg" alt="" width="320" height="180" loading="lazy"><i>1:08</i><span>전적 검색 → 방금 판</span><small><b>로비 읽기 일꾼</b> — 판 저장과 따로 도는 스레드 · DB 연결</small></button></li>
+              </ol>
+              <p class="mo-dt"></p>
+              <p class="mo-fine">촬영 설정 — 맵 MiniMine · 한 번 쓰러지면 판 끝 · 장비 입히기와 전사 이동 · 공격은 서버 촬영 대본</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="mo-pane" id="mo-build" hidden><header class="tech-heading"><h2>전체 구조</h2><a href="#nox/bottleneck" class="jump">병목 개선으로 이동 ↓</a></header>
+      <div class="ms">
+        <div class="ms-fig">
+          <svg viewBox="0 0 1180 600" role="img" aria-label="녹스 서버 전체 구조">
+            <path class="ln" d="M250 120 H430 V95 H520"/>
+            <text class="lb m" x="330" y="110">HTTPS</text>
+            <path class="ln" d="M150 160 V300"/>
+            <text class="lb" x="160" y="238">실행</text>
+            <path class="ln" d="M250 345 H430 V230 H520"/>
+            <path class="ln" d="M430 345 V355 H520"/>
+            <path class="ln" d="M250 360 H400 V490 H520"/>
+            <text class="lb m" x="436" y="222">TCP</text>
+            <text class="lb m" x="436" y="346">TCP</text>
+            <text class="lb m" x="436" y="482">UDP</text>
+
+            <path class="ln" d="M800 95 H880 V245 H930"/>
+            <path class="ln" d="M800 230 H930"/>
+            <path class="ln" d="M800 355 H880 V245"/>
+
+            <g class="nd" data-n="launcher"><rect class="box" x="50" y="80" width="200" height="80" rx="12"/><text x="150" y="116" text-anchor="middle" font-size="22">런처</text><text class="s m" x="150" y="143" text-anchor="middle" font-size="14">WebView2</text></g>
+            <g class="nd" data-n="client"><rect class="box" x="50" y="300" width="200" height="90" rx="12"/><text x="150" y="338" text-anchor="middle" font-size="22">정품 클라</text><text class="s" x="150" y="366" text-anchor="middle" font-size="14">2000년판 + DLL</text></g>
+
+            <g class="nd" data-n="auth"><rect class="box" x="520" y="55" width="280" height="80" rx="12"/><text x="660" y="91" text-anchor="middle" font-size="21">로그인 서버</text><text class="s m" x="660" y="118" text-anchor="middle" font-size="14">HTTPS</text></g>
+            <g class="nd" data-n="lobby"><rect class="box" x="520" y="190" width="280" height="80" rx="12"/><text x="660" y="226" text-anchor="middle" font-size="21">라우터 → 로비</text><text class="s m" x="660" y="253" text-anchor="middle" font-size="14">TCP 4005 → 4000</text></g>
+            <g class="nd" data-n="chat"><rect class="box" x="520" y="315" width="280" height="80" rx="12"/><text x="660" y="351" text-anchor="middle" font-size="21">채팅 서버</text><text class="s" x="660" y="378" text-anchor="middle" font-size="14">TCP 4020 · 귓속말</text></g>
+            <g class="nd" data-n="game"><rect class="box" x="520" y="440" width="560" height="130" rx="12"/><text x="550" y="478" font-size="22">게임 서버</text><text class="s" x="550" y="504" font-size="14">UDP 18590 · 30Hz 고정 틱</text>
+              <rect class="room" x="770" y="462" width="44" height="34" rx="5"/><rect class="room" x="822" y="462" width="44" height="34" rx="5"/><rect class="room" x="874" y="462" width="44" height="34" rx="5"/><rect class="room" x="926" y="462" width="44" height="34" rx="5"/><rect class="room" x="978" y="462" width="44" height="34" rx="5"/>
+              <rect class="room" x="770" y="510" width="44" height="34" rx="5"/><rect class="room" x="822" y="510" width="44" height="34" rx="5"/><rect class="room" x="874" y="510" width="44" height="34" rx="5"/><rect class="room" x="926" y="510" width="44" height="34" rx="5"/><text class="s" x="1000" y="533" text-anchor="middle" font-size="14">방 N</text></g>
+            <g class="nd" data-n="db"><rect class="box" x="930" y="200" width="200" height="90" rx="12"/><text x="1030" y="238" text-anchor="middle" font-size="22">MySQL</text><text class="s" x="1030" y="265" text-anchor="middle" font-size="14">계정 · 점수 · 전적</text></g>
+          </svg>
+        </div>
+        <div class="mo-card" id="ms-card"></div>
+      </div>
+    </section>
+
+
+    <section class="mo-pane" id="mo-bneck" hidden><header class="tech-heading"><h2>병목 개선</h2></header>
+      <div class="mb-mile"><span class="mo-k">동시 방</span>
+        <b>192</b><span class="ar">→</span><b>224</b><span class="ar">→</span><b>240</b><span class="ar">→</span><b>272</b><span class="ar">→</span><b>320+</b><span class="ar">→</span><b class="end">416</b>
+        <span>· 320+ 는 부하 도구 상한 · 416 은 도구를 늘려 다시 잰 한계</span></div>
+      <div class="mb">
+        <div class="mb-rows" id="mb-rows">
+          <div class="mb-cap"><span>64방 · 5분 · 세 판 중앙값 — 틱 합(ms/초) · 짧을수록 좋음</span><span>누적 288.4 → 117.5 (−59%)</span></div>
+        </div>
+        <div class="mo-card" id="mb-card"></div>
+      </div>
+    </section>
+
+    </div>
+  </section>
+
+  <section class="panel" id="p-shooter" role="tabpanel" hidden>
+
+
+    <div class="gi-band">
+
+
+    <section class="sh-pane" id="sh-intro">
+      <div class="gi gi-over" style="--gi-ar:16/9">
+        <div class="gi-list">
+          <div class="gi-g"><span class="gi-k">게임</span>
+            <button type="button" class="gi-it act" data-img="../media/sh-play.jpg" data-vid="../media/sh-play.mp4" data-alt="Lyra 클라가 이 서버에 붙어 도는 판 — 열 명이 한 방에서 맞붙어 홀 · 계단에서 상대를 쓰러뜨리고 대시로 빠져나가는 영상">개요</button>
+          </div>
+          <div class="gi-g"><span class="gi-k">컨텐츠</span>
+            <button type="button" class="gi-it" data-img="../media/sh-walk.jpg" data-alt="걷기 — 내 캐릭터가 계단 앞을 달리는 장면"><i>01</i>이동</button>
+            <button type="button" class="gi-it" data-img="../media/sh-shoot.jpg" data-alt="사격 — 계단 위 상대를 쏘아 맞히는 장면"><i>02</i>전투</button>
+          </div>
+        </div>
+        <div class="gi-fr"><img src="../media/sh-play.jpg" alt="Lyra 클라가 이 서버에 붙어 도는 판 — 열 명이 한 방에서 맞붙어 홀 · 계단에서 상대를 쓰러뜨리고 대시로 빠져나가는 영상" width="1280" height="720" loading="lazy"></div>
+        <div class="gi-cards">
+          <article class="gi-card gi-lead gi-dense">
+            <div class="gi-k">MO_Shooter · 언리얼 Lyra 클라</div>
+            <h3 class="gi-h">Lyra 는 그리기만,<br>판정은 내 서버가</h3>
+            <div class="gi-num">
+              <div><b>60<i>Hz</i></b><span>서버 고정 틱 · 방마다</span></div>
+              <div><b>0.3<i>초</i></b><span>되감기 한도 · 쏜 사람 기준</span></div>
+            </div>
+            <div class="gi-play"><div class="gi-k">게임플레이</div><dl>
+              <dt>한 판</dt><dd>5대5 · 팀 30킬 또는 20분</dd>
+              <dt>부활</dt><dd>5초 뒤 자동 · 2.75초 무적</dd>
+              <dt>받침</dt><dd>체력 5곳 · 무기 10곳</dd>
+              <dt>점수판</dt><dd>처치 · 죽음 · 도움</dd>
+            </dl></div>
+            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/MO_Shooter" target="_blank" rel="noopener">GitHub ↗</a></div>
+            <p class="gi-fine">Lyra 그림 · 애니 © Epic Games · 언리얼 엔진 EULA</p>
+          </article>
+
+          <article class="gi-card gi-bare" hidden>
+            <div class="gi-sub" data-label="걷기&#10;대시" data-img="../media/sh-dash.jpg" data-vid="../media/sh-dash.mp4" data-alt="걷기 · 대시 — 홀을 걷다가 붉은 잔상을 남기며 두 번 대시로 튀어 나가는 영상"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7"/><path d="M20 12H9"/><path d="M3 8h5M2 12h3.5M3 16h5"/></svg></div>
+            <div class="gi-sub" data-label="점프대&#10;순간이동" data-img="../media/sh-jump.jpg" data-vid="../media/sh-jump.mp4" data-alt="점프대 · 순간이동 — 발판이 내 캐릭터를 위층 통로로 쏘아 올리고, 이어 파란 문으로 걸어 들어가 출구로 옮겨지는 영상" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="18.5" rx="8" ry="2.5"/><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/></svg></div>
+          </article>
+          <article class="gi-card gi-bare" hidden>
+            <div class="gi-sub" data-label="사격" data-img="../media/sh-shoot.jpg" data-vid="../media/sh-shoot.mp4" data-alt="사격 — 계단과 홀에서 상대를 쏘아 맞히고 쓰러뜨리는 영상"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v4H3z"/><path d="M6.5 10.5 5 19h4l1-5h3.5v-3.5"/></svg></div>
+            <div class="gi-sub" data-label="근접" data-img="../media/sh-melee.jpg" data-vid="../media/sh-melee.mp4" data-alt="근접 — 계단을 내려와 붙은 상대를 근접 공격 한 번에 쓰러뜨리는 영상" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><path d="M4 13 13 4"/><path d="M11 20 20 11"/></svg></div>
+            <div class="gi-sub" data-label="수류탄" data-img="../media/sh-grenade.jpg" data-wip="영상 준비 중" data-alt="수류탄 — 홀 바닥에서 터진 수류탄 연기" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.4" rx="6.05" ry="6.6"/><path d="M9.25 9.14V6.06h5.5v3.08"/><path d="M14.75 6.83h2.2a1.76 1.76 0 0 1 1.76 1.76v5.17"/><circle cx="7.82" cy="3.75" r="1.76"/></svg></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="sh-pane" id="sh-build" hidden><header class="tech-heading"><h2>전체 구조</h2></header>
+      <div class="ms" data-pick>
+        <div class="ms-fig">
+          <svg viewBox="0 0 1180 590" role="img" aria-label="슈팅 서버 전체 구조">
+            <rect class="grp" x="440" y="40" width="480" height="330" rx="16"/>
+            <text class="lb" x="460" y="72">매치 서버 · TCP 7791</text>
+            <path class="ln" d="M170 136 V196"/>
+            <text class="lb" x="182" y="172">판정 막기 · 결과 넣기</text>
+            <path class="ln" d="M290 239 H460"/>
+            <text class="lb m" x="350" y="230">TCP</text>
+            <path class="ln" d="M290 423 H400 V250 H460"/>
+            <text class="lb m" x="408" y="345">TCP</text>
+            <path class="ln" d="M610 210 H640"/>
+            <path class="ln" d="M960 210 H900"/>
+            <text class="lb" x="914" y="200">읽기</text>
+            <path class="ln" d="M770 340 V500"/>
+            <path class="ln" d="M170 466 V500"/>
+            <path class="ln" d="M50 239 H28 V532 H50"/>
+            <text class="lb" x="782" y="430">같은 코드</text>
+
+            <g class="nd" data-n="lyra"><rect class="box" x="50" y="50" width="240" height="86" rx="12"/><text x="170" y="88" text-anchor="middle" font-size="22">Lyra 클라</text><text class="s" x="170" y="115" text-anchor="middle" font-size="14">언리얼 5 · 화면 · 애니</text></g>
+            <g class="nd" data-n="bridge"><rect class="box" x="50" y="196" width="240" height="86" rx="12"/><text x="170" y="234" text-anchor="middle" font-size="22">MOBridge 다리</text><text class="s" x="170" y="261" text-anchor="middle" font-size="14">Lyra 플러그인</text></g>
+            <g class="nd" data-n="bot"><rect class="box" x="50" y="380" width="240" height="86" rx="12"/><text x="170" y="418" text-anchor="middle" font-size="22">봇 클라</text><text class="s" x="170" y="445" text-anchor="middle" font-size="14">콘솔 · 그림 없음</text></g>
+            <g class="nd" data-n="router"><rect class="box" x="460" y="150" width="150" height="120" rx="12"/><text x="535" y="203" text-anchor="middle" font-size="22">라우터</text><text class="s" x="535" y="230" text-anchor="middle" font-size="14">접속 · 방 배정</text></g>
+            <g class="nd act" data-n="game"><rect class="box" x="640" y="90" width="260" height="250" rx="12"/><text x="662" y="128" font-size="22">게임 스레드</text><text class="s" x="662" y="154" font-size="14">60Hz · 방마다 고정 틱</text>
+              <rect class="room" x="662" y="180" width="44" height="34" rx="5"/><rect class="room" x="714" y="180" width="44" height="34" rx="5"/><rect class="room" x="766" y="180" width="44" height="34" rx="5"/><rect class="room" x="818" y="180" width="44" height="34" rx="5"/>
+              <rect class="room" x="662" y="228" width="44" height="34" rx="5"/><rect class="room" x="714" y="228" width="44" height="34" rx="5"/><rect class="room" x="766" y="228" width="44" height="34" rx="5"/><text class="s" x="840" y="251" text-anchor="middle" font-size="14">방 N</text>
+              <text class="s" x="662" y="306" font-size="14">되감기 판정 · 최대 0.3초</text></g>
+            <g class="nd" data-n="data"><rect class="box" x="960" y="150" width="180" height="120" rx="12"/><text x="1050" y="192" text-anchor="middle" font-size="21">뽑은 자료</text><text class="s" x="1050" y="220" text-anchor="middle" font-size="14">맵 충돌 · 애니 클립</text><text class="s" x="1050" y="244" text-anchor="middle" font-size="14">받침 · 점프대</text></g>
+            <g class="nd" data-n="shared"><rect class="box" x="50" y="500" width="850" height="64" rx="12"/><text x="78" y="540" font-size="21">Shared 공용 계산</text><text class="s" x="290" y="539" font-size="14">이동 · 충돌 · 사격 판정 · 애니 자세 · 패킷 형식</text></g>
+          </svg>
+        </div>
+        <div>
+          <div class="mo-card" data-n="lyra" hidden><div class="mo-k">전체 구조</div><h3>Lyra 클라</h3><p>Epic 의 Lyra 샘플 그대로 — 화면 · 애니 · HUD · 소리. 사람이 하는 클라다.</p><div class="sv">스스로 판정하지 않는다 — 다리가 막는다</div></div>
+          <div class="mo-card" data-n="bridge" hidden><div class="mo-k">전체 구조</div><h3>MOBridge 다리</h3><p>Lyra 에 붙인 플러그인. 입력을 서버로 보내고, Lyra 가 스스로 내리던 판정을 막은 뒤 서버 결과를 Lyra 시스템에 넣는다. 내 캐릭터는 공용 계산으로 먼저 움직여 본다(예측).</p><div class="sv">서버와 TCP · 프로토콜 18</div></div>
+          <div class="mo-card" data-n="bot" hidden><div class="mo-k">전체 구조</div><h3>봇 클라</h3><p>그림 없이 같은 프로토콜로 붙어 걷고 쏜다. 판정 대조와 부하 측정에 쓴다.</p><div class="sv">사람 판의 상대로도 들어간다</div></div>
+          <div class="mo-card" data-n="router" hidden><div class="mo-k">전체 구조</div><h3>라우터</h3><p>접속 · 끊김 · 인사를 한 곳에서 받아, 자리가 남은 가장 앞 방에 앉히고 없으면 새 방을 만든다. 로그인 · 로비는 아직 없다.</p><div class="sv">앉은 뒤 입력은 네트워크 워커가 그 방의 게임 스레드로 바로 넣는다 · 네트워크는 직접 만든 <b>ServerCore</b>(IOCP)</div></div>
+          <div class="mo-card" data-n="game" hidden><div class="mo-k">전체 구조</div><h3>게임 스레드 · 방</h3><p>스레드 하나가 고정 배정된 방들을 60Hz 로 돌린다. 방 안 상태는 그 스레드만 만진다. 방 하나에 최대 10명.</p><div class="sv">사격은 쏜 사람 화면 시점으로 최대 0.3초 되감아 판정</div></div>
+          <div class="mo-card" data-n="data" hidden><div class="mo-k">전체 구조</div><h3>뽑은 자료</h3><p>맵 충돌 · 애니 클립 · 체력 · 무기 받침과 점프대 자리. Lyra 에셋에서 도구로 뽑아 서버가 읽는다 — 서버는 언리얼 없이 돈다.</p><div class="sv">Epic 에셋이라 뽑은 파일은 리포에 넣지 않는다</div></div>
+          <div class="mo-card" data-n="shared" hidden><div class="mo-k">전체 구조</div><h3>Shared 공용 계산</h3><p>이동 · 충돌 · 사격 판정 · 애니 자세 · 패킷 형식. 서버 · 다리 · 봇이 같은 파일을 빌드한다. Lyra 실행 기록과 같은 조건으로 돌려 결과를 견주는 대조 도구 10개로 확인한다.</p><div class="sv">그래서 클라 예측과 서버 판정이 같은 식으로 나온다</div></div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+
+    <section class="sh-pane" id="sh-bneck" hidden><div class="soon"><b>병목 개선</b><span>부하 한계 측정 전 · 준비 중</span></div></section>
+  </section>
+</main></div>
+<script src="player.js"></script>
+<script src="../parts/mo.js"></script>
+<script src="menu.js"></script>
+</body></html>
