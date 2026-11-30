@@ -15,6 +15,8 @@
      그 순간 화면은 클라 탭이라 멀쩡해 보이지만, MMO 탭으로 돌아오면 1-1·1-2 어느 쪽도 아니어서
      두 패널이 다 숨은 빈 화면이 뜬다. */
   const subs=[].slice.call(document.querySelectorAll(".subtab[data-sub]"));
+  const games=Array.from(document.querySelectorAll("#devsub [data-game]"));
+  let game="burrowbound";
   const subbar=document.getElementById("subtabs");
   /* 구역 필터는 이 줄의 오른쪽 끝에 살지만 1-1 화면 전용이다 —
      1-2 나 다른 상위 탭에서는 눌러도 아무 일이 없는 버튼이 되므로 숨긴다.
@@ -52,7 +54,7 @@
   function syncHash(){
     if(!booted) return;
     const h = (top==="mmo")   ? (sub==="intro" ? "" : sub)
-            : top==="development" ? "burrowbound" : top;
+            : top==="development" ? game : top;
     history.replaceState(null, "", h ? "#"+h : location.pathname+location.search);
   }
   /* 1-2 판 셋을 한 화면씩(2026-11-20) — 넓은 화면(기둥이 있는 1280 이상)에서는 병목 지도 · 핵심 최적화 · 실서버 화면 중
@@ -110,6 +112,12 @@
     document.getElementById("p-mo").hidden    = (top!=="mo");
     document.getElementById("p-shooter").hidden = (top!=="shooter");
     document.getElementById("p-development").hidden = (top!=="development");
+    for(const button of games){
+      const on=button.dataset.game===game;
+      button.classList.toggle("act",on);
+      if(on) button.setAttribute("aria-current","page"); else button.removeAttribute("aria-current");
+      document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
+    }
     document.getElementById("p-misc").hidden  = (top!=="misc");
     if(window.__optimizationVisibility)window.__optimizationVisibility(top==="mmo"&&sub==="bneck");
     /* 구조도 화면으로 올 때마다 구역 강조는 전체로 — 켜 둔 구역을 들고 다니지 않는다 */
@@ -135,6 +143,7 @@
   }
   tabs.forEach(function(t){ t.addEventListener("click",function(){ top=t.getAttribute("data-tab"); paint(); }); });
   subs.forEach(function(t){ t.addEventListener("click",function(){ top="mmo"; sub=t.getAttribute("data-sub"); paint(); }); });
+  games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
   /* 해시 딥링크 — #bneck 은 하위 탭이라 상위까지 같이 열어 준다 */
   function readAddress(){
     const h0=(location.hash||"").replace("#","");
@@ -145,7 +154,9 @@
     else if(h0==="content"){ top="mmo"; sub="intro"; }
     /* 옛 1-3 주소(#optimization · #optimization-<그림>)는 1-2 를 열고 핵심 최적화 판까지 내려 준다 */
     else if(h0==="optimization"||h0.indexOf("optimization-")===0){ top="mmo"; sub="bneck"; toOpt=true; }
-    else if(h0==="development" || h0==="burrowbound"){ top="development"; }
+    else if(h0==="development" || games.some(button=>button.dataset.game===h0)){
+      top="development"; game=h0==="development" ? "burrowbound" : h0;
+    }
     else if(h0==="mo"||h0==="shooter"||h0==="misc"){ top=h0; }
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
        전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */

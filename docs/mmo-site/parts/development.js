@@ -1,15 +1,19 @@
-/* 버러우바운드 탭을 보고 있을 때만 게임 영상을 재생한다. */
-(function(){
-  const panel = document.getElementById("p-development");
-  const player = panel.querySelector(".bb-player");
-  const video = document.getElementById("bb-film");
-  const toggle = document.getElementById("bb-toggle");
-  const mute = document.getElementById("bb-mute");
-  const full = document.getElementById("bb-full");
+/* 개발 중인 게임마다 재생 위치와 일시 정지 상태를 따로 보관한다. */
+document.querySelectorAll("#p-development .bb-theatre").forEach(function(theatre){
+  const panel = theatre.closest("#p-development");
+  const template = document.getElementById("dev-playback-controls");
+  const player = theatre.querySelector(".bb-player");
+  const video = player.querySelector("video");
+  player.append(template.content.cloneNode(true));
+  const toggle = player.querySelector('[data-control="toggle"]');
+  const mute = player.querySelector('[data-control="mute"]');
+  const full = player.querySelector('[data-control="full"]');
+  mute.hidden = video.hasAttribute("data-silent");
   const seek = player.querySelector(".bb-slider");
   const time = player.querySelector(".bb-time");
-  const chapters = Array.from(panel.querySelectorAll(".bb-chapters [data-sec]"));
+  const chapters = Array.from(theatre.querySelectorAll(".bb-chapters [data-sec]"));
   const icons = Object.fromEntries(Array.from(player.querySelectorAll("[data-icon]"), icon => [icon.dataset.icon, icon]));
+  seek.max = theatre.dataset.duration;
   let wantsPlayback = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let pendingSeek = null;
 
@@ -43,7 +47,7 @@
   }
 
   function syncPlayback(){
-    if (panel.hidden || document.hidden || !wantsPlayback) {
+    if (panel.hidden || theatre.hidden || document.hidden || !wantsPlayback) {
       video.pause();
     } else {
       video.play().catch(updateControls);
@@ -96,9 +100,10 @@
   video.addEventListener("ended", () => { wantsPlayback = false; updateControls(); });
   document.addEventListener("fullscreenchange", updateControls);
   document.addEventListener("visibilitychange", syncPlayback);
-  new MutationObserver(syncPlayback).observe(panel, {attributes:true, attributeFilter:["hidden"]});
+  const observer = new MutationObserver(syncPlayback);
+  for (const element of [panel, theatre]) observer.observe(element, {attributes:true, attributeFilter:["hidden"]});
   video.controls = false;
   player.querySelector(".bb-controls").hidden = false;
   updateControls();
   syncPlayback();
-})();
+});
