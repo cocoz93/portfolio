@@ -32,3 +32,7 @@
 .bb-controls{gap:5px;padding:0 5px}
 .bb-chapters{gap:0 8px}
 .bb-chapters button{font-size:.79rem}}
+.derby-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin:18px 0 0;padding:15px 0 0;border-top:1px solid #38404c}
+.derby-rules dt{font-weight:700;color:var(--ink)}
+.derby-rules dd{margin:5px 0 0;font-size:.91rem;line-height:1.65;color:#bdc9da;word-break:keep-all}
+@media(max-width:650px){.derby-rules{grid-template-columns:1fr;gap:14px}.derby-rules dd{margin-top:2px}}
