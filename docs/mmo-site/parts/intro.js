@@ -8,7 +8,7 @@
    영상 · 메뉴 · 딱지 요소는 그런 카드가 있는 판에만 만든다 — MMORPG · 녹스 판은 예전 그대로다. */
 (function(){
 "use strict";
-document.querySelectorAll(".gi").forEach(function(gi){
+document.querySelectorAll(".gi:not([data-photo-album])").forEach(function(gi){
   const its=[].slice.call(gi.querySelectorAll(".gi-it"));
   const cards=[].slice.call(gi.querySelectorAll(".gi-card"));
   const img=gi.querySelector(".gi-fr img");
@@ -20,7 +20,7 @@ document.querySelectorAll(".gi").forEach(function(gi){
   let vid=null, wip=null, menu=null;
   if(media.some(function(e){ return e.dataset.vid; })){
     vid=document.createElement("video"); vid.muted=true; vid.loop=true; vid.playsInline=true; vid.setAttribute("playsinline","");
-    vid.preload="none"; vid.hidden=true; fr.appendChild(vid);
+    vid.controls=gi.classList.contains("gi-play"); vid.preload="none"; vid.hidden=true; fr.appendChild(vid);
     /* 판이 숨거나(다른 탭) 화면 밖이면 멈춘다 — 안 보이는 영상이 계속 풀리지 않게 */
     if("IntersectionObserver" in window) new IntersectionObserver(function(es){ es.forEach(function(e){
       if(vid.hidden) return;
@@ -29,6 +29,26 @@ document.querySelectorAll(".gi").forEach(function(gi){
   }
   if(media.some(function(e){ return e.dataset.wip!=null; })){ wip=document.createElement("span"); wip.className="gi-wip"; wip.hidden=true; fr.appendChild(wip); }
   if(subs.some(function(s){ return s.length; })){ menu=document.createElement("nav"); menu.className="gi-menu"; menu.setAttribute("aria-label","세부 항목"); menu.hidden=true; fr.appendChild(menu); }
+  // 참고 영상을 펼치면 재생하고, 닫거나 다른 카드로 이동하면 멈춘다.
+  const relatedVideos=gi.querySelectorAll(".gi-related video");
+  const stopHidden="IntersectionObserver" in window && relatedVideos.length
+    ? new IntersectionObserver(entries=>entries.forEach(entry=>{ if(!entry.isIntersecting) entry.target.pause(); }))
+    : null;
+  if(relatedVideos.length){
+    gi.addEventListener("play",event=>{
+      if(event.target.tagName!=="VIDEO") return;
+      if(vid && vid!==event.target) vid.pause();
+      relatedVideos.forEach(item=>{ if(item!==event.target) item.pause(); });
+    },true);
+  }
+  relatedVideos.forEach(video=>{
+    const details=video.closest("details");
+    details.addEventListener("toggle",()=>{
+      if(details.open && video.offsetWidth) video.play().catch(()=>{});
+      else video.pause();
+    });
+    if(stopHidden) stopHidden.observe(video);
+  });
   function play(){ const p=vid.play(); if(p&&p.catch) p.catch(function(){}); }
   function show(e){
     const src=e.dataset.img||"", v=e.dataset.vid||"";

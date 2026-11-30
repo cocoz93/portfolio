@@ -175,3 +175,46 @@
   #sh-intro .gi-mo svg,#p-intro .gi-mo svg{width:15px;height:15px}
   #sh-intro .gi-wip,#p-intro .gi-wip{left:calc(var(--mw) + 8px);bottom:8px}
 }
+
+/* 게임 소개는 전체 플레이 화면과 선택한 콘텐츠의 설명을 나란히 둔다. */
+#p-intro .gi-play{display:grid;grid-template-columns:minmax(0, 2.45fr) minmax(245px,1fr);gap:12px 20px;align-items:start}
+#p-intro .gi-list{grid-column:1/-1;grid-row:1;position:static;width:auto}
+#p-intro .gi-fr{grid-column:1;grid-row:2;aspect-ratio:16/9;container-type:inline-size}
+#p-intro .gi-fr :is(img,video){object-fit:contain;object-position:center}
+#p-intro .gi-cards{grid-column:2;grid-row:2;align-self:start;min-width:0}
+#p-intro .gi-card,#p-intro .gi-card.gi-lead{padding:clamp(16px,1.6vw,26px)}
+#p-intro .gi-num{margin:10px 0 0;padding:12px 0;gap:12px}
+#p-intro .gi-num b{font-size:1.7rem}
+#p-intro .gi-num span{margin-top:3px}
+#p-intro .gi-mi{height:min(var(--sh),10.4cqw);gap:min(1cqw,6px)}
+#p-intro .gi-mo{width:min(7cqw,54px);height:min(7cqw,54px)}
+#p-intro .gi-mo svg{width:min(3.6cqw,26px);height:min(3.6cqw,26px)}
+#p-intro .gi-related{margin-top:12px;border-top:1px solid var(--line2)}
+#p-intro .gi-related summary{padding:9px 0 0;color:var(--ink);font-weight:600;cursor:pointer}
+#p-intro .gi-related a{display:block;margin:10px 0;color:var(--net);font-size:.85rem}
+#p-intro .gi-media-kind{margin-left:.6em;color:var(--mut);font-size:.75rem;font-weight:400}
+#p-intro .gi-related video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:10px 0;border-radius:6px;background:#05080e}
+#p-intro .gi-related img{display:block;width:100%;height:auto;margin-bottom:4px;border-radius:6px}
+@media(max-width:1100px){
+  #p-intro .gi-play{grid-template-columns:minmax(0,1fr);gap:10px}
+  #p-intro .gi-cards{grid-column:1;grid-row:3}
+}
+@media(min-width:761px) and (max-width:1279px){
+  #p-intro .gi-list .gi-g{flex-direction:row;align-items:center;gap:8px}
+  #p-intro .gi-list .gi-g>.gi-k{margin:0 4px 0 0}
+}
+
+.mmo-example{max-width:var(--band-max);margin:32px auto 0;padding:22px clamp(14px,2vw,30px);border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left}
+.mmo-example h3{font:700 1.18rem var(--sans);color:var(--ink);margin:0 0 12px}
+.mmo-example p,.mmo-example li span,.mmo-example figcaption{font:400 .92rem/1.6 var(--sans);color:var(--mut)}
+.mmo-example p{margin:0 0 14px}
+.mmo-travel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style-type:decimal;padding-left:1.6em;gap:28px;margin:0}
+.mmo-travel li::marker{color:var(--net);font-weight:700}
+.mmo-travel li b,.mmo-travel li span{display:block}
+.mmo-travel li b{font-size:.97rem;margin-bottom:4px}
+.mmo-view-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mmo-view-pair figure{margin:0}
+.mmo-view-pair img{width:100%;height:auto;border-radius:8px;display:block}
+.mmo-view-pair figcaption{margin-top:5px}
+@media(max-width:850px){.mmo-travel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.mmo-travel,.mmo-view-pair{grid-template-columns:minmax(0,1fr)}.mmo-travel{gap:12px}}

@@ -1,86 +1,340 @@
-  <!-- ═══ MMORPG 소개 — 이 페이지의 첫 화면(11-17 · 그 전엔 전체 구조가 첫 화면이었다) ═══
-       목록 | 그림 | 카드 짜임은 intro.css, 고르기는 intro.js. 버튼 n번째 = 카드 n번째.
-       옛 1-3 「컨텐츠 · 준비 중」 판(#p-content)을 여기로 합쳤다 — 옛 주소 #content 는 이 판을 연다(tabs.js).
-       11-25 목록을 개요 · 01 전투 · 02 컨텐츠 셋으로 — 전투 · 컨텐츠는 슈팅 서버 판처럼 세부 아이콘 넷(.gi-sub)이 사진과 카드 글을 바꾼다.
-         세부 넷이면 좁은 폭 셋에서 판이 액자보다 길어져 슈팅 서버 판의 칸 줄이기 규칙을 같이 쓴다(intro.css).
-       그림은 media/mmo-*.jpg 아홉 장 — 새 전사 · 살수 그림으로 다시 찍은 1920×1080(시험 서버 넷 + 웹 클라 창 넷 · 레벨 · 장면은 개발용 명령)을 1280×720 으로.
-         찍은 판 · 고른 장은 MyDocs/claude-plans/pf-menu-work(cap2.js · pick/). 필드 보스 사진은 폐허 3층 망령 장군(덩굴 반달곰은 나무숲에 몸이 가린다).
-         직업 고르기 창은 직업 없는 캐릭터에게만 뜨는 게임 안 창이다(실제로는 캐릭터 만들기 화면에서 고른다 — 그 화면 미리보기는 아직 옛 그림).
-       개요 카드 숫자 출처 — 5,000 은 한 PC 부하 시험(README) · 서버 넷 = Run/bin 의 AccountServer · CharacterServer · WorldServer · MMOServer(존) ·
-         초당 25번 = FRAME_PER_SEC(MMOServer BuildConfig.h) · 3×3 섹터 = 주변 9섹터에만 보냄(BuildConfig.h USE_SECTOR_AGGREGATION) · 20칸 = MMOServerConfig.ini SectorSize.
-       카드 글 출처 — 파티 8명 PARTY_MAX_MEMBERS · 첨부 8칸 MAIL_MAX_ITEMS(MMO_Zone Shared/Protocol/Protocol.h). -->
   <section class="panel" id="p-intro" role="tabpanel">
-    <div class="gi-band">
-      <div class="gi gi-over" style="--gi-ar:16/9">
-        <div class="gi-list">
-          <div class="gi-g"><span class="gi-k">게임</span>
-            <button type="button" class="gi-it act" data-img="media/mmo-town.jpg" data-alt="마을 — 전사 둘과 살수가 말풍선으로 이야기하는 화면">개요</button>
-            <button type="button" class="gi-it" data-img="media/mmo-hunt.jpg" data-alt="필드 사냥"><i>01</i>전투</button>
-            <button type="button" class="gi-it" data-img="media/mmo-party.jpg" data-alt="파티 창"><i>02</i>컨텐츠</button>
-          </div>
+    <div class="gi mmo-album" data-photo-album>
+      <nav class="gi-list" aria-label="게임 소개">
+        <div class="gi-g">
+          <button type="button" class="gi-it act" data-album-tab="world" data-heading="마을과 사냥터" data-summary="마을 9곳과 마을 밖의 사냥터, 그리고 그곳에 사는 몬스터 34종.">개요</button>
+          <button type="button" class="gi-it" data-album-tab="combat" data-heading="필드에서 보스방까지" data-summary="들판의 첫 전투부터 뱀왕을 만나는 파티 보스방까지."> <i>01</i>전투</button>
+          <button type="button" class="gi-it" data-album-tab="systems" data-heading="함께하는 모험" data-summary="파티를 맺고, 물건을 주고받고, 마을의 첫 의뢰를 마치는 과정."> <i>02</i>컨텐츠</button>
         </div>
-        <div class="gi-fr"><img src="media/mmo-town.jpg" alt="마을 — 전사 둘과 살수가 말풍선으로 이야기하는 화면" width="1280" height="720"></div>
-        <div class="gi-cards">
-          <article class="gi-card gi-lead gi-dense">
-            <div class="gi-k">MMO_Zone · 2D 탑뷰 · 존 · 채널 방식</div>
-            <h3 class="gi-h">서버부터 웹 클라까지<br>직접 만든 MMORPG</h3>
-            <p>마을에서 직업을 고르고 사냥터에서 레벨을 올린 뒤, 파티를 짜 보스방에 들어간다. 판정은 전부 서버가 하고 웹 클라는 그리기만 한다.</p>
-            <div class="gi-num gi-num4">
-              <div><b>5,000<i>명</i></b><span>동시 접속 · 한 PC 부하 시험</span></div>
-              <div><b>4<i>개</i></b><span>서버 · 계정 · 캐릭터 · 월드 · 존</span></div>
-              <div><b>25<i>번/초</i></b><span>서버 판정 · 프레임</span></div>
-              <div><b>3×3<i>섹터</i></b><span>맵을 20칸씩 나눠 주변만 받음</span></div>
-            </div>
-            <p class="gi-tech">C++ · IOCP / epoll · MySQL · 웹소켓 · Prometheus · Grafana</p>
-            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/MMO_Zone" target="_blank" rel="noopener">GitHub ↗</a></div>
-          </article>
-          <article class="gi-card" hidden>
-            <div class="gi-k">01 · 전투</div>
-            <div class="gi-sub" data-label="필드 사냥" data-img="media/mmo-hunt.jpg" data-alt="필드 사냥 — 숲 2층에서 전사 둘과 살수가 반달곰 · 여우 요괴를 치는 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v4L10 18l-4-4L16 4z"/><path d="M4.5 12.5l7 7"/><path d="M7.5 16.5l-4 4"/></svg>
-              <h3>필드 사냥</h3>
-              <p>사냥터 다섯 곳(뱀굴 · 들판 · 숲 · 동굴 · 폐허)에 층이 셋씩, 모두 15층. 몬스터 31종은 생김새마다 걷는 속도와 평타 간격이 다르다. 맞았는지와 피해량은 서버가 정하고, 클라는 받은 숫자를 띄운다.</p>
-              <div class="sv"><b>존 서버</b> — 몬스터 AI · 기술 판정 · 피해</div>
-            </div>
-            <div class="gi-sub" data-label="필드 보스" data-img="media/mmo-boss.jpg" data-alt="필드 보스 — 폐허 3층 망령 장군이 둘레 치기 범위를 그리는 화면" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18h17"/><path d="M4.5 18 3.5 8l5 4 3.5-6.5L15.5 12l5-4-1 10"/></svg>
-              <h3>필드 보스</h3>
-              <p>필드 보스 셋이 사냥터 3층에 산다. 체력이 반 아래로 내려가면 격노하고, 둘레를 한꺼번에 친다.</p>
-              <div class="sv"><b>존 서버</b> — 보스 기술 · 격노</div>
-            </div>
-            <div class="gi-sub" data-label="보스방" data-img="media/mmo-room.jpg" data-alt="파티 보스방 — 뱀왕과 가짜 뱀왕 사이에서 파티가 싸우는 화면" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20.5V10a6 6 0 0 1 12 0v10.5"/><path d="M9.5 20.5V12a2.5 2.5 0 0 1 5 0v8.5"/><path d="M3.5 20.5h17"/></svg>
-              <h3>파티 보스방</h3>
-              <p>파티장이 포털을 쓰면 그 파티만의 방이 새로 열린다. 진짜 뱀왕이 가짜 셋 사이에서 쓰러진 가짜를 되살린다. 보상은 파티원마다 따로 굴리고, 받은 뒤 30분은 다시 못 들어간다.</p>
-              <div class="sv"><b>존 서버</b> — 방 열고 닫기 · 보상 · <b>월드 서버</b> — 파티</div>
-            </div>
-            <div class="gi-sub" data-label="직업" data-img="media/mmo-job.jpg" data-alt="직업 고르기 창 — 전사 · 도적 · 주술사 · 도사" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c0-4.2 3-7 7-7s7 2.8 7 7"/></svg>
-              <h3>직업</h3>
-              <p>처음 들어올 때 전사 · 도적 · 주술사 · 도사 중 하나를 고르고, 그 뒤엔 못 바꾼다. 직업마다 기술 다섯 칸, 도적만 멀리서 친다. 직업이 가르는 값은 전부 표에 있어 직업을 더할 때 코드를 안 고친다.</p>
-              <div class="sv"><b>존 서버</b> — 고르기 판정 · 기술 목록 · 스탯</div>
-            </div>
-          </article>
-          <article class="gi-card" hidden>
-            <div class="gi-k">02 · 컨텐츠</div>
-            <div class="gi-sub" data-label="파티" data-img="media/mmo-party.jpg" data-alt="파티 창 — 전사 둘 · 살수 하나가 한 파티"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3.5 2.4-5.8 5.5-5.8s5.5 2.3 5.5 5.8"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.2 14.1c.4-.1.9-.1 1.3-.1 2.6 0 4.3 1.9 4.3 4.9"/></svg>
-              <h3>파티</h3>
-              <p>파티는 8명까지, 채널이 달라도 같은 파티다. 파티장 넘기기 · 내보내기 · 해산.</p>
-              <div class="sv"><b>월드 서버</b> — 파티</div>
-            </div>
-            <div class="gi-sub" data-label="거래" data-img="media/mmo-trade.jpg" data-alt="거래 창 — 물건과 돈을 올린 화면" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/></svg>
-              <h3>거래</h3>
-              <p>서로 물건과 돈을 올린 뒤 교환하기 — 한 번 올린 것은 못 뺀다.</p>
-              <div class="sv"><b>존 서버</b> — 거래</div>
-            </div>
-            <div class="gi-sub" data-label="우편" data-img="media/mmo-mail.jpg" data-alt="우편 창 — 물건과 돈이 붙은 캐릭터 우편" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
-              <h3>우편</h3>
-              <p>캐릭터 우편과 계정 우편 두 갈래. 물건 8칸과 돈을 붙여 보내고, 첨부를 받으면 우편이 사라진다.</p>
-              <div class="sv"><b>존 서버</b> — 캐릭터 우편 · <b>계정 서버</b> — 계정 우편 · <b>월드 서버</b> — 그 사이 중계</div>
-            </div>
-            <div class="gi-sub" data-label="퀘스트" data-img="media/mmo-quest.jpg" data-alt="퀘스트 창 — 받은 퀘스트 둘" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5h2M14.5 15.5h2"/></svg>
-              <h3>퀘스트</h3>
-              <p>NPC 에게 받아 잡기 · 모으기 · 말 전하기. 반복 퀘스트와 앞 퀘스트를 끝내야 열리는 퀘스트가 있다. 완료하면 모은 물건을 먼저 빼고 보상을 넣고, 가방에 안 들어간 보상은 그 사람 몫으로 땅에 떨어진다.</p>
-              <div class="sv"><b>존 서버</b> — 퀘스트 판정 · 진행 · 보상</div>
-            </div>
-          </article>
+      </nav>
+      <header class="album-head">
+        <div><h2 class="album-heading">마을과 사냥터</h2>
+          <p class="album-intro">마을 9곳과 마을 밖의 사냥터, 그리고 그곳에 사는 몬스터 34종.</p></div>
+      </header>
+      <nav class="album-categories" aria-label="사진 묶음"></nav>
+      <div class="album-layout">
+        <div class="album-stage" tabindex="0" role="region" aria-label="사진 슬라이드. 좌우 방향키로 사진 이동">
+          <img src="media/mmo-album/00-choga.webp" alt="초가마을 · 우물과 이정표를 지나면 푸줏간이 보인다. 첫 멧돼지 사냥 의뢰를 받는 마을이다." width="1280" height="720" draggable="false">
+          <button type="button" class="album-play" hidden>▶ 스킬 동작 재생</button>
+          <video controls playsinline muted preload="none" hidden></video>
+        </div>
+        <div class="album-details" aria-live="polite" aria-atomic="true">
+          <span class="album-place"></span>
+          <h3 class="album-title">초가마을</h3><p class="album-caption"></p><p class="album-note"></p>
+          <a class="album-original" href="media/mmo-album/00-choga.webp" target="_blank" rel="noopener">사진 크게 보기 ↗</a>
         </div>
       </div>
+      <div class="album-pair" hidden></div>
+      <div class="album-bar">
+        <span class="album-name"></span><span class="album-count"></span>
+        <button class="album-compare" type="button" aria-pressed="false" hidden>두 장 비교</button>
+        <div class="album-controls">
+          <button class="album-prev" type="button" aria-label="이전 사진">←</button>
+          <button class="album-next" type="button" aria-label="다음 사진">→</button>
+        </div>
+      </div>
+      <nav class="album-thumbs" aria-label="사진 미리보기"></nav>
+      <details class="album-project">
+        <summary>프로젝트 정보</summary>
+        <p>C++ 기반 존 방식 MMORPG. 계정·캐릭터·월드·존 서버로 나뉘며, 한 PC에서 동시 접속 5,000명을 부하 시험했다. 존 서버는 초당 25회 게임 상태를 갱신하고, 주변 3×3 섹터에 변경 사항을 보낸다.</p>
+        <p>C++ · IOCP / epoll · MySQL · 웹소켓 · Prometheus · Grafana</p>
+        <p>맵 사진은 촬영 위치를 준비한 뒤 게임이 그린 화면에서 HUD를 제외해 담았다. 도감에는 실제 출현 지역과 게임 속 그림을 사용했다.</p>
+        <p>구렁이 원화는 Charles Sanchez (CharlesGabriel), bagzie, bluecarrot16의 <a href="https://opengameart.org/content/lpc-monsters" target="_blank" rel="noopener">[LPC] Monsters</a>를 색상 변경해 사용했다. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
+        <a href="https://github.com/cocoz93/MMO_Zone" target="_blank" rel="noopener">GitHub에서 소스 보기 ↗</a>
+      </details>
+      <template>
+          <section data-tab="world" data-title="마을">
+            <figure data-src="media/mmo-album/00-choga.webp" data-thumb="media/mmo-album/thumbs/00-choga.webp" data-meta="마을 · 국내" data-alt="초가마을 · 우물과 이정표를 지나면 푸줏간이 보인다. 첫 멧돼지 사냥 의뢰를 받는 마을이다.">
+              <h3>초가마을</h3>
+              <p>우물과 이정표를 지나면 푸줏간이 보인다. 첫 멧돼지 사냥 의뢰를 받는 마을이다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/17-charcoal-pass.webp" data-thumb="media/mmo-album/thumbs/17-charcoal-pass.webp" data-meta="마을 · 국내" data-alt="숯고개 · 단조장과 담금질 장인, 집게장이가 대장간을 지킨다.">
+              <h3>숯고개</h3>
+              <p>단조장과 담금질 장인, 집게장이가 대장간을 지킨다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/18-tide-ferry.webp" data-thumb="media/mmo-album/thumbs/18-tide-ferry.webp" data-meta="마을 · 국내" data-alt="물때나루 · 사공 도겸과 어부 막동이 배를 매어 둔 나루에서 일한다.">
+              <h3>물때나루</h3>
+              <p>사공 도겸과 어부 막동이 배를 매어 둔 나루에서 일한다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/19-mist-station.webp" data-thumb="media/mmo-album/thumbs/19-mist-station.webp" data-meta="마을 · 국내" data-alt="안개재 역참 · 역졸 문택과 말몰이꾼 돌쇠, 주모 소월이 길손을 맞는 역참이다.">
+              <h3>안개재 역참</h3>
+              <p>역졸 문택과 말몰이꾼 돌쇠, 주모 소월이 길손을 맞는 역참이다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/20-bamboo-bend.webp" data-thumb="media/mmo-album/thumbs/20-bamboo-bend.webp" data-meta="마을 · 국내" data-alt="대숲굽이 · 죽세공 장인 고운과 대 베는 일꾼 문석이 대숲에서 일한다.">
+              <h3>대숲굽이</h3>
+              <p>죽세공 장인 고운과 대 베는 일꾼 문석이 대숲에서 일한다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/21-shell-palace.webp" data-thumb="media/mmo-album/thumbs/21-shell-palace.webp" data-meta="마을 · 해외" data-alt="소라궁 · 산호와 조개껍데기가 물길을 둘러싼다. 궁 앞의 물속에서는 물고기와 소용돌이가 보인다.">
+              <h3>소라궁</h3>
+              <p>산호와 조개껍데기가 물길을 둘러싼다. 궁 앞의 물속에서는 물고기와 소용돌이가 보인다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/22-round-tulou.webp" data-thumb="media/mmo-album/thumbs/22-round-tulou.webp" data-meta="마을 · 해외" data-alt="둥근 토루 · 둥근 흙성의 집들이 안마당을 감싸고, 그 한가운데 공동 우물이 있다.">
+              <h3>둥근 토루</h3>
+              <p>둥근 흙성의 집들이 안마당을 감싸고, 그 한가운데 공동 우물이 있다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/23-boat-alley.webp" data-thumb="media/mmo-album/thumbs/23-boat-alley.webp" data-meta="마을 · 해외" data-alt="뱃집 골목 · 수로 위에 늘어선 가옥 사이에서 어구상 마키와 뱃사람 렌을 만난다.">
+              <h3>뱃집 골목</h3>
+              <p>수로 위에 늘어선 가옥 사이에서 어구상 마키와 뱃사람 렌을 만난다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/24-cloud-village.webp" data-thumb="media/mmo-album/thumbs/24-cloud-village.webp" data-meta="마을 · 국내" data-alt="구름 층마을 · 구름 위 염색장에 여러 색의 직물이 걸려 있다.">
+              <h3>구름 층마을</h3>
+              <p>구름 위 염색장에 여러 색의 직물이 걸려 있다.</p>
+            </figure>
+            <figure data-src="media/mmo-world-guide.webp" data-thumb="media/mmo-album/thumbs/mmo-world-guide.webp" data-meta="세계지도 · 길 안내" data-alt="마을과 중간 사냥터, 이동 경로가 표시된 국내 세계지도">
+              <h3>국내 세계지도</h3>
+              <p>마을과 길목을 한눈에 보는 지도. 목적지를 누르면 게임 화면의 화살표가 다음 출구를 알려 준다.</p>
+            </figure>
+          </section>
+          <section data-tab="world" data-title="길목 사냥터">
+            <figure data-src="media/mmo-album/25-kiln-road.webp" data-thumb="media/mmo-album/thumbs/25-kiln-road.webp" data-meta="연결 사냥터 · 권장 Lv. 1–10" data-alt="숯가마 옛길 · 초가마을 동문 밖 흙길. 멧돼지는 길 양옆에 나타난다.">
+              <h3>숯가마 옛길</h3>
+              <p>초가마을 동문 밖 흙길. 멧돼지는 길 양옆에 나타난다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/34-ash-pass.webp" data-thumb="media/mmo-album/thumbs/34-ash-pass.webp" data-meta="연결 사냥터 · 권장 Lv. 5–10" data-alt="잿길 고개 · 숯가마 옛길에서 숯고개 쪽으로 이어진다. 광차와 바퀴 자국 사이에는 붉은 멧돼지가 산다.">
+              <h3>잿길 고개</h3>
+              <p>숯가마 옛길에서 숯고개 쪽으로 이어진다. 광차와 바퀴 자국 사이에는 붉은 멧돼지가 산다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/35-abandoned-kiln.webp" data-thumb="media/mmo-album/thumbs/35-abandoned-kiln.webp" data-meta="연결 사냥터 · 권장 Lv. 6–10" data-alt="폐가마 굴 · 푸른 수정과 광차가 남은 굴이다. 이곳에도 붉은 멧돼지가 나타난다.">
+              <h3>폐가마 굴</h3>
+              <p>푸른 수정과 광차가 남은 굴이다. 이곳에도 붉은 멧돼지가 나타난다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/26-reed-bank.webp" data-thumb="media/mmo-album/thumbs/26-reed-bank.webp" data-meta="연결 사냥터 · 권장 Lv. 5–15" data-alt="갈대둑길 · 초가마을에서 물때나루로 가는 둑길. 갈대와 물가 사이에 붉은 멧돼지가 나타난다.">
+              <h3>갈대둑길</h3>
+              <p>초가마을에서 물때나루로 가는 둑길. 갈대와 물가 사이에 붉은 멧돼지가 나타난다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/27-misty-pines.webp" data-thumb="media/mmo-album/thumbs/27-misty-pines.webp" data-meta="연결 사냥터 · 권장 Lv. 15–25" data-alt="안개 솔숲길 · 초가마을과 안개재 역참을 잇는 숲길에는 뱀이 산다.">
+              <h3>안개 솔숲길</h3>
+              <p>초가마을과 안개재 역참을 잇는 숲길에는 뱀이 산다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/28-bamboo-trail.webp" data-thumb="media/mmo-album/thumbs/28-bamboo-trail.webp" data-meta="연결 사냥터 · 권장 Lv. 15–25" data-alt="죽순 오솔길 · 초가마을에서 대숲굽이로 향하는 오솔길. 대나무와 수풀 곁에는 흙빛 뱀이 산다.">
+              <h3>죽순 오솔길</h3>
+              <p>초가마을에서 대숲굽이로 향하는 오솔길. 대나무와 수풀 곁에는 흙빛 뱀이 산다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/29-bamboo-cliff.webp" data-thumb="media/mmo-album/thumbs/29-bamboo-cliff.webp" data-meta="연결 사냥터 · 권장 Lv. 25–35" data-alt="대숲 벼랑길 · 안개재 역참에서 대숲굽이로 이어지는 벼랑길은 독사의 서식지다.">
+              <h3>대숲 벼랑길</h3>
+              <p>안개재 역참에서 대숲굽이로 이어지는 벼랑길은 독사의 서식지다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/31-pearl-ford.webp" data-thumb="media/mmo-album/thumbs/31-pearl-ford.webp" data-meta="연결 사냥터 · 권장 Lv. 35–50" data-alt="진주 여울 · 물때나루에서 소라궁으로 가는 물길. 모래와 갈대가 드러난 여울에는 붉은 여우 요괴가 산다.">
+              <h3>진주 여울</h3>
+              <p>물때나루에서 소라궁으로 가는 물길. 모래와 갈대가 드러난 여울에는 붉은 여우 요괴가 산다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/32-shipwreck-bank.webp" data-thumb="media/mmo-album/thumbs/32-shipwreck-bank.webp" data-meta="연결 사냥터 · 권장 Lv. 50–65" data-alt="난파선 모래톱 · 물때나루와 뱃집 골목 사이의 모래톱. 무너진 수레와 나무통이 남은 길에 도깨비가 나타난다.">
+              <h3>난파선 모래톱</h3>
+              <p>물때나루와 뱃집 골목 사이의 모래톱. 무너진 수레와 나무통이 남은 길에 도깨비가 나타난다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/33-redwall-road.webp" data-thumb="media/mmo-album/thumbs/33-redwall-road.webp" data-meta="연결 사냥터 · 권장 Lv. 65–80" data-alt="붉은 흙성길 · 대숲굽이와 둥근 토루 사이를 잇는 길이다. 이 길의 몬스터는 석상 무사다.">
+              <h3>붉은 흙성길</h3>
+              <p>대숲굽이와 둥근 토루 사이를 잇는 길이다. 이 길의 몬스터는 석상 무사다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/30-cloud-steps.webp" data-thumb="media/mmo-album/thumbs/30-cloud-steps.webp" data-meta="연결 사냥터 · 권장 Lv. 75–90" data-alt="구름돌 층계 · 안개재 역참에서 구름 층마을로 오르는 돌길이다. 이곳에는 해골 무사가 나타난다.">
+              <h3>구름돌 층계</h3>
+              <p>안개재 역참에서 구름 층마을로 오르는 돌길이다. 이곳에는 해골 무사가 나타난다.</p>
+            </figure>
+          </section>
+          <section data-tab="world" data-title="던전">
+            <figure data-src="media/mmo-album/05-boar-field.webp" data-thumb="media/mmo-album/thumbs/05-boar-field.webp" data-meta="3층 던전 · 권장 Lv. 1–5" data-alt="들판 1층 · 발밑에 풀이 넓게 펼쳐지는 첫 던전이다. 들판의 세 층에는 서로 다른 멧돼지가 산다.">
+              <h3>들판 1층</h3>
+              <p>발밑에 풀이 넓게 펼쳐지는 첫 던전이다. 들판의 세 층에는 서로 다른 멧돼지가 산다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/04-snake-cave.webp" data-thumb="media/mmo-album/thumbs/04-snake-cave.webp" data-meta="3층 던전 · 권장 Lv. 28–35" data-alt="뱀굴 3층 · 거대 구렁이 사이에 몸집이 작은 독사가 함께 나타난다. 뱀굴의 마지막 층이다.">
+              <h3>뱀굴 3층</h3>
+              <p>거대 구렁이 사이에 몸집이 작은 독사가 함께 나타난다. 뱀굴의 마지막 층이다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/09-forest-hunt.webp" data-thumb="media/mmo-album/thumbs/09-forest-hunt.webp" data-meta="3층 던전 · 권장 Lv. 42–47" data-alt="숲 2층 · 흰 여우 요괴와 반달곰이 같은 숲에 산다. 나무 사이에서 두 몬스터의 크기와 실루엣이 갈린다.">
+              <h3>숲 2층</h3>
+              <p>흰 여우 요괴와 반달곰이 같은 숲에 산다. 나무 사이에서 두 몬스터의 크기와 실루엣이 갈린다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/12-stone-cavern.webp" data-thumb="media/mmo-album/thumbs/12-stone-cavern.webp" data-meta="3층 던전 · 권장 Lv. 62–67" data-alt="동굴 2층 · 바위 동굴에서 짚옷 도깨비와 석상 무사를 함께 만난다.">
+              <h3>동굴 2층</h3>
+              <p>바위 동굴에서 짚옷 도깨비와 석상 무사를 함께 만난다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/14-haunted-ruins.webp" data-thumb="media/mmo-album/thumbs/14-haunted-ruins.webp" data-meta="3층 던전 · 권장 Lv. 75–82" data-alt="폐허 1층 · 폐허의 첫 층을 지키는 몬스터는 허수아비 귀신이다. 마지막 층에는 필드 보스 망령 장군이 있다.">
+              <h3>폐허 1층</h3>
+              <p>폐허의 첫 층을 지키는 몬스터는 허수아비 귀신이다. 마지막 층에는 필드 보스 망령 장군이 있다.</p>
+            </figure>
+          </section>
+          <section data-tab="world" data-title="몬스터 도감">
+            <figure data-src="media/mmo-album/family-field.webp" data-thumb="media/mmo-album/thumbs/family-field.webp" data-meta="들판 1–3층 · 권장 Lv. 1–15" data-alt="들판에 사는 다섯 종. 멧돼지, 붉은 멧돼지, 갈기 멧돼지, 검은 멧돼지, 늙은 산돼지">
+              <h3>들판의 몬스터</h3>
+              <p>윗줄은 멧돼지, 붉은 멧돼지 순서다. 아랫줄은 갈기 멧돼지, 검은 멧돼지, 늙은 산돼지 순서다.</p>
+              <small>각 층에 출현하는 다섯 종을 해당 지역 배경에 모은 도감이다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/family-snake.webp" data-thumb="media/mmo-album/thumbs/family-snake.webp" data-meta="뱀굴 1–3층 · 권장 Lv. 15–35" data-alt="뱀굴에 사는 다섯 종. 뱀, 흙빛 뱀, 황구렁이, 독사, 거대 구렁이">
+              <h3>뱀굴의 몬스터</h3>
+              <p>윗줄은 뱀, 흙빛 뱀 순서다. 아랫줄은 황구렁이, 독사, 거대 구렁이 순서다.</p>
+              <small>각 층에 출현하는 다섯 종을 해당 지역 배경에 모은 도감이다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/family-forest.webp" data-thumb="media/mmo-album/thumbs/family-forest.webp" data-meta="숲 1–3층 · 권장 Lv. 35–55" data-alt="숲에 사는 다섯 종. 붉은 여우 요괴, 흰 여우 요괴, 반달곰, 늙은 여우 요괴, 거대 반달곰">
+              <h3>숲의 몬스터</h3>
+              <p>윗줄은 붉은 여우 요괴, 흰 여우 요괴 순서다. 아랫줄은 반달곰, 늙은 여우 요괴, 거대 반달곰 순서다.</p>
+              <small>각 층에 출현하는 다섯 종을 해당 지역 배경에 모은 도감이다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/family-cave.webp" data-thumb="media/mmo-album/thumbs/family-cave.webp" data-meta="동굴 1–3층 · 권장 Lv. 55–75" data-alt="동굴에 사는 다섯 종. 도깨비, 짚옷 도깨비, 석상 무사, 꼬마 도깨비, 돌 거인">
+              <h3>동굴의 몬스터</h3>
+              <p>윗줄은 도깨비, 짚옷 도깨비 순서다. 아랫줄은 석상 무사, 꼬마 도깨비, 돌 거인 순서다.</p>
+              <small>각 층에 출현하는 다섯 종을 해당 지역 배경에 모은 도감이다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/family-ruins.webp" data-thumb="media/mmo-album/thumbs/family-ruins.webp" data-meta="폐허 1–3층 · 권장 Lv. 75–99" data-alt="폐허에 사는 다섯 종. 허수아비 귀신, 짚 인형 귀신, 해골 무사, 십자 허수아비, 빈 갑옷">
+              <h3>폐허의 몬스터</h3>
+              <p>윗줄은 허수아비 귀신, 짚 인형 귀신 순서다. 아랫줄은 해골 무사, 십자 허수아비, 빈 갑옷 순서다.</p>
+              <small>각 층에 출현하는 다섯 종을 해당 지역 배경에 모은 도감이다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/09-guryungi.webp" data-thumb="media/mmo-album/thumbs/09-guryungi.webp" data-meta="뱀굴 2층" data-alt="구렁이 도감 그림 · 뱀굴 2층">
+              <h3>구렁이</h3>
+              <p>뱀굴 2층 남쪽에서 태어나는 구렁이. 뱀굴 3층의 거대 구렁이와는 다른 몬스터다.</p>
+              <small>게임 원본을 사용한 도감. 구렁이는 LPC 뱀 그림의 색을 바꿨다. 아래 프로젝트 정보에 원작과 출처를 표기했다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/03-pearl-fox.webp" data-thumb="media/mmo-album/thumbs/03-pearl-fox.webp" data-meta="진주 여울 · 숲 1층" data-alt="붉은 여우 요괴 도감 그림 · 진주 여울 · 숲 1층">
+              <h3>붉은 여우 요괴</h3>
+              <p>꼬리가 여러 갈래로 퍼진 여우 요괴. 물가인 진주 여울과 던전인 숲 양쪽에서 만난다.</p>
+              <small>게임 원본을 서식지 배경에 배치한 도감.</small>
+            </figure>
+            <figure data-src="media/mmo-album/06-stone-guard.webp" data-thumb="media/mmo-album/thumbs/06-stone-guard.webp" data-meta="동굴 2층 · 붉은 흙성길" data-alt="석상 무사 도감 그림 · 동굴 2층 · 붉은 흙성길">
+              <h3>석상 무사</h3>
+              <p>머리부터 발까지 돌로 된 무사. 동굴에서도, 마을 사이의 흙성길에서도 만난다.</p>
+              <small>게임 원본을 서식지 배경에 배치한 도감.</small>
+            </figure>
+          </section>
+          <section data-tab="world" data-title="보스">
+            <figure data-src="media/mmo-album/02-serpent.webp" data-thumb="media/mmo-album/thumbs/02-serpent.webp" data-meta="뱀굴 3층 · 필드 보스" data-alt="이무기 도감 그림 · 뱀굴 3층 · 필드 보스">
+              <h3>이무기</h3>
+              <p>알과 물웅덩이가 있는 뱀굴에서 만나는 녹색 이무기다.</p>
+              <small>게임 속 보스와 서식지 배경을 사용한 도감.</small>
+            </figure>
+            <figure data-src="media/mmo-album/04-vine-bear.webp" data-thumb="media/mmo-album/thumbs/04-vine-bear.webp" data-meta="숲 3층 · 필드 보스" data-alt="덩굴 반달곰 도감 그림 · 숲 3층 · 필드 보스">
+              <h3>덩굴 반달곰</h3>
+              <p>덩굴이 몸을 감싼 거대한 반달곰. 숲의 가장 깊은 층에서 만난다.</p>
+              <small>게임 속 보스와 서식지 배경을 사용한 도감.</small>
+            </figure>
+            <figure data-src="media/mmo-album/05-goblin.webp" data-thumb="media/mmo-album/thumbs/05-goblin.webp" data-meta="동굴 3층 · 필드 보스" data-alt="도깨비 대장 도감 그림 · 동굴 3층 · 필드 보스">
+              <h3>도깨비 대장</h3>
+              <p>큰 도깨비 대장 양옆에 도깨비 졸개가 서 있다. 대장은 쓰러진 졸개를 되살린다.</p>
+              <small>게임 속 보스와 서식지 배경을 사용한 도감.</small>
+            </figure>
+            <figure data-src="media/mmo-album/07-wraith.webp" data-thumb="media/mmo-album/thumbs/07-wraith.webp" data-meta="폐허 3층 · 필드 보스" data-alt="망령 장군 도감 그림 · 폐허 3층 · 필드 보스">
+              <h3>망령 장군</h3>
+              <p>푸른 갑옷의 망령 장군 곁을 망령 병사가 지킨다. 장군은 쓰러진 병사를 되살린다.</p>
+              <small>게임 속 보스와 서식지 배경을 사용한 도감.</small>
+            </figure>
+            <figure data-src="media/mmo-album/08-serpent-king.webp" data-thumb="media/mmo-album/thumbs/08-serpent-king.webp" data-meta="구렁이 굴 · 파티 보스" data-alt="뱀왕과 가짜 뱀왕 도감 그림 · 구렁이 굴 · 파티 보스">
+              <h3>뱀왕과 가짜 뱀왕</h3>
+              <p>왕관을 쓴 뱀왕과 양옆의 가짜 뱀왕. 파티가 전용 방에 입장하면 함께 나타난다.</p>
+              <small>게임 속 보스와 서식지 배경을 사용한 도감.</small>
+            </figure>
+          </section>
+          <section data-tab="combat" data-title="필드 사냥">
+            <figure data-src="media/mmo-dungeon-current.jpg" data-thumb="media/mmo-album/thumbs/mmo-dungeon-current.webp" data-meta="들판 1층 · 권장 Lv. 1–5" data-alt="들판 1층에서 멧돼지와 싸우는 전사">
+              <h3>들판의 첫 전투</h3>
+              <p>전사는 들판에서 멧돼지에게 붕격을 쓴다. 몬스터를 쓰러뜨리면 경험치를 얻는다.</p>
+              <small>존 서버가 피해와 처치 보상을 계산한다.</small>
+            </figure>
+            <figure data-src="media/mmo-rogue.jpg" data-thumb="media/mmo-album/thumbs/mmo-rogue.webp" data-meta="숯가마 옛길 · 권장 Lv. 1–10" data-alt="숯가마 옛길의 도적과 멧돼지">
+              <h3>도적의 수리검</h3>
+              <p>도적은 수리검으로 멧돼지를 공격하고, 적이 다가오면 검무로 주위를 벤다.</p>
+            </figure>
+            <figure data-src="media/mmo-pickup.webp" data-thumb="media/mmo-album/thumbs/mmo-pickup.webp" data-meta="가방 · 아이템" data-alt="가방에 표시된 멧돼지 엄니">
+              <h3>사냥 후 전리품</h3>
+              <p>사냥 뒤 Z로 전리품을 줍는다. 사진 속 가방에는 멧돼지 엄니가 들어 있다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/study-warrior.webp" data-thumb="media/mmo-album/thumbs/study-warrior.webp" data-meta="전사 · 연습장 시안" data-alt="연습장에서 전사가 멧돼지를 향해 검을 크게 휘두르는 순간" data-clip="media/mmo-album/study-warrior.mp4">
+              <h3>파맥일섬</h3>
+              <p>검을 크게 휘두르는 전사의 베기. 재생을 누르면 연습장에서 동작과 타격 순간을 볼 수 있다.</p>
+              <small>실제 필드 전투에는 아직 연결되지 않은 기술이다.</small>
+            </figure>
+          </section>
+          <section data-tab="combat" data-title="필드 보스" data-compare>
+            <figure data-src="media/mmo-album/boss-approach.webp" data-thumb="media/mmo-album/thumbs/boss-approach.webp" data-meta="폐허 3층 · 권장 Lv. 91–99" data-alt="폐허 3층의 망령 장군과 전사">
+              <h3>망령 장군과 조우</h3>
+              <p>폐허 마지막 층에서 푸른 갑옷의 망령 장군이 전사에게 다가온다.</p>
+              <small>촬영용 위치와 레벨을 준비하고 일반 모드로 전투했다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/boss-area.webp" data-thumb="media/mmo-album/thumbs/boss-area.webp" data-meta="폐허 3층 · 망령 장군" data-alt="노란 원형 범위 안에서 망령 장군에게 피격되는 전사">
+              <h3>원형 범위 공격</h3>
+              <p>망령 장군 주위에 노란 원이 펼쳐지고, 범위에 들어온 전사가 피해를 입는다.</p>
+              <small>존 서버가 공격 범위와 피해를 판정한다.</small>
+            </figure>
+          </section>
+          <section data-tab="combat" data-title="보스방" data-compare>
+            <figure data-src="media/mmo-album/room-party.webp" data-thumb="media/mmo-album/thumbs/room-party.webp" data-meta="파티 보스방 · 뱀왕" data-alt="전사와 도적의 앞에 다가오는 뱀왕">
+              <h3>구렁이 굴에 들어선 파티</h3>
+              <p>파티장이 입구 포탈을 사용하면 파티 전용 방이 열린다. 전사와 도적이 굴 안에서 뱀왕을 맞는다.</p>
+              <small>촬영용 레벨과 위치를 준비한 뒤 두 캐릭터 모두 일반 모드에서 전투했다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/room-hit.webp" data-thumb="media/mmo-album/thumbs/room-hit.webp" data-meta="파티 보스방 · 뱀왕" data-alt="뱀왕이 붉게 변하고 피해 수치가 뜬 순간">
+              <h3>뱀왕을 향한 일격</h3>
+              <p>뱀왕은 쓰러진 가짜 뱀왕을 되살린다. 뱀왕을 처치하면 방에 있는 파티원마다 보상을 받는다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/study-rogue.webp" data-thumb="media/mmo-album/thumbs/study-rogue.webp" data-meta="도적 · 연습장 시안" data-alt="멧돼지 셋 사이를 가로지르는 질풍참의 칼자국" data-clip="media/mmo-album/study-rogue.mp4">
+              <h3>질풍참</h3>
+              <p>도적이 적 셋을 직선으로 가로지른 자리에 칼자국이 남는다. 재생하면 이동과 타격을 함께 볼 수 있다.</p>
+              <small>실제 보스방 전투에는 아직 연결되지 않은 기술이다.</small>
+            </figure>
+          </section>
+          <section data-tab="systems" data-title="파티" data-compare>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3.5 2.4-5.8 5.5-5.8s5.5 2.3 5.5 5.8"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.2 14.1c.4-.1.9-.1 1.3-.1 2.6 0 4.3 1.9 4.3 4.9"/></svg>
+            <figure data-src="media/mmo-album/party-invite.webp" data-thumb="media/mmo-album/thumbs/party-invite.webp" data-meta="파티 · 초대" data-alt="상대의 이름과 수락·거절 버튼이 뜬 파티 초대 창">
+              <h3>파티 초대</h3>
+              <p>상대 캐릭터가 보낸 초대를 확인하고 수락하거나 거절한다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/party-members.webp" data-thumb="media/mmo-album/thumbs/party-members.webp" data-meta="파티 · 수락 후" data-alt="수락 후 파티 명단에 나타난 두 캐릭터와 채널">
+              <h3>합류한 두 사람</h3>
+              <p>파티 창에서 멤버의 이름과 위치를 함께 확인한다. 채널이 갈려도 최대 여덟 명의 명단을 유지한다.</p>
+              <small>월드 서버가 파티 명단을 관리한다.</small>
+            </figure>
+            <figure data-src="media/mmo-channels.jpg" data-thumb="media/mmo-album/thumbs/mmo-channels.webp" data-meta="파티 · 채널" data-alt="같은 맵의 채널과 접속 인원 목록">
+              <h3>채널 이동</h3>
+              <p>같은 맵의 채널별 접속 인원을 확인하고 이동할 곳을 고른다.</p>
+            </figure>
+          </section>
+          <section data-tab="systems" data-title="거래" data-compare>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/></svg>
+            <figure data-src="media/mmo-album/trade-offer.webp" data-thumb="media/mmo-album/thumbs/trade-offer.webp" data-meta="거래 · 제안" data-alt="두 캐릭터의 물약과 확인 상태를 표시한 거래 창">
+              <h3>물약을 올린 거래 창</h3>
+              <p>두 사람이 물건과 돈을 올린 다음 상대의 제안을 확인한다.</p>
+              <small>촬영용 물약을 지급한 뒤 일반 모드에서 거래했다.</small>
+            </figure>
+            <figure data-src="media/mmo-album/trade-complete.webp" data-thumb="media/mmo-album/thumbs/trade-complete.webp" data-meta="거래 · 확정 후" data-alt="거래가 끝난 뒤 채팅에 표시된 완료 메시지">
+              <h3>교환 완료</h3>
+              <p>양쪽이 확정하면 거래 창이 닫히고 채팅창에 완료 메시지가 뜬다.</p>
+              <small>존 서버가 양쪽의 아이템과 돈을 교환한다.</small>
+            </figure>
+          </section>
+          <section data-tab="systems" data-title="우편" data-compare>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+            <figure data-src="media/mmo-album/mail-list.webp" data-thumb="media/mmo-album/thumbs/mail-list.webp" data-meta="우편 · 수신함" data-alt="수신함에 도착한 숯가마 사냥 준비 편지">
+              <h3>도착한 편지</h3>
+              <p>캐릭터 우편함에 도착한 ‘숯가마 사냥 준비’를 선택한다. 캐릭터 우편과 계정 우편은 따로 확인한다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/mail-open.webp" data-thumb="media/mmo-album/thumbs/mail-open.webp" data-meta="우편 · 열람" data-alt="개봉한 편지의 본문과 첨부된 물약">
+              <h3>편지 속 물약</h3>
+              <p>받은 편지를 열면 본문과 첨부 물약이 보인다. 우편에는 돈과 최대 여덟 칸의 아이템을 첨부할 수 있다.</p>
+              <small>캐릭터 우편은 존 서버가, 계정 우편은 계정 서버가 담당한다.</small>
+            </figure>
+          </section>
+          <section data-tab="systems" data-title="퀘스트" data-compare>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5h2M14.5 15.5h2"/></svg>
+            <figure data-src="media/mmo-album/quest-offer.webp" data-thumb="media/mmo-album/thumbs/quest-offer.webp" data-meta="초가마을 · 의뢰 수락 전" data-alt="푸줏간 주인이 보여주는 의뢰의 목표와 보상">
+              <h3>멧돼지 사냥 의뢰</h3>
+              <p>푸줏간 주인이 멧돼지 열 마리를 잡아 달라고 한다. 수락 전에 목표와 보상을 확인할 수 있다.</p>
+            </figure>
+            <figure data-src="media/mmo-album/quest-done.webp" data-thumb="media/mmo-album/thumbs/quest-done.webp" data-meta="초가마을 · 의뢰 완료 후" data-alt="귀환 후 채팅창에 뜬 멧돼지 잡기 완료 메시지">
+              <h3>첫 의뢰 완료</h3>
+              <p>열 마리를 잡고 돌아오면 경험치 110과 100전을 받는다. 완료 메시지가 채팅창에 남는다.</p>
+              <small>존 서버가 목표를 확인하고 보상을 지급한다.</small>
+            </figure>
+            <figure data-src="media/mmo-shop-live.webp" data-thumb="media/mmo-album/thumbs/mmo-shop-live.webp" data-meta="초가마을 · 상점" data-alt="초가마을의 금창약 상점">
+              <h3>첫 보상으로 산 금창약</h3>
+              <p>NPC 상점에서는 물건을 사거나 팔 수 있다. 금창약 한 개와 열 개의 가격을 확인할 수 있다.</p>
+            </figure>
+          </section>
+          <section data-tab="systems" data-title="캐릭터 생성">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1c0-3 2.4-5 5.5-5 1.8 0 3.2.5 4.2 1.5M18 11v8m-4-4h8"/></svg>
+            <figure data-src="media/mmo-creation.jpg" data-thumb="media/mmo-album/thumbs/mmo-creation.webp" data-meta="캐릭터 생성" data-alt="웹 클라이언트의 캐릭터 생성 화면">
+              <h3>모험을 시작할 직업</h3>
+              <p>전사·도적·주술사·도사를 선택할 수 있다. 전사와 도적은 직접 제작한 외형을 사용하고, 주술사와 도사는 그 두 외형을 함께 쓴다.</p>
+              <small>캐릭터 서버가 슬롯과 이름, 직업과 외형 값을 확인한다.</small>
+            </figure>
+          </section>
+      </template>
     </div>
   </section>
