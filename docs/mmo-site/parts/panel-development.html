@@ -1,20 +1,33 @@
 <section class="panel" id="p-development" role="tabpanel" aria-label="개발 중" hidden>
 <div class="subtabs" id="devsub"><nav class="subnav" aria-label="개발 중인 게임"><button class="subtab act" type="button" data-game="burrowbound" aria-controls="dev-burrowbound" aria-current="page">버러우 바운드</button><button class="subtab" type="button" data-game="snowball-derby" aria-controls="dev-snowball-derby">스노우볼 더비</button></nav></div>
-<article id="dev-burrowbound" class="bb-theatre" data-duration="39.725" aria-label="버러우 바운드 게임플레이">
+<article id="dev-burrowbound" class="bb-theatre" data-duration="42.64" aria-label="버러우 바운드 게임플레이">
 <header><div class="bb-titleline"><h1>버러우 바운드</h1><span class="bb-byline" lang="en">BURROWBOUND</span></div>
 <p class="bb-intro">곤충과 벌레, 배신이 난무하는 땅굴속에서 살아남기</p></header>
-<div class="bb-player"><video id="bb-film" width="1280" height="720" preload="none" controls playsinline muted poster="media/burrowbound-poster.webp" aria-label="버러우 바운드 게임플레이, 한글 자막과 게임 효과음" src="media/burrowbound-gameplay.mp4?v=7c90e89a41"></video>
+<div class="bb-screening">
+  <div class="bb-film-column">
+    <div class="bb-player"><video id="bb-film" width="1280" height="720" preload="none" controls playsinline muted poster="media/burrowbound/story-poster.webp" aria-label="버러우 바운드 게임플레이, 한글 자막과 게임 효과음" src="media/burrowbound/burrow-story-50.mp4"></video></div>
+    <a class="bb-first-film" href="media/burrowbound-gameplay.mp4?v=7c90e89a41">처음 소개 영상 보기 <span>0:40</span></a>
+  </div>
+  <nav class="bb-chapters" aria-label="영상 장면 선택">
+    <h2>장면 골라보기</h2>
+    <button type="button" data-sec="0.000">
+      <span class="bb-thumb"><img src="media/burrowbound/scout.webp" loading="lazy" alt="" width="432" height="243"><time>0:00</time></span>
+      <span class="bb-card-copy"><strong>굴을 찾아서</strong><small>작은 굴과 큰 굴 사이</small></span>
+    </button>
+    <button type="button" data-sec="6.120">
+      <span class="bb-thumb"><img src="media/burrowbound/loadout.webp" loading="lazy" alt="" width="432" height="243"><time>0:06</time></span>
+      <span class="bb-card-copy"><strong>석궁 먼저, 채굴기 먼저?</strong><small>같은 철 4개로 갈리는 선택</small></span>
+    </button>
+    <button type="button" data-sec="24.940">
+      <span class="bb-thumb"><img src="media/burrowbound/reroute.webp" loading="lazy" alt="" width="432" height="243"><time>0:25</time></span>
+      <span class="bb-card-copy"><strong>불을 끄면 어디로 갈까?</strong><small>불빛을 따라가는 벌레들</small></span>
+    </button>
+    <button type="button" data-sec="34.800">
+      <span class="bb-thumb"><img src="media/burrowbound/ally.webp" loading="lazy" alt="" width="432" height="243"><time>0:35</time></span>
+      <span class="bb-card-copy"><strong>동료가 벽을 허물면?</strong><small>공동 방벽에 열린 틈</small></span>
+    </button>
+  </nav>
 </div>
-<nav class="bb-chapters" aria-label="영상 장면 선택"><button type="button" data-sec="0.000">굴 찾기</button>
-<button type="button" data-sec="4.060">직접 채굴</button>
-<button type="button" data-sec="6.930">자동 채석기</button>
-<button type="button" data-sec="10.360">흙벽 쌓기</button>
-<button type="button" data-sec="14.980">벽 강화</button>
-<button type="button" data-sec="19.460">아래층 개척</button>
-<button type="button" data-sec="23.100">석궁 방어</button>
-<button type="button" data-sec="28.140">사슴벌레</button>
-<button type="button" data-sec="30.800">장수풍뎅이</button>
-<button type="button" data-sec="34.160">최후의 생존자</button></nav>
 </article>
 <article id="dev-snowball-derby" class="bb-theatre" data-duration="16" hidden aria-label="스노우볼 더비 게임플레이">
 <header><div class="bb-titleline"><h1>스노우볼 더비</h1><span class="bb-byline" lang="en">SNOWBALL DERBY</span></div>
