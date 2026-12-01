@@ -22,6 +22,7 @@
 <!--#include intro.css -->
 <!--#include mmo-album.css -->
 <!--#include development.css -->
+<!--#include projecth.css -->
 </style>
 </head>
 <body>
@@ -41,6 +42,8 @@
       <button class="tab act" data-tab="mmo" role="tab" aria-selected="true"><b>2D MMORPG</b><span>탑뷰 · 존 방식</span></button>
       <button class="tab" data-tab="mo" role="tab" aria-selected="false"><b>NOX 서버</b><span>MO · 정품 클라 접속</span></button>
       <button class="tab" data-tab="shooter" role="tab" aria-selected="false"><b>슈팅 서버</b><span>MO · 언리얼 Lyra 클라</span></button>
+      <!-- 3D MMORPG(12-01) — 자리는 MO 서버 탭 다음으로 정했는데 그 탭이 아직 없어 슈팅 서버 다음에 둔다. 하위 줄이 없어 기둥에는 단추 하나만 선다 -->
+      <button class="tab" data-tab="projecth" role="tab" aria-controls="p-projecth" aria-selected="false"><b>3D MMORPG</b><span>언리얼 · 스킬 액션</span></button>
       <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>개발 중</b><span>게임 프로토타입</span></button>
       <button class="tab" data-tab="misc" role="tab" aria-selected="false"><b>링크 모음</b><span>GitHub · Notion</span></button>
     </nav>
@@ -107,6 +110,7 @@
 <!--#include panel-mo.html -->
 
 <!--#include panel-shooter.html -->
+<!--#include panel-projecth.html -->
 <!--#include panel-development.html -->
 
   <!-- 링크 모음 — 이 페이지 밖으로 나가는 문. 순서는 '이 프로젝트 것(소스·설계문서) 먼저, 그 밖은 뒤' 다.

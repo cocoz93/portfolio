@@ -111,6 +111,7 @@
     document.getElementById("p-intro").hidden = !(top==="mmo" && sub==="intro");
     document.getElementById("p-mo").hidden    = (top!=="mo");
     document.getElementById("p-shooter").hidden = (top!=="shooter");
+    document.getElementById("p-projecth").hidden = (top!=="projecth");
     document.getElementById("p-development").hidden = (top!=="development");
     for(const button of games){
       const on=button.dataset.game===game;
@@ -157,7 +158,7 @@
     else if(h0==="development" || games.some(button=>button.dataset.game===h0)){
       top="development"; game=h0==="development" ? "burrowbound" : h0;
     }
-    else if(h0==="mo"||h0==="shooter"||h0==="misc"){ top=h0; }
+    else if(h0==="mo"||h0==="shooter"||h0==="projecth"||h0==="misc"){ top=h0; }
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
        전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
     else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="bneck"; toRender=true; }
@@ -400,7 +401,7 @@
    - 움직임 줄이기 설정이면 아무것도 안 한다. */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)");
-  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-development,#p-misc,.mo-pane,.sh-pane,.gi-card";
+  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-projecth,#p-development,#p-misc,.mo-pane,.sh-pane,.gi-card";
   function vis(){ return [].slice.call(document.querySelectorAll(TGT)).filter(function(e){ return e.getClientRects().length>0; }); }
   let before=null;
   function run(){

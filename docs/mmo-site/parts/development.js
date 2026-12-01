@@ -1,6 +1,7 @@
-/* 개발 중인 게임마다 재생 위치와 일시 정지 상태를 따로 보관한다. */
-document.querySelectorAll("#p-development .bb-theatre").forEach(function(theatre){
-  const panel = theatre.closest("#p-development");
+/* 개발 중인 게임마다 재생 위치와 일시 정지 상태를 따로 보관한다.
+   3D MMORPG 탭(#p-projecth)도 같은 영상 판이라 여기서 같이 맡는다(12-01) — 판이 숨으면 멈추는 것도 같다. */
+document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre").forEach(function(theatre){
+  const panel = theatre.closest(".panel");
   const template = document.getElementById("dev-playback-controls");
   const player = theatre.querySelector(".bb-player");
   const video = player.querySelector("video");

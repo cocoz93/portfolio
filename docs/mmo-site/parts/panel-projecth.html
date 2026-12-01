@@ -1,0 +1,46 @@
+<!-- 상위 탭 3D MMORPG — MyGit/ProjectH(언리얼 5.8 탑다운 3D MMORPG). 탭 이름 · 부제 · 판 제목 · 제작 표기는 12-01 사용자 결정 그대로.
+     짜임은 「개발 중」 탭의 버러우 바운드 판(.bb-theatre · .bb-screening)을 다시 쓴다 — 영상 한 편 + 오른쪽 장면 카드. 재생 조작도
+     development.js 가 같이 맡는다(그 파일의 선택자에 #p-projecth 를 더했다). 이 판만의 모양은 projecth.css.
+     영상 = media/projecth/projecth-reel.mp4(72초 · 1280×720 · 24fps) — 만든 곳 ProjectH/Saved/QA/Portfolio3D/edit/reel.py,
+     장면 순서는 MyDocs/claude-plans/projecth-portfolio-scenes.html. 스킬 스물일곱 개와 맵 넷은 12-01 지금 빌드로 새로 찍었고,
+     시험의 탑 1층 · 3층 · 5층은 11-30 소개 영상 컷을 다시 썼다(전리품만 새로). data-sec 은 reel.py 가 낸 chapters.json 값.
+     궁수 E · S 와 성기사 V 는 12-01 피드백으로 고치는 중이라 고친 뒤 그 장면만 다시 찍어 바꾼다. -->
+<section class="panel" id="p-projecth" role="tabpanel" aria-label="3D MMORPG" hidden>
+<article id="ph-reel" class="bb-theatre" data-duration="72.167" aria-label="ProjectH 소개 영상">
+<header><div class="bb-titleline"><h1>ProjectH</h1><span class="bb-byline" lang="en">UNREAL ENGINE 5.8</span></div>
+<p class="bb-intro">직업 넷의 스킬 액션으로 5층 시험의 탑을 오르는 3D MMORPG</p></header>
+<div class="bb-screening">
+  <div class="bb-film-column">
+    <div class="bb-player"><video id="ph-film" width="1280" height="720" preload="none" controls playsinline muted poster="media/projecth/poster.webp?v=50981f1b34" aria-label="ProjectH 소개 영상 — 직업 넷의 스킬, 시험의 탑, 마을" src="media/projecth/projecth-reel.mp4?v=bd9cb5bbcf"></video></div>
+    <p class="ph-credit">캐릭터 모델·애니메이션 = Epic Games Paragon(무료) · 스킬 판정·연출 · 시험의 탑 · 서버는 직접 구현</p>
+  </div>
+  <nav class="bb-chapters" aria-label="영상 장면 선택">
+    <h2>장면 골라보기</h2>
+    <button type="button" data-sec="2.000">
+      <span class="bb-thumb"><img src="media/projecth/paladin.webp" loading="lazy" alt="" width="432" height="243"><time>0:02</time></span>
+      <span class="bb-card-copy"><strong>성기사</strong><small>스킬 다섯 · <span class="ph-keys">Q E R D V</span></small></span>
+    </button>
+    <button type="button" data-sec="10.917">
+      <span class="bb-thumb"><img src="media/projecth/archer.webp" loading="lazy" alt="" width="432" height="243"><time>0:10</time></span>
+      <span class="bb-card-copy"><strong>궁수</strong><small>스킬 여섯 · <span class="ph-keys">Q W E R S D</span></small></span>
+    </button>
+    <button type="button" data-sec="20.333">
+      <span class="bb-thumb"><img src="media/projecth/mage.webp" loading="lazy" alt="" width="432" height="243"><time>0:20</time></span>
+      <span class="bb-card-copy"><strong>마법사</strong><small>스킬 아홉 · <span class="ph-keys">Q W E R A S D F V</span></small></span>
+    </button>
+    <button type="button" data-sec="37.167">
+      <span class="bb-thumb"><img src="media/projecth/swordsman.webp" loading="lazy" alt="" width="432" height="243"><time>0:37</time></span>
+      <span class="bb-card-copy"><strong>검사</strong><small>스킬 일곱 · <span class="ph-keys">Q W E R D F V</span></small></span>
+    </button>
+    <button type="button" data-sec="49.667">
+      <span class="bb-thumb"><img src="media/projecth/tower.webp" loading="lazy" alt="" width="432" height="243"><time>0:49</time></span>
+      <span class="bb-card-copy"><strong>시험의 탑</strong><small>1층 돌파 → 3층·5층 보스 → 전리품</small></span>
+    </button>
+    <button type="button" data-sec="60.167">
+      <span class="bb-thumb"><img src="media/projecth/towns.webp" loading="lazy" alt="" width="432" height="243"><time>1:00</time></span>
+      <span class="bb-card-copy"><strong>마을과 수련장</strong><small>검은문 전초지 · 성채 마을 · 폐성문 광장 · 수련장</small></span>
+    </button>
+  </nav>
+</div>
+</article>
+</section>
