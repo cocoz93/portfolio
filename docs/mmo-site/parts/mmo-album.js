@@ -26,6 +26,8 @@
     player.hidden = true;
     photo.hidden = false;
     playButton.hidden = !slides?.[index]?.dataset.clip;
+    // 버튼 글자는 칸마다 — 연습장 시안은 「스킬 동작」, 실제 플레이 녹화는 data-clip-label 로 「플레이 영상」
+    playButton.textContent = slides?.[index]?.dataset.clipLabel || "▶ 스킬 동작 재생";
   }
   function closePair() {
     paired.hidden = true;
@@ -141,7 +143,7 @@
     const src = slides[index].dataset.clip;
     if (!src) return;
     player.src = src;
-    player.setAttribute("aria-label", element(".album-title").textContent + " 연습장 시안");
+    player.setAttribute("aria-label", element(".album-title").textContent + (slides[index].dataset.clipLabel ? " 플레이 영상" : " 연습장 시안"));
     player.hidden = false;
     photo.hidden = true;
     playButton.hidden = true;
