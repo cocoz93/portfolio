@@ -309,7 +309,10 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
   /* 굵기는 켜짐과 상관없이 고정(2026-11-20) — 상위 800 · 하위 탭 700. 전에는 켜지면 굵어졌다(상위 700→800 · 하위 400→700).
      켜짐은 밝기(흰 글자) + 막대 · 점 · 알약(2026-11-23 부터 알약 하나)으로 이미 드러나서 굵기는 겹치는 신호였고, 누르는 순간 글자가 확 바뀌어 보였다.
      값은 시안 1안 — 지금 켜진 칸의 굵기를 처음부터 쓴다. 한 단계 위(둘 다 900)는 한글 획이 뭉쳐 기각 */
-  .sd-t b{font-size:1.9rem; font-weight:800; line-height:1.2}
+  /* 줄바꿈 금지 + 자간 −.03em(2026-12-01) — 첫 탭 이름을 「2D MMORPG」로 바꾸자 30px 에서 글자 폭이 글자 칸 182px(240 − 34 − 24)을
+     넘어 「2D / MMORPG」 두 줄로 꺾였다. 줄바꿈만 막으면 글자 끝(229px)이 켜진 탭 바탕판 끝(225px)보다 5px 밖으로 나가서(1920×1080 실측),
+     사용자가 맞춘 크기(30px) 대신 자간을 줄여 판 안에 넣는다 */
+  .sd-t b{font-size:1.9rem; font-weight:800; line-height:1.2; white-space:nowrap; letter-spacing:-.03em}
   .sd-t span{font-size:.9rem; font-weight:600; color:var(--mut)}
   .sd-t:not(.act) span{display:none}
   .sd-t ~ .sd-t{border-top:1px solid #1e283b; padding-top:16px}
@@ -2480,7 +2483,7 @@ body.pop-hold #scene .chips{opacity:0}
 
 <div class="tabrow">
     <nav class="tabs" role="tablist" aria-label="섹션">
-      <button class="tab act" data-tab="mmo" role="tab" aria-selected="true"><b>MMORPG</b><span>2D 탑뷰 · 존 방식</span></button>
+      <button class="tab act" data-tab="mmo" role="tab" aria-selected="true"><b>2D MMORPG</b><span>탑뷰 · 존 방식</span></button>
       <button class="tab" data-tab="mo" role="tab" aria-selected="false"><b>NOX 서버</b><span>MO · 정품 클라 접속</span></button>
       <button class="tab" data-tab="shooter" role="tab" aria-selected="false"><b>슈팅 서버</b><span>MO · 언리얼 Lyra 클라</span></button>
       <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>개발 중</b><span>게임 프로토타입</span></button>
@@ -2498,7 +2501,7 @@ body.pop-hold #scene .chips{opacity:0}
        그래서 줄(.subtabs)과 탭 목록(.subnav)을 갈라 둔다 — 바닥선은 줄이 갖고,
        role="tablist" 는 탭만 담은 안쪽이 갖는다(탭 목록 안에 버튼 그룹을 섞으면 안 된다). -->
   <div class="subtabs" id="subtabs">
-    <nav class="subnav" role="tablist" aria-label="MMORPG 하위 섹션">
+    <nav class="subnav" role="tablist" aria-label="2D MMORPG 하위 섹션">
       <!-- 소개(11-17) — 게임 소개 + 옛 1-3 컨텐츠를 합친 첫 화면(panel-intro.html). 녹스 · 슈팅 탭도 같은 셋이다 -->
       <button class="subtab act" data-sub="intro" role="tab" aria-selected="true">게임 소개</button>
       <button class="subtab" data-sub="build" role="tab" aria-selected="false">전체 구조</button>
