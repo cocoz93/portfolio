@@ -2433,7 +2433,7 @@ body.pop-hold #scene .chips{opacity:0}
   .bb-chapters button{grid-template-columns:106px minmax(0,1fr);gap:14px;padding:6px}
   .bb-card-copy strong{font-size:16px}
 }
-#dev-snowball-derby{container-type:inline-size;max-width:min(1500px,max(850px,calc((100svh - 248px)*1.77778 + 220px)))}
+#dev-snow-derby{container-type:inline-size;max-width:min(1500px,max(850px,calc((100svh - 248px)*1.77778 + 220px)))}
 .derby-stage{display:grid;grid-template-columns:minmax(0,1fr) 200px;grid-template-areas:"film history" "note note";gap:12px 18px;align-items:start}
 .derby-stage .bb-player{grid-area:film;min-width:0}
 .derby-history{grid-area:history;align-self:stretch;min-width:0}
@@ -3593,7 +3593,7 @@ body.pop-hold #scene .chips{opacity:0}
 </article>
 </section>
 <section class="panel" id="p-development" role="tabpanel" aria-label="개발 중" hidden>
-<div class="subtabs" id="devsub"><nav class="subnav" aria-label="개발 중인 게임"><button class="subtab act" type="button" data-game="burrowbound" aria-controls="dev-burrowbound" aria-current="page">버러우 바운드</button><button class="subtab" type="button" data-game="snowball-derby" aria-controls="dev-snowball-derby">스노우볼 더비</button></nav></div>
+<div class="subtabs" id="devsub"><nav class="subnav" aria-label="개발 중인 게임"><button class="subtab act" type="button" data-game="burrowbound" aria-controls="dev-burrowbound" aria-current="page">버러우 바운드</button><button class="subtab" type="button" data-game="snow-derby" aria-controls="dev-snow-derby">스노우 더비</button></nav></div>
 <article id="dev-burrowbound" class="bb-theatre" data-duration="42.64" aria-label="버러우 바운드 게임플레이">
 <header><div class="bb-titleline"><h1>버러우 바운드</h1><span class="bb-byline" lang="en">BURROWBOUND</span></div>
 <p class="bb-intro">곤충과 벌레, 배신이 난무하는 땅굴속에서 살아남기</p></header>
@@ -3623,26 +3623,26 @@ body.pop-hold #scene .chips{opacity:0}
   </nav>
 </div>
 </article>
-<article id="dev-snowball-derby" class="bb-theatre" data-duration="16" hidden aria-label="스노우볼 더비 게임플레이">
-<header><div class="bb-titleline"><h1>스노우볼 더비</h1><span class="bb-byline" lang="en">SNOWBALL DERBY</span></div>
+<article id="dev-snow-derby" class="bb-theatre" data-duration="16" hidden aria-label="스노우 더비 게임플레이">
+<header><div class="bb-titleline"><h1>스노우 더비</h1><span class="bb-byline" lang="en">SNOW DERBY</span></div>
 <p class="bb-intro">꼴찌가 옆 레일의 선두를 눈사람으로 만드는 6인 눈싸움 레이스</p></header>
 <div class="derby-stage">
-<div class="bb-player"><video id="derby-film" width="1280" height="720" preload="none" controls playsinline muted data-silent poster="media/snowball-derby-poster.webp?v=4bb51ae396" aria-label="스노우볼 더비 6인 경기 영상" src="media/snowball-derby-gameplay.mp4?v=9c673eb935"></video></div>
+<div class="bb-player"><video id="derby-film" width="1280" height="720" preload="none" controls playsinline muted data-silent poster="media/snow-derby-poster.webp?v=4bb51ae396" aria-label="스노우 더비 6인 경기 영상" src="media/snow-derby-gameplay.mp4?v=9c673eb935"></video></div>
 <nav class="derby-history" aria-label="경기 장면 기록"><ol>
 <li><button type="button" data-sec="0" data-note="AI는 자기보다 앞선 주자를 노려요. 꼴찌인 하루도 옆 레일의 선두에게 눈을 던집니다." aria-current="true">
-<img src="media/snowball-derby-scenes/target.webp" width="400" height="225" alt="" loading="lazy">
+<img src="media/snow-derby-scenes/target.webp" width="400" height="225" alt="" loading="lazy">
 <time datetime="PT0S">0:00</time><span>꼴찌의 눈덩이</span></button></li>
 <li><button type="button" data-sec="2.8" data-note="눈덩이 두 발에 선두 가람이 눈사람이 됩니다. 그사이 빨간 모자 송이가 왕관을 가져가요.">
-<img src="media/snowball-derby-scenes/lead.webp" width="400" height="225" alt="" loading="lazy">
+<img src="media/snow-derby-scenes/lead.webp" width="400" height="225" alt="" loading="lazy">
 <time datetime="PT2.8S">0:02</time><span>3등 송이의 역전</span></button></li>
 <li><button type="button" data-sec="5" data-note="세 바퀴를 달리는 레이스예요. 보니가 눈을 뭉치려고 잠깐 멈추자 가람이 앞질러요.">
-<img src="media/snowball-derby-scenes/pack.webp" width="400" height="225" alt="" loading="lazy">
+<img src="media/snow-derby-scenes/pack.webp" width="400" height="225" alt="" loading="lazy">
 <time datetime="PT5S">0:05</time><span>눈 한 발의 대가</span></button></li>
 <li><button type="button" data-sec="7.55" data-note="상대 근처를 클릭하면 달릴 위치까지 조준을 도와줘요. 보니가 앞서가는 가람을 맞힙니다.">
-<img src="media/snowball-derby-scenes/aim.webp" width="400" height="225" alt="" loading="lazy">
+<img src="media/snow-derby-scenes/aim.webp" width="400" height="225" alt="" loading="lazy">
 <time datetime="PT7.55S">0:07</time><span>달리는 상대 조준</span></button></li>
 <li><button type="button" data-sec="11.2" data-note="두 경기 모두 내 주자는 팽이예요. 상대 다섯은 무작위로 뽑혀서 마주치는 고유 기술도 달라져요.">
-<img src="media/snowball-derby-scenes/lineup.webp" width="400" height="225" alt="" loading="lazy">
+<img src="media/snow-derby-scenes/lineup.webp" width="400" height="225" alt="" loading="lazy">
 <time datetime="PT11.2S">0:11</time><span>매번 달라지는 상대</span></button></li>
 </ol></nav>
 <p class="derby-note">AI는 자기보다 앞선 주자를 노려요. 꼴찌인 하루도 옆 레일의 선두에게 눈을 던집니다.</p>
@@ -6287,6 +6287,7 @@ window.__flowReset=function(){
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
   /* 해시 딥링크 — #bneck 은 하위 탭이라 상위까지 같이 열어 준다 */
   function readAddress(){
+    if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
     top="mmo"; sub="intro";
     let toOpt=false, toRender=false;

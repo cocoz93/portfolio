@@ -58,7 +58,7 @@
   .bb-chapters button{grid-template-columns:106px minmax(0,1fr);gap:14px;padding:6px}
   .bb-card-copy strong{font-size:16px}
 }
-#dev-snowball-derby{container-type:inline-size;max-width:min(1500px,max(850px,calc((100svh - 248px)*1.77778 + 220px)))}
+#dev-snow-derby{container-type:inline-size;max-width:min(1500px,max(850px,calc((100svh - 248px)*1.77778 + 220px)))}
 .derby-stage{display:grid;grid-template-columns:minmax(0,1fr) 200px;grid-template-areas:"film history" "note note";gap:12px 18px;align-items:start}
 .derby-stage .bb-player{grid-area:film;min-width:0}
 .derby-history{grid-area:history;align-self:stretch;min-width:0}
