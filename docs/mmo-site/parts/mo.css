@@ -1,11 +1,14 @@
 /* ═══ MO 서버(녹스) — 소개 / 전체 구조 / 병목 개선 ═══
    소개 판(목록 | 그림 | 카드)은 세 상위 탭이 같이 쓰는 intro.css 의 .gi-* 짜임이다(11-17 · 옛 .mi-* · .mc-* 는 그리로 옮겼다).
    하위 탭 줄(#mosub)은 MMO 쪽 .subtabs 짜임을 그대로 빌려 쓴다(왼쪽 끝 --tabx 도 .wrap 에서 물려받는다).
-   #p-mo 안에 있어서 상위 탭이 NOX 서버일 때만 판과 같이 보인다. 여닫기는 mo.js. */
+   #p-mo 안에 있어서 상위 탭이 NOX 서버일 때만 판과 같이 보인다. 여닫기는 mo.js.
+   12-03 NOX · 슈팅을 상위 탭 「MO 서버」 하나로 합침 — #p-mo 는 MO 서버 · 프로젝트 NOX 일 때 보이고, 여닫기는 tabs.js(PANES) 로 옮겼다.
+   소개 판은 mo-player.js 가 다시 세운다(intro.css 끝 「MO 서버 게임 소개 판」) — 아래 #mo-job-card · #mo-vs-card · .gi-card .mo-dt 규칙은
+   그 카드가 DOM 에서 빠져 걸리지 않는다(옛 판 기록으로 남김 · 걷을지는 따로). */
 #p-mo{margin-top:0}
 .mo-band{max-width:var(--band-max);margin:30px auto 0}
 .mo-pane[hidden]{display:none}
-/* 액자 소리 단추(11-25) — 영상 카드(직업 소개 · 일반 대전 · 랭크 매칭)가 보일 때만 뜬다(mo.js). 영상은 액자의 .gi-fr video 규칙(꽉 채움)을 그대로 받는다 */
+/* 액자 소리 단추(11-25) — 영상 카드(직업 소개 · 일반 대전 · 랭크 매칭)가 보일 때만 뜬다(mo.js). 12-03 부터 mo-player.js 가 늘 띄운다(개요도 영상). 영상은 액자의 .gi-fr video 규칙(꽉 채움)을 그대로 받는다 */
 .mo-snd{position:absolute;right:14px;top:14px;z-index:2;font:inherit;font-size:.82rem;font-weight:700;color:#dfe7f5;padding:6px 12px;border-radius:999px;border:1px solid rgba(150,170,210,.3);background:rgba(10,15,25,.72);cursor:pointer}
 .mo-snd:hover{border-color:rgba(200,215,240,.6)}
 .mo-snd[aria-pressed="true"]{color:var(--net);border-color:var(--net)}
@@ -202,3 +205,66 @@
   .mb-r{grid-template-columns:120px minmax(0,1fr) 84px;gap:10px}
   .mb-cap{flex-direction:column}
 }
+/* ═══ 구조·개선(12-03 · 시안 mo-server/layout.css 에서 옮김 — 12-01 사용자 「B+ 지도 + MMO 병목식 핀 · 카드」) ═══
+   녹스는 전체 구조 위 · 병목 개선 아래 한 화면(tabs.js PANES). 제목 줄 · 흐름 핀 · 병목 카드 머리를 거는 건 mo-tech.js.
+   두 칸(그림 | 카드 · 막대 | 카드)은 1000 이상 — 위 「1280~1460 한 칸」보다 id 선택자라 이긴다(시안이 고른 짜임 · 1440×900 에서 병목 첫 줄까지 첫 화면에 든다).
+   시안 주석의 「시안은 기둥이 240 이라」는 틀린 까닭이다 — 이 사이트도 본문이 화면 − 300 이라 같은 폭에서 같은 짜임이다(intro.css 끝 블록 주석) */
+.tech-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 15px}
+.tech-heading h2{margin:0;color:var(--ink);font-size:clamp(21px,2.3vw,33px);letter-spacing:-.04em;line-height:1.2}
+.tech-heading .jump{font-size:14px;color:var(--net);text-decoration:none}
+.tech-heading .jump:hover{text-decoration:underline}
+#mo-bneck{margin-top:clamp(30px,5vh,65px);padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:15px}
+.ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
+@media(min-width:1000px){
+  #mo-build .ms{grid-template-columns:minmax(0,1fr) clamp(280px,24vw,340px)}
+  #mo-bneck .mb{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,380px)}
+  #mo-bneck .mb-r{padding:5px 8px}
+}
+#mo-build .ms-fig{padding:8px}
+/* 구역 바닥 — 색은 MMORPG 구조도와 같은 뜻(클라 회청 · 로비 파랑 · 게임 주황 · DB 초록), 글자는 바닥 위 큰 흐린 글자 */
+.ms-fig .zn{stroke-width:1.2}
+.ms-fig .zn-c{fill:rgba(132,150,179,.06);stroke:rgba(132,150,179,.28)}
+.ms-fig .zn-l{fill:rgba(108,199,255,.05);stroke:rgba(108,199,255,.25)}
+.ms-fig .zn-g{fill:rgba(255,182,72,.05);stroke:rgba(255,182,72,.28)}
+.ms-fig .zn-d{fill:rgba(87,214,148,.05);stroke:rgba(87,214,148,.25)}
+.ms-fig .gh{font-family:var(--sans);font-weight:900;letter-spacing:.06em;fill:#fff;opacity:.06;pointer-events:none}
+/* 선 이름 = 하는 일(.do) · 포트는 작게(.pt) */
+.ms-fig .lb.do{fill:var(--ink);font-weight:700;font-size:17px}
+.ms-fig .lb.pt{font-family:var(--mono);font-size:14px;fill:var(--mut)}
+/* 「1280 폭에서 포트 글자가 작다」(12-01 시안 때 남긴 것) — 두 칸 짜임에서 그림이 좁아지는 폭(1000~1439)만 16 으로.
+   12-03 실측(화면 글자 px): 14 일 때 1280 8.9 · 1100 10.4 · 1440 10.6 → 16 이면 1280 10.1. 17 은 동작 글자(.do 17)와 같아져 범례 「작은 숫자 = 포트」가 무색해 뺐다 */
+@media(min-width:1000px) and (max-width:1439px){ #mo-build .ms-fig .lb.pt{font-size:16px} }
+/* 흐름 — 고른 단계 밖은 흐리고, 그 길에는 점이 흐른다(.fl-lit 의 path 방향 = 흐르는 방향) */
+.ms-fig .fl-lit path{fill:none;stroke:var(--net);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 15;opacity:0;animation:flDot .9s linear infinite;pointer-events:none}
+.ms-fig.flow .fl-lit path.in{opacity:1}
+.ms-fig.flow .lg.in .ln{stroke:var(--net);stroke-width:3}
+.ms-fig.flow .lg:not(.in),.ms-fig.flow .nd:not(.in){opacity:.26}
+.ms-fig.flow .nd.in rect.box{stroke:var(--net);fill:#16263a}
+@keyframes flDot{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.ms-fig .fl-lit path{animation:none;stroke-dasharray:none;stroke-width:3}}
+.ms-fig .pin{cursor:pointer}
+.ms-fig .pin:focus{outline:none}
+.ms-fig .pin circle{fill:var(--sunk);stroke:var(--net);stroke-width:2}
+.ms-fig .pin text{fill:var(--net);font-family:var(--mono);font-weight:700;font-size:15px;text-anchor:middle}
+.ms-fig .pin:hover circle,.ms-fig .pin:focus-visible circle{fill:#16263a}
+.ms-fig .pin.on circle{fill:var(--net)}
+.ms-fig .pin.on text{fill:var(--sunk)}
+.fl-leg{display:flex;gap:18px;flex-wrap:wrap;margin:6px 6px 2px;font-size:.8rem;color:var(--dim)}
+.fl-leg i{display:inline-grid;place-items:center;width:17px;height:17px;border:1.5px solid var(--net);border-radius:50%;font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--net);margin:0 3px;vertical-align:-3px}
+/* 카드 아래 이전 · 다음(구조 흐름 · 병목 차수 같이) — MMORPG 병목 지도 카드 꼴 */
+.fl-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.fl-nav.one{grid-template-columns:1fr}
+.fl-nav button{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px;font-size:.84rem;font-weight:700;color:var(--ink)}
+.fl-nav button:last-child:not(:first-child){text-align:right}
+.fl-nav button:hover{border-color:var(--net)}
+.fl-nav small{display:block;color:var(--dim);font-weight:600;font-size:.74rem;margin-bottom:3px}
+/* 병목 카드 머리 — 둥근 눈금(그 차수 변화율) · 큰 틱 합 */
+.bk-hd{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.bk-ring{width:104px;height:104px;flex:none}
+.bk-ring line{stroke-width:3.2;stroke-linecap:round}
+.bk-ring text{font-family:var(--sans);font-weight:800;font-size:17px;text-anchor:middle}
+.bk-hd .t small{display:block;font-family:var(--mono);font-size:.76rem;color:var(--net);margin-bottom:4px}
+.bk-hd .t b{font-size:1.35rem;color:#fff;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.bk-big{font-size:.9rem;color:var(--mut);margin:0 0 14px}
+.bk-big s{color:var(--dim)}
+.bk-big b{font-size:2rem;color:#fff;font-weight:800;margin:0 4px}

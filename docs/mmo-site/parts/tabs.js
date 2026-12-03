@@ -1,6 +1,8 @@
 (function(){
-  /* 탭은 2단이다: 상위(mmo·mo·shooter·misc) 아래 mmo 만 하위(intro·build·bneck)를 갖는다.
-     (mo·shooter 의 하위 줄은 각자 판 안에 있고 mo.js · intro.js 가 연다 — 여기선 안 건드린다.)
+  /* 탭은 2단이다: 상위(mmo·mo·projecth·development·misc) 아래 mmo 만 하위(intro·build·bneck)를 갖는다.
+     (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
+     12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · 판 안 #mosub · #shsub 의 data-view)
+     두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 위 · 병목 개선 아래 한 화면(녹스) · 전체 구조만(슈팅).
      1-2(bneck)는 판 셋이 같이 열린다 — 병목 지도(p-bneck) · 핵심 최적화(p-optimization) · 결과(p-crender).
      (넓은 화면은 2026-11-20 부터 그중 하나만 보인다 — 아래 showBn)
      (옛 하위 optimization(1-3 핵심 최적화)은 2026-10-27 에 1-2 아래로 내렸다.)
@@ -23,6 +25,12 @@
      줄 높이는 .subtabs 의 min-height 가 잡아 두어 숨겨도 화면이 튀지 않는다. */
   const zonebar=document.getElementById("zonebar");
   let top="mmo", sub="intro";   /* 첫 화면 = 소개(11-17 · 그 전엔 전체 구조였다) */
+  let proj="nox", view="intro";   /* MO 서버 안 — 위 머리 주석 */
+  const projs=[].slice.call(document.querySelectorAll("#mosel [data-proj]"));
+  const views=[].slice.call(document.querySelectorAll("#mosub [data-view], #shsub [data-view]"));
+  const mosel=document.getElementById("mosel");
+  /* 보기 → 그 판들(판 id 접두어 mo · sh). 녹스 tech 는 구조와 병목 둘을 같이 연다 */
+  const PANES={nox:{intro:["mo-intro"], tech:["mo-build","mo-bneck"]}, shooter:{intro:["sh-intro"], tech:["sh-build"]}};
   /* 하위 줄 글자를 활성 상위 탭에 물린다 — 왼쪽 끝(--tabx)이 그 탭과 같아야 소속이 보인다.
      줄 자체는 화면 폭을 다 쓴다(바닥선이 끝까지 가야 하므로) — 움직이는 건 안쪽 여백뿐이다.
      offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭줄과의 상대 좌표로 잰다.
@@ -34,9 +42,14 @@
     const at=document.querySelector(".tab.act");
     if(!at||!tabrow||!tabsNav||!wrapEl) return;
     const ar=at.getBoundingClientRect();
-    wrapEl.style.setProperty("--tabx", Math.round(ar.left-tabrow.getBoundingClientRect().left)+"px");
+    const x=Math.round(ar.left-tabrow.getBoundingClientRect().left);
+    wrapEl.style.setProperty("--tabx", x+"px");
+    /* 들여쓴 하위 줄이 오른쪽 끝을 넘어도 포기한다(12-03) — 상위 탭이 다섯이 되며 884 폭에서 탭 줄이 한 줄에 들어오자
+       「개발 중」 밑으로 들여쓴 줄의 「Snow Derby」가 23px 잘렸다. 26 = 들여쓰기 옆 여백(common.css .subtabs padding-left 의 + 26 · 14 · 12 중 큰 값) */
+    const over=[].some.call(document.querySelectorAll(".subtabs"), function(b){
+      const n=b.querySelector(".subnav"); return !!n && b.getClientRects().length>0 && x+26+n.scrollWidth > b.clientWidth; });
     document.body.classList.toggle("subdetach",
-      Math.abs(ar.bottom-tabsNav.getBoundingClientRect().bottom) > 2);
+      Math.abs(ar.bottom-tabsNav.getBoundingClientRect().bottom) > 2 || over);
   }
   addEventListener("resize", alignSub);
   /* 폰트가 늦게 얹히면 탭 폭이 바뀌어 좌표가 어긋난다 — 딥링크(#dummy 등)로 둘째·셋째 탭이
@@ -54,8 +67,13 @@
   function syncHash(){
     if(!booted) return;
     const h = (top==="mmo")   ? (sub==="intro" ? "" : sub)
-            : top==="development" ? game : top;
-    history.replaceState(null, "", h ? "#"+h : location.pathname+location.search);
+            : top==="development" ? game
+            : top==="mo" ? (proj==="shooter" ? "shooter" : "mo")+(view==="tech" ? "-tech" : "")
+            : top;
+    /* 옛 주소 ?mo=build 는 들어올 때 한 번만 읽는다 — 남겨 두면 탭을 옮긴 뒤 새로고침했을 때 그 보기로 되돌아간다 */
+    const q=new URLSearchParams(location.search); q.delete("mo");
+    const search=q.toString() ? "?"+q : "";
+    history.replaceState(null, "", location.pathname+search+(h ? "#"+h : ""));
   }
   /* 1-2 판 셋을 한 화면씩(2026-11-20) — 넓은 화면(기둥이 있는 1280 이상)에서는 병목 지도 · 핵심 최적화 · 실서버 화면 중
      하나만 보인다. 사용자 요청 「스크롤 안 내려도 한 화면에」 — 11-18 에 셋을 한 쪽에 이어 붙였던 것(아래 왼쪽 기둥 주석)을 나눴다.
@@ -102,15 +120,19 @@
     subbar.hidden  = (top!=="mmo");
     if(zonebar) zonebar.hidden = !(top==="mmo" && sub==="build");
     /* 1-1 의 나가는 문은 2026-10-27 에 씬 왼쪽 아래(#p-build 안)로 내려가 판과 함께 숨는다 — 여기서 따로 끄지 않는다 */
-    alignSub();   /* 활성 탭이 방금 바뀌었으니 하위 줄 들여쓰기도 그 탭에 맞춘다 */
     document.getElementById("p-build").hidden = !(top==="mmo" && sub==="build");
     document.getElementById("p-bneck").hidden = !(top==="mmo" && sub==="bneck");
     document.getElementById("p-optimization").hidden = !(top==="mmo" && sub==="bneck");   /* 1-2 아래 */
     document.getElementById("p-crender").hidden = !(top==="mmo" && sub==="bneck");   /* 1-2 맨 아래 */
     if(top==="mmo" && sub==="bneck") wrapEl.dataset.bn="p-bneck";   /* 넓은 화면은 셋 중 병목 지도부터(위 showBn) */
     document.getElementById("p-intro").hidden = !(top==="mmo" && sub==="intro");
-    document.getElementById("p-mo").hidden    = (top!=="mo");
-    document.getElementById("p-shooter").hidden = (top!=="shooter");
+    document.getElementById("p-mo").hidden    = !(top==="mo" && proj==="nox");
+    document.getElementById("p-shooter").hidden = !(top==="mo" && proj==="shooter");
+    if(mosel) mosel.hidden = (top!=="mo");
+    projs.forEach(function(b){ const on=(b.dataset.proj===proj); b.classList.toggle("act",on); b.setAttribute("aria-selected",on?"true":"false"); });
+    views.forEach(function(b){ const on=(b.dataset.view===view); b.classList.toggle("act",on); b.setAttribute("aria-selected",on?"true":"false"); });
+    Object.keys(PANES).forEach(function(pj){ Object.keys(PANES[pj]).forEach(function(v){ PANES[pj][v].forEach(function(id){
+      const el=document.getElementById(id); if(el) el.hidden=(v!==view); }); }); });
     document.getElementById("p-projecth").hidden = (top!=="projecth");
     document.getElementById("p-development").hidden = (top!=="development");
     for(const button of games){
@@ -120,6 +142,7 @@
       document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
     }
     document.getElementById("p-misc").hidden  = (top!=="misc");
+    alignSub();   /* 활성 탭이 방금 바뀌었으니 하위 줄 들여쓰기도 그 탭에 맞춘다(12-03 판 여닫기 뒤로 옮김 — 넘침은 보이는 하위 줄로 잰다) */
     if(window.__optimizationVisibility)window.__optimizationVisibility(top==="mmo"&&sub==="bneck");
     /* 구조도 화면으로 올 때마다 구역 강조는 전체로 — 켜 둔 구역을 들고 다니지 않는다 */
     if(top==="mmo" && sub==="build" && window.resetZone) window.resetZone();
@@ -145,12 +168,15 @@
   tabs.forEach(function(t){ t.addEventListener("click",function(){ top=t.getAttribute("data-tab"); paint(); }); });
   subs.forEach(function(t){ t.addEventListener("click",function(){ top="mmo"; sub=t.getAttribute("data-sub"); paint(); }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
+  projs.forEach(function(b){ b.addEventListener("click",function(){ top="mo"; if(proj!==b.dataset.proj){ proj=b.dataset.proj; view="intro"; } paint(); }); });
+  /* 보기 단추는 자기 판의 프로젝트를 같이 정한다 — 기둥은 프로젝트 단추를 먼저 누르지만(gate) 원래 줄 하나만 눌려도 맞게 */
+  views.forEach(function(b){ b.addEventListener("click",function(){ top="mo"; proj=b.closest("#shsub") ? "shooter" : "nox"; view=b.dataset.view; paint(); }); });
   /* 해시 딥링크 — #bneck 은 하위 탭이라 상위까지 같이 열어 준다 */
   function readAddress(){
     if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
-    top="mmo"; sub="intro";
-    let toOpt=false, toRender=false;
+    top="mmo"; sub="intro"; proj="nox"; view="intro";
+    let toOpt=false, toRender=false, toMoBneck=false;
     if(h0==="intro"||h0==="build"||h0==="bneck"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
     else if(h0==="content"){ top="mmo"; sub="intro"; }
@@ -159,15 +185,24 @@
     else if(h0==="development" || games.some(button=>button.dataset.game===h0)){
       top="development"; game=h0==="development" ? "burrowbound" : h0;
     }
-    else if(h0==="mo"||h0==="shooter"||h0==="projecth"||h0==="misc"){ top=h0; }
+    /* MO 서버(12-03) — 옛 주소 #mo(녹스 소개) · #shooter(슈팅 소개) · ?mo=build#mo · ?mo=bneck#mo(옛 하위 탭 · mo.js 가 읽던 것)는 그대로 열고,
+       새 주소 #mo-tech · #mo-bneck(병목 개선까지 내림) · #shooter-tech */
+    else if(h0==="mo"||h0==="mo-tech"||h0==="mo-bneck"){
+      top="mo"; proj="nox";
+      const q=new URLSearchParams(location.search).get("mo");
+      view=(h0!=="mo"||q==="build"||q==="bneck") ? "tech" : "intro";
+      toMoBneck=(h0==="mo-bneck"||(h0==="mo"&&q==="bneck"));
+    }
+    else if(h0==="shooter"||h0==="shooter-tech"){ top="mo"; proj="shooter"; view=(h0==="shooter-tech") ? "tech" : "intro"; }
+    else if(h0==="projecth"||h0==="misc"){ top=h0; }
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
        전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
     else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="bneck"; toRender=true; }
     paint();
     /* 넓은 화면은 그 판 하나를 바로 연다(showBn). 좁은 화면은 이어 붙은 쪽에서 그 판까지 내린다 —
        글꼴·그림이 다 얹힌 뒤에 내려야 자리가 안 어긋난다 */
-    const target=toRender ? "p-crender" : toOpt ? "p-optimization" : "";
-    if(target && !showBn(target, true)){
+    const target=toRender ? "p-crender" : toOpt ? "p-optimization" : toMoBneck ? "mo-bneck" : "";
+    if(target && (toMoBneck || !showBn(target, true))){
       const scrollToTarget=()=>document.getElementById(target).scrollIntoView({block:"start"});
       if(document.readyState==="complete") scrollToTarget();
       else addEventListener("load", scrollToTarget, {once:true});
@@ -256,8 +291,12 @@
 (function(){
   const side=document.getElementById("side"); if(!side) return;
   const wrap=document.querySelector(".wrap");
-  const SUB={mmo:"subtabs", mo:"mosub", shooter:"shsub", development:"devsub"};      /* 상위 탭 → 그 하위 줄 */
-  const LIST={mmo:"p-intro", mo:"p-mo", shooter:"p-shooter", development:"p-development"};  /* 상위 탭 → 소개 판 목록이 든 판 */
+  const SUB={mmo:"subtabs", mo:"mosel", development:"devsub"};      /* 상위 탭 → 그 하위 줄(MO 서버는 프로젝트 줄) */
+  const LIST={mmo:"p-intro", development:"p-development"};  /* 상위 탭 → 소개 판 목록이 든 판(MO 서버 두 판의 목록은 mo-player.js 가 걷는다 — 아래 VIEW) */
+  /* MO 서버 프로젝트 → 그 보기 줄(12-03 시안 mo-server/ 의 왼쪽 메뉴 — MO 서버 → NOX 서버 · 슈팅 서버 → 게임 소개 · 구조·개선).
+     보기 칸의 gate 는 프로젝트 단추 — 안 고른 프로젝트의 보기 줄은 접는다(시안 그대로 · sync) */
+  const VIEW={nox:"mosub", shooter:"shsub"};
+  const gated=[];   /* [보기 줄, 프로젝트 원래 단추] */
   const SECT={bneck:[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"],["p-crender","실서버 화면"]]};   /* MMORPG 하위 → 그 쪽의 판 차례 */
   const pairs=[], grps=[], spies=[];
   let folded=null;   /* 접어 둔 상위 탭(원래 단추) — 켜진 탭에서만 뜻이 있다(sync) */
@@ -299,7 +338,13 @@
           });
         });
       }
-      if(i!==0) return;
+      const vb=(k==="mo") && document.getElementById(VIEW[s.dataset.proj]);
+      if(vb){
+        const l=mk("div","sd-list"); g.appendChild(l); gated.push([l,s]);
+        vb.querySelectorAll("[data-view]").forEach(function(v){ const lb=mk("button","sd-l",v.innerHTML); l.appendChild(lb); link(lb,v,true,s); });
+        return;
+      }
+      if(i!==0 || !LIST[k]) return;
       const gi=document.querySelector("#"+LIST[k]+" .gi"); if(!gi) return;
       const l=mk("div","sd-list"); g.appendChild(l);
       gi.querySelectorAll(".gi-it").forEach(function(it){ const lb=mk("button","sd-l",it.innerHTML); l.appendChild(lb); link(lb,it,false,s); });
@@ -308,17 +353,19 @@
   /* 켜진 프로젝트 덮기 그림(2026-11-24 · 모양 · 값 · 고른 경위는 common.css .sd-t · .sd-cover 주석) — 띠 위끝부터 묶음 끝 10px 아래까지
      그 프로젝트의 게임 화면 한 장을 깐다. 그림은 사용자가 시안 여덟 판에서 골랐다 — 상자(1920 창 191 × 380~549)에 맞춰 세로로 자르고 주인공은 오른쪽 위.
        mmo     = 마을 장터 · media/mmo-town.jpg 의 (620,0)–(840,632)
-       mo      = 전사 번개 · 불길 · 사용자 녹스 녹화(11-23 13:28 · 22초쯤)의 (600,230)–(820,716)
+       nox     = 전사 번개 · 불길 · 사용자 녹스 녹화(11-23 13:28 · 22초쯤)의 (600,230)–(820,716)  (11-24 ~ 12-03 열쇠는 상위 탭 mo)
        shooter = 실제 맵에서 총 겨눈 뒷모습 · 사용자가 무적 판에서 직접 찍은 사진(11-24)의 (381,180)–(665,745) — 이름표 · 조준점 · 체력 막대는 잘라 냈다
      열쇠는 원래 단추의 data-tab. 표에 없는 탭(링크 모음)은 그림이 없다(묶음도 없어 띠도 안 된다 — common.css).
+     MO 서버(12-03)는 상위 탭 하나에 프로젝트가 둘이라 고른 프로젝트(#mosel 켜진 단추의 data-proj)가 열쇠다 — 시안처럼 프로젝트마다 그림이 바뀐다.
      자리는 place 끝에서 재고, 묶음이 펴지고 접히는 동안은 ResizeObserver 가 매 프레임 다시 잰다 — 묶음 높이가 바뀌면 그 아래 띠도 움직인다.
      처음 놓을 때는 그대로, 프로젝트를 바꿀 때만 새 그림이 흐릿하게 나타난다(.in). 기둥이 안 서는 폭에서는 끈다. */
-  const COVER={mmo:"media/side-mmo.jpg", mo:"media/side-mo.jpg", shooter:"media/side-shooter.jpg"};
+  const COVER={mmo:"media/side-mmo.jpg", nox:"media/side-mo.jpg", shooter:"media/side-shooter.jpg"};
   const cov=mk("div","sd-cover"); cov.setAttribute("aria-hidden","true"); side.prepend(cov);
   Object.keys(COVER).forEach(function(k){ new Image().src=COVER[k]; });   /* 처음 바꿀 때 그림 없는 상자가 비치지 않게 미리 받아 둔다 */
   function cover(){
     const x=side.offsetWidth ? grps.find(function(x){ return x[1].classList.contains("act"); }) : null;
-    const k=x && x[1].getAttribute("data-tab"), src=k && COVER[k];
+    const t=x && x[1].getAttribute("data-tab"), pb=(t==="mo") && document.querySelector("#mosel .subtab.act");
+    const k=pb ? pb.dataset.proj : t, src=k && COVER[k];
     cov.classList.toggle("on", !!src); if(!src) return;
     if(cov.dataset.k!==k){
       const first=!cov.dataset.k; cov.dataset.k=k; cov.style.setProperty("--img", 'url("'+src+'")');
@@ -356,6 +403,7 @@
     pairs.forEach(function(x){ const on=x[1].classList.contains("act") && (!x[2] || x[2].classList.contains("act")); x[0].classList.toggle("act",on);
       if(on) x[0].setAttribute("aria-current","true"); else x[0].removeAttribute("aria-current"); });
     if(folded && !folded.classList.contains("act")) folded=null;
+    gated.forEach(function(x){ x[0].hidden=!x[1].classList.contains("act"); });
     grps.forEach(function(x){ const open=x[1].classList.contains("act") && folded!==x[1]; x[0].hidden=!open; x[2].setAttribute("aria-expanded", String(open)); });
     place();
     spyReq();   /* 하위 탭이 바뀌면 스크롤 없이 쪽 길이가 바뀐다 */

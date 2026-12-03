@@ -214,7 +214,7 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
      병목 지도)이 그 여백만큼 늘 스크롤을 만들었다(1920×940 에서 MMORPG · 슈팅 소개 22 · NOX 소개 6px). 기둥의 -22 도 같이 뺐다(아래 .side) */
   .wrap{display:flex; align-items:flex-start; gap:40px; padding-bottom:0}
   .main{flex:1 1 0; min-width:0}
-  .tabrow, #mosub, #shsub, #subtabs .subnav{display:none}
+  .tabrow, #mosel, #mosub, #shsub, #subtabs .subnav{display:none}   /* #mosel = MO 서버 프로젝트 줄(12-03 · 셸) */
   /* MMORPG 하위 줄은 통째로 숨기지 않는다 — 1-1 구역 필터 · 1-2 맨 위로 단추가 이 줄에 산다. 높이만 0 으로 */
   #subtabs{min-height:0; padding:0; border-bottom:0}
   /* 1-2 에서 화면 위에 붙던 하위 줄은 기둥이 대신한다(기둥도 화면에 붙어 따라온다) — 붙이기와 바탕 띠를 끈다.
@@ -356,6 +356,7 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
      전에는 30px = 하위 탭 글자 시작(점 8 + 틈 9 = 17)보다 13px 안쪽이었다.
      원래 단추의 번호(<i>01</i>)는 기둥에서 끈다 — 목록은 차례가 아니고(사냥 · 파티 · 우편) 첫 칸 「개요」엔 번호가 없다 */
   .sd-list{display:flex; flex-direction:column; margin:0 0 4px}
+  .sd-list[hidden]{display:none}   /* MO 서버 — 안 고른 프로젝트의 보기 줄(12-03 · tabs.js gated · 시안 그대로) */
   .sd-l{position:relative; display:flex; align-items:baseline; margin:0 12px 0 24px; padding:5px 0 5px 10px; border-radius:9px; font-size:1.22rem; color:var(--mut); transition:color .15s, background-color .15s}
   .sd-l i{display:none}
   .sd-l:hover{color:var(--ink)}
@@ -959,11 +960,6 @@ body.pop-hold #scene .chips{opacity:0}
 @media(max-width:760px){ .subtabs{flex-wrap:wrap; min-height:0}
   .zonebar{position:static; gap:12px; width:100%; margin:9px 0 0} .zb{font-size:.78rem; gap:4px} }
 
-/* 아직 내용이 없는 자리(슈팅 서버의 병목 개선) — 채우면 판째 갈아 끼우므로 꾸미지 않는다.
-   위 여백 62 는 링크 모음 판(.lk-box)과 같은 근거다(하위 탭 줄이 없는 탭의 본문 시작 높이). */
-.soon{max-width:740px; margin:62px auto 0; padding:56px 24px; border:1px dashed var(--line);
-  border-radius:14px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center}
-.soon b{font-size:1.3rem; font-weight:700; color:var(--ink)}
-.soon span{font-size:.92rem; color:var(--mut)}
+/* .soon(빈 자리 딱지 · 슈팅 서버 병목 개선)은 12-03 걷었다 — 그 판이 MO 서버 합치기로 빠져 쓰는 곳이 없다 */
 
 @media(prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}

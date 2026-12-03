@@ -5,10 +5,12 @@
    그 카드의 세부만 동그란 아이콘 칸으로 세운다. 칸 n번째 = .gi-sub n번째, 아이콘 = 그 .gi-sub 안의 svg 사본, 이름 = data-label.
    고른 세부의 data-img · data-vid · data-wip 가 액자를, 그 세부 글이 카드를 채운다. 글 없는 카드(.gi-bare)는 카드를 안 띄운다(intro.css).
    data-vid = 그림 자리에 소리 없이 반복하는 영상(data-img 는 첫 장면) · data-wip = 「준비 중」 딱지(그림도 없으면 빈 액자 가운데).
-   영상 · 메뉴 · 딱지 요소는 그런 카드가 있는 판에만 만든다 — MMORPG · 녹스 판은 예전 그대로다. */
+   영상 · 메뉴 · 딱지 요소는 그런 카드가 있는 판에만 만든다 — MMORPG · 녹스 판은 예전 그대로다.
+   12-03 MO 서버 두 판(녹스 · 슈팅 — .gi[data-player])은 건너뛴다. mo-player.js 가 먼저 실려 목록 · 세부 카드를 걷고 자기 영상을 세운다
+   (여기서 또 돌면 짝 검사가 깨지고 영상이 두 벌 생긴다). 그래서 아래 「세부 메뉴」 줄은 지금은 쓰는 판이 없다 — 걷을지는 MMORPG 판을 손볼 때 본다. */
 (function(){
 "use strict";
-document.querySelectorAll(".gi:not([data-photo-album])").forEach(function(gi){
+document.querySelectorAll(".gi:not([data-photo-album]):not([data-player])").forEach(function(gi){
   const its=[].slice.call(gi.querySelectorAll(".gi-it"));
   const cards=[].slice.call(gi.querySelectorAll(".gi-card"));
   const img=gi.querySelector(".gi-fr img");
@@ -103,18 +105,7 @@ document.querySelectorAll(".gi:not([data-photo-album])").forEach(function(gi){
   }
 });
 
-/* 하위 탭 줄 — 자기 스크립트가 없는 판(슈팅 서버)용.
-   <nav data-panes="sh"> 안의 버튼 data-pane="intro" 가 #sh-intro 를 연다.
-   MMORPG 하위 줄은 tabs.js(data-sub), 녹스는 mo.js(data-mo)가 따로 맡는다. */
-document.querySelectorAll("nav[data-panes]").forEach(function(nav){
-  const pre=nav.dataset.panes, bs=[].slice.call(nav.querySelectorAll("[data-pane]"));
-  function sub(k){
-    bs.forEach(function(b){ const on=(b.dataset.pane===k); b.classList.toggle("act",on); b.setAttribute("aria-selected",on?"true":"false");
-      const p=document.getElementById(pre+"-"+b.dataset.pane); if(p) p.hidden=!on; });
-  }
-  bs.forEach(function(b){ b.addEventListener("click",function(){ sub(b.dataset.pane); }); });
-  if(bs.length) sub(bs[0].dataset.pane);
-});
+/* 하위 탭 줄(nav[data-panes] · 슈팅 서버용)은 12-03 걷었다 — MO 서버 두 판의 하위 줄(data-view)은 tabs.js 가 연다 */
 
 /* 구조 상자 고르기 — 자기 스크립트가 없는 판(슈팅 서버 전체 구조)용. 짜임은 녹스 판의 .ms(mo.css)를 빌린다.
    .ms[data-pick] 안 상자 .nd[data-n="k"] 를 누르면 같은 data-n 의 카드(.mo-card)만 보인다. 처음엔 마크업의 .nd.act */
