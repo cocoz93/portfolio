@@ -206,18 +206,13 @@
 
 .mmo-example{max-width:var(--band-max);margin:32px auto 0;padding:22px clamp(14px,2vw,30px);border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left}
 .mmo-example h3{font:700 1.18rem var(--sans);color:var(--ink);margin:0 0 12px}
-.mmo-example p,.mmo-example li span,.mmo-example figcaption{font:400 .92rem/1.6 var(--sans);color:var(--mut)}
+.mmo-example p,.mmo-example figcaption{font:400 .92rem/1.6 var(--sans);color:var(--mut)}
 .mmo-example p{margin:0 0 14px}
-.mmo-travel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style-type:decimal;padding-left:1.6em;gap:28px;margin:0}
-.mmo-travel li::marker{color:var(--net);font-weight:700}
-.mmo-travel li b,.mmo-travel li span{display:block}
-.mmo-travel li b{font-size:.97rem;margin-bottom:4px}
 .mmo-view-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mmo-view-pair figure{margin:0}
 .mmo-view-pair img{width:100%;height:auto;border-radius:8px;display:block}
 .mmo-view-pair figcaption{margin-top:5px}
-@media(max-width:850px){.mmo-travel{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.mmo-travel,.mmo-view-pair{grid-template-columns:minmax(0,1fr)}.mmo-travel{gap:12px}}
+@media(max-width:620px){.mmo-view-pair{grid-template-columns:minmax(0,1fr)}}
 /* ═══ MO 서버 게임 소개 판(12-03 · 시안 mo-server/layout.css 에서 옮김) — 짜임을 세우는 건 mo-player.js ═══
    시안은 이 파일 · mo.css 뒤에 실렸다 — 같은 차례가 되도록 이 파일 맨 끝에 둔다(뒤 조각 mmo-album · development · projecth 는 이 판 선택자를 안 쓴다).
    폭 규칙은 시안 값 그대로다 — 시안 본문 = 화면 − 20 − 기둥 240 − 틈 40 = 화면 − 300 이 이 사이트 1280 이상 본문(common.css 기둥 블록 「화면 − 300」)과 같다.
