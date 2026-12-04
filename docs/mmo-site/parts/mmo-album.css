@@ -5,7 +5,10 @@
 .mmo-album button:focus-visible,.mmo-album a:focus-visible,.album-stage:focus-visible{outline:2px solid var(--album-accent);outline-offset:3px}
 .mmo-album .gi-list{margin-bottom:20px}
 .mmo-album .gi-g{flex-direction:row;flex-wrap:wrap;gap:6px}
-.album-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.album-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px;margin-bottom:20px}
+/* 서버 한 줄(12-04 · panel-intro.html 머리 주석) — 제목 줄 오른쪽 빈자리. 자리가 모자라면 설명 아래 줄로 내려간다(flex-wrap).
+   GitHub 단추는 NOX · 슈팅 카드와 같은 .gi-go(intro.css) */
+.album-facts{display:flex;align-items:center;gap:12px;margin:0;color:var(--mut);font-size:clamp(.84rem,1vw,.95rem);white-space:nowrap}
 .album-heading{font:750 clamp(1.75rem,3vw,3.2rem)/1.12 var(--sans);letter-spacing:-.055em;margin:0 0 8px}
 .album-intro{font-size:clamp(.88rem,1.2vw,1.02rem);color:var(--mut);margin:0;word-break:keep-all}
 .album-categories{display:flex;align-items:stretch;gap:clamp(12px,2.25vw,36px);border-bottom:1px solid var(--album-rule);margin-bottom:16px;flex-wrap:wrap}

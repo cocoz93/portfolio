@@ -10,6 +10,9 @@
       <header class="album-head">
         <div><h2 class="album-heading">마을과 사냥터</h2>
           <p class="album-intro">마을 9곳과 마을 밖의 사냥터, 그리고 그곳에 사는 몬스터 34종.</p></div>
+        <!-- 서버 한 줄(12-04) — 첫 화면에 서버 숫자 · 소스 링크가 안 보여(접힌 .album-project 안 · 노트북 화면에선 스크롤 아래) 여기로 올렸다.
+             세 탭(개요 · 전투 · 컨텐츠)이 이 머리를 같이 쓴다. 글은 mmo-album.js 가 안 바꾼다(.album-heading · .album-intro 만 바꾼다) -->
+        <p class="album-facts"><span>C++ 존 방식 · 동접 5,000 · 초당 25회</span><a class="gi-go" href="https://github.com/cocoz93/MMO_Zone" target="_blank" rel="noopener">GitHub ↗</a></p>
       </header>
       <nav class="album-categories" aria-label="사진 묶음"></nav>
       <div class="album-layout">
@@ -36,11 +39,10 @@
       <nav class="album-thumbs" aria-label="사진 미리보기"></nav>
       <details class="album-project">
         <summary>프로젝트 정보</summary>
-        <p>C++ 기반 존 방식 MMORPG. 계정·캐릭터·월드·존 서버로 나뉘며, 한 PC에서 동시 접속 5,000명을 부하 시험했다. 존 서버는 초당 25회 게임 상태를 갱신하고, 주변 3×3 섹터에 변경 사항을 보낸다.</p>
+        <p>계정·캐릭터·월드·존 서버로 나뉜다. 동시 접속 5,000명은 한 PC에서 부하 시험한 값이고, 존 서버는 변경 사항을 주변 3×3 섹터에만 보낸다.</p>
         <p>C++ · IOCP / epoll · MySQL · 웹소켓 · Prometheus · Grafana</p>
         <p>맵 사진은 촬영 위치를 준비한 뒤 게임이 그린 화면에서 HUD를 제외해 담았다. 도감에는 실제 출현 지역과 게임 속 그림을 사용했다.</p>
         <p>구렁이 원화는 Charles Sanchez (CharlesGabriel), bagzie, bluecarrot16의 <a href="https://opengameart.org/content/lpc-monsters" target="_blank" rel="noopener">[LPC] Monsters</a>를 색상 변경해 사용했다. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
-        <a href="https://github.com/cocoz93/MMO_Zone" target="_blank" rel="noopener">GitHub에서 소스 보기 ↗</a>
       </details>
       <template>
           <section data-tab="world" data-title="마을">
