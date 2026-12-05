@@ -1,6 +1,6 @@
   <!-- ═══ NOX 서버(녹스) — 2000년 정품 클라를 붙이는 서버 · 상위 탭 「MO 서버」의 첫 프로젝트 ═══
        12-03 MO 서버로 합침(시안 mo-server/ 를 옮김) — 하위 줄은 둘(게임 소개 · 구조·개선 = 전체 구조 위 · 병목 개선 아래 한 화면).
-       버튼 data-view 와 판 여닫기 · 주소(#mo · #mo-tech · #mo-bneck)는 tabs.js. 게임 소개 판 짜임(카드 안 영상 단추 · 아이콘 줄 · 장면 띠)은 mo-player.js 가
+       버튼 data-view 와 판 여닫기 · 주소(#mo · #mo-tech · #mo-bneck)는 tabs.js. 게임 소개 판 짜임(카드 안 영상 단추 · 아이콘 줄 · 장면 띠 — 12-05 부터 녹스는 영상 목록 칸 · 장면 띠 · 영상 위 딱지)은 mo-player.js 가
        아래 마크업(목록 · 세부 카드)을 읽어 다시 세운다 — 그래서 아래 옛 주석의 「목록 · intro.js · 액자 왼쪽 둥근 판」은 표를 읽는 법으로만 맞다.
        구조도 흐름 핀 · 병목 카드 머리는 mo-tech.js.
        (옛 하위 탭 셋 = 소개 · 전체 구조 · 병목 개선 · 버튼 data-mo · 여닫기 mo.js — 12-03 까지)
@@ -56,15 +56,26 @@
       <div class="gi" style="--gi-ar:4/3" data-player>
         <div class="gi-list">
           <div class="gi-g"><span class="gi-k">게임</span>
-            <button type="button" class="gi-it act" data-img="media/mo-match.jpg" data-vid="media/mo-match.mp4" data-alt="녹스 개요 영상 — 로비 방 250(사람 찬 방 · 판 중이라 닫힌 방) · 랭크 매칭 성공 창 · 동굴에서 숲으로 오르는 승강기 · 오우거 전쟁 · 깃발 뺏기 · 전사 Orb · 한 방 난전 · 솟는 바닥 가시 · 회전 가시 · 용암 승강기 · 가시 블록 · 판을 밟으면 거대한 주먹에 맞아 죽음 · 비밀벽 · 상자를 열어 줍고 미믹과 싸움 · 순간이동 마법진 · 튕기는 공 · 보라 레이저 · 순간이동으로 달아나는 비홀더 · 언데드 지하로 내려가는 승강기 — 해골 · 좀비가 에워쌈 · 큰 골렘에게 쓰러짐 · 정품 클라 화면 그대로 · 게임 소리만">개요</button>
+            <button type="button" class="gi-it act" data-steps="mo-ov-steps" data-img="media/mo-match.jpg" data-vid="media/mo-match.mp4" data-alt="녹스 개요 영상 — 로비 방 250(사람 찬 방 · 판 중이라 닫힌 방) · 랭크 매칭 성공 창 · 동굴에서 숲으로 오르는 승강기 · 오우거 전쟁 · 깃발 뺏기 · 전사 Orb · 한 방 난전 · 솟는 바닥 가시 · 회전 가시 · 용암 승강기 · 가시 블록 · 판을 밟으면 거대한 주먹에 맞아 죽음 · 비밀벽 · 상자를 열어 줍고 미믹과 싸움 · 순간이동 마법진 · 튕기는 공 · 보라 레이저 · 순간이동으로 달아나는 비홀더 · 언데드 지하로 내려가는 승강기 — 해골 · 좀비가 에워쌈 · 큰 골렘에게 쓰러짐 · 정품 클라 화면 그대로 · 게임 소리만">개요</button>
             <button type="button" class="gi-it" data-img="media/mo-job-logo.jpg" data-alt="세 직업 소개 영상"><i>01</i>직업</button>
             <button type="button" class="gi-it" data-img="media/mo-normal.jpg" data-alt="일반 대전 · 랭크 매칭 영상"><i>02</i>대전</button>
           </div>
+          <!-- 12-05 개요 영상 구간 — 유튜브 챕터처럼 영상 밑 칸(mo-player.js 가 data-steps 로 찾아 장면 띠로 옮긴다). 시각 = 편집 컷 목록(ov_edit_v4_fast.py SCENES) + 겹침 0.4초 뒤 · 사진 = media/mo-ov-s1~4.jpg(그 칸 장면 한 컷 320×180) -->
+          <ol class="mo-steps" id="mo-ov-steps" hidden>
+            <li><button type="button" data-t="0"><img class="mo-th" src="media/mo-ov-s1.jpg" alt="" width="320" height="180" loading="lazy"><i>0:00</i><span>로비 → 랭크&nbsp;매칭</span></button></li>
+            <li><button type="button" data-t="6.3"><img class="mo-th" src="media/mo-ov-s2.jpg" alt="" width="320" height="180" loading="lazy"><i>0:06</i><span>대전 — 오우거 · 깃발 · 난전</span></button></li>
+            <li><button type="button" data-t="16.7"><img class="mo-th" src="media/mo-ov-s3.jpg" alt="" width="320" height="180" loading="lazy"><i>0:16</i><span>함정 · 비밀벽</span></button></li>
+            <li><button type="button" data-t="29.5"><img class="mo-th" src="media/mo-ov-s4.jpg" alt="" width="320" height="180" loading="lazy"><i>0:29</i><span>미믹 · 비홀더 · 골렘</span></button></li>
+          </ol>
         </div>
         <div class="gi-fr"><img src="media/mo-match.jpg" alt="녹스 개요 영상 — 로비 방 250(사람 찬 방 · 판 중이라 닫힌 방) · 랭크 매칭 성공 창 · 동굴에서 숲으로 오르는 승강기 · 오우거 전쟁 · 깃발 뺏기 · 전사 Orb · 한 방 난전 · 솟는 바닥 가시 · 회전 가시 · 용암 승강기 · 가시 블록 · 판을 밟으면 거대한 주먹에 맞아 죽음 · 비밀벽 · 상자를 열어 줍고 미믹과 싸움 · 순간이동 마법진 · 튕기는 공 · 보라 레이저 · 순간이동으로 달아나는 비홀더 · 언데드 지하로 내려가는 승강기 — 해골 · 좀비가 에워쌈 · 큰 골렘에게 쓰러짐 · 정품 클라 화면 그대로 · 게임 소리만" width="1280" height="960" loading="lazy">
           <!-- 12-05 소리 단추는 글자(「소리 켜기」) 대신 스피커 그림 — 꺼짐 = 스피커 + X, 켜짐 = 스피커 + 소리 물결(사용자 「글자로쓰지말고 스피커 모양 그림으로 · 모든페이지 다」).
                그림 두 벌은 「개발 중」 판 재생기 소리 단추(panel-development.html .bb-btn[data-control=mute])와 같은 모양 · 이름(aria-label · title)은 mo-player.js 가 바꾼다 -->
           <button type="button" class="mo-snd" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기" hidden><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="mute"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" hidden data-icon="sound"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2.7-9a8 8 0 0 1 0 12"/></svg></button>
+          <!-- 12-05 영상 위 딱지 — 화면은 원작 그대로, 그 뒤의 서버는 직접 짠 것(사용자 「이 컨텐츠들을 다 내가만들었다는 내용도 강조가 부족」).
+               「컨텐츠를 만들었다」로 쓰지 않는다 — 맵 · 몬스터 · 직업은 웨스트우드 원작이고 게임 규칙은 opennox 를 보고 C++로 다시 짰다(Nox_MatchServer README).
+               영상 여섯 다 위에 뜬다(직업 · 대전 16:9 영상은 위 검은 띠 자리). 짜임은 mo.css .mo-own -->
+          <p class="mo-own"><span>화면 = 2000년 정품 클라</span><b>판정 = 직접 짠 C++ 서버</b></p>
         </div>
         <div class="gi-cards">
           <!-- 11-27 사용자 「개요는그냥 두고, 저 옆에 카드쪽 글자좀 줄이자」 — 1536×740 에서 카드가 844px 로 창 밖이었다.
@@ -92,9 +103,30 @@
           </article>
           <!-- 01 직업 소개 — 글 없는 카드(11-26 부터 카드 칸째 감춤 · mo.css). 세부 차례 = 개요 카드 직업 줄 차례 · 아이콘은 직접 그린 24칸 선 그림(방패 · 번개 · 발자국) -->
           <article class="gi-card gi-bare" id="mo-job-card" hidden>
-            <div class="gi-sub" data-label="전사" data-img="media/mo-job-warrior.jpg" data-vid="media/mo-job-warrior.mp4" data-alt="전사 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/><path d="M12 7.5v9M8.5 11h7"/></svg></div>
-            <div class="gi-sub" data-label="위저드" data-img="media/mo-job-wizard.jpg" data-vid="media/mo-job-wizard.mp4" data-alt="위저드 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></svg></div>
-            <div class="gi-sub" data-label="소환술사" data-img="media/mo-job-conjurer.jpg" data-vid="media/mo-job-conjurer.mp4" data-alt="소환술사 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="4.4" ry="3.6"/><circle cx="5.6" cy="10.6" r="1.9"/><circle cx="9.4" cy="6.4" r="1.9"/><circle cx="14.6" cy="6.4" r="1.9"/><circle cx="18.4" cy="10.6" r="1.9"/></svg></div>
+            <div class="gi-sub" data-label="전사" data-img="media/mo-job-warrior.jpg" data-vid="media/mo-job-warrior.mp4" data-alt="전사 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/><path d="M12 7.5v9M8.5 11h7"/></svg>
+              <ol class="mo-steps">
+                <li><button type="button" data-t="0"><img class="mo-th" src="media/mo-warrior-s1.jpg" alt="" width="320" height="180" loading="lazy"><i>0:00</i><span>돌진 · 불&nbsp;칼 · 차크람</span></button></li>
+                <li><button type="button" data-t="14.1"><img class="mo-th" src="media/mo-warrior-s2.jpg" alt="" width="320" height="180" loading="lazy"><i>0:14</i><span>함성 → 작살</span></button></li>
+                <li><button type="button" data-t="17.6"><img class="mo-th" src="media/mo-warrior-s3.jpg" alt="" width="320" height="180" loading="lazy"><i>0:17</i><span>데몬 — 방패 · 함성</span></button></li>
+                <li><button type="button" data-t="29.5"><img class="mo-th" src="media/mo-warrior-s4.jpg" alt="" width="320" height="180" loading="lazy"><i>0:29</i><span>해골 무덤 · 해머</span></button></li>
+              </ol>
+            </div>
+            <div class="gi-sub" data-label="위저드" data-img="media/mo-job-wizard.jpg" data-vid="media/mo-job-wizard.mp4" data-alt="위저드 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></svg>
+              <ol class="mo-steps">
+                <li><button type="button" data-t="0"><img class="mo-th" src="media/mo-wizard-s1.jpg" alt="" width="320" height="180" loading="lazy"><i>0:00</i><span>불&nbsp;고리 · 늑대&nbsp;떼</span></button></li>
+                <li><button type="button" data-t="9.2"><img class="mo-th" src="media/mo-wizard-s2.jpg" alt="" width="320" height="180" loading="lazy"><i>0:09</i><span>언데드&nbsp;쫓기 · 화염구 · 방패</span></button></li>
+                <li><button type="button" data-t="20.5"><img class="mo-th" src="media/mo-wizard-s3.jpg" alt="" width="320" height="180" loading="lazy"><i>0:20</i><span>보호&nbsp;주문 · 치유</span></button></li>
+                <li><button type="button" data-t="29.5"><img class="mo-th" src="media/mo-wizard-s4.jpg" alt="" width="320" height="180" loading="lazy"><i>0:29</i><span>벽 · 번개</span></button></li>
+              </ol>
+            </div>
+            <div class="gi-sub" data-label="소환술사" data-img="media/mo-job-conjurer.jpg" data-vid="media/mo-job-conjurer.mp4" data-alt="소환술사 소개 영상 — 정품 클라 화면 그대로 · 게임 소리만" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="4.4" ry="3.6"/><circle cx="5.6" cy="10.6" r="1.9"/><circle cx="9.4" cy="6.4" r="1.9"/><circle cx="14.6" cy="6.4" r="1.9"/><circle cx="18.4" cy="10.6" r="1.9"/></svg>
+              <ol class="mo-steps">
+                <li><button type="button" data-t="0"><img class="mo-th" src="media/mo-conjurer-s1.jpg" alt="" width="320" height="180" loading="lazy"><i>0:00</i><span>늑대&nbsp;부르기 · 진영&nbsp;싸움</span></button></li>
+                <li><button type="button" data-t="8.8"><img class="mo-th" src="media/mo-conjurer-s2.jpg" alt="" width="320" height="180" loading="lazy"><i>0:08</i><span>골렘&nbsp;매혹 → 호위</span></button></li>
+                <li><button type="button" data-t="23.7"><img class="mo-th" src="media/mo-conjurer-s3.jpg" alt="" width="320" height="180" loading="lazy"><i>0:23</i><span>늪&nbsp;마법사&nbsp;매혹</span></button></li>
+                <li><button type="button" data-t="34.3"><img class="mo-th" src="media/mo-conjurer-s4.jpg" alt="" width="320" height="180" loading="lazy"><i>0:34</i><span>주먹 · 자연의&nbsp;힘</span></button></li>
+              </ol>
+            </div>
           </article>
           <!-- 일반 대전 · 랭크 매칭(11-25) — 정품 클라 두 대로 찍은 흐름 영상. 영상은 목록 단추의 data-vid 를 intro.js 가 액자에 반복해 튼다(소리 없이 시작 — 액자의 .mo-snd 단추로 켬).
                차례 줄(.mo-steps · data-t = 영상 초)은 mo.js 가 영상 시각에 맞춰 켜고, 누르면 그 장면으로 보낸다. 줄마다 화면 한 줄 + 그때 서버가 하는 일 한 줄.

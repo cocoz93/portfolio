@@ -9,9 +9,17 @@
    · 차례 줄(.mo-steps button)의 data-t = 영상 초. 영상을 다시 뽑으면 data-t · 시각 글자 · 장면 사진(media/mo-{normal,ranked}-s*.jpg)을 같이 고칠 것
    · 칸 막대(--p)는 영상이 도는 동안 화면 그릴 때마다 고친다 — timeupdate 만으론 1초에 4~5번이라 뚝뚝 끊겼다(사용자 「늘어나는것도 뚝뚝끊기는거같고」)
    · 직업 영상만 되풀지 않는다(검게 끝나고, 아이콘을 다시 누르면 처음부터)
-   · 소리는 끈 채 시작(자동 재생 규칙) — 녹스 액자의 .mo-snd 로 켠다. 슈팅 액자엔 소리 단추가 없다 */
+   · 소리는 끈 채 시작(자동 재생 규칙) — 녹스 액자의 .mo-snd 로 켠다. 슈팅 액자엔 소리 단추가 없다
+   12-05 녹스는 구간 판(넷째 인자 chapters) — ②(카드 단추 셋)는 그대로 두되 단추 이름에 영상 수를 붙이고(「직업 3」 · 「대전 2」),
+   ③ 아이콘 줄은 영상 위 오른쪽(소리 단추 옆 · .clip-bar)에 영상이 둘 이상인 묶음만 띄우고, 영상 밑엔 그 영상의 구간 칸(유튜브 챕터처럼 · 장면 띠 .clip-steps)을 편다 —
+   개요 · 직업 셋은 4칸, 대전 둘은 옛 6칸 그대로. 개요 구간 줄은 단추 안에 못 넣어 .gi-list 안 id 줄(단추의 data-steps)이다.
+   지금 칸의 서버 한 줄(.mo-dt)은 띠 밑이 아니라 액자 아래 검은 띠(16:9 영상이 4:3 액자에 남기는 자리)에 — 그래서 묶음을 바꿔도 판 크기가 그대로다. 칸 자리는 intro.css.
+   경위 — 사용자 12-04 「이 많은 영상들을 어떻게 소개를 해줘야할지」 → 영상 여섯을 한 벌로 펴고 카드 단추를 걷었다가
+   12-05 「개요/직업3/대전2 버튼은 살아있고 각 영상에대한 래퍼런스가 남아있으면 한건데」 → 시안 「카드 단추 + 고른 묶음 사진만」(영상 사진 줄 .clip-list) →
+   「개요도 영상 쪼개야지 … 유투브에서 저렇게 구간나누는것처럼 · 직업은 위에 아이콘 띄우고 직업별로 쪼개면되겠고 · 대전도 마찬가지고」 · 7칸 초안에 「화면 너무많지않아」 → 4칸.
+   슈팅은 옛 짜임 그대로 */
 (function(){
-  function setupPlayer(prefix, project, groups){
+  function setupPlayer(prefix, project, groups, chapters){
     const intro=document.getElementById(prefix+'-intro');
     const layout=intro&&intro.querySelector('.gi[data-player]'); if(!layout) return;
     const chapter=document.createElement('section');
@@ -29,6 +37,11 @@
       sources[key]=[...detailCards[i].querySelectorAll('.gi-sub')];
       detailCards[i].remove();
     });
+    const extSteps=new Map();   // 단추(.gi-it) → 구간 줄 — 단추 안엔 줄을 못 넣어 data-steps 가 가리키는 id 줄(.gi-list 안 · 아래서 목록째 빠지기 전에 붙잡는다)
+    sources.overview.forEach(item=>{
+      const ol=item.dataset.steps&&document.getElementById(item.dataset.steps);
+      if(ol){ ol.hidden=false; extSteps.set(item,ol); }
+    });
     layout.querySelector('.gi-list').remove();
     const overview=layout.querySelector('.gi-lead');
     const sourceLinks=overview.querySelector('.gi-links');
@@ -40,6 +53,7 @@
     for(const [key,label] of groups){
       const b=document.createElement('button');
       b.type='button'; b.dataset.videoGroup=key; b.textContent=label;
+      if(chapters&&sources[key].length>1){ const n=document.createElement('b'); n.textContent=sources[key].length; b.append(n); }   // 영상 수 — 영상 위 아이콘 수와 같다
       controls.append(b);
     }
     overview.append(controls);
@@ -59,6 +73,12 @@
     status.className='gi-wip'; status.hidden=true;
     frame.append(status);
     const sound=frame.querySelector('.mo-snd');
+    if(chapters){   // 구간 판 — 아이콘 줄과 소리 단추를 오른쪽 위 한 줄(.clip-bar)로 묶는다. 왼쪽 위는 딱지(.mo-own) 자리
+      const bar=document.createElement('div');
+      bar.className='clip-bar';
+      bar.append(clips,...(sound?[sound]:[]));
+      frame.append(bar);
+    }
     if(sound){
       sound.hidden=false;
       sound.addEventListener('click',()=>{
@@ -71,13 +91,18 @@
         if(!video.muted) play();
       });
     }
-    /* 장면 띠 — 대전 영상 아래 여섯 칸(칸마다 장면 사진 · 시각 · 화면 한 줄, 지금 칸의 서버 한 줄은 띠 아래 .mo-dt).
-       세부(.gi-sub)에 차례 줄(.mo-steps · panel-mo.html)이 있을 때만 띄운다. 지난 칸 .done · 지금 칸 .on + --p(그 칸 시작 ~ 다음 칸 시작, 마지막 칸은 영상 끝까지) */
+    /* 장면 띠 — 영상 아래 구간 칸(칸마다 장면 사진 · 시각 · 화면 한 줄). 녹스는 영상마다(개요 · 직업 셋 4칸 · 대전 둘 6칸), 슈팅은 없다.
+       세부(.gi-sub)나 개요 단추(data-steps)에 차례 줄(.mo-steps · panel-mo.html)이 있을 때만 띄운다. 지난 칸 .done · 지금 칸 .on + --p(그 칸 시작 ~ 다음 칸 시작, 마지막 칸은 영상 끝까지) */
     const strip=document.createElement('div');
     strip.className='clip-steps'; strip.hidden=true;
     frame.after(strip);
+    /* 지금 칸의 서버 한 줄(.mo-dt) · 작은 글(.mo-fine — 더미 방 · 촬영 대본 밝힘) — 구간 판은 액자 안 아래 검은 띠(.clip-cap)에, 아니면 띠 아래.
+       둘 다 대전 세부에만 있다 — 개요 · 직업은 띠를 숨긴다 */
     const stepDetail=document.createElement('p');
     stepDetail.className='mo-dt';
+    const cap=document.createElement('div');
+    cap.className='clip-cap'; cap.hidden=true;
+    if(chapters) frame.append(cap);
     const stepParts=new Map();   // 세부 → [차례 줄, 작은 글] — 줄을 띠로 옮기면 세부에서 빠지므로 처음 볼 때 붙잡아 둔다
     let steps=[], lastStep=null, raf=0;
     function markStep(){
@@ -102,7 +127,7 @@
     video.addEventListener('playing',()=>{ if(!raf) raf=requestAnimationFrame(stepLoop); });
     function showSteps(item){
       if(!stepParts.has(item)){
-        const list=item.querySelector('.mo-steps');
+        const list=extSteps.get(item)||item.querySelector('.mo-steps');
         if(list) list.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
           video.currentTime=+b.dataset.t; play(); markStep();
         }));
@@ -112,7 +137,9 @@
       strip.hidden=!list;
       steps=list?[...list.querySelectorAll('button')]:[];
       lastStep=null;
-      if(list) strip.replaceChildren(list,stepDetail,...(fine?[fine]:[]));
+      const tail=[stepDetail,...(fine?[fine]:[])];
+      if(chapters){ cap.replaceChildren(...tail); cap.hidden=!(fine||steps.some(b=>b.querySelector('small'))); if(list) strip.replaceChildren(list); }
+      else if(list) strip.replaceChildren(list,...tail);
       markStep();
     }
     const buttons=[...controls.children];
@@ -138,10 +165,10 @@
       });
       play();
     }
-    function selectGroup(group,fromButton){
+    function selectGroup(group,fromButton,index=0){
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.videoGroup===group)));
       clips.replaceChildren();
-      clips.hidden=group==='overview';
+      clips.hidden=chapters?sources[group].length<2:group==='overview';   // 구간 판은 영상이 둘 이상인 묶음만(개요 1 은 고를 게 없다)
       if(!clips.hidden) sources[group].forEach((item,index)=>{
         const button=document.createElement('button');
         button.type='button'; button.className='gi-mi';
@@ -155,7 +182,7 @@
         button.addEventListener('click',()=>selectClip(group,index,true));
         clips.append(button);
       });
-      selectClip(group,0,fromButton);
+      selectClip(group,index,fromButton);
     }
     buttons.forEach(button=>{
       button.setAttribute('aria-controls',video.id);
@@ -167,6 +194,6 @@
     }).observe(frame);
     selectGroup('overview',false);
   }
-  setupPlayer('mo','nox',[['overview','개요 영상'],['jobs','직업 영상'],['matches','대전 영상']]);
+  setupPlayer('mo','nox',[['overview','개요'],['jobs','직업'],['matches','대전']],true);   // 단추 이름 뒤에 영상 수가 붙는다(직업 3 · 대전 2)
   setupPlayer('sh','shooter',[['overview','개요 영상'],['movement','이동 영상'],['combat','전투 영상']]);
 })();

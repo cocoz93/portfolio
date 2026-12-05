@@ -15,6 +15,12 @@
 .mo-snd svg[hidden]{display:none}
 .mo-snd:hover{border-color:rgba(200,215,240,.6)}
 .mo-snd[aria-pressed="true"]{color:var(--net);border-color:var(--net)}
+/* 영상 위 딱지(12-05 · panel-mo.html 주석) — 소리 단추와 마주 보게 왼쪽 위 · 높이도 맞춘다. 주황 = 이 사이트의 강한 강조(portfolio CLAUDE.md).
+   누르는 것이 아니라 영상 위 클릭을 막지 않는다. 폰 폭은 소리 단추와 부딪혀 「판정 = …」 쪽만 남긴다 */
+.mo-own{position:absolute;left:14px;top:14px;z-index:2;display:flex;margin:0;border-radius:7px;overflow:hidden;font-size:.8rem;font-weight:600;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none}
+.mo-own span{padding:7px 11px;background:rgba(10,15,25,.86);color:#c3cde0}
+.mo-own b{padding:7px 11px;background:#f5b13d;color:#1a1206;font-weight:800}
+@media(max-width:700px){ .mo-own{left:8px;top:8px;font-size:.7rem} .mo-own span{display:none} }
 /* 직업 소개(11-25 5판) — 카드는 글 없는 카드(.gi-bare)라 띄우지 않는다.
    11-25 판은 직업 설명을 옮겨 받은 개요 카드를 모든 폭에서 옆에 세웠다(그 편을 트는 동안 직업 줄을 켬).
    11-26 사용자 「저 오른쪽 카드 없애고 그냥 화면만 크게 보여주는게 좋을듯? 굳이 직업소개에 있을필요 없을것같아」 —
