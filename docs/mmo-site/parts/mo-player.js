@@ -64,7 +64,10 @@
       sound.addEventListener('click',()=>{
         video.muted=!video.muted;
         sound.setAttribute('aria-pressed',String(!video.muted));
-        sound.textContent=video.muted?'소리 켜기':'소리 끄기';
+        const name=video.muted?'소리 켜기':'소리 끄기';   // 단추는 스피커 그림뿐 — 이름은 읽기 프로그램 · 마우스 올림 글로
+        sound.setAttribute('aria-label',name); sound.title=name;
+        sound.querySelector('[data-icon=mute]')?.toggleAttribute('hidden',!video.muted);
+        sound.querySelector('[data-icon=sound]')?.toggleAttribute('hidden',video.muted);
         if(!video.muted) play();
       });
     }
