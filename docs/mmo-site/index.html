@@ -2524,6 +2524,23 @@ body.pop-hold #scene .chips{opacity:0}
   #mo-intro #mo-intro-overview .gi-lead .video-groups{margin-bottom:0}
   #mo-intro #mo-intro-overview .gi-lead .video-groups button{padding-top:7px;padding-bottom:7px}
 }
+/* 12-05 영상이 창 폭에 막히면(카드 최소 360) 영상 + 구간 칸 기둥이 카드 자연 높이보다 짧아, 칸이 카드 밑끝으로 내려가며 영상과 사이가 벌어졌다(정상 22).
+   실측 — 1440×800(= 1440×900 노트북) 카드 697 · 기둥 662 → 틈 57 / 1366×650 카드 605 · 기둥 586 → 틈 41. 간격만 더 줄여 카드를 기둥 높이 밑으로 —
+   761~820 : 카드 안쪽 위아래 여백 30 · 26 → 20 · 18 · 「한 일」 줄 위아래 안쪽 여백 7 → 5 · 숫자 칸 14 → 12 · 소개 줄 아래 12 → 10 (−40)
+   ~680 : 카드 안쪽 위아래 여백 16 · 14 → 12 · 10 · 제목 위아래 8 · 10 → 6 · 8 · GitHub 줄 위 16 → 10 · 저작권 줄 위 12 → 8 (−22)
+   1280 폭(카드 605 · 기둥 ~530)은 간격으로 못 메운다 — 남는 틈은 그대로 */
+@media(min-width:1000px) and (760px < height <= 820px){
+  #mo-intro #mo-intro-overview .gi-card.gi-lead{padding-top:20px;padding-bottom:18px}
+  #mo-intro #mo-intro-overview .gi-lead .gi-h + p{margin-bottom:10px}
+  #mo-intro #mo-intro-overview .gi-lead .mo-jobs li{padding-top:5px;padding-bottom:5px}
+  #mo-intro #mo-intro-overview .gi-lead .gi-num{padding-top:12px;padding-bottom:12px}
+}
+@media(min-width:1000px) and (max-height:680px){
+  #mo-intro #mo-intro-overview .gi-card.gi-lead{padding-top:12px;padding-bottom:10px}
+  #mo-intro #mo-intro-overview .gi-lead .gi-h{margin-top:6px!important;margin-bottom:8px!important}   /* 66줄 .gi-h 가 !important 라 같이 */
+  #mo-intro #mo-intro-overview .gi-lead .gi-links{margin-top:10px}
+  #mo-intro #mo-intro-overview .gi-lead .gi-fine{padding-top:8px}
+}
 /* 사진, 설명, 미리보기 순으로 읽는 MMORPG 게임 소개 */
 #p-intro .mmo-album{--album-rule:#2b3740;--album-accent:#a4d9c5;display:block;max-width:1320px;margin:clamp(16px,2.8vw,44px) auto 0;color:var(--ink)}
 .mmo-album [hidden]{display:none!important}
