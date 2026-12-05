@@ -1887,7 +1887,10 @@ body.pop-hold #scene .chips{opacity:0}
 .mo-band{max-width:var(--band-max);margin:30px auto 0}
 .mo-pane[hidden]{display:none}
 /* 액자 소리 단추(11-25) — 영상 카드(직업 소개 · 일반 대전 · 랭크 매칭)가 보일 때만 뜬다(mo.js). 12-03 부터 mo-player.js 가 늘 띄운다(개요도 영상). 영상은 액자의 .gi-fr video 규칙(꽉 채움)을 그대로 받는다 */
-.mo-snd{position:absolute;right:14px;top:14px;z-index:2;font:inherit;font-size:.82rem;font-weight:700;color:#dfe7f5;padding:6px 12px;border-radius:999px;border:1px solid rgba(150,170,210,.3);background:rgba(10,15,25,.72);cursor:pointer}
+/* 12-05 글자 → 스피커 그림(panel-mo.html 주석) — 동그라미 32(폰 28) · 선 굵기는 「개발 중」 재생기 그림과 같게 */
+.mo-snd{position:absolute;right:14px;top:14px;z-index:2;display:grid;place-items:center;width:32px;height:32px;padding:0;color:#dfe7f5;border-radius:50%;border:1px solid rgba(150,170,210,.3);background:rgba(10,15,25,.72);cursor:pointer}
+.mo-snd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.mo-snd svg[hidden]{display:none}
 .mo-snd:hover{border-color:rgba(200,215,240,.6)}
 .mo-snd[aria-pressed="true"]{color:var(--net);border-color:var(--net)}
 /* 직업 소개(11-25 5판) — 카드는 글 없는 카드(.gi-bare)라 띄우지 않는다.
@@ -2002,7 +2005,7 @@ body.pop-hold #scene .chips{opacity:0}
   #mo-vs-card .mo-steps button > span{font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)}   /* 200 칸에선 글이 사진 오른쪽 밝은 데까지 가 그림자로 읽히게 */
 }
 @media (max-width:760px){
-  .mo-snd{right:8px;top:8px;padding:4px 9px;font-size:.72rem}   /* 폰 액자(197px 높이)에서 영상을 덜 가리게 */
+  .mo-snd{right:8px;top:8px;width:28px;height:28px}   /* 폰 액자(197px 높이)에서 영상을 덜 가리게 */
 }
 @media (max-width:860px){
   /* 세로 줄 — 막대는 칸 왼쪽에 세로로, 지금 칸은 넓히는 대신 서버 한 줄만 더 보인다 */
@@ -3395,7 +3398,9 @@ body.pop-hold #scene .chips{opacity:0}
           </div>
         </div>
         <div class="gi-fr"><img src="media/mo-match.jpg" alt="녹스 개요 영상 — 로비 방 250(사람 찬 방 · 판 중이라 닫힌 방) · 랭크 매칭 성공 창 · 동굴에서 숲으로 오르는 승강기 · 오우거 전쟁 · 깃발 뺏기 · 전사 Orb · 한 방 난전 · 솟는 바닥 가시 · 회전 가시 · 용암 승강기 · 가시 블록 · 판을 밟으면 거대한 주먹에 맞아 죽음 · 비밀벽 · 상자를 열어 줍고 미믹과 싸움 · 순간이동 마법진 · 튕기는 공 · 보라 레이저 · 순간이동으로 달아나는 비홀더 · 언데드 지하로 내려가는 승강기 — 해골 · 좀비가 에워쌈 · 큰 골렘에게 쓰러짐 · 정품 클라 화면 그대로 · 게임 소리만" width="1280" height="960" loading="lazy">
-          <button type="button" class="mo-snd" aria-pressed="false" hidden>소리 켜기</button>
+          <!-- 12-05 소리 단추는 글자(「소리 켜기」) 대신 스피커 그림 — 꺼짐 = 스피커 + X, 켜짐 = 스피커 + 소리 물결(사용자 「글자로쓰지말고 스피커 모양 그림으로 · 모든페이지 다」).
+               그림 두 벌은 「개발 중」 판 재생기 소리 단추(panel-development.html .bb-btn[data-control=mute])와 같은 모양 · 이름(aria-label · title)은 mo-player.js 가 바꾼다 -->
+          <button type="button" class="mo-snd" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기" hidden><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="mute"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" hidden data-icon="sound"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2.7-9a8 8 0 0 1 0 12"/></svg></button>
         </div>
         <div class="gi-cards">
           <!-- 11-27 사용자 「개요는그냥 두고, 저 옆에 카드쪽 글자좀 줄이자」 — 1536×740 에서 카드가 844px 로 창 밖이었다.
@@ -7692,7 +7697,10 @@ step(4);
       sound.addEventListener('click',()=>{
         video.muted=!video.muted;
         sound.setAttribute('aria-pressed',String(!video.muted));
-        sound.textContent=video.muted?'소리 켜기':'소리 끄기';
+        const name=video.muted?'소리 켜기':'소리 끄기';   // 단추는 스피커 그림뿐 — 이름은 읽기 프로그램 · 마우스 올림 글로
+        sound.setAttribute('aria-label',name); sound.title=name;
+        sound.querySelector('[data-icon=mute]')?.toggleAttribute('hidden',!video.muted);
+        sound.querySelector('[data-icon=sound]')?.toggleAttribute('hidden',video.muted);
         if(!video.muted) play();
       });
     }
