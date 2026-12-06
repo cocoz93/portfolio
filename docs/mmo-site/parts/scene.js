@@ -892,7 +892,8 @@ const outChips  = pool(27, RECV,      gChipBack, zonesOf("send","clients"));   /
 const dirtyChips= pool(8,  STORE,     gChipBack, zonesOf("game","dbw"));
 /* 인출된 것들은 판 위(큐 안)에서 출발하므로 드레인과 같은 이유로 건물 앞(gChip) */
 const saveChips = pool(10, "#7fe6b0", gChip,     zonesOf("dbw","mysql"));
-/* 수신 칩이 Accept·IOCP 를 지날 때마다 하나씩 나가므로(0.3초 간격 × 두 경로) 한 레일에 8개쯤이 동시에 떠 있다 */
+/* 수신 칩이 Accept·IOCP 를 지날 때마다 하나씩 나간다(한 바퀴에 받기 4개 × 두 경로 = 8개).
+   계속 흐르던 옛 판(0.3초 간격)에서 잡은 크기라 지금은 넉넉하다 */
 const twChips   = pool(20, "#7fa8d8", gChipBack, zonesOf("accept","iocp","timer"));
 
 /* ── SwapQ: 공유 큐(칸막이 왼쪽)에 쌓였다가 통째로 로컬 큐(오른쪽)로 ── */
@@ -915,7 +916,7 @@ const slotD=i=>R_RECV.tot-(Q_HEAD+i*SLOT);
 /* ── 송신 큐 ×3: 아홉 칸이 다 차면 통째로 ── */
 /* 칸은 '칩이 실제로 도착할 때' 찬다. 게임이 세 줄로 동시에 보내므로 세 큐가 같이 한 칸씩
    차오른다(세션마다 워커가 고정 — uniqueId%3). secN[k] = 큐 k 에 쌓인 칸 수(0~3).
-   아홉 칸이 다 찬 뒤 다음 것이 도착하면 그때 9개가 통째로 나간다. */
+   아홉 칸이 다 차면 한 바퀴 제어(cyStep)가 잠깐 보여 준 뒤 9개를 통째로 내보낸다. */
 const SEC_ROWS=3; let secN=[0,0,0], secFlash=0;
 const secTotal=()=>secN[0]+secN[1]+secN[2];
 
@@ -979,6 +980,40 @@ function storeOut(){ let rel=0;
     sv.st="flow"; sv.d=-(Q_HEAD+rel*SLOT); sv.delay=0; rel++; } });
   return rel; }
 
+/* ── 한 바퀴 판(12-07) — 계속 쏟아지던 흐름을 「한 사이클」로 끊는다 ──
+   받기 R개 → SwapQ 가 차면 통째로 → 게임에 닿으면 보내기 F줄(=9개) · 저장 D개 → 송신 큐 · DB 큐가 차면 통째로
+   → 칩이 다 돌고 큐가 비면 REST 초 쉬고 처음부터. 개수는 큐 칸 수와 같다 — 그래야 매 바퀴 큐가 꽉 찼다가 빈 채로 끝난다
+   (적으면 안 차고, 많으면 쉬는 동안 남은 칩이 큐에 굳는다). 가득 찬 칸은 HOLD 초 보여 준 뒤 내보낸다.
+   간격(iR · iF · iD)은 옛 계속 판(.30 · .72 · .52)보다 촘촘하다 — 한 바퀴를 줄이려고. 속도는 그대로(올리면 다시 어지럽다).
+   실측(헤드리스 1920×940 · 40초 세 바퀴): 한 바퀴 11.0~11.1초 · 그중 칩이 길을 가는 시간이 대부분이라 간격을 좁혀도 거의 안 준다 */
+const CY={ph:"recv", nR:0, nF:0, nD:0, hold:0, rest:0, R:QMAX, F:SEC_ROWS, D:DBQ_N, HOLD:.3, REST:1.0, iR:.18, iF:.40, iD:.25};
+const cyBusy=()=>[recvChips,drainChips,fanChips,bundChips,outChips,dirtyChips,saveChips,twChips].some(p=>p.some(c=>c.st==="flow"))
+  ||qShared>0||secTotal()>0||qStore>0;
+function cyReset(){ CY.ph="recv"; CY.nR=CY.nF=CY.nD=0; CY.hold=CY.rest=0; tRecv=CY.iR; feedGame=false; }
+let cyHq=0, cyHd=0;
+function cyStep(dt){
+  if(CY.ph==="recv"){
+    tRecv+=dt; if(CY.nR<CY.R && tRecv>=CY.iR){ tRecv-=CY.iR; const c=emit(recvChips);
+      if(c){ c.st="flow"; c.d=0; c.twA=0; c.twI=0; c.e.setAttribute("data-z",RECV_Z[0]); CY.nR++; } }   /* 다시 첫 구간 구역으로 */
+    /* 다 쌓이면 「가득 참」을 잠깐 보여 주고 통째로 — 게임 틱이 가져가는 순간 */
+    if(CY.nR>=CY.R && qShared>=CY.R){ CY.hold+=dt; if(CY.hold>=CY.HOLD){ CY.hold=0; swapOut(); qShared=0; swapFlash=1; CY.ph="travel"; } }
+    return; }
+  /* 인과 게이트 — 넘긴 덩어리가 게임에 닿아야(feedGame) 응답 · 저장이 시작된다 */
+  if(CY.ph==="travel"){ if(feedGame){ CY.ph="game"; tFan=CY.iF; tDirty=CY.iD; } return; }
+  if(CY.ph==="game"){
+    /* 게임 루프는 한 틱에 세 워커 몫을 한꺼번에 넘긴다 — 줄 3개로 동시에 출발.
+       레일이 교차하면서 세 줄 길이가 같아졌으므로(220 셋) 셋이 나란히 가서 같이 도착한다. */
+    tFan+=dt; if(CY.nF<CY.F && tFan>=CY.iF){ tFan-=CY.iF;
+      for(let k=0;k<3;k++){ const c=emit(fanChips); if(c){ c.st="flow"; c.d=0; c.lane=k; } } CY.nF++; }
+    tDirty+=dt; if(CY.nD<CY.D && tDirty>=CY.iD){ tDirty-=CY.iD; const c=emit(dirtyChips); if(c){ c.st="flow"; c.d=0; } CY.nD++; }
+    if(CY.nF>=CY.F && secTotal()>=CY.F*3){ cyHq+=dt; if(cyHq>=CY.HOLD){ cyHq=0; queueOut(); secN=[0,0,0]; secFlash=1; } }
+    if(CY.nD>=CY.D && qStore>=CY.D){ cyHd+=dt; if(cyHd>=CY.HOLD){ cyHd=0; storeOut(); qStore=0; storeFlash=1; } }
+    if(CY.nF>=CY.F && CY.nD>=CY.D && !cyBusy()){ CY.ph="rest"; CY.rest=0; }
+    return; }
+  /* 쉼 — 칩은 없어도 타이밍 휠 바늘 · 게임 루프 비콘은 계속 돈다(그림이 죽어 보이지 않게) */
+  CY.rest+=dt; if(CY.rest>=CY.REST) cyReset();
+}
+
 function frame(now){
   if(!run) return;
   /* 다른 탭을 보는 동안은 루프 자체를 세운다.
@@ -988,17 +1023,8 @@ function frame(now){
   if(pBuild && pBuild.hidden){ run=false; rafId=0; return; }
   const dt=Math.min(.05,(now-prev)/1000); prev=now; t+=dt;
 
-  /* ── 방출 (수신만 무조건 — 나머지는 클라 데이터가 그 지점에 닿은 뒤부터) ── */
-  tRecv+=dt;  if(tRecv>=0.30){ tRecv-=0.30; const c=emit(recvChips);
-    if(c){c.st="flow";c.d=0;c.twA=0;c.twI=0; c.e.setAttribute("data-z",RECV_Z[0]);} }   /* 다시 첫 구간 구역으로 */
-  if(feedGame){
-    /* 게임 루프는 한 틱에 세 워커 몫을 한꺼번에 넘긴다 — 줄 3개로 동시에 출발.
-       레일이 교차하면서 세 줄 길이가 같아졌으므로(220 셋) 셋이 나란히 가서 같이 도착한다.
-       큐 하나당 주기는 예전(0.24×3)과 같은 0.72초라 채우고 비우는 리듬은 그대로다. */
-    tFan+=dt;   if(tFan>=0.72){ tFan-=0.72;
-      for(let k=0;k<3;k++){ const c=emit(fanChips); if(c){ c.st="flow"; c.d=0; c.lane=k; } } }
-    /* 큐가 알아서 쌓고 내보내므로 방출을 막을 필요가 없다(옛 batch 상자 시절의 게이트 제거) */
-    tDirty+=dt; if(tDirty>=0.52){ tDirty-=0.52; const c=emit(dirtyChips); if(c){c.st="flow";c.d=0;} } }
+  /* ── 방출 · 큐 내보내기 — 한 바퀴 판(위 CY)이 단계에 따라 맡는다 ── */
+  cyStep(dt);
 
   /* ── 수신: 클라 → Accept → IOCP → SwapQ (자기 칸에 닿는 순간 그대로 적재) ── */
   recvChips.forEach(c=>{ if(c.st!=="flow"){ c.e.setAttribute("opacity","0"); return; }
@@ -1011,18 +1037,16 @@ function frame(now){
     /* 판에 올라서면 건물 앞으로 — 판 뒤로 숨었다 나오는 끊김이 없어진다 */
     const front=(c.d>=SWAP_ON);
     if(c.front!==front){ c.front=front; (front?gChip:gChipBack).appendChild(c.e); }
-    /* 4칸이 찬 상태에서 하나 더 오면 그때 통째로 나간다(= 스왑). 방금 온 것부터 다시 쌓인다 */
-    if(c.d>=slotD(qShared>=QMAX?0:qShared)){ c.st="wait"; c.e.setAttribute("opacity","0");
-      if(qShared>=QMAX){ if(swapOut()===QMAX){ qShared=1; swapFlash=1; } }
-      else qShared++;
-      return; }
+    /* 자기 칸에 닿으면 쌓인다. 4칸이 다 차면 한 바퀴 제어(cyStep)가 잠깐 보여 준 뒤 통째로 넘긴다(= 스왑).
+       한 바퀴에 받기는 QMAX 개라 도착할 때 칸이 넘칠 일은 없다 */
+    if(c.d>=slotD(qShared)){ c.st="wait"; c.e.setAttribute("opacity","0"); qShared++; return; }
     const p=at(R_RECV,c.d); setChip(c.e,px(p[0],p[1]),py(p[0],p[1],front?3.9:3),5);
     /* 판 위에서는 페이드 없이 또렷하게 — 쌓인 칩(opacity 1)과 밝기가 이어져야 한 알로 읽힌다 */
     c.e.setAttribute("opacity",front?"1":fade(c.d,R_RECV.tot,18,16).toFixed(2)); });
 
   /* IOCP 워커 처리 반짝 효과는 사용자 요청으로 제거(2026-07-26) — 칸은 정적 유지 */
 
-  /* ── 스왑(swapOut) 은 '가득 찬 뒤 하나 더 도착'하는 순간 위 수신 처리에서 일으킨다 ──
+  /* ── 스왑(swapOut) 은 4칸이 다 찬 뒤 cyStep 이 HOLD 만큼 보여 주고 일으킨다 ──
      쌓여 있던 자리(= 경로 시작보다 뒤, 음수 거리)에서 그대로 출발시켜 한 덩어리가
      칸막이를 넘어 게임까지 끊김 없이 간다. '통째·락 1회'는 줄이 안 흩어지는 걸로 읽힌다. */
   /* 쌓여 있는 것 — 칩 크기 5 는 레일 위를 흐르던 것과 동일(같은 패킷), 간격 SLOT 이라 서로 붙는다 */
@@ -1040,15 +1064,13 @@ function frame(now){
 
   /* ── 응답: 게임 → 송신 큐 3개 ──
      칩 하나가 도착하면 그 큐의 칸 하나가 찬다(도착 시점 = 칸 채워지는 시점).
-     아홉 칸이 다 차 있다가 하나 더 도착하면 그때 9개가 통째로 나간다. */
+     아홉 칸이 다 차면 cyStep 이 HOLD 만큼 보여 준 뒤 9개를 통째로 내보낸다. */
   fanChips.forEach(c=>{ if(c.st!=="flow"){ c.e.setAttribute("opacity","0"); return; }
     const RL=R_FAN_L[c.lane||0];
     c.d+=125*dt;
     if(c.d>=RL.tot){ c.st="wait"; c.e.setAttribute("opacity","0");
       const k=FAN_END[c.lane||0];      /* 교차 뒤 실제로 도착하는 큐 */
-      if(secTotal()>=SEC_ROWS*3){                                        /* 가득 → 통째로 내보내고 방금 것부터 다시 */
-        if(queueOut()){ secN=[0,0,0]; secN[k]=1; secFlash=1; } }
-      else if(secN[k]<SEC_ROWS) secN[k]++;
+      if(secN[k]<SEC_ROWS) secN[k]++;  /* 내보내기는 cyStep — 한 바퀴에 큐마다 SEC_ROWS 개씩이라 넘칠 일은 없다 */
       return; }
     const p=at(RL,c.d); setChip(c.e,px(p[0],p[1]),py(p[0],p[1],3),4.6);
     c.e.setAttribute("opacity",fade(c.d,RL.tot,16,14).toFixed(2)); });
@@ -1088,9 +1110,8 @@ function frame(now){
   dirtyChips.forEach(c=>{ if(c.st!=="flow"){ c.e.setAttribute("opacity","0"); return; }
     c.d+=95*dt;
     if(c.d>=R_DIRTY.tot){ c.st="wait"; c.e.setAttribute("opacity","0");
-      /* 5칸이 찬 상태에서 하나 더 오면 그때 통째로 나간다. 방금 온 것부터 다시 쌓인다 */
-      if(qStore>=DBQ_N){ if(storeOut()===DBQ_N){ qStore=1; storeFlash=1; } }
-      else qStore++;
+      /* 쌓이기만 한다. 5칸이 다 차면 cyStep 이 HOLD 만큼 보여 준 뒤 통째로 인출한다 */
+      qStore++;
       return; }
     const p=at(R_DIRTY,c.d); setChip(c.e,px(p[0],p[1]),py(p[0],p[1],3),5);
     c.e.setAttribute("opacity",fade(c.d,R_DIRTY.tot,18,14).toFixed(2)); });
@@ -1145,7 +1166,7 @@ window.__flowReset=function(){
   qShared=0; secN=[0,0,0]; secFlash=0; qStore=0; twPing=0; swapFlash=0; storeFlash=0;
   pile.forEach(e=>e.setAttribute("opacity","0"));    /* SwapQ 쌓인 칸 — qShared 를 0 으로 되돌리면 칸도 비워야 짝이 맞는다 */
   dpile.forEach(e=>e.setAttribute("opacity","0"));
-  feedGame=false; tRecv=tFan=tDirty=0;
+  tFan=tDirty=0; cyHq=cyHd=0; cyReset();   /* 한 바퀴도 처음(받기)부터 — feedGame · tRecv 도 여기서 되돌린다 */
 };
 
 /* ═══════════ 병목 탭: 병목 지도 — 완성된 씬을 복제(고스트)하고 병목 핀을 얹는다 ═══════════
