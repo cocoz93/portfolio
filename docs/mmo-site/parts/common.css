@@ -247,10 +247,20 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
   #p-build:not([hidden]){min-height:calc(100vh - 48px); display:flex; flex-direction:column; justify-content:center}
   #p-build>.stage{width:100%; --s:min(100%, calc((100% - 356px) / .742))}
   #scene{margin-top:calc(-.0444 * var(--s)); margin-bottom:calc(-.0268 * var(--s))}
-  /* 카드는 판 위끝에서 20px — 옛 13% 는 빈 띠까지 든 판 높이 기준이라 그림 윗줄보다 14~25px 아래였다(1366~1920). 그 가운데 값.
+  /* 그림을 왼쪽으로 20px(2026-12-07) — 기둥 ↔ 그림 여백(57~69)과 그림 ↔ 카드 틈(20~27)이 짝이 안 맞아 오른쪽만 빽빽했다.
+     옮긴 뒤 1920 49 · 47 / 1600 43 · 40 / 1366 37 · 40 (실측). 크기는 그대로 — 줄이는 안은 노트북 글자가 15 → 14px 로 작아져 기각.
+     1366 에선 그림 왼쪽 끝이 판 왼쪽 끝을 3px 넘지만 .stage 가 넘친 것을 자르지 않아 그대로 보인다 */
+  #scene{margin-left:-20px}
+  /* 카드 위끝 = 「게임 루프」 이름 묶음(「어떻게 풀었나」 줄) 밑에서 18px (2026-12-07).
+     옛 값(판 위끝 20px)에선 카드 제목 「IOCP 서버」와 그림 제목 「게임 루프 (단일 코어)」가 같은 크기 · 거의 같은 높이로
+     20~27px 사이를 두고 나란히 서서 눈이 어느 쪽이 제목인지 못 정했다. 그 옛 20px 은 13%(빈 띠까지 든 판 높이 기준)를 대신한 값이었다.
+     .078 = 그 줄 밑변이 판 위끝에서 그림 폭(--s)의 몇 배 자리인가(1366 .0773 · 1920 .0781 실측). 그림 속 자리라 그림 폭을 따라간다.
+     top 이 아니라 margin-top 인 까닭: --s 안의 % 가 top 에선 판 높이로, margin 에선 판 폭으로 풀린다(--s 는 폭 기준 식).
+     위끝을 못 박아 두므로 구역을 바꿔 카드 길이가 달라져도 위끝은 안 움직인다 — 세로 가운데 맞춤은 그래서 기각(112px 들썩임).
+     「게임 루프」 이름표 자리(scene.js LABELS.game)나 줄 수를 바꾸면 .078 을 다시 잴 것.
      나가는 문이 카드 맨 끝에 붙으므로(scene.js closeCard 아래 IIFE) 높이 상한을 풀어 문이 카드 스크롤 안으로 숨지 않게 한다.
      문이 빠진 씬 왼쪽 아래 줄은 비므로 숨긴다. */
-  #card{top:20px; max-height:none}
+  #card{top:0; margin-top:calc(.078 * var(--s) + 18px); max-height:none}
   #card>.stage-door{align-self:flex-start; margin-top:22px}
   #p-build .stage-ctl{display:none}
 
