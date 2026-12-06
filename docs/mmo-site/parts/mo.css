@@ -233,14 +233,16 @@
   .mb-cap{flex-direction:column}
 }
 /* ═══ 구조·개선(12-03 · 시안 mo-server/layout.css 에서 옮김 — 12-01 사용자 「B+ 지도 + MMO 병목식 핀 · 카드」) ═══
-   녹스는 전체 구조 위 · 병목 개선 아래 한 화면(tabs.js PANES). 녹스 입체 그림 · 구조 카드 · 병목 카드 머리를 거는 건 mo-tech.js(흐름 핀은 12-07 에 걷었다).
+   녹스는 12-07 부터 전체 구조 · 병목 개선이 따로 선 보기(tabs.js PANES · 그 전엔 한 화면에 위아래). 녹스 입체 그림 · 구조 카드 · 병목 카드 머리를 거는 건 mo-tech.js(흐름 핀은 12-07 에 걷었다).
    두 칸(그림 | 카드 · 막대 | 카드)은 1000 이상 — 위 「1280~1460 한 칸」보다 id 선택자라 이긴다(시안이 고른 짜임 · 1440×900 에서 병목 첫 줄까지 첫 화면에 든다).
    시안 주석의 「시안은 기둥이 240 이라」는 틀린 까닭이다 — 이 사이트도 본문이 화면 − 300 이라 같은 폭에서 같은 짜임이다(intro.css 끝 블록 주석) */
-.tech-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 15px}
-.tech-heading h2{margin:0;color:var(--ink);font-size:clamp(21px,2.3vw,33px);letter-spacing:-.04em;line-height:1.2}
-.tech-heading .jump{font-size:14px;color:var(--net);text-decoration:none}
-.tech-heading .jump:hover{text-decoration:underline}
-#mo-bneck{margin-top:clamp(30px,5vh,65px);padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:15px}
+/* 한 화면에 한 판(12-07 · 사용자 「한번에 한페이지만 노출되게끔」) — 왼쪽 기둥이 서는 넓은 화면은 판을 창 높이에 세워 내용을 세로 가운데에(2D 전체 구조처럼).
+   80 = 판 위 40(.wrap · 기둥 줄 위 여백) + 아래 같은 만큼 — 실측 1920×940 · 1366×650 에서 문서 높이 = 창 높이(스크롤 없음).
+   판 위 제목 줄(.tech-heading)은 같은 날 걷었다 — 보기가 하나씩 서면 왼쪽 목록의 켜진 칸과 같은 말이다.
+   :not([hidden]) — display 를 주면 hidden 속성(UA 의 display:none)을 이겨 숨은 판이 다시 선다 */
+@media(min-width:1280px){
+  #mo-build:not([hidden]),#mo-bneck:not([hidden]),#sh-build:not([hidden]){min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center}
+}
 .ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
 @media(min-width:1000px){
   #mo-build .ms{grid-template-columns:minmax(0,1fr) clamp(280px,24vw,340px)}

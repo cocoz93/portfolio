@@ -1,8 +1,9 @@
 (function(){
   /* 탭은 2단이다: 상위(mmo·mo·projecth·development·misc) 아래 mmo 만 하위(intro·build·bneck)를 갖는다.
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
-     12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · 판 안 #mosub · #shsub 의 data-view)
-     두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 위 · 병목 개선 아래 한 화면(녹스) · 전체 구조만(슈팅).
+     12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · bneck · 판 안 #mosub · #shsub 의 data-view)
+     두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 · bneck = 병목 개선(녹스만).
+     (12-07 녹스 tech 를 둘로 나눴다 — 사용자 「한번에 한페이지만 노출되게끔」. 그 전엔 tech 한 화면에 전체 구조 위 · 병목 개선 아래였다)
      1-2(bneck)는 판 셋이 같이 열린다 — 병목 지도(p-bneck) · 핵심 최적화(p-optimization) · 결과(p-crender).
      (넓은 화면은 2026-11-20 부터 그중 하나만 보인다 — 아래 showBn)
      (옛 하위 optimization(1-3 핵심 최적화)은 2026-10-27 에 1-2 아래로 내렸다.)
@@ -29,8 +30,8 @@
   const projs=[].slice.call(document.querySelectorAll("#mosel [data-proj]"));
   const views=[].slice.call(document.querySelectorAll("#mosub [data-view], #shsub [data-view]"));
   const mosel=document.getElementById("mosel");
-  /* 보기 → 그 판들(판 id 접두어 mo · sh). 녹스 tech 는 구조와 병목 둘을 같이 연다 */
-  const PANES={nox:{intro:["mo-intro"], tech:["mo-build","mo-bneck"]}, shooter:{intro:["sh-intro"], tech:["sh-build"]}};
+  /* 보기 → 그 판들(판 id 접두어 mo · sh) */
+  const PANES={nox:{intro:["mo-intro"], tech:["mo-build"], bneck:["mo-bneck"]}, shooter:{intro:["sh-intro"], tech:["sh-build"]}};
   /* 하위 줄 글자를 활성 상위 탭에 물린다 — 왼쪽 끝(--tabx)이 그 탭과 같아야 소속이 보인다.
      줄 자체는 화면 폭을 다 쓴다(바닥선이 끝까지 가야 하므로) — 움직이는 건 안쪽 여백뿐이다.
      offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭줄과의 상대 좌표로 잰다.
@@ -68,7 +69,7 @@
     if(!booted) return;
     const h = (top==="mmo")   ? (sub==="intro" ? "" : sub)
             : top==="development" ? game
-            : top==="mo" ? (proj==="shooter" ? "shooter" : "mo")+(view==="tech" ? "-tech" : "")
+            : top==="mo" ? (proj==="shooter" ? "shooter" : "mo")+(view==="intro" ? "" : "-"+view)
             : top;
     /* 옛 주소 ?mo=build 는 들어올 때 한 번만 읽는다 — 남겨 두면 탭을 옮긴 뒤 새로고침했을 때 그 보기로 되돌아간다 */
     const q=new URLSearchParams(location.search); q.delete("mo");
@@ -176,7 +177,7 @@
     if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
     top="mmo"; sub="intro"; proj="nox"; view="intro";
-    let toOpt=false, toRender=false, toMoBneck=false;
+    let toOpt=false, toRender=false;
     if(h0==="intro"||h0==="build"||h0==="bneck"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
     else if(h0==="content"){ top="mmo"; sub="intro"; }
@@ -186,12 +187,11 @@
       top="development"; game=h0==="development" ? "burrowbound" : h0;
     }
     /* MO 서버(12-03) — 옛 주소 #mo(녹스 소개) · #shooter(슈팅 소개) · ?mo=build#mo · ?mo=bneck#mo(옛 하위 탭 · mo.js 가 읽던 것)는 그대로 열고,
-       새 주소 #mo-tech · #mo-bneck(병목 개선까지 내림) · #shooter-tech */
+       새 주소 #mo-tech(전체 구조) · #mo-bneck(병목 개선 · 12-07 부터 따로 선 보기 — 그 전엔 같은 화면을 거기까지 내렸다) · #shooter-tech */
     else if(h0==="mo"||h0==="mo-tech"||h0==="mo-bneck"){
       top="mo"; proj="nox";
       const q=new URLSearchParams(location.search).get("mo");
-      view=(h0!=="mo"||q==="build"||q==="bneck") ? "tech" : "intro";
-      toMoBneck=(h0==="mo-bneck"||(h0==="mo"&&q==="bneck"));
+      view=(h0==="mo-bneck"||(h0==="mo"&&q==="bneck")) ? "bneck" : (h0==="mo-tech"||q==="build") ? "tech" : "intro";
     }
     else if(h0==="shooter"||h0==="shooter-tech"){ top="mo"; proj="shooter"; view=(h0==="shooter-tech") ? "tech" : "intro"; }
     else if(h0==="projecth"||h0==="misc"){ top=h0; }
@@ -201,8 +201,8 @@
     paint();
     /* 넓은 화면은 그 판 하나를 바로 연다(showBn). 좁은 화면은 이어 붙은 쪽에서 그 판까지 내린다 —
        글꼴·그림이 다 얹힌 뒤에 내려야 자리가 안 어긋난다 */
-    const target=toRender ? "p-crender" : toOpt ? "p-optimization" : toMoBneck ? "mo-bneck" : "";
-    if(target && (toMoBneck || !showBn(target, true))){
+    const target=toRender ? "p-crender" : toOpt ? "p-optimization" : "";
+    if(target && !showBn(target, true)){
       const scrollToTarget=()=>document.getElementById(target).scrollIntoView({block:"start"});
       if(document.readyState==="complete") scrollToTarget();
       else addEventListener("load", scrollToTarget, {once:true});
@@ -293,7 +293,7 @@
   const wrap=document.querySelector(".wrap");
   const SUB={mmo:"subtabs", mo:"mosel", development:"devsub"};      /* 상위 탭 → 그 하위 줄(MO 서버는 프로젝트 줄) */
   const LIST={mmo:"p-intro", development:"p-development"};  /* 상위 탭 → 소개 판 목록이 든 판(MO 서버 두 판의 목록은 mo-player.js 가 걷는다 — 아래 VIEW) */
-  /* MO 서버 프로젝트 → 그 보기 줄(12-03 시안 mo-server/ 의 왼쪽 메뉴 — MO 서버 → NOX 서버 · 슈팅 서버 → 게임 소개 · 구조·개선).
+  /* MO 서버 프로젝트 → 그 보기 줄(12-03 시안 mo-server/ 의 왼쪽 메뉴 — MO 서버 → NOX 서버 · 슈팅 서버 → 게임 소개 · 구조·개선 · 12-07 부터 녹스는 게임 소개 · 전체 구조 · 병목 개선, 슈팅은 게임 소개 · 전체 구조).
      보기 칸의 gate 는 프로젝트 단추 — 안 고른 프로젝트의 보기 줄은 접는다(시안 그대로 · sync) */
   const VIEW={nox:"mosub", shooter:"shsub"};
   const gated=[];   /* [보기 줄, 프로젝트 원래 단추] */

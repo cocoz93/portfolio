@@ -190,7 +190,7 @@
       button.setAttribute('aria-controls',video.id);
       button.addEventListener('click',()=>selectGroup(button.dataset.videoGroup,true));
     });
-    /* 판이 숨으면(다른 탭 · 다른 프로젝트 · 구조·개선) 멈추고, 다시 보이면 튼다 */
+    /* 판이 숨으면(다른 탭 · 다른 프로젝트 · 전체 구조 · 병목 개선) 멈추고, 다시 보이면 튼다 */
     new IntersectionObserver(entries=>{
       if(entries.at(-1).isIntersecting) play(); else video.pause();
     }).observe(frame);

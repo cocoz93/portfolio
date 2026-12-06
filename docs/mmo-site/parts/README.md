@@ -15,9 +15,9 @@
 
 MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js` · `mo-player.js` · `mo-tech.js` 는 각자 IIFE 안에서 끝난다.
 2026-12-03 NOX 서버 · 슈팅 서버 두 상위 탭을 「MO 서버」 하나로 합치며 판 여닫기 · 주소를 `tabs.js` 로 모았다 —
-상태는 `top="mo"` + `proj`(nox · shooter) + `view`(intro · tech), 프로젝트 줄은 셸의 `#mosel`(`data-proj`),
+상태는 `top="mo"` + `proj`(nox · shooter) + `view`(intro · tech · bneck — bneck 은 녹스만), 프로젝트 줄은 셸의 `#mosel`(`data-proj`),
 판 안 보기 줄은 `#mosub` · `#shsub`(`data-view`), 보기 → 판 표는 `PANES` 다. 프로젝트를 바꾸면 보기는 「게임 소개」부터.
-주소 = `#mo` · `#mo-tech` · `#mo-bneck`(같은 화면을 병목 개선까지 내림) · `#shooter` · `#shooter-tech`. 옛 `?mo=build#mo` · `?mo=bneck#mo` 는 첫 주소에서만 읽고 `?mo=` 를 지운다.
+주소 = `#mo` · `#mo-tech` · `#mo-bneck`(병목 개선 · 12-07 부터 따로 선 보기 — 그 전엔 같은 화면을 거기까지 내렸다) · `#shooter` · `#shooter-tech`. 옛 `?mo=build#mo` · `?mo=bneck#mo` 는 첫 주소에서만 읽고 `?mo=` 를 지운다.
 `mo.js` 는 병목 차례(`B` 표)만, `mo-player.js` 는 두 게임 소개 판, `mo-tech.js` 는 녹스 전체 구조 입체 그림 · 구조 카드(구역 넷 `ZROWS`) · 병목 카드 머리 · 슈팅 구조도 상자 키보드를 맡는다.
 12-07 녹스 전체 구조를 평면 구역도 + 흐름 핀(1~5)에서 2D 전체 구조와 같은 그리기 방식의 입체 그림으로 바꿨다 — `panel-mo.html` 은 빈 `.ms-fig` · `#ms-card` 자리만 두고 `mo-tech.js` 가 다 그린다. 카드 줄을 고르면 그림의 같은 구역 번호(`data-k` 1 클라 · 2 로비 · 3 게임 · 4 DB)만 남고, 처음 보일 때 넷을 한 번씩 비춘다. 칩은 한 사람의 여정 한 바퀴(`LEGS`)를 되풀고, 판이 안 보이면 멈춘다. 옛 상자 고르기(`mo.js` `N` 표)는 같이 걷었다.
 슈팅 서버 병목 판(준비 중 `.soon`)은 그날 뺐다.

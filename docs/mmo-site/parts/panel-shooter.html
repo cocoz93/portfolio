@@ -1,7 +1,7 @@
   <!-- 상위 탭 슈팅 서버 — MyGit/MO_Shooter(공개 리포) · 클라는 언리얼 Lyra + 다리 플러그인 MOBridge.
-       12-03 상위 탭 「MO 서버」의 둘째 프로젝트가 됐다(시안 mo-server/ 를 옮김) — 하위 줄은 둘(게임 소개 · 구조·개선), 버튼 data-view 와 판 여닫기 · 주소(#shooter · #shooter-tech)는 tabs.js.
+       12-03 상위 탭 「MO 서버」의 둘째 프로젝트가 됐다(시안 mo-server/ 를 옮김) — 하위 줄은 둘(게임 소개 · 전체 구조 — 12-07 녹스와 이름을 맞춰 「구조·개선」에서 바꿈), 버튼 data-view 와 판 여닫기 · 주소(#shooter · #shooter-tech)는 tabs.js.
        게임 소개 판 짜임(카드 안 「개요 영상 · 이동 영상 · 전투 영상」 단추 · 영상 아래 아이콘 줄)은 mo-player.js 가 아래 목록 · 세부 카드를 읽어 다시 세운다(카드 글은 그대로).
-       병목 개선 판(준비 중 딱지)은 걷었다 — 시안처럼 측정이 생기면 구조·개선 아래에 붙인다. 아래 옛 줄의 「하위 탭 셋 · data-panes · 액자 왼쪽 둥근 판」은 12-03 까지의 짜임이다.
+       병목 개선 판(준비 중 딱지)은 걷었다 — 시안처럼 측정이 생기면 녹스처럼 보기 「병목 개선」을 더한다. 아래 옛 줄의 「하위 탭 셋 · data-panes · 액자 왼쪽 둥근 판」은 12-03 까지의 짜임이다.
        상위 탭 이름 = MMORPG · NOX 서버 · 슈팅 서버(11-17 사용자 결정). 「SHOOTER 서버」·리포 이름(밑줄)은 길고 들쭉날쭉해 뺐다(렌더 비교).
        첫 탭만 「서버」가 없는 까닭: 서버·컨텐츠·클라를 다 직접 만든 게임이라서다(나머지 둘은 있는 클라에 붙인 서버).
        첫 탭 부제의 「전쟁밀도 동접 5,000」은 뺐다 — 구조도 노드(scene.js 「클라이언트 ×5,000 동시 접속」)가 첫 화면에서 이미 말한다.
@@ -50,7 +50,7 @@
     <div class="subtabs" id="shsub">
       <nav class="subnav" role="tablist" aria-label="슈팅 서버 하위 섹션">
         <button class="subtab act" data-view="intro" role="tab" aria-selected="true">게임 소개</button>
-        <button class="subtab" data-view="tech" role="tab" aria-selected="false">구조·개선</button>
+        <button class="subtab" data-view="tech" role="tab" aria-selected="false">전체 구조</button>
       </nav>
     </div>
 
@@ -102,7 +102,7 @@
 
     <!-- 전체 구조 — 상자를 누르면 같은 data-n 의 카드만 보인다(intro.js .ms[data-pick]). 선은 직교만.
          Shared 선 셋 = 서버 · 다리 · 봇이 같은 파일을 빌드한다(다리는 MOBShared*.cpp 로 감싸 빌드) -->
-    <section class="sh-pane" id="sh-build" hidden><header class="tech-heading"><h2>전체 구조</h2></header>
+    <section class="sh-pane" id="sh-build" hidden aria-label="전체 구조"><!-- 판 위 제목 줄은 12-07 녹스와 같이 걷었다(왼쪽 목록의 켜진 칸과 같은 말) -->
       <div class="ms" data-pick>
         <div class="ms-fig">
           <svg viewBox="0 0 1180 590" role="img" aria-label="슈팅 서버 전체 구조">

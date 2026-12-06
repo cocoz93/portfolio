@@ -40,5 +40,5 @@ function step(i){
 step(4);
 
 /* 액자 영상(11-25 ~ 12-03 · 직업 · 대전 흐름 카드 · 소리 단추)과 하위 탭 셋(#mosub data-mo · ?mo=)은 12-03 MO 서버 합치기로 옮겼다 —
-   영상 · 장면 띠 · 소리는 mo-player.js(옛 규칙은 그 머리 주석), 하위 탭(게임 소개 · 구조·개선)과 옛 주소 ?mo=build · ?mo=bneck 은 tabs.js. */
+   영상 · 장면 띠 · 소리는 mo-player.js(옛 규칙은 그 머리 주석), 하위 탭(게임 소개 · 전체 구조 · 병목 개선)과 옛 주소 ?mo=build · ?mo=bneck 은 tabs.js. */
 })();
