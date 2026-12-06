@@ -174,7 +174,7 @@
 .mo-card .sv b{color:var(--ink);font-weight:700}
 .mo-card code{font-family:var(--mono);font-size:.84em;color:var(--net)}
 
-/* ── 전체 구조: 그림 | 카드 — 노드를 누르면 카드가 바뀐다 ── */
+/* ── 전체 구조: 그림 | 카드 — 슈팅은 노드를 누르면 카드가 바뀐다(녹스는 아래 구조·개선 블록의 입체 그림 · 구조 카드) ── */
 .ms{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
 .ms-fig{border:1px solid var(--line);border-radius:14px;background:var(--sunk);padding:10px}
 .ms-fig svg{display:block;width:100%;height:auto}
@@ -233,7 +233,7 @@
   .mb-cap{flex-direction:column}
 }
 /* ═══ 구조·개선(12-03 · 시안 mo-server/layout.css 에서 옮김 — 12-01 사용자 「B+ 지도 + MMO 병목식 핀 · 카드」) ═══
-   녹스는 전체 구조 위 · 병목 개선 아래 한 화면(tabs.js PANES). 제목 줄 · 흐름 핀 · 병목 카드 머리를 거는 건 mo-tech.js.
+   녹스는 전체 구조 위 · 병목 개선 아래 한 화면(tabs.js PANES). 녹스 입체 그림 · 구조 카드 · 병목 카드 머리를 거는 건 mo-tech.js(흐름 핀은 12-07 에 걷었다).
    두 칸(그림 | 카드 · 막대 | 카드)은 1000 이상 — 위 「1280~1460 한 칸」보다 id 선택자라 이긴다(시안이 고른 짜임 · 1440×900 에서 병목 첫 줄까지 첫 화면에 든다).
    시안 주석의 「시안은 기둥이 240 이라」는 틀린 까닭이다 — 이 사이트도 본문이 화면 − 300 이라 같은 폭에서 같은 짜임이다(intro.css 끝 블록 주석) */
 .tech-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 15px}
@@ -247,38 +247,32 @@
   #mo-bneck .mb{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,380px)}
   #mo-bneck .mb-r{padding:5px 8px}
 }
-#mo-build .ms-fig{padding:8px}
-/* 구역 바닥 — 색은 MMORPG 구조도와 같은 뜻(클라 회청 · 로비 파랑 · 게임 주황 · DB 초록), 글자는 바닥 위 큰 흐린 글자 */
-.ms-fig .zn{stroke-width:1.2}
-.ms-fig .zn-c{fill:rgba(132,150,179,.06);stroke:rgba(132,150,179,.28)}
-.ms-fig .zn-l{fill:rgba(108,199,255,.05);stroke:rgba(108,199,255,.25)}
-.ms-fig .zn-g{fill:rgba(255,182,72,.05);stroke:rgba(255,182,72,.28)}
-.ms-fig .zn-d{fill:rgba(87,214,148,.05);stroke:rgba(87,214,148,.25)}
-.ms-fig .gh{font-family:var(--sans);font-weight:900;letter-spacing:.06em;fill:#fff;opacity:.06;pointer-events:none}
-/* 선 이름 = 하는 일(.do) · 포트는 작게(.pt) */
-.ms-fig .lb.do{fill:var(--ink);font-weight:700;font-size:17px}
-.ms-fig .lb.pt{font-family:var(--mono);font-size:14px;fill:var(--mut)}
-/* 「1280 폭에서 포트 글자가 작다」(12-01 시안 때 남긴 것) — 두 칸 짜임에서 그림이 좁아지는 폭(1000~1439)만 16 으로.
-   12-03 실측(화면 글자 px): 14 일 때 1280 8.9 · 1100 10.4 · 1440 10.6 → 16 이면 1280 10.1. 17 은 동작 글자(.do 17)와 같아져 범례 「작은 숫자 = 포트」가 무색해 뺐다 */
-@media(min-width:1000px) and (max-width:1439px){ #mo-build .ms-fig .lb.pt{font-size:16px} }
-/* 흐름 — 고른 단계 밖은 흐리고, 그 길에는 점이 흐른다(.fl-lit 의 path 방향 = 흐르는 방향) */
-.ms-fig .fl-lit path{fill:none;stroke:var(--net);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 15;opacity:0;animation:flDot .9s linear infinite;pointer-events:none}
-.ms-fig.flow .fl-lit path.in{opacity:1}
-.ms-fig.flow .lg.in .ln{stroke:var(--net);stroke-width:3}
-.ms-fig.flow .lg:not(.in),.ms-fig.flow .nd:not(.in){opacity:.26}
-.ms-fig.flow .nd.in rect.box{stroke:var(--net);fill:#16263a}
-@keyframes flDot{to{stroke-dashoffset:-16}}
-@media (prefers-reduced-motion:reduce){.ms-fig .fl-lit path{animation:none;stroke-dasharray:none;stroke-width:3}}
-.ms-fig .pin{cursor:pointer}
-.ms-fig .pin:focus{outline:none}
-.ms-fig .pin circle{fill:var(--sunk);stroke:var(--net);stroke-width:2}
-.ms-fig .pin text{fill:var(--net);font-family:var(--mono);font-weight:700;font-size:15px;text-anchor:middle}
-.ms-fig .pin:hover circle,.ms-fig .pin:focus-visible circle{fill:#16263a}
-.ms-fig .pin.on circle{fill:var(--net)}
-.ms-fig .pin.on text{fill:var(--sunk)}
-.fl-leg{display:flex;gap:18px;flex-wrap:wrap;margin:6px 6px 2px;font-size:.8rem;color:var(--dim)}
-.fl-leg i{display:inline-grid;place-items:center;width:17px;height:17px;border:1.5px solid var(--net);border-radius:50%;font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--net);margin:0 3px;vertical-align:-3px}
-/* 카드 아래 이전 · 다음(구조 흐름 · 병목 차수 같이) — MMORPG 병목 지도 카드 꼴 */
+/* 녹스 전체 구조 — 입체 그림 + 구역 넷 구조 카드(12-07 · mo-tech.js 가 그린다 · 시안 _lab_noxiso.mjs 에서 옮김).
+   12-01 평면 구역도 · 흐름 핀(.zn-* · .gh · .lb.do/.pt · .fl-lit · .pin · .fl-leg)은 걷었다. 그림은 2D 전체 구조처럼 판 없이 바탕에 바로 앉는다 */
+#mo-build .ms{align-items:center}
+#mo-build .ms-fig{border:0;background:none;padding:0}
+.ms-iso{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);overflow:visible}
+.ms-iso .nd{cursor:default}
+/* 카드 줄을 고르면(.sel) 그 구역 번호(data-k)가 든 것만 남고 나머지는 흐려진다 — 구역 바닥은 덜(.3) 흐려 자리가 남게 */
+.ms-iso [data-k],.ms-iso .nd,.ms-iso .rl,.ms-iso .lb,.ms-iso .ly-zone>g{transition:opacity .35s}
+.ms-iso.sel .ly-body>g:not(.on),.ms-iso.sel .ly-lane>g:not(.on),.ms-iso.sel .ly-chipB>*:not(.on),.ms-iso.sel .ly-lbl>g:not(.on),.ms-iso.sel .ly-shad>*,.ms-iso.sel .ly-lbl>text,.ms-iso.sel .ly-core>g:not(.on){opacity:.18}
+.ms-iso.sel .ly-zone>g:not(.on){opacity:.3}
+.ms-iso.sel .ly-core>g.on polygon{stroke:#8fc4ff;stroke-width:1.4}
+/* 게임 서버 꼭대기 등 — 틱이 뛰는 자리(2D 게임 루프 위 등과 같은 뜻) */
+.ms-iso .ms-beacon{animation:msBeat 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes msBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+/* 구조 카드 — 2D 전체 구조 카드(common.css #card)와 같은 틀: 왼쪽 세로선 + 제목 + 줄(이름 · 수치 / 한 줄). 세로선 색은 고른 구역 색(--ac) */
+.ms-zc{padding-left:16px;border-left:2px solid var(--ac,#8fa8cc);color:#dbe4f2;display:flex;flex-direction:column;transition:border-color .3s}
+.ms-zc h3{margin:4px 0 4px;font-size:1.6rem;font-weight:800;letter-spacing:-.012em}
+.ms-zr{all:unset;display:block;cursor:pointer;padding:8px 10px 7px;margin-left:-10px;border-radius:8px;border-bottom:1px solid rgba(255,255,255,.06);transition:background .2s}
+.ms-zr:last-of-type{border-bottom:0}
+.ms-zr:focus-visible{outline:2px solid var(--net);outline-offset:-2px}
+.ms-zr .t{display:flex;align-items:baseline;gap:8px;font-size:.95rem;font-weight:800;color:#e6edf8}
+.ms-zr .t em{font-style:normal;font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
+.ms-zr .d{display:block;margin-top:3px;font-size:.8rem;font-weight:600;color:#93a3bd;line-height:1.5}
+.ms-zr:hover,.ms-zr.on{background:rgba(255,255,255,.05)}
+.ms-zr.on .t{color:#fff}
+/* 카드 아래 이전 · 다음(병목 차수 · 12-07 까지는 구조 흐름 핀도 같이 썼다) — MMORPG 병목 지도 카드 꼴 */
 .fl-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .fl-nav.one{grid-template-columns:1fr}
 .fl-nav button{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px;font-size:.84rem;font-weight:700;color:var(--ink)}
