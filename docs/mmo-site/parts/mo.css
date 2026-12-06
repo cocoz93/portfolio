@@ -27,12 +27,30 @@
    이 칸에선 판을 한 칸으로 내리고 카드 칸을 통째로 감춘다(1460 이하에서 소개 카드를 다시 세우는 intro.css 규칙도 이 칸에선 안 보임). 높이 상한은 아래 「한 화면」 */
 #mo-intro .gi:has(#mo-job-card:not([hidden])){grid-template-columns:minmax(0,1fr)}
 #mo-intro .gi:has(#mo-job-card:not([hidden])) > .gi-cards{display:none}
-/* 개요 카드의 직업 줄 — 직업 세 줄(직업 이름 | 한 줄). 11-25 판의 켜짐 표시(.on)는 직업 소개에서 카드가 빠지며 걷었다(11-26) */
-.gi-lead .mo-k{margin-top:12px}   /* 11-27 카드에 .gi-dense(문단 아래 여백 0)를 붙여 4 → 12 — 옛 판은 문단 아래 12 + 4 */
-.mo-jobs{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-.mo-jobs li{display:grid;grid-template-columns:68px 1fr;gap:10px;align-items:baseline;padding:7px 10px;border:1px solid transparent;border-radius:10px}
-.mo-jobs b{font-size:.95rem;font-weight:800;color:#fff}
-.mo-jobs span{font-size:.88rem;line-height:1.5;color:#c3cde0;word-break:keep-all}   /* 낱말 안에서 안 끊기게. 항목 안 띄어쓰기는 마크업이 &nbsp; 로 묶어 「 · 」 자리에서만 줄이 바뀐다(옛 카드 줄의 「자연의 / 힘」 같은 끊김 막기) */
+/* 개요 카드의 전→후 그림(12-06 · 옛 직업 줄 → 「한 일」 넷 .mo-jobs · .mo-k 자리) — 두 줄 = 원작 | 지금. 줄마다 [이름표] 위, 아래 [클라들] ─▶ [판정하는 상자].
+   원작 상자 = 방장 PC(안에 클라 + 서버 · 방 1) · 지금 상자 = 따로 선 전용 서버(방 칸 열 = 방 여럿 — 숫자는 아래 416 칸이 말한다).
+   지금 줄만 주황(영상 딱지 「판정 = 직접 짠 C++ 서버」와 같은 뜻 · 같은 색 집안). 키 작은 창(820 이하)은 intro.css 녹스 판 끝 블록이 줄인다 */
+#mo-intro .mo-ba{margin:24px 0 0;display:grid;gap:16px;max-width:440px}   /* 카드가 영상 아래 넓게 서는 폭(999 이하 · 860 에서 안쪽 760)에서 화살표만 길게 늘지 않게 — 넓은 화면 카드 안쪽은 380 이하라 안 걸린다 */
+#mo-intro .mo-ba-row{display:grid;grid-template-columns:auto minmax(18px,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:6px;align-items:center}
+#mo-intro .mo-ba-k{grid-column:1 / -1;font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--dim)}
+#mo-intro .mo-ba-now .mo-ba-k{color:var(--game)}
+#mo-intro .mo-ba-cl,#mo-intro .mo-ba-in{display:flex;gap:5px}
+#mo-intro .mo-ba i{font-style:normal;font-size:13px;line-height:1;padding:8px;border:1px solid #3a4a64;border-radius:6px;color:var(--mut);background:var(--sunk);white-space:nowrap}
+#mo-intro .mo-ba i.mo-ba-s{color:#c3cde0;border-color:#56688a}
+#mo-intro .mo-ba-ln{position:relative;height:0;border-top:1.5px dashed #4a5b76}
+#mo-intro .mo-ba-ln::after{content:'';position:absolute;right:-1px;top:-5.5px;border:4.5px solid transparent;border-left:7px solid #4a5b76;border-right:0}   /* 화살촉 */
+#mo-intro .mo-ba-now .mo-ba-ln{border-top:2px solid var(--game)}
+#mo-intro .mo-ba-now .mo-ba-ln::after{border-left-color:var(--game);top:-6px}
+#mo-intro .mo-ba-box{display:block;border:1px solid #3a4a64;border-radius:9px;padding:8px 10px 10px;background:var(--panel2)}
+#mo-intro .mo-ba-box small{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 7px}
+#mo-intro .mo-ba-now .mo-ba-box{border-color:var(--game);background:rgba(255,182,72,.07)}
+#mo-intro .mo-ba-now .mo-ba-box small{color:var(--game)}
+#mo-intro .mo-ba-rooms{display:grid;grid-template-columns:repeat(5,18px);gap:4px;align-items:center}
+#mo-intro .mo-ba-rooms span{display:block;width:18px;height:14px;border-radius:3px;background:rgba(255,182,72,.55)}
+#mo-intro .mo-ba-rooms b{grid-column:1 / -1;font-size:12.5px;font-weight:400;color:#e8d2ad;margin-top:4px}
+/* 그림 아래 글 한 줄 — 서버를 나눈 것(로그인 · 로비 · 채팅). .gi-card p · .gi-dense p(intro.css)보다 한 단계 높게 */
+#mo-intro .gi-lead .mo-one{margin:18px 0 0;font-size:15.5px;line-height:1.5;color:var(--mut)}
+#mo-intro .gi-lead .mo-one b{color:var(--ink)}
 #mo-intro .gi-lead .sv{margin-top:10px}   /* intro.css(.gi-card .sv · 뒤에 실림)보다 한 단계 높게 */
 /* 일반 대전 · 랭크 매칭(11-25) — 흐름 영상의 차례 줄. 영상 시각이 그 줄에 오면 켜진다(.on · mo.js) · 누르면 그 장면으로.
    줄 = 시각 | 화면 한 줄 + 서버가 하는 일 한 줄(small).

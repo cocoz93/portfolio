@@ -84,16 +84,18 @@
           <!-- 11-29 밤 카드 글 — 제목 「Nox 정품 클라에 자체 서버를」(사용자) · 한 줄 소개 「리슨 서버(방장 PC) → 서버-클라 구조」(사용자 「리슨서버 -> 서버-클라 개념」 · 「(방장 PC)」 는 덧붙임) · 세 직업 줄 → 「한 일」 넷(게임 서버 = 사용자 「C++로 별도 서버 구현」 · 대전 · 계정 · 채팅은 11-17 컨텐츠 조사 · 맵 · 몬스터는 맵 장치 작업) · 「게임 서버 — 주문 판정…」 줄 뺌 · 320방+ → 416방(11-18 측정 — 게임 스레드 1개 30분 통과) · 사용자 「전체적으로좀.. 핵심위주로 짧게」 -->
           <article class="gi-card gi-lead gi-dense">
             <div class="gi-k">녹스 Nox · 2000 · 웨스트우드 쿼터뷰 액션 RPG</div>
-            <h3 class="gi-h">Nox 정품 클라에<br>자체 서버를</h3>
-            <p>리슨 서버(방장 PC) → 서버-클라 구조</p>
-            <!-- 한 일 줄(11-29 밤 · 옛 직업 줄 자리 — 직업은 01 직업 칸에 있다 · 짜임은 옛 직업 줄 .mo-jobs 그대로). 항목 안 띄어쓰기는 &nbsp; 로 묶어 「 · 」 자리에서만 줄이 바뀐다 -->
-            <div class="mo-k">한 일</div>
-            <ul class="mo-jobs">
-              <li><b>게임&nbsp;서버</b><span>C++로&nbsp;별도&nbsp;서버&nbsp;구현</span></li>
-              <li><b>대전</b><span>로비 · 랭크&nbsp;매칭 · 전적&nbsp;검색</span></li>
-              <li><b>계정&nbsp;·&nbsp;채팅</b><span>런처&nbsp;로그인 · 귓속말 · 한글&nbsp;채팅</span></li>
-              <li><b>맵&nbsp;·&nbsp;몬스터</b><span>승강기 · 가시 · 미믹 · 몬스터&nbsp;주문</span></li>
-            </ul>
+            <h3 class="gi-h">NOX 정품 클라에<br>자체 서버 연결</h3>
+            <!-- 12-06 카드 글 — 제목 「NOX 정품 클라에 자체서버 연결」(사용자 · 띄어쓰기만 「자체 서버」) · 한 줄 소개 「리슨 서버 → 서버-클라 구조」와 「한 일」 넷을 걷고
+                 굵직한 일(사용자 「방얘기랑 리슨서버에서 전용서버로 바뀐등의 굵직한 일들」)을 전→후 그림 두 줄 + 글 한 줄로(시안 3 · 사용자 「3으로가자」).
+                 까닭 — 「자체 서버를」만으로는 정품 클라 로직에 릴레이 서버를 붙인 것으로 읽힐 수 있다(사용자). 판정하는 곳이 방장 PC 안 → 따로 선 서버로 바뀐 것을 그림으로.
+                 근거 — 원작은 방을 만들면 방장 PC 가 자기 서버를 켠다(Nox_MatchServer Docs/LOBBY_DESIGN.md:33 · 방 하나) · 지금은 게임 서버 한 대가 방 여럿(아래 대전 장면 띠 「UDP 18590 한 대가 방 여럿」).
+                 「리슨 서버 → 전용 서버」라 쓴 까닭 — 리슨 서버도 서버-클라 구조라 「→ 서버-클라」로는 무엇이 바뀌었는지가 흐리다(언리얼 문서도 둘을 서버-클라 아래 두 방식으로 둔다).
+                 「C++」는 영상 딱지(.mo-own 「판정 = 직접 짠 C++ 서버」)와 겹치지만 그림 안 상자 이름이라 둔다. 짜임은 mo.css .mo-ba · 키 작은 창은 intro.css 녹스 판 끝 블록 -->
+            <div class="mo-ba" role="img" aria-label="원작은 방장 PC 안의 서버가 방 하나를 맡고, 지금은 따로 선 C++ 전용 서버가 방 여럿을 맡는다">
+              <div class="mo-ba-row"><span class="mo-ba-k">원작</span><span class="mo-ba-cl"><i>클라</i><i>클라</i></span><span class="mo-ba-ln"></span><span class="mo-ba-box"><small>방장 PC</small><span class="mo-ba-in"><i>클라</i><i class="mo-ba-s">서버 · 방&nbsp;1</i></span></span></div>
+              <div class="mo-ba-row mo-ba-now"><span class="mo-ba-k">지금</span><span class="mo-ba-cl"><i>클라</i><i>클라</i><i>클라</i></span><span class="mo-ba-ln"></span><span class="mo-ba-box"><small>전용 서버 · C++</small><span class="mo-ba-rooms"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><b>방 여럿</b></span></span></div>
+            </div>
+            <p class="mo-one"><b>로그인 · 로비 · 채팅</b> 서버를 따로 — 랭크&nbsp;매칭 · 전적&nbsp;검색</p>
             <div class="gi-num">
               <div><b>416<i>방</i></b><span>동시 방 · 스레드 1개</span></div>
               <div><b>−59<i>%</i></b><span>처리 시간 · 7차례 개선</span></div>
