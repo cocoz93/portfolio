@@ -11,7 +11,7 @@
    · 직업 영상만 되풀지 않는다(검게 끝나고, 아이콘을 다시 누르면 처음부터)
    · 소리는 끈 채 시작(자동 재생 규칙) — 녹스 액자의 .mo-snd 로 켠다. 슈팅 액자엔 소리 단추가 없다
    12-05 녹스는 구간 판(넷째 인자 chapters) — ②(카드 단추 셋)는 그대로 두되 단추 이름에 영상 수를 붙이고(「직업 3」 · 「대전 2」),
-   ③ 아이콘 줄은 영상 위 오른쪽(소리 단추 옆 · .clip-bar)에 영상이 둘 이상인 묶음만 띄우고, 영상 밑엔 그 영상의 구간 칸(유튜브 챕터처럼 · 장면 띠 .clip-steps · 12-06 부터 가로 1900 이상 · 높이 1000 이하 창은 카드 안 영상 단추 밑)을 편다 —
+   ③ 아이콘 줄은 영상 위 오른쪽(소리 단추 옆 · .clip-bar)에 영상이 둘 이상인 묶음만 띄우고, 영상 밑엔 그 영상의 구간 칸(유튜브 챕터처럼 · 장면 띠 .clip-steps · 12-06 걷음 — 차례 계산만 남아 대전 아래 띠 서버 한 줄을 바꾼다)을 편다 —
    개요 · 직업 셋은 4칸, 대전 둘은 옛 6칸 그대로. 개요 구간 줄은 단추 안에 못 넣어 .gi-list 안 id 줄(단추의 data-steps)이다.
    지금 칸의 서버 한 줄(.mo-dt)은 띠 밑이 아니라 액자 아래 검은 띠(16:9 영상이 4:3 액자에 남기는 자리)에 — 그래서 묶음을 바꿔도 판 크기가 그대로다. 칸 자리는 intro.css.
    경위 — 사용자 12-04 「이 많은 영상들을 어떻게 소개를 해줘야할지」 → 영상 여섯을 한 벌로 펴고 카드 단추를 걷었다가
@@ -95,14 +95,9 @@
        세부(.gi-sub)나 개요 단추(data-steps)에 차례 줄(.mo-steps · panel-mo.html)이 있을 때만 띄운다. 지난 칸 .done · 지금 칸 .on + --p(그 칸 시작 ~ 다음 칸 시작, 마지막 칸은 영상 끝까지) */
     const strip=document.createElement('div');
     strip.className='clip-steps'; strip.hidden=true;
-    frame.after(strip);
-    /* 12-06 가로 1900 이상 · 높이 1000 이하 창(1920×940 · 북마크 줄 켠 1920×915 등)은 칸을 카드 안 영상 단추 밑으로 — 영상 밑 칸 높이를 영상에 줘 영상이 14% 넓어진다
-       (사용자 「게임화면좀 넓히고 오른쪽카드 줄이자」). 조건 글은 intro.css 같은 날 블록과 한 벌 — 바꾸면 둘 다. 칸은 녹스만이라 슈팅은 안 옮긴다 */
-    if(chapters){
-      const stripInCard=matchMedia('(min-width:1900px) and (max-height:1000px)');
-      const placeStrip=()=>{ if(stripInCard.matches) controls.after(strip); else frame.after(strip); };
-      stripInCard.addEventListener('change',placeStrip); placeStrip();
-    }
+    /* 12-06 녹스(구간 판)는 칸을 화면에 안 붙인다(사용자 「시선이 분산되는거같아서」) — 칸 목록 · 차례 계산(markStep)은 그대로 두어
+       대전 아래 띠의 서버 한 줄(.clip-cap .mo-dt)이 지금 칸을 따라 바뀐다. 칸을 눌러 장면을 건너뛰는 길은 같이 빠졌다 */
+    if(!chapters) frame.after(strip);
     /* 지금 칸의 서버 한 줄(.mo-dt) · 작은 글(.mo-fine — 더미 방 · 촬영 대본 밝힘) — 구간 판은 액자 안 아래 검은 띠(.clip-cap)에, 아니면 띠 아래.
        둘 다 대전 세부에만 있다 — 개요 · 직업은 띠를 숨긴다 */
     const stepDetail=document.createElement('p');
