@@ -2450,17 +2450,17 @@ body.pop-hold #scene .chips{opacity:0}
   #mo-intro #mo-intro-overview .media-fixed{zoom:.9;width:90%}
 }
 /* 녹스 구간 판(12-05 · mo-player.js chapters 판) — 카드 단추(개요 · 직업 3 · 대전 2)로 묶음을 고르고, 영상이 둘 이상인 묶음은 영상 위 오른쪽 아이콘 줄(.clip-bar)로 영상을 고른다.
-   영상 밑엔 그 영상의 구간 칸(.clip-steps — 유튜브 챕터처럼 · 개요 · 직업 4칸 · 대전 6칸 · 12-06 부터 가로 1900 이상 · 높이 1000 이하 창은 카드 안), 대전의 서버 한 줄 · 작은 글은 액자 아래 검은 띠(.clip-cap).
+   영상 밑엔 그 영상의 구간 칸(.clip-steps — 유튜브 챕터처럼 · 개요 · 직업 4칸 · 대전 6칸 · 12-06 걷음 — 차례 계산만 남아 아래 띠 서버 한 줄을 바꾼다), 대전의 서버 한 줄 · 작은 글은 액자 아래 검은 띠(.clip-cap).
    직업 · 대전 영상은 16:9 라 4:3 액자 위아래에 12.5% 씩 검은 띠가 남는다 — 위 띠 가운데(6.25%)에 딱지 · 아이콘 줄 · 소리 단추, 아래 띠에 서버 한 줄.
-   자리를 % 로 잡아(absolute 의 % = 액자 높이) 액자 크기와 상관없이 띠 안에 든다. 개요 영상은 4:3 이라 띠가 없다 — 아이콘 줄 · 아래 띠는 개요에 안 뜬다(영상 1 · 서버 한 줄 없음).
+   자리를 % 로 잡아(absolute 의 % = 액자 높이) 액자 크기와 상관없이 띠 안에 든다(12-06 액자가 카드 높이로 늘 수 있어 띠 = (액자 높이 − 16:9 영상 높이 56.25cqw) ÷ 2 로 바꿈 — 4:3 액자에선 옛 12.5% · 6.25% 와 같다). 개요 영상은 4:3 이라 띠가 없다 — 아이콘 줄 · 아래 띠는 개요에 안 뜬다(영상 1 · 서버 한 줄 없음).
    경위 — 1차 = 영상 여섯을 한 벌로 펴고 카드 단추를 걷음 · 1680 이상은 영상과 카드 사이 세로 칸(사용자 「별론데.. 100%기준 깔끔하게」) →
    2차 = 모든 크기를 1440×800 짜임 하나로(「밑에 영상이랑 그밑에 영상 래퍼런스 딱 맞아떨어지는게」) →
    3차 = 카드 단추를 되살리고 영상 사진 줄(.clip-list)은 고른 묶음만(「개요/직업3/대전2 버튼은 살아있고 각 영상에대한 래퍼런스가 남아있으면」) →
    4차 = 사진 줄 대신 영상마다 구간 칸 · 아이콘은 영상 위(「유투브에서 저렇게 구간나누는것처럼 쪼개달라구 · 직업은 위에 아이콘 띄우고」 · 7칸 초안에 「화면 너무많지않아」 → 4칸).
    접두어 .clip-* = 같은 판의 .clip-steps · .clip-picker 와 한 집안(.cl-* 는 클라 갈래 몫이라 12-05 에 바꿈 · parts/README.md) */
 #mo-intro #mo-intro-overview .gi-fr{container-type:inline-size}   /* 아래 @container = 액자 폭 */
-#mo-intro #mo-intro-overview .mo-own{top:6.25%;transform:translateY(-50%)}   /* 딱지를 위 띠 가운데로 — 옆 아이콘 줄과 한 줄 */
-.clip-bar{position:absolute;top:6.25%;right:14px;z-index:3;transform:translateY(-50%);display:flex;align-items:center;gap:8px}
+#mo-intro #mo-intro-overview .mo-own{top:calc((100% - 56.25cqw) / 4);transform:translateY(-50%)}   /* 딱지를 위 띠 가운데로 — 옆 아이콘 줄과 한 줄 */
+.clip-bar{position:absolute;top:calc((100% - 56.25cqw) / 4);right:14px;z-index:3;transform:translateY(-50%);display:flex;align-items:center;gap:8px}
 #mo-intro #mo-intro-overview .clip-bar .clip-picker:not([hidden]){position:static;transform:none;display:flex;flex-direction:row;gap:6px;width:auto;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none}
 #mo-intro #mo-intro-overview .clip-bar .gi-mi{height:32px;flex-direction:row;gap:5px;padding:0 12px 0 6px;border:1px solid rgba(150,170,210,.3);border-radius:999px;background:rgba(10,15,25,.72);font-size:.82rem;line-height:1;color:#c3cde0;white-space:nowrap}
 #mo-intro #mo-intro-overview .clip-bar .gi-mo{width:22px;height:22px;border:0;background:none;box-shadow:none}
@@ -2479,24 +2479,26 @@ body.pop-hold #scene .chips{opacity:0}
   #mo-intro #mo-intro-overview .clip-bar .mo-snd{width:30px;height:30px}
 }
 /* 폰 액자(390 = 350) — 줄여도 딱지 133 과 아이콘 줄 292 가 98 겹쳤다(실측). 이름은 읽기 프로그램에만 남기고 아이콘만(동그라미 30) ·
-   아래 띠(33)의 작은 글은 한 줄이면 잘려서 두 줄로 */
+   아래 띠(33)의 작은 글은 한 줄이면 잘려서 두 줄로(12-06 서버 한 줄이 같이 들며 한 줄로 되돌림) */
 @container (max-width:559.9px){
   #mo-intro #mo-intro-overview .clip-bar .gi-mi{width:30px;padding:0;justify-content:center}
   #mo-intro #mo-intro-overview .clip-bar .gi-mt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .clip-cap{padding:0 10px}
-  .clip-cap .mo-fine{white-space:normal;font-size:.66rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .clip-cap .mo-dt{font-size:.72rem;line-height:1.3}   /* 12-06 서버 한 줄이 띠(33)에 같이 들어 작은 글은 한 줄로 되돌린다(넘치는 끝은 …) */
+  .clip-cap .mo-fine{font-size:.66rem;line-height:1.3}
 }
-.clip-cap{position:absolute;left:0;right:0;bottom:0;height:12.5%;z-index:2;box-sizing:border-box;padding:0 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;pointer-events:none}
+.clip-cap{position:absolute;left:0;right:0;bottom:0;height:calc((100% - 56.25cqw) / 2);z-index:2;box-sizing:border-box;padding:0 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;pointer-events:none}
 .clip-cap[hidden]{display:none}
 .clip-cap p{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clip-cap .mo-dt{font-size:.9rem;line-height:1.4;color:var(--mut)}
 .clip-cap .mo-dt b{color:var(--ink);font-weight:700}
 .clip-cap .mo-dt.in{animation:moIn .35s ease}
 .clip-cap .mo-fine{font-size:.76rem;line-height:1.4;color:var(--dim)}
-@media(max-width:860px){ .clip-cap .mo-dt{display:none} }   /* 세로 줄(mo.css)은 지금 칸 안에 서버 한 줄(small)이 이미 보인다 */
+/* 12-06 860 이하에서 띠 서버 한 줄을 숨기던 규칙을 걷었다 — 세로 구간 줄(mo.css · 지금 칸 안 small)이 같은 말을 했는데 구간 칸을 걷어 띠가 유일한 자리다 */
 .video-groups button b{margin-left:6px;color:var(--net)}   /* 녹스 단추 뒤 영상 수(직업 3 · 대전 2) */
 @media(min-width:1000px){
   /* 짜임 = 직사각형 한 장: 왼쪽 기둥 [영상 4:3 · 그 밑 구간 칸] | 오른쪽 카드(왼쪽 기둥 높이로 늘림) — 두 기둥의 위아래 끝이 같다.
+     (12-06 구간 칸을 걷어 [액자 | 카드] 한 줄 — 아래 셈의 「줄 틈 22 − 구간 칸 높이 --th」 · 「밑에 같은 높이 구간 칸」은 옛 판 이야기다)
      영상 폭 --F 는 창 높이에서 거꾸로 잰다(창 높이 − 위 여백 − 아래 여백 24 − 줄 틈 22 − 구간 칸 높이 --th = 영상 높이, × 4/3 = 폭) — 폭이 모자라면 폭이 정한다(카드 최소 360).
      카드 폭은 남는 폭 전부(1fr)였다 — 4:3 영상은 창 높이에 닿으면 더 못 넓어지므로 오른쪽 빈칸은 카드가 채웠다(사용자 「화면 꽉차게」 · 1920×940 실측 영상 970 → 1026 · 카드 384 → 552).
      12-06 카드 폭을 남는 폭 안에서 360~440 으로 묶었다(사용자 「오른쪽 카드가 너무 큰 거 같은데」 · 시안 3 — 1920×940 카드 552 → 440, 영상 1026 그대로, 남는 폭은 오른쪽 여유).
@@ -2506,22 +2508,18 @@ body.pop-hold #scene .chips{opacity:0}
   #mo-intro #mo-intro-overview{container-type:inline-size}   /* 아래 100cqw = 판이 쓸 수 있는 폭 */
   #mo-intro #mo-intro-overview .media-fixed{
     --top:240px;   /* 1000~1279 는 위에 탭 줄이 있다(실측 241) */
-    --th:clamp(60px,9dvh,96px);
-    --H:calc((100dvh - var(--top) - 24px - 22px - var(--th)) * 4 / 3);
+    --H:calc((100dvh - var(--top) - 24px) * 4 / 3);   /* 12-06 구간 칸을 걷어 그 높이(칸 --th + 틈 22)를 뺐다 */
     --cw:clamp(360px, calc(100cqw - var(--H) - 22px), 440px);   /* 360 = 카드 최소(330 이면 옛 「한 일」 줄 · 링크 줄이 접혀 카드가 638 → 701) · 440 = 전→후 그림이 13px 글자로 한 줄씩 드는 폭(시안 3) */
     --F:min(var(--H), calc(100cqw - var(--cw) - 22px));
-    zoom:1;width:auto;grid-template-columns:var(--F) var(--cw);grid-template-rows:auto 1fr;justify-content:start
+    zoom:1;width:auto;grid-template-columns:var(--F) var(--cw);grid-template-rows:auto;justify-content:start
   }
-  #mo-intro #mo-intro-overview .media-fixed > .gi-cards{grid-column:2;grid-row:1 / span 2;align-self:stretch}
-  /* 구간 칸은 영상 밑에만(영상 안 구간이라 영상과 한 기둥 · 12-06 부터 가로 1900 이상 · 높이 1000 이하 창은 카드 안 — 아래 같은 날 블록) · 카드는 두 줄을 걸쳐 늘린다. 카드가 더 길면(1366×650) 남는 높이는 1fr 둘째 줄로 — 칸 밑끝을 카드 밑끝에 맞춘다.
-     칸 높이 = --th(위 --F 셈에 든 값) — 개요 · 직업 · 대전 모두 같은 높이라 묶음을 바꿔도 판 크기가 그대로다 */
-  #mo-intro #mo-intro-overview .media-fixed > .clip-steps{grid-column:1;grid-row:2;align-self:end}
-  #mo-intro #mo-intro-overview .clip-steps .mo-steps{margin:0;height:var(--th);gap:6px}
-  /* 칸이 낮으면 두 줄 이름이 왼쪽 위 시각과 겹친다 — 칸(li)마다 높이를 재어 70 미만이면 시각을 숨기고(시각 아래끝 24 + 굵은 두 줄 39 + 아래 여백 6 = 69 · 3차 1536×730 랭크 66 에서 겹침 실측), 50 미만이면 이름을 한 줄로 */
-  #mo-intro #mo-intro-overview .clip-steps .mo-steps li{container-type:size}
-  #mo-intro #mo-intro-overview .clip-steps .mo-steps button{height:100%}
-  @container (max-height:69.9px){ #mo-intro #mo-intro-overview .clip-steps .mo-steps i{display:none} }
-  @container (max-height:49.9px){ #mo-intro #mo-intro-overview .clip-steps .mo-steps button > span{-webkit-line-clamp:1} }
+  /* 12-06 구간 칸을 걷었다(사용자 「시선이 분산되는거같아서」 · 「옆에 카드도 세로크기맞춰줘」) — 한 줄에 액자 | 카드, 둘 다 줄 높이로 늘려 위아래 끝을 맞춘다.
+     옛 판은 영상 밑 칸(높이 --th)이 카드와 영상의 키 차이를 메웠다(1fr 둘째 줄). 칸이 빠지면 영상이 창 폭에 막히는 창(노트북 · 1280×720)에서
+     카드가 4:3 영상보다 길다 — 액자 최소 높이를 4:3 으로 두고 카드가 더 길면 액자를 카드 높이까지 늘린다. 영상은 액자 가운데(contain),
+     위 딱지 · 아래 띠는 영상 밖 검은 띠 가운데로(아래 녹스 구간 판 블록의 calc) */
+  #mo-intro #mo-intro-overview .media-fixed > .gi-fr{grid-column:1;grid-row:1;aspect-ratio:auto;min-height:calc(var(--F) * 3 / 4);align-self:stretch}
+  #mo-intro #mo-intro-overview .media-fixed > .gi-fr img{object-fit:contain;object-position:center}   /* 늘린 액자에서 cover 면 정지 화면 좌우가 잘린다 */
+  #mo-intro #mo-intro-overview .media-fixed > .gi-cards{grid-column:2;grid-row:1;align-self:stretch}
   /* 카드가 왼쪽 기둥 높이로 늘며 남는 높이를 묶음 사이 세 틈에 똑같이 나눈다 — 머리 | 한 일 | 숫자 | 영상 단추 · GitHub · 저작권.
      한 틈에 몰면(숫자 ~ GitHub) 1920×940 에서 220 · 1920×1080 에서 360 이 빈다(2차 실측). 원래 틈(12 · 16 · 16)은 앞 요소의 아래 여백으로 옮기고
      뒤 요소의 위 여백을 auto 로 — 남는 높이가 없으면(1366×650) 원래 틈 그대로다. 영상 단추는 바닥 묶음 맨 위 — 옆 구간 칸과 같은 높이대에 선다.
@@ -2556,43 +2554,10 @@ body.pop-hold #scene .chips{opacity:0}
   #mo-intro #mo-intro-overview .gi-lead .gi-links{margin-top:10px}
   #mo-intro #mo-intro-overview .gi-lead .gi-fine{padding-top:8px}
 }
-/* 12-06 가로로 긴 창(가로 1900 이상 · 높이 1000 이하 — 1920×940 · 북마크 줄 켠 1920×915 등)은 구간 칸을 영상 밑 → 카드 안 영상 단추 밑으로 옮겨 그 높이(칸 + 틈 22)를 영상에 준다.
-   사용자 「게임화면좀 넓히고 오른쪽카드 줄이자」 — 카드만 좁힌 앞 판은 영상이 창 높이에 막혀 그대로였다. 판 폭이 1600 에 닿는 창이라 카드 410 고정 · 영상 = 창 높이에서 잰 폭과 (판 폭 − 432) 중 작은 쪽.
-   실측 영상 폭 — 1920×940 1026 → 1168 · 1920×915 996 → 1135 · 1920×880 953 → 1088 · 1920×800 856 → 981 · 1920×1000 1099 → 1168.
-   1920×1080 · 2560×1300 은 영상이 폭에 막혀 옮겨도 안 커져(2560×1300 은 카드 410 이면 1218 → 1168 로 준다) 옛 짜임 그대로다.
-   칸 자리는 mo-player.js 가 같은 조건(matchMedia)으로 옮긴다 — 조건 글을 바꾸면 둘 다. 칸은 두 줄 고정(4칸 = 2열 · 6칸 = 3열, 3열은 시각을 숨기고 이름 두 줄) — 묶음을 바꿔도 카드 높이가 그대로다.
-   카드 글이 876 을 써서 높이 939 이하는 다음 블록에서 조금 · 860 이하는 그다음 블록(820 이하와 같은 값)에서 많이 줄인다. 그 블록들이 이기도록 선택자 특이도를 그쪽과 맞췄다(.mo-ba 앞에 .gi-lead 를 안 붙임) */
-@media(min-width:1900px) and (max-height:1000px){
-  #mo-intro #mo-intro-overview .media-fixed{--H:calc((100dvh - var(--top) - 24px) * 4 / 3);--cw:410px;--F:min(var(--H), calc(100cqw - 432px));grid-template-rows:auto}
-  #mo-intro #mo-intro-overview .media-fixed > .gi-cards{grid-row:1}
-  #mo-intro #mo-intro-overview .mo-ba{margin-top:12px}
-  #mo-intro #mo-intro-overview .gi-lead .gi-num{margin-top:18px}
-  #mo-intro #mo-intro-overview .gi-lead .video-groups{padding-top:14px}
-  #mo-intro #mo-intro-overview .gi-lead .clip-steps{margin-top:10px}
-  #mo-intro #mo-intro-overview .gi-lead .clip-steps .mo-steps{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  #mo-intro #mo-intro-overview .gi-lead .clip-steps .mo-steps:has(li:nth-child(5)){grid-template-columns:repeat(3,1fr)}
-  #mo-intro #mo-intro-overview .gi-lead .clip-steps .mo-steps li{container-type:normal}   /* 영상 밑 칸의 size 그릇(높이 --th 로 줄 때 몫)을 끈다 — 여기선 칸 높이를 단추에 준다 */
-  #mo-intro #mo-intro-overview .gi-lead .clip-steps .mo-steps button{height:46px}
-  #mo-intro #mo-intro-overview .gi-lead .clip-steps .mo-steps button > span{-webkit-line-clamp:1}
-  #mo-intro #mo-intro-overview .gi-lead .clip-steps .mo-steps:has(li:nth-child(5)) i{display:none}
-  #mo-intro #mo-intro-overview .gi-lead .clip-steps .mo-steps:has(li:nth-child(5)) button > span{-webkit-line-clamp:2;line-height:1.35}
-}
-@media(min-width:1900px) and (max-height:939px){
-  #mo-intro #mo-intro-overview .gi-lead .gi-h{font-size:1.95rem!important}
-  #mo-intro #mo-intro-overview .mo-ba{margin-top:8px;gap:10px}
-  #mo-intro #mo-intro-overview .mo-ba-row{row-gap:3px}
-  #mo-intro #mo-intro-overview .mo-ba i{padding:6px 7px}
-  #mo-intro #mo-intro-overview .mo-ba-box small{margin-bottom:4px}
-  #mo-intro #mo-intro-overview .mo-ba-rooms span{height:11px}
-  #mo-intro #mo-intro-overview .gi-lead .mo-one{margin-top:10px}
-  #mo-intro #mo-intro-overview .gi-lead .gi-num{margin-top:12px;padding-top:12px;padding-bottom:6px}
-  #mo-intro #mo-intro-overview .gi-lead .gi-num b{font-size:2.5rem}
-}
 /* 12-06 전→후 그림 판의 키 작은 창(820 이하 — 1440×800 · 1536×730 · 1366×650). 영상이 폭에 막혀 기둥이 짧아지는 크기라 그림 · 제목 · 숫자 글자와 틈을 줄인다.
    안 줄이면(시안 실측) 1366×650 카드 732 > 창 안 586 으로 넘치고 · 1440×800 은 카드가 기둥보다 74 길어 구간 칸이 영상에서 96 떨어졌다(정상 22).
-   줄인 뒤 실측 — 1440×800 카드 663 · 1536×730 666 · 1366×650 586 (셋 다 문서 높이 = 창 높이 · 영상 ~ 구간 칸 22). 위 680 이하 블록 뒤에 두어 제목 위 여백은 이 값이 이긴다.
-   구간 칸을 카드에 넣는 창(가로 1900 이상)은 860 이하부터 같은 값으로 줄인다 — 칸 98 이 카드에 더해져서다(줄인 뒤 1920×800 카드 736 = 영상 높이 실측) */
-@media(min-width:1000px) and (max-height:820px), (min-width:1900px) and (max-height:860px){
+   줄인 뒤 실측 — 1440×800 카드 663 · 1536×730 666 · 1366×650 586 (셋 다 문서 높이 = 창 높이 · 영상 ~ 구간 칸 22). 위 680 이하 블록 뒤에 두어 제목 위 여백은 이 값이 이긴다 */
+@media(min-width:1000px) and (max-height:820px){
   #mo-intro #mo-intro-overview .gi-lead .gi-h{font-size:1.85rem!important;margin-top:4px!important}   /* .gi-h 가 !important 라 같이 */
   #mo-intro #mo-intro-overview .mo-ba{margin-top:10px;gap:5px}
   #mo-intro #mo-intro-overview .mo-ba-row{row-gap:2px}
@@ -7858,7 +7823,7 @@ step(4);
    · 직업 영상만 되풀지 않는다(검게 끝나고, 아이콘을 다시 누르면 처음부터)
    · 소리는 끈 채 시작(자동 재생 규칙) — 녹스 액자의 .mo-snd 로 켠다. 슈팅 액자엔 소리 단추가 없다
    12-05 녹스는 구간 판(넷째 인자 chapters) — ②(카드 단추 셋)는 그대로 두되 단추 이름에 영상 수를 붙이고(「직업 3」 · 「대전 2」),
-   ③ 아이콘 줄은 영상 위 오른쪽(소리 단추 옆 · .clip-bar)에 영상이 둘 이상인 묶음만 띄우고, 영상 밑엔 그 영상의 구간 칸(유튜브 챕터처럼 · 장면 띠 .clip-steps · 12-06 부터 가로 1900 이상 · 높이 1000 이하 창은 카드 안 영상 단추 밑)을 편다 —
+   ③ 아이콘 줄은 영상 위 오른쪽(소리 단추 옆 · .clip-bar)에 영상이 둘 이상인 묶음만 띄우고, 영상 밑엔 그 영상의 구간 칸(유튜브 챕터처럼 · 장면 띠 .clip-steps · 12-06 걷음 — 차례 계산만 남아 대전 아래 띠 서버 한 줄을 바꾼다)을 편다 —
    개요 · 직업 셋은 4칸, 대전 둘은 옛 6칸 그대로. 개요 구간 줄은 단추 안에 못 넣어 .gi-list 안 id 줄(단추의 data-steps)이다.
    지금 칸의 서버 한 줄(.mo-dt)은 띠 밑이 아니라 액자 아래 검은 띠(16:9 영상이 4:3 액자에 남기는 자리)에 — 그래서 묶음을 바꿔도 판 크기가 그대로다. 칸 자리는 intro.css.
    경위 — 사용자 12-04 「이 많은 영상들을 어떻게 소개를 해줘야할지」 → 영상 여섯을 한 벌로 펴고 카드 단추를 걷었다가
@@ -7942,14 +7907,9 @@ step(4);
        세부(.gi-sub)나 개요 단추(data-steps)에 차례 줄(.mo-steps · panel-mo.html)이 있을 때만 띄운다. 지난 칸 .done · 지금 칸 .on + --p(그 칸 시작 ~ 다음 칸 시작, 마지막 칸은 영상 끝까지) */
     const strip=document.createElement('div');
     strip.className='clip-steps'; strip.hidden=true;
-    frame.after(strip);
-    /* 12-06 가로 1900 이상 · 높이 1000 이하 창(1920×940 · 북마크 줄 켠 1920×915 등)은 칸을 카드 안 영상 단추 밑으로 — 영상 밑 칸 높이를 영상에 줘 영상이 14% 넓어진다
-       (사용자 「게임화면좀 넓히고 오른쪽카드 줄이자」). 조건 글은 intro.css 같은 날 블록과 한 벌 — 바꾸면 둘 다. 칸은 녹스만이라 슈팅은 안 옮긴다 */
-    if(chapters){
-      const stripInCard=matchMedia('(min-width:1900px) and (max-height:1000px)');
-      const placeStrip=()=>{ if(stripInCard.matches) controls.after(strip); else frame.after(strip); };
-      stripInCard.addEventListener('change',placeStrip); placeStrip();
-    }
+    /* 12-06 녹스(구간 판)는 칸을 화면에 안 붙인다(사용자 「시선이 분산되는거같아서」) — 칸 목록 · 차례 계산(markStep)은 그대로 두어
+       대전 아래 띠의 서버 한 줄(.clip-cap .mo-dt)이 지금 칸을 따라 바뀐다. 칸을 눌러 장면을 건너뛰는 길은 같이 빠졌다 */
+    if(!chapters) frame.after(strip);
     /* 지금 칸의 서버 한 줄(.mo-dt) · 작은 글(.mo-fine — 더미 방 · 촬영 대본 밝힘) — 구간 판은 액자 안 아래 검은 띠(.clip-cap)에, 아니면 띠 아래.
        둘 다 대전 세부에만 있다 — 개요 · 직업은 띠를 숨긴다 */
     const stepDetail=document.createElement('p');
