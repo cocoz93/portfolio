@@ -1,0 +1,79 @@
+/* 작업 현황(12-07) — 상위 탭 「작업 현황」(#p-work) 의 날짜순 덩어리 카드 판. 짜는 일은 work.js, 마크업 자리는 panel-work.html.
+   세 갈래(MMORPG · MO 서버 · AI 파이프라인 · 인디게임 프로토타입)를 나란히 두고 높이가 곧 날짜다 — 위가 최근.
+   클래스는 전부 .wk-* — 사이트에 이미 .card(1-1 구조도 카드 · position:absolute) 가 있어 같은 이름을 쓰면 그 규칙이 묻어 온다.
+   시안 = _lab_worktab_lanes5.html(작업용 · 커밋 안 됨) */
+/* overflow-x:clip — 오른쪽 갈래 카드는 들어오기 전 56px 오른쪽에 있다가 미끄러져 들어온다. 판이 화면 오른쪽 20px 앞에서 끝나 그 사이 가로 스크롤이 생겼다(1440 에서 36px).
+   hidden 이 아니라 clip 인 까닭 = 스크롤 상자를 만들지 않아야 갈래 머리(sticky)가 창 기준으로 붙는다 */
+#p-work{--az:#46b1ff;--am:#f5b13d;padding-bottom:30vh;overflow-x:clip}
+.wk-hd h1{margin:0;font-size:34px;letter-spacing:-.02em}
+.wk-hd p{margin:6px 0 0;color:var(--mut);font-size:15px}
+/* 갈래 머리 — 스크롤해도 위에 붙는다 */
+.wk-lh{position:sticky;top:0;z-index:6;display:grid;margin:26px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
+.wk-lh a{display:block;text-decoration:none;color:var(--ink);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .2s}
+.wk-lh a:hover{border-color:#3d5a85}
+.wk-lh a b{display:block;font-size:17px}
+.wk-lh a span{display:block;font-size:12.5px;color:var(--mut)}
+/* 판 — 높이 = 날짜. 같은 날이면 같은 높이, 며칠 차이면 그만큼 어긋난다 */
+.wk-board{position:relative}
+.wk-mk{position:absolute;left:0;font:700 16px var(--mono);color:#cfd8e6;line-height:1.15}
+.wk-mk i{display:block;font-style:normal;font-size:11px;color:var(--dim);font-weight:500}
+.wk-mk::after{content:"";position:absolute;left:0;top:-8px;width:34px;border-top:1px solid #2a3550}
+.wk-track,.wk-fill{position:absolute;width:3px;margin-left:-1.5px;border-radius:2px}
+.wk-track{background:var(--line)}
+.wk-fill{height:0;background:linear-gradient(var(--am),var(--az) 120px)}
+.wk-ev{position:absolute}
+.wk-dot{position:absolute;left:-20px;top:20px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transform:scale(.4);transition:transform .4s .15s,border-color .3s,background .3s}
+.wk-ev.in .wk-dot{transform:scale(1)}
+.wk-ev.past .wk-dot{border-color:var(--az);background:#0f2c4a}
+.wk-ev.live .wk-dot{border-color:var(--am);background:var(--am);animation:wkPulse 1.8s infinite}
+@keyframes wkPulse{0%{box-shadow:0 0 0 0 rgba(245,177,61,.6)}70%{box-shadow:0 0 0 12px rgba(245,177,61,0)}100%{box-shadow:0 0 0 0 rgba(245,177,61,0)}}
+/* 카드 — 왼쪽 갈래는 왼쪽에서, 오른쪽 갈래는 오른쪽에서, 가운데는 아래에서 들어온다 */
+.wk-card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;opacity:0;transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1),border-color .2s}
+.wk-ev[data-k="0"] .wk-card{transform:translateX(-56px)}
+.wk-ev[data-k="1"] .wk-card{transform:translateY(40px)}
+.wk-ev[data-k="2"] .wk-card{transform:translateX(56px)}
+.wk-ev.in[data-k] .wk-card{opacity:1;transform:none}
+.wk-card[href]:hover{border-color:#3d5a85}
+.wk-ev.live .wk-card{border-color:#6b5220}
+/* AI 파이프라인 카드 — 인디게임과 같은 갈래라 점선 테두리로 갈래 안에서 갈라 보인다(12-07 시안 셋 중 ① · 새 색은 안 씀 — 주황은 「진행 중」이 쓴다) */
+.wk-ev.ai .wk-card,.wk-ev.ai .wk-more{border:1px dashed rgba(70,177,255,.6)}
+.wk-pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0f19}
+.wk-pic img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wk-ev.in .wk-pic img{transform:scale(1)}
+.wk-pic.ph{display:grid;place-items:center;align-content:center;gap:6px;background:linear-gradient(160deg,#121c2e,#0b111c)}
+.wk-pic.ph small{font-size:12px;color:var(--dim)}
+.wk-tag{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:6px;background:rgba(10,15,25,.82);font:700 12px var(--mono);color:#a9c9f0}
+.wk-tag em{font-style:normal;color:#fff;margin-right:8px}
+.wk-tag.live{color:var(--am)}
+.wk-tx{padding:13px 16px 15px}
+.wk-tx b{display:block;font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.wk-tx span{display:block;margin-top:3px;color:var(--mut);font-size:14px;line-height:1.45}
+.wk-nn{position:absolute;right:10px;bottom:10px;white-space:nowrap;padding:2px 8px;border-radius:6px;background:rgba(10,15,25,.82);font:600 11.5px var(--mono);color:#a9c9f0}
+/* ServerCore — 두 갈래가 같이 쓰니 경계 위에 */
+.wk-ev.core .wk-card{display:flex;align-items:center;gap:12px;padding:10px 14px;border-color:#2c4a73;background:linear-gradient(160deg,#16243b,#111a2b)}
+.wk-ev.core .wk-card svg{flex:none}
+.wk-ev.core .wk-tx{padding:0}
+.wk-ev.core .wk-tx em{display:block;font:700 12px var(--mono);color:#a9c9f0;font-style:normal}
+.wk-ev.core .wk-tx em i{font-style:normal;color:#fff;margin-right:8px}
+.wk-ev.core .wk-tx b{font-size:17px}
+.wk-ev.core .wk-dot{display:none}
+.wk-ev.core .wk-nn{position:static;margin-left:auto;align-self:center;background:#0f1a2c}
+.wk-arm{position:absolute;top:50%;height:0;border-top:2px dashed #2c4a73}
+/* 세부 — 카드에 마우스를 올리면(손가락 화면은 누르면) 그림이 어두워지고 한 일 이름만 칩으로 뜬다(12-07 사용자가 다섯 방식 중 E 를 고름).
+   칩 17px 넷 — 1440 폭에서 칩이 안 꺾이고 세부 창이 카드 밖으로 거의 안 넘치는 선(18px 은 동접 칩 둘이 꺾였다) */
+.wk-ev:hover,.wk-ev.open,.wk-ev:focus-within{z-index:5}
+.wk-more{position:absolute;left:0;right:0;top:0;min-height:100%;display:block;text-decoration:none;color:var(--ink);padding:14px 16px 16px;border:1px solid #3d5a85;border-radius:12px;background:rgba(9,13,22,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.wk-more.live{border-color:#6b5220}
+.wk-ev:hover .wk-more,.wk-ev.open .wk-more,.wk-ev:focus-within .wk-more{opacity:1;transform:none;pointer-events:auto;transition-delay:.1s}
+.wk-more>b{display:block;font-size:19px;line-height:1.3}
+.wk-more>em{display:block;margin:3px 0 11px;font:600 12px var(--mono);color:var(--mut);font-style:normal}
+.wk-more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.wk-more li{padding:5px 12px;border:1px solid #2c4a73;border-radius:9px;background:#12233b;font-size:17px;line-height:1.4}
+.wk-more.live li{border-color:#6b5220;background:#2a2110}
+/* 노트북 폭(1400 이하)은 칩 16px — 갈래가 290px(1366)·261px(1280)로 좁아져 17px 이면 꺾인 칩이 1·15개였다. 16px 은 0·4개, 15px 은 0·1개라 크기를 덜 깎는 16 으로(12-07 실측) */
+@media(max-width:1400px){.wk-more li{font-size:16px}}
+/* 좁은 화면(1100 이하) — 한 갈래로 이어 붙이고 갈래 머리 · 달 눈금은 걷는다(work.js 의 one) */
+@media(max-width:1100px){
+  .wk-lh,.wk-mk{display:none}
+  .wk-ev[data-k] .wk-card{transform:translateY(30px)}
+}

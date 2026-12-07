@@ -26,6 +26,7 @@
 <!--#include intro.css -->
 <!--#include mmo-album.css -->
 <!--#include development.css -->
+<!--#include work.css -->
 <!--#include projecth.css -->
 </style>
 </head>
@@ -51,6 +52,8 @@
            data-tab 이 mo 인 까닭: 옛 주소 #mo 와 기둥 표(tabs.js SUB · COVER)의 열쇠를 그대로 쓰려고 -->
       <button class="tab" data-tab="mo" role="tab" aria-selected="false"><b>MO 서버</b><span>NOX · 슈팅</span></button>
       <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>개발 중</b><span>게임 프로토타입</span></button>
+      <!-- 작업 현황(12-07) — 「개발 중」 다음 · 링크 모음 앞. 첫 화면(MMORPG 소개)을 그대로 두려고 맨 위가 아니라 내용 탭의 끝에 둔다 -->
+      <button class="tab" data-tab="work" role="tab" aria-controls="p-work" aria-selected="false"><b>작업 현황</b><span>2025.12 ~ 지금</span></button>
       <button class="tab" data-tab="misc" role="tab" aria-selected="false"><b>링크 모음</b><span>GitHub · Notion</span></button>
     </nav>
     <!-- 스택 한 줄(C++17 · Windows IOCP)이 여기 있었다. 뺀 까닭은 줄이 안 맞아서다 —
@@ -127,6 +130,7 @@
 <!--#include panel-shooter.html -->
 <!--#include panel-projecth.html -->
 <!--#include panel-development.html -->
+<!--#include panel-work.html -->
 
   <!-- 링크 모음 — 이 페이지 밖으로 나가는 문. 순서는 '이 프로젝트 것(소스·설계문서) 먼저, 그 밖은 뒤' 다.
        한때 여기 스택 노트와 천장 수치가 같이 있었는데 둘 다 뺐다 — 스택은 탭줄 오른쪽 메타
@@ -243,6 +247,7 @@
 <!--#include intro.js -->
 <!--#include mmo-album.js -->
 <!--#include development.js -->
+<!--#include work.js -->
 </script>
 <!-- 옛 2-2 안전성 계단(safe-scene.js · client.js)과 그 편집기 mmo-safe-edit.html 은 지웠다(2026-10-23).
      되살릴 때는 git 이력에서 셋을 같이 꺼내고 이 자리에 include 두 줄을 다시 넣는다. -->

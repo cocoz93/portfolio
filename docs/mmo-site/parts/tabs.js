@@ -1,5 +1,5 @@
 (function(){
-  /* 탭은 2단이다: 상위(mmo·mo·projecth·development·misc) 아래 mmo 만 하위(intro·build·bneck)를 갖는다.
+  /* 탭은 2단이다: 상위(mmo·mo·projecth·development·work·misc) 아래 mmo 만 하위(intro·build·bneck)를 갖는다.
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
      12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · bneck · 판 안 #mosub · #shsub 의 data-view)
      두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 · bneck = 병목 개선(녹스만).
@@ -142,6 +142,7 @@
       if(on) button.setAttribute("aria-current","page"); else button.removeAttribute("aria-current");
       document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
     }
+    document.getElementById("p-work").hidden  = (top!=="work");   /* 작업 현황(12-07) */
     document.getElementById("p-misc").hidden  = (top!=="misc");
     alignSub();   /* 활성 탭이 방금 바뀌었으니 하위 줄 들여쓰기도 그 탭에 맞춘다(12-03 판 여닫기 뒤로 옮김 — 넘침은 보이는 하위 줄로 잰다) */
     if(window.__optimizationVisibility)window.__optimizationVisibility(top==="mmo"&&sub==="bneck");
@@ -194,7 +195,7 @@
       view=(h0==="mo-bneck"||(h0==="mo"&&q==="bneck")) ? "bneck" : (h0==="mo-tech"||q==="build") ? "tech" : "intro";
     }
     else if(h0==="shooter"||h0==="shooter-tech"){ top="mo"; proj="shooter"; view=(h0==="shooter-tech") ? "tech" : "intro"; }
-    else if(h0==="projecth"||h0==="misc"){ top=h0; }
+    else if(h0==="projecth"||h0==="work"||h0==="misc"){ top=h0; }
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
        전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
     else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="bneck"; toRender=true; }
@@ -450,7 +451,7 @@
    - 움직임 줄이기 설정이면 아무것도 안 한다. */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)");
-  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-projecth,#p-development,#p-misc,.mo-pane,.sh-pane,.gi-card";
+  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-projecth,#p-development,#p-work,#p-misc,.mo-pane,.sh-pane,.gi-card";
   function vis(){ return [].slice.call(document.querySelectorAll(TGT)).filter(function(e){ return e.getClientRects().length>0; }); }
   let before=null;
   function run(){
