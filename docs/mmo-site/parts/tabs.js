@@ -316,7 +316,7 @@
   }
   document.querySelectorAll(".tabrow .tab").forEach(function(t){
     const k=t.getAttribute("data-tab");
-    const b=mk("button","sd-t"); b.appendChild(mk("b","",t.querySelector("b").innerHTML)); b.appendChild(mk("span","",t.querySelector("span").innerHTML));
+    const b=mk("button","sd-t"); b.appendChild(mk("b","",t.querySelector("b").innerHTML)); const sp=t.querySelector("span"); if(sp) b.appendChild(mk("span","",sp.innerHTML));   /* 부제가 없는 탭도 있다(개발이력 · 12-08 사용자 「아래 글자 빼줘」) */
     side.appendChild(b); link(b,t,true);
     const bar=SUB[k] && document.getElementById(SUB[k]); if(!bar) return;
     const g=mk("div","sd-grp"); side.appendChild(g);

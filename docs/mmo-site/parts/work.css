@@ -12,7 +12,9 @@
 /* 첫 화면(12-08 · panel-work.html 주석) — 머리 + 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추가 창 한 장. 높이(min-height)는 work.js 가 창에 맞추고,
    큰 화면은 남는 높이 가운데에 선다(위아래 auto). 큰 화면 폭 = 판 폭 − 띠, 단 창이 낮으면 (창 높이 − 327) 의 16:9 로 멈춘다 — 머리 · 설명 줄 · 단추 자리.
    띠 폭 = 그림 여섯 장이 큰 화면 높이에 맞게 들어가는 16:9 폭(창 높이 − 367 을 여섯으로 나눈 높이 · 최대 172). 띠는 판 오른쪽 끝(DEV LOG 문과 같은 끝)에 붙는다 */
-.wk-hero{display:flex;flex-direction:column}
+/* 첫 화면 폭 = 큰 화면 최대 폭 + 띠 — 창이 낮아 큰 화면이 높이에서 멈추면 남는 폭이 큰 화면과 띠 사이에 빈 칸으로 벌어졌다(1920×947 에서 242px · 12-08 사용자 「중간에 빈공간」).
+   머리 · 구분선도 같이 줄어 띠 오른쪽 끝에서 끝나고, 남는 폭은 판 오른쪽 여백이 된다 */
+.wk-hero{display:flex;flex-direction:column;width:min(100%,calc((100svh - 327px) * 16 / 9 + 14px + min(172px,calc((100svh - 367px) * 16 / 54))))}
 .wk-hero .wk-hd{position:relative;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .wk-hero .wk-hd::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:2px;background:var(--az)}
 .wk-pjs{--lw:min(172px,calc((100svh - 367px) * 16 / 54));display:grid;grid-template-columns:minmax(0,calc((100svh - 327px) * 16 / 9)) var(--lw);column-gap:14px;justify-content:space-between;margin:auto 0}
@@ -63,7 +65,7 @@
 .wk-down::before{content:"";position:absolute;inset:0;margin:auto;width:85%;height:85%;box-sizing:border-box;border:2px solid var(--net);border-radius:50%;pointer-events:none;animation:pinPulse 2s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.wk-down svg{animation:none}.wk-down::before{display:none}}
 /* 좁은 창 — 설명 줄 · 큰 화면 · 그림 띠(셋씩 두 줄)를 차례로 · 창 높이 맞추기와 단추는 끈다(work.js 도 900 이하에선 높이를 안 준다) */
-@media(max-width:900px){.wk-pjs{grid-template-columns:minmax(0,1fr);row-gap:12px;margin:0}.wk-inf,.wk-stg,.wk-pl{grid-column:1;grid-row:auto}.wk-inf{padding:0 2px}.wk-inf-go{padding:7px 11px;font-size:13px}
+@media(max-width:900px){.wk-hero{width:auto}.wk-pjs{grid-template-columns:minmax(0,1fr);row-gap:12px;margin:0}.wk-inf,.wk-stg,.wk-pl{grid-column:1;grid-row:auto}.wk-inf{padding:0 2px}.wk-inf-go{padding:7px 11px;font-size:13px}
  .wk-pl-in{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.wk-pl-r{display:block}.wk-pl-th{width:100%;height:auto}
  .wk-sw{left:10px;top:10px;padding:4px;gap:4px}.wk-sw button{width:42px;height:42px}.wk-down{display:none}}
 @media(max-width:700px){.wk-stg-play{width:60px;height:60px;margin:-30px 0 0 -30px}}
