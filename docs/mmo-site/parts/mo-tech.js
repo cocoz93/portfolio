@@ -7,7 +7,9 @@
    사실 근거(Nox_MatchServer): 실행 파일 nox_auth · nox_router · nox_lobby · nox_chat · nox_server(CMakeLists) ·
    MySQL 링크 = 로그인 · 로비 · 채팅(게임 서버 없음) · ServerCore 링크 = nox_server 만(그래서 ServerCore 판은 게임 서버 밑에만) ·
    와이어 104개(Docs/CHECK_SHEET.md:5) · 30Hz · 서버 권위(README:16) · Game.exe 그대로(README:95) · PBKDF2(Docs/LOGIN_AUTH_DESIGN.md:39) ·
-   판 결과 · DB 는 로비 하나(Docs/LOBBY_SPLIT_DESIGN.md 「사용자가 정한 것」 5). */
+   판 결과 · DB 는 로비 하나(Docs/LOBBY_SPLIT_DESIGN.md 「사용자가 정한 것」 5).
+   12-07 「클라이언트」 줄 — 게임 소개 카드에 글 넷(메시지 104개 재구현 · 방 만들기 DLL …)이 들어가 같은 말이던 「메시지 104 · 실행 파일 그대로 · 방 만들기는 DLL로」를
+   접속 짜임으로 갈았다: 로비 TCP 4005 · 4000 / 게임 UDP 18590(Docs/LOBBY_DESIGN.md:12 · README:59) · hosts 로 우리 로비에(Docs/MO_DESIGN.md:11) · 입장 토큰은 wsock32.dll 이 싣는다(README:95). */
 (() => {
   const fig = document.querySelector('#mo-build .ms-fig');
   const card = document.getElementById('ms-card');
@@ -16,7 +18,7 @@
   /* 구조 카드 — 2D 전체 구조 카드(scene.js openAll)와 같은 틀: 구역 이름 · 수치 · 한 줄.
      한 줄은 그림 이름표에 없는 말만 쓴다 — 그림과 같은 말이면 지운다(2D 게임 루프 이름표의 「25fps」를 뺀 까닭과 같다) */
   const ZROWS = [
-    { k: 1, nm: '클라이언트', v: '메시지 104', d: '실행 파일 그대로 · 방 만들기는 DLL로', ac: '#a9bcda' },
+    { k: 1, nm: '클라이언트', v: 'TCP + UDP', d: 'hosts 파일로 우리 로비에 · 입장 토큰은 DLL이 실음', ac: '#a9bcda' },
     { k: 2, nm: '로비', v: '서버 4', d: '암호는 PBKDF2 · 입장은 로비 서명 토큰', ac: '#6cc7ff' },
     { k: 3, nm: '게임', v: '스레드 1', d: '서버 권위 판정 · 방 여럿을 한 스레드가', ac: '#ffb648' },
     { k: 4, nm: '데이터베이스', v: 'MySQL', d: '게임 서버는 DB 없음 · 판 결과는 로비가', ac: '#57d694' },
