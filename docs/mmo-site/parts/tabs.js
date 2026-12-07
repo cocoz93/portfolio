@@ -25,7 +25,7 @@
      1-2 나 다른 상위 탭에서는 눌러도 아무 일이 없는 버튼이 되므로 숨긴다.
      줄 높이는 .subtabs 의 min-height 가 잡아 두어 숨겨도 화면이 튀지 않는다. */
   const zonebar=document.getElementById("zonebar");
-  let top="mmo", sub="intro";   /* 첫 화면 = 소개(11-17 · 그 전엔 전체 구조였다) */
+  let top="work", sub="intro";   /* 첫 화면 = 히스토리(12-07 · 그 전엔 MMORPG 소개 · 11-17 전엔 전체 구조). sub 는 MMORPG 를 열 때의 기본 하위 탭 */
   let proj="nox", view="intro";   /* MO 서버 안 — 위 머리 주석 */
   const projs=[].slice.call(document.querySelectorAll("#mosel [data-proj]"));
   const views=[].slice.call(document.querySelectorAll("#mosub [data-view], #shsub [data-view]"));
@@ -58,8 +58,8 @@
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignSub);
   /* 탭을 옮기면 주소창 끝도 같이 바뀐다 — 새로고침·즐겨찾기·링크 넘기기가 보던 화면으로 돌아온다.
      아래 딥링크(읽기)의 짝이다. 읽기만 있고 쓰기가 없어서, 주소는 늘 첫 화면 하나뿐이었다.
-     첫 화면(소개)만 표시가 없다 — 기본값을 주소에 적으면 같은 화면에 주소가 둘 생긴다
-     (포폴 홈에서 들어온 사람은 표시 없음, 탭 눌러 되돌아온 사람은 #intro).
+     첫 화면(히스토리 · 12-07 전엔 MMORPG 소개)만 표시가 없다 — 기본값을 주소에 적으면 같은 화면에 주소가 둘 생긴다
+     (포폴 홈에서 들어온 사람은 표시 없음, 탭 눌러 되돌아온 사람은 #work). MMORPG 소개는 이제 #intro 를 적는다.
      pushState 가 아니라 replaceState 인 까닭: 쌓으면 탭을 누른 횟수만큼 방문기록이 생겨
      들어온 페이지로 나가려면 뒤로가기를 그만큼 눌러야 한다.
      첫 paint() 에서는 부르지 않는다(booted) — 들고 들어온 주소를 그 자리에서 지우면
@@ -67,7 +67,8 @@
   let booted=false;
   function syncHash(){
     if(!booted) return;
-    const h = (top==="mmo")   ? (sub==="intro" ? "" : sub)
+    const h = (top==="work")  ? ""
+            : (top==="mmo")   ? sub
             : top==="development" ? game
             : top==="mo" ? (proj==="shooter" ? "shooter" : "mo")+(view==="intro" ? "" : "-"+view)
             : top;
@@ -176,7 +177,7 @@
   function readAddress(){
     if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
-    top="mmo"; sub="intro"; proj="nox"; view="intro";
+    top="work"; sub="intro"; proj="nox"; view="intro";   /* 주소 없음 = 히스토리(12-07) */
     let toOpt=false, toRender=false;
     if(h0==="intro"||h0==="build"||h0==="bneck"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */

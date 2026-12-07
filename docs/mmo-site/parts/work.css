@@ -9,7 +9,39 @@
 .wk-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
 .wk-out{flex:0 0 auto}
 .wk-hd h1{margin:0;font-size:34px;letter-spacing:-.02em}
-.wk-hd p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.wk-hd p{margin:8px 0 0;color:#c3cde0;font-size:17px}
+/* 프로젝트 그림 카드(12-07 · 마크업 주석 panel-work.html) — 넓은 창은 일곱 장 한 줄. 폭은 work.js 가 갈래 끝에 맞춘다(머리와 같이) */
+/* 프로젝트 카드(12-07 · panel-work.html 주석) — 서버 넷 2×2 큰 카드 + 오른쪽 좁은 단(AI 세로 · 인디 작게 둘).
+   AI 카드는 첫 줄 높이를 채우고(그림 contain — 세로 판이라 잘리지 않게), 인디 둘은 둘째 줄 높이를 반씩 나눠 글을 그림 위에 얹는다 */
+.wk-pjs{display:grid;grid-template-columns:1fr 1fr minmax(220px,.62fr);grid-template-areas:"a b c" "d e f";gap:14px;margin:26px 0 0}
+.wk-pc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.wk-pc[data-k=mmo]{grid-area:a}.wk-pc[data-k="3d"]{grid-area:b}.wk-pc[data-k=ai]{grid-area:c}.wk-pc[data-k=nox]{grid-area:d}.wk-pc[data-k=sh]{grid-area:e}
+.wk-pc-side{grid-area:f;display:flex;flex-direction:column;gap:14px}
+.wk-pc-side .wk-pc{flex:1}
+a.wk-pc:hover{border-color:#3d5a85}
+a.wk-pc:focus-visible{outline:2px solid var(--net);outline-offset:3px}
+.wk-pc-tag{position:absolute;left:12px;top:12px;z-index:3;padding:4px 8px 3px;border-radius:6px;background:rgba(7,11,20,.8);border:1px solid #2c3f60;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:#8fd0ff}
+.wk-pc-pic{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#05080e}
+.wk-pc-pic img,.wk-pc-pic video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.wk-pc-pic video{opacity:0;transition:opacity .3s}
+.wk-pc-pic video.on{opacity:1}
+.wk-pc[data-k=ai] .wk-pc-pic{aspect-ratio:auto;flex:1 1 0;min-height:0;background:#0b101c}
+.wk-pc[data-k=ai] .wk-pc-pic img,.wk-pc[data-k=ai] .wk-pc-pic video{object-fit:contain}
+.wk-pc-tx{display:flex;flex-direction:column;gap:4px;padding:13px 16px 15px}
+.wk-pc-tx b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.wk-pc-tx span{font-size:14px;color:var(--mut);line-height:1.45}
+.wk-pc-tx em{font-style:normal;font-weight:800;color:#fff}
+.wk-pc-tx span i{font-style:normal;white-space:nowrap}
+.wk-pc.sm{justify-content:flex-end}
+.wk-pc.sm .wk-pc-pic{position:absolute;inset:0;aspect-ratio:auto}
+.wk-pc.sm .wk-pc-tx{position:relative;z-index:2;padding:34px 14px 12px;background:linear-gradient(rgba(5,8,14,0),rgba(5,8,14,.9) 50%)}
+.wk-pc.sm .wk-pc-tx b{font-size:16px}
+.wk-pc.sm .wk-pc-tx span{font-size:13px}
+.wk-sub{margin:30px 0 0;color:var(--mut);font-size:14px}
+/* 좁은 창 — 두 장씩 · 오른쪽 단을 풀어 인디 둘도 보통 카드로(글은 그림 아래) */
+@media(max-width:1100px){.wk-pjs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:none} .wk-pc{grid-area:auto!important} .wk-pc-side{display:contents}
+ .wk-pc[data-k=ai] .wk-pc-pic,.wk-pc.sm .wk-pc-pic{position:relative;inset:auto;aspect-ratio:16/9;flex:none} .wk-pc.sm{justify-content:flex-start} .wk-pc.sm .wk-pc-tx{padding:13px 16px 15px;background:none} .wk-pc.sm .wk-pc-tx b{font-size:20px} .wk-pc.sm .wk-pc-tx span{font-size:14px}}
+@media(max-width:700px){.wk-pc-tx,.wk-pc.sm .wk-pc-tx{padding:10px 12px 12px} .wk-pc-tx b,.wk-pc.sm .wk-pc-tx b{font-size:16px} .wk-pc-tx span,.wk-pc.sm .wk-pc-tx span{font-size:13px}}
 /* 갈래 머리 — 스크롤해도 위에 붙는다 */
 .wk-lh{position:sticky;top:0;z-index:6;display:grid;margin:26px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
 .wk-lh a{display:block;text-decoration:none;color:var(--ink);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .2s}

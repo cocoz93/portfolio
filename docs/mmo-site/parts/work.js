@@ -1,9 +1,9 @@
 (function(){
   /* 작업 현황(12-07) — 상위 탭 「작업 현황」(#p-work). 덩어리 카드를 세 갈래에 날짜 높이로 세운다.
-     판이 숨은 채 로드되므로(첫 화면은 MMORPG 소개) 자리 잡기는 판 폭이 생길 때 한다 — 아래 ResizeObserver.
+     판이 숨은 채 로드될 수 있으므로(주소가 다른 탭을 가리키면 · 12-07 부터 주소 없는 첫 화면은 히스토리) 자리 잡기는 판 폭이 생길 때 한다 — 아래 ResizeObserver.
      카드 = 그 덩어리가 끝난 날 높이 · 날짜는 각 리포 git 기록(2026-12-07) · 칩 = 그 덩어리에서 한 일 넷(17px — work.css 주석)
      [끝난 날, 프로젝트, 이름, 한 줄, 그림(null = 준비 중), 갈 곳(이 페이지 안 주소 · 빈 값 = 갈 곳 없음), 진행 중, 기간, [[날짜, 칩]]] */
-  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd");
+  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd"), pjs=document.getElementById("wk-pjs");
   if(!board||!lh) return;
   const E=[
    ['2026.12.07','NOX 서버','서버 코드 구조 정리','동기화 함수 · 방 코드를 라이브러리로 분리','media/mo-ov-s2.jpg','#mo-tech',1,'11.30~12.07',[['12.03','동기화 함수 101개 분리'],['12.04','방 코드를 라이브러리로 분리'],['12.07','시험용 중계 함수 정리'],['12.07','순번 대신 개체 번호로 전환 중']]],
@@ -72,7 +72,7 @@
    const LX=k=>one?30:DC+30+k*(LW+G);
    if(!one)lh.style.gridTemplateColumns=`${DC+30-G}px repeat(3,${LW}px)`,lh.style.columnGap=G+'px';
    /* 머리(제목 · DEV LOG 문)도 갈래 오른쪽 끝에 맞춘다 — 갈래 폭이 440 에서 멈추는 넓은 창(1920)에서 문만 판 끝(85px 더 오른쪽)에 떠 있었다 */
-   hd.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';
+   hd.style.maxWidth=pjs.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) */
    const PX=14,CAP=180,MIN=60,GAP=34,TOP=64;let prev=TOP,prevD=day(E[0][0]),last=[TOP,TOP,TOP],lastM='';const months=[];
    const pos=[];
    evs.forEach((el,i)=>{const d=E[i][0],p=E[i][1],L=LANE[p],m=d.slice(0,7);
@@ -98,4 +98,20 @@
   /* 판이 보이거나 폭이 바뀔 때마다 다시 — 창 크기 바꾸기 · 탭 열기 둘 다 판 폭으로 잡힌다 */
   let lastW=0;new ResizeObserver(()=>{const w=board.clientWidth;if(w&&w!==lastW){lastW=w;layout();}}).observe(board);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+
+  /* 프로젝트 카드(12-07 · panel-work.html 주석) — 마우스를 올린(키보드로 고른) 카드만 그림 자리에서 8초 영상을 되풀이.
+     영상은 처음 올릴 때 만든다(안 올린 카드는 받지 않음). 내리면 멈추고 그림으로. 마우스 없는 기기 · 움직임 줄이기 설정이면 그림만 */
+  if(pjs&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   pjs.querySelectorAll('.wk-pc').forEach(c=>{
+    let v=null;
+    const on=()=>{
+     if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('aria-hidden','true');
+      v.src='media/work-show-'+c.dataset.k+'.mp4';v.addEventListener('playing',()=>v.classList.add('on'));c.querySelector('.wk-pc-pic').appendChild(v);}
+     v.play().catch(()=>{});
+    };
+    const off=()=>{if(v){v.pause();v.classList.remove('on');}};
+    c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off);
+    c.addEventListener('focus',on);c.addEventListener('blur',off);
+   });
+  }
 })();
