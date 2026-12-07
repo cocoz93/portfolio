@@ -1,5 +1,5 @@
 (function(){
-  /* 탭은 2단이다: 상위(mmo·mo·projecth·development·work·misc) 아래 mmo 만 하위(intro·build·bneck)를 갖는다.
+  /* 탭은 2단이다: 상위(mmo·mo·projecth·development·work) 아래 mmo 만 하위(intro·build·bneck)를 갖는다.
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
      12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · bneck · 판 안 #mosub · #shsub 의 data-view)
      두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 · bneck = 병목 개선(녹스만).
@@ -142,8 +142,7 @@
       if(on) button.setAttribute("aria-current","page"); else button.removeAttribute("aria-current");
       document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
     }
-    document.getElementById("p-work").hidden  = (top!=="work");   /* 작업 현황(12-07) */
-    document.getElementById("p-misc").hidden  = (top!=="misc");
+    document.getElementById("p-work").hidden  = (top!=="work");   /* 히스토리(12-07 · 처음 이름 작업 현황) */
     alignSub();   /* 활성 탭이 방금 바뀌었으니 하위 줄 들여쓰기도 그 탭에 맞춘다(12-03 판 여닫기 뒤로 옮김 — 넘침은 보이는 하위 줄로 잰다) */
     if(window.__optimizationVisibility)window.__optimizationVisibility(top==="mmo"&&sub==="bneck");
     /* 구조도 화면으로 올 때마다 구역 강조는 전체로 — 켜 둔 구역을 들고 다니지 않는다 */
@@ -195,7 +194,7 @@
       view=(h0==="mo-bneck"||(h0==="mo"&&q==="bneck")) ? "bneck" : (h0==="mo-tech"||q==="build") ? "tech" : "intro";
     }
     else if(h0==="shooter"||h0==="shooter-tech"){ top="mo"; proj="shooter"; view=(h0==="shooter-tech") ? "tech" : "intro"; }
-    else if(h0==="projecth"||h0==="work"||h0==="misc"){ top=h0; }
+    else if(h0==="projecth"||h0==="work"){ top=h0; }   /* 옛 #misc(링크 모음 · 12-07 뺌)는 표에 없어 첫 화면으로 간다 */
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
        전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
     else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="bneck"; toRender=true; }
@@ -305,7 +304,7 @@
   function link(p, o, lift, gate){
     pairs.push([p,o,gate]);
     p.addEventListener("click", function(){
-      /* 켜진 상위 탭을 다시 누름 = 그 묶음 접기 · 펴기(위 머리 주석). 묶음이 없는 탭(링크 모음)은 지금처럼 원래 탭을 누른다 */
+      /* 켜진 상위 탭을 다시 누름 = 그 묶음 접기 · 펴기(위 머리 주석). 묶음이 없는 탭(3D MMORPG · 히스토리)은 지금처럼 원래 탭을 누른다 */
       if(o.classList.contains("act") && grps.some(function(x){ return x[2]===p; })){ folded=(folded===o) ? null : o; sync(); return; }
       const open = !!gate && !gate.classList.contains("act");   /* 목록 칸인데 그 하위 탭이 꺼져 있다 */
       if(open) gate.click();
@@ -351,12 +350,16 @@
       gi.querySelectorAll(".gi-it").forEach(function(it){ const lb=mk("button","sd-l",it.innerHTML); l.appendChild(lb); link(lb,it,false,s); });
     });
   });
+  /* 포트폴리오 홈(12-07) — 링크 모음을 빼며 옮겨 온 나가는 문. 셸 탭 줄 끝의 .tr-home 을 기둥 맨 아래에 한 벌 더 단다(주소를 두 곳에 적지 않는다).
+     맨 아래에 붙는 것은 common.css .sd-home 의 margin-top:auto — 기둥이 화면보다 길면 그냥 끝에 선다 */
+  const th=document.querySelector(".tr-home");
+  if(th){ const h=th.cloneNode(true); h.className="sd-home"; side.appendChild(h); }
   /* 켜진 프로젝트 덮기 그림(2026-11-24 · 모양 · 값 · 고른 경위는 common.css .sd-t · .sd-cover 주석) — 띠 위끝부터 묶음 끝 10px 아래까지
      그 프로젝트의 게임 화면 한 장을 깐다. 그림은 사용자가 시안 여덟 판에서 골랐다 — 상자(1920 창 191 × 380~549)에 맞춰 세로로 자르고 주인공은 오른쪽 위.
        mmo     = 마을 장터 · media/mmo-town.jpg 의 (620,0)–(840,632)
        nox     = 전사 번개 · 불길 · 사용자 녹스 녹화(11-23 13:28 · 22초쯤)의 (600,230)–(820,716)  (11-24 ~ 12-03 열쇠는 상위 탭 mo)
        shooter = 실제 맵에서 총 겨눈 뒷모습 · 사용자가 무적 판에서 직접 찍은 사진(11-24)의 (381,180)–(665,745) — 이름표 · 조준점 · 체력 막대는 잘라 냈다
-     열쇠는 원래 단추의 data-tab. 표에 없는 탭(링크 모음)은 그림이 없다(묶음도 없어 띠도 안 된다 — common.css).
+     열쇠는 원래 단추의 data-tab. 표에 없는 탭(3D MMORPG · 개발 중 · 히스토리)은 그림이 없다(묶음도 없어 띠도 안 된다 — common.css).
      MO 서버(12-03)는 상위 탭 하나에 프로젝트가 둘이라 고른 프로젝트(#mosel 켜진 단추의 data-proj)가 열쇠다 — 시안처럼 프로젝트마다 그림이 바뀐다.
      자리는 place 끝에서 재고, 묶음이 펴지고 접히는 동안은 ResizeObserver 가 매 프레임 다시 잰다 — 묶음 높이가 바뀌면 그 아래 띠도 움직인다.
      처음 놓을 때는 그대로, 프로젝트를 바꿀 때만 새 그림이 흐릿하게 나타난다(.in). 기둥이 안 서는 폭에서는 끈다. */
@@ -451,7 +454,7 @@
    - 움직임 줄이기 설정이면 아무것도 안 한다. */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)");
-  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-projecth,#p-development,#p-work,#p-misc,.mo-pane,.sh-pane,.gi-card";
+  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-projecth,#p-development,#p-work,.mo-pane,.sh-pane,.gi-card";
   function vis(){ return [].slice.call(document.querySelectorAll(TGT)).filter(function(e){ return e.getClientRects().length>0; }); }
   let before=null;
   function run(){

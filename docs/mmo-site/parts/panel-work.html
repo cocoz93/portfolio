@@ -1,7 +1,9 @@
-<!-- 작업 현황(12-07) — 2025년 12월부터 지금까지 한 일을 날짜순 덩어리 카드로. 카드 표(E) · 자리 잡기는 work.js, 모양은 work.css.
+<!-- 히스토리(12-07 · 처음 이름 작업 현황) — 2025년 12월부터 지금까지 한 일을 날짜순 덩어리 카드로. 카드 표(E) · 자리 잡기는 work.js, 모양은 work.css.
      카드를 누르면 그 탭으로 간다(href 는 이 페이지 안 주소 — tabs.js 의 hashchange 가 연다). 갈래 머리도 같다. -->
-  <section class="panel" id="p-work" role="tabpanel" aria-label="작업 현황" hidden>
-    <header class="wk-hd"><h1>작업 현황</h1><p>2025년 12월부터 오늘까지 · 아래로 내리면 지난 일 · 위에 있을수록 최근</p></header>
+  <section class="panel" id="p-work" role="tabpanel" aria-label="히스토리" hidden>
+    <header class="wk-hd"><div><h1>히스토리</h1><p>2025년 12월부터 오늘까지 · 아래로 내리면 지난 일 · 위에 있을수록 최근</p></div>
+    <!-- DEV LOG(노션 개발 일지) — 링크 모음을 뺄 때 옮겨 왔다(셸 탭 줄 주석). 모양은 1-1 「자세히 보기」(.stage-door)와 같은 나가는 문 -->
+    <a class="stage-door wk-out" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><em>↗</em> 자세한 일지는 DEV LOG</a></header>
     <div class="wk-lh" id="wk-lh"><div></div>
       <a href="#intro"><b>MMORPG</b><span>2D MMORPG · 3D MMORPG</span></a>
       <a href="#mo"><b>MO 서버</b><span>NOX · 슈팅</span></a>

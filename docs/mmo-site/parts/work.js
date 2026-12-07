@@ -3,7 +3,7 @@
      판이 숨은 채 로드되므로(첫 화면은 MMORPG 소개) 자리 잡기는 판 폭이 생길 때 한다 — 아래 ResizeObserver.
      카드 = 그 덩어리가 끝난 날 높이 · 날짜는 각 리포 git 기록(2026-12-07) · 칩 = 그 덩어리에서 한 일 넷(17px — work.css 주석)
      [끝난 날, 프로젝트, 이름, 한 줄, 그림(null = 준비 중), 갈 곳(이 페이지 안 주소 · 빈 값 = 갈 곳 없음), 진행 중, 기간, [[날짜, 칩]]] */
-  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh");
+  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd");
   if(!board||!lh) return;
   const E=[
    ['2026.12.07','NOX 서버','서버 코드 구조 정리','동기화 함수 · 방 코드를 라이브러리로 분리','media/mo-ov-s2.jpg','#mo-tech',1,'11.30~12.07',[['12.03','동기화 함수 101개 분리'],['12.04','방 코드를 라이브러리로 분리'],['12.07','시험용 중계 함수 정리'],['12.07','순번 대신 개체 번호로 전환 중']]],
@@ -62,16 +62,17 @@
   addEventListener('hashchange',()=>evs.forEach(o=>o.classList.remove('open')));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});
   evs.forEach(e=>io.observe(e));
-  let lanes=[];
   /* 자리 잡기 — 앞 일과 며칠 떨어졌나만큼 내려간다(하루 PX, 긴 공백은 CAP 에서 자름, 아무리 가까워도 MIN 은 내려감).
      MIN 60 · 하루 14 — 날짜가 붙은 일끼리도 가로줄이 맞아 보이지 않을 만큼만(12-07 사용자가 60 으로 정함 · 90/하루 24 는 「벌어진 느낌」, 70 도 「좀만 더」).
      같은 갈래의 앞 카드와 겹치면 그 아래로 밀리고, 뒤 일은 늘 앞 일보다 아래(새것이 위) */
   function layout(){
    const W=board.clientWidth; if(!W) return;   /* 판이 숨어 있다 — 보일 때 ResizeObserver 가 다시 부른다 */
-   board.querySelectorAll('.wk-mk,.wk-track,.wk-fill').forEach(e=>e.remove());
+   board.querySelectorAll('.wk-mk,.wk-track').forEach(e=>e.remove());
    const one=innerWidth<=1100,DC=one?0:110,G=28,LW=one?W-30:Math.min(440,(W-DC-30-2*G)/3);
    const LX=k=>one?30:DC+30+k*(LW+G);
    if(!one)lh.style.gridTemplateColumns=`${DC+30-G}px repeat(3,${LW}px)`,lh.style.columnGap=G+'px';
+   /* 머리(제목 · DEV LOG 문)도 갈래 오른쪽 끝에 맞춘다 — 갈래 폭이 440 에서 멈추는 넓은 창(1920)에서 문만 판 끝(85px 더 오른쪽)에 떠 있었다 */
+   hd.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';
    const PX=14,CAP=180,MIN=60,GAP=34,TOP=64;let prev=TOP,prevD=day(E[0][0]),last=[TOP,TOP,TOP],lastM='';const months=[];
    const pos=[];
    evs.forEach((el,i)=>{const d=E[i][0],p=E[i][1],L=LANE[p],m=d.slice(0,7);
@@ -87,18 +88,13 @@
    /* 왼쪽 눈금 — 달마다 그 달의 첫 일 높이(맨 위 달도 「오늘」 대신 달 이름 · 12-07 사용자) */
    {const m=E[0][0];board.insertAdjacentHTML('afterbegin',`<div class="wk-mk" style="top:${TOP+12}px">${+m.slice(5,7)}월<i>${m.slice(0,4)}</i></div>`);}
    months.forEach(({m,y})=>board.insertAdjacentHTML('afterbegin',`<div class="wk-mk" style="top:${y+12}px">${+m.slice(5)}월<i>${m.slice(0,4)}</i></div>`));
-   /* 갈래 줄 — 맨 위(오늘)부터 그 갈래 첫 일까지 */
-   lanes=[];const n=one?1:3;for(let k=0;k<n;k++){let bot=0;evs.forEach((el,i)=>{const L=LANE[E[i][1]];if(one||L===k)bot=Math.max(bot,pos[i]+27);});
-    const x=LX(k)-20;board.insertAdjacentHTML('afterbegin',`<i class="wk-track" style="left:${x}px;top:0;height:${bot}px"></i><i class="wk-fill" data-k="${k}" style="left:${x}px;top:0"></i>`);lanes.push(bot);}
+   /* 갈래 줄 — 맨 위(오늘)부터 그 갈래 첫 일까지 · 어두운 한 색(채우기를 뺀 까닭 · 점이 한 모양인 까닭은 work.css .wk-track) */
+   const n=one?1:3;for(let k=0;k<n;k++){let bot=0;evs.forEach((el,i)=>{const L=LANE[E[i][1]];if(one||L===k)bot=Math.max(bot,pos[i]+27);});
+    const x=LX(k)-20;board.insertAdjacentHTML('afterbegin',`<i class="wk-track" style="left:${x}px;top:0;height:${bot}px"></i>`);}
    if(!one)evs.forEach((el,i)=>{if(LANE[E[i][1]]==='core'){const a=el.querySelector('.wk-arm');a.style.left=(LX(0)-20-parseFloat(el.style.left))+'px';a.style.width=(LX(1)-LX(0))+'px';a.style.zIndex=-1;}});
    /* 한 화면에 같이 들어오는 카드는 갈래 차례로 조금씩 늦게 */
    evs.forEach(e=>{const c=e.querySelector('.wk-card');c.style.transitionDelay=one?'0s':(+e.dataset.k*.09)+'s';});
-   onScroll();}
-  /* 갈래 줄 채우기 — 화면 55% 선까지 지나간 일은 파랗게 */
-  function onScroll(){if(!board.clientWidth)return;const T=board.getBoundingClientRect().top,line=innerHeight*.55-T;
-   board.querySelectorAll('.wk-fill').forEach(f=>f.style.height=Math.max(0,Math.min(lanes[+f.dataset.k],line))+'px');
-   evs.forEach(e=>e.classList.toggle('past',parseFloat(e.style.top)+27<line));}
-  addEventListener('scroll',onScroll,{passive:true});
+   }
   /* 판이 보이거나 폭이 바뀔 때마다 다시 — 창 크기 바꾸기 · 탭 열기 둘 다 판 폭으로 잡힌다 */
   let lastW=0;new ResizeObserver(()=>{const w=board.clientWidth;if(w&&w!==lastW){lastW=w;layout();}}).observe(board);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);

@@ -12,9 +12,9 @@
 | **공통** — 단독 작업만 | 셸 `mmo.src.html` · `tabs.js` · 왼쪽 기둥(`common.css` 의 1280 블록) |
 | **MO 서버** — 상위 탭 MO 서버(NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
 | **소개 판** — MMORPG 첫 하위 탭(목록 · 그림 · 카드) + 슈팅 서버 판 마크업 + MO 게임 소개 판 짜임(`intro.css` 끝 블록) | `intro.css` `intro.js` `panel-intro.html` `panel-shooter.html` |
-| **작업 현황** — 상위 탭 작업 현황(12-07 · 날짜순 덩어리 카드) | `work.css` `panel-work.html` `work.js` |
+| **히스토리** — 맨 끝 상위 탭(12-07 · 처음 이름 작업 현황 · 날짜순 덩어리 카드) | `work.css` `panel-work.html` `work.js` |
 
-작업 현황 갈래(2026-12-07)도 `work.js` 한 IIFE 안에서 끝난다 — 카드 표 `E` · 갈래 표 `LANE`(MMORPG · MO 서버 · AI 파이프라인과 인디게임 프로토타입 셋, ServerCore 는 앞 둘 경계 위). 판이 숨은 채 로드되므로 자리 잡기는 판 폭이 생길 때(ResizeObserver) 한다. 카드 · 갈래 머리의 링크는 이 페이지 안 주소(`#bneck` 등)라 `tabs.js` 의 hashchange 가 그 탭을 연다. 클래스는 `.wk-*` 만 쓴다 — 사이트의 `.card`(1-1 구조도 카드 · position:absolute)와 이름이 겹치면 그 규칙이 묻어 온다. 카드 그림은 다른 탭의 `media/` 그림을 빌려 쓰고, 새 그림은 `media/work-ai-pipeline.webp` 하나다. 시안은 `_lab_worktab_lanes5.html`(작업용).
+히스토리 갈래(2026-12-07 · 처음 이름 작업 현황 — `data-tab` · 주소 `#work` · 판 `#p-work` 는 그 이름 그대로)도 `work.js` 한 IIFE 안에서 끝난다 — 카드 표 `E` · 갈래 표 `LANE`(MMORPG · MO 서버 · AI 파이프라인과 인디게임 프로토타입 셋, ServerCore 는 앞 둘 경계 위). 판이 숨은 채 로드되므로 자리 잡기는 판 폭이 생길 때(ResizeObserver) 한다. 카드 · 갈래 머리의 링크는 이 페이지 안 주소(`#bneck` 등)라 `tabs.js` 의 hashchange 가 그 탭을 연다. 클래스는 `.wk-*` 만 쓴다 — 사이트의 `.card`(1-1 구조도 카드 · position:absolute)와 이름이 겹치면 그 규칙이 묻어 온다. 카드 그림은 다른 탭의 `media/` 그림을 빌려 쓰고, 새 그림은 `media/work-ai-pipeline.webp` 하나다. 시안은 `_lab_worktab_lanes5.html`(작업용). 같은 날 그 아래 상위 탭 「링크 모음」(`#p-misc` · `.lk-*` · `media/link-*.jpg`)을 뺐다 — 거기에만 있던 나가는 문 둘은 히스토리 머리(DEV LOG)와 셸 탭 줄 끝 `.tr-home`(포트폴리오 홈 · 넓은 화면에선 `tabs.js` 가 기둥 맨 아래 `.sd-home` 으로 복제)으로 옮겼다. 옛 `#misc` 는 첫 화면으로 간다.
 
 MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js` · `mo-player.js` · `mo-tech.js` 는 각자 IIFE 안에서 끝난다.
 2026-12-03 NOX 서버 · 슈팅 서버 두 상위 탭을 「MO 서버」 하나로 합치며 판 여닫기 · 주소를 `tabs.js` 로 모았다 —
@@ -85,7 +85,7 @@ bneck-tail.css 는 760px 이하 3열). 위로 올리면 좁은 화면에서 규�
    (`bneckRing` 은 2026-10-29 — bneck.js 가 내놓고 scene.js 가 판을 켤 때 불러 고리를 다시 칠한다.)
    이름·인자를 바꾸려면 단독 작업으로.
    (`__bnPickLoc` 은 2026-08-04 에 없앴다 — 핀에서 클릭을 걷어내면서 부를 곳이 사라졌다.)
-3. **DOM id** — `#p-intro` `#p-build` `#p-bneck` `#p-optimization` `#p-crender` `#p-mo` `#p-shooter` `#p-work` `#p-misc` `#scene`
+3. **DOM id** — `#p-intro` `#p-build` `#p-bneck` `#p-optimization` `#p-crender` `#p-mo` `#p-shooter` `#p-work` `#scene`
    `#subtabs` `#mosel` `#mosub` `#shsub` `#side` · 판 안 `#mo-intro` `#mo-build` `#mo-bneck` `#sh-intro` `#sh-build`(`PANES`).
    `tabs.js` 가 전부 하드코딩한다(`#side` 는 기둥 IIFE 가 `#subtabs` `#mosel` `#mosub` `#shsub` `#devsub` 와 함께 읽는다).
    (`#builddoor` 는 2026-10-27 에 없앴다 — 1-1 의 나가는 문은 `#p-build` 안 `.stage-ctl` 로 내려가 판과 함께 숨는다.
