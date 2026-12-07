@@ -26,9 +26,10 @@
 .bb-intro{font-size:clamp(.875rem,4.4vw,1.35rem)}
 .bb-byline{font-size:.64rem}
 .bb-controls{gap:5px;padding:0 5px}}
-#dev-burrowbound{max-width:1450px;margin:clamp(22px,3vw,48px) auto 24px}
-#dev-burrowbound h1{font-size:clamp(35px,3.05vw,54px);font-weight:820;letter-spacing:-.065em}
-#dev-burrowbound .bb-intro{font-size:clamp(18px,1.53vw,26px);font-weight:650;letter-spacing:-.034em;margin:10px 0 24px;color:#dae2ec}
+/* 12-07 Snow Derby 도 Burrow Bound · 3D MMORPG(projecth.css)와 같은 양식 — 크기 규칙 · 장면 카드(.bb-chapters)를 같이 쓴다(panel-development.html 주석) */
+#dev-burrowbound,#dev-snow-derby{max-width:1450px;margin:clamp(22px,3vw,48px) auto 24px}
+#dev-burrowbound h1,#dev-snow-derby h1{font-size:clamp(35px,3.05vw,54px);font-weight:820;letter-spacing:-.065em}
+#dev-burrowbound .bb-intro,#dev-snow-derby .bb-intro{font-size:clamp(18px,1.53vw,26px);font-weight:650;letter-spacing:-.034em;margin:10px 0 24px;color:#dae2ec}
 .bb-screening{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,21vw,330px);gap:clamp(16px,1.55vw,26px);align-items:start}
 .bb-film-column{min-width:0}
 .bb-film-column .bb-player{box-shadow:0 12px 30px #070a113b;border-color:#424650}
@@ -49,46 +50,21 @@
 .bb-card-copy small{display:block;color:#9caac0;line-height:1.35;font-size:13px;letter-spacing:-.03em;margin-top:5px}
 @media(max-width:1199px){.bb-screening{grid-template-columns:minmax(0,1fr) clamp(228px,26vw,280px)}}
 @media(max-width:780px){
-  #dev-burrowbound{margin:18px auto}
-  #dev-burrowbound h1{font-size:34px}
-  #dev-burrowbound .bb-intro{font-size:clamp(14px,3.8vw,19px);line-height:1.4;margin:8px 0 17px}
+  #dev-burrowbound,#dev-snow-derby{margin:18px auto}
+  #dev-burrowbound h1,#dev-snow-derby h1{font-size:34px}
+  #dev-burrowbound .bb-intro,#dev-snow-derby .bb-intro{font-size:clamp(14px,3.8vw,19px);line-height:1.4;margin:8px 0 17px}
   .bb-screening{display:block}
   .bb-chapters{margin-top:22px;gap:3px}
   .bb-chapters h2{font-size:14px;margin:0 0 4px;padding-bottom:9px}
   .bb-chapters button{grid-template-columns:106px minmax(0,1fr);gap:14px;padding:6px}
   .bb-card-copy strong{font-size:16px}
 }
-#dev-snow-derby{container-type:inline-size;max-width:min(1500px,max(850px,calc((100svh - 248px)*1.77778 + 220px)))}
-.derby-stage{display:grid;grid-template-columns:minmax(0,1fr) 200px;grid-template-areas:"film history" "note note";gap:12px 18px;align-items:start}
-.derby-stage .bb-player{grid-area:film;min-width:0}
-.derby-history{grid-area:history;align-self:stretch;min-width:0}
-.derby-history ol{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:6px;height:100%;list-style:none;margin:0;padding:0}
-.derby-history li{min-height:0}
-.derby-history button{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;width:100%;height:100%;padding:7px 10px 9px;text-align:left;background:#19202b;border:1px solid #454d5d;border-radius:5px;color:#fff}
-.derby-history img,.derby-history button::before{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.derby-history img{object-fit:cover}
-.derby-history button::before{content:"";z-index:0;background:linear-gradient(90deg,rgba(8,12,20,.77),rgba(8,12,20,.40) 62%,rgba(8,12,20,.05))}
-.derby-history time,.derby-history span{position:relative}
-.derby-history time{font:600 .7rem/1.1 var(--mono);letter-spacing:.025em;color:#e0eaf4}
-.derby-history span{font-weight:700;font-size:.91rem;line-height:1.25;word-break:keep-all;text-shadow:0 1px 3px #121722}
-.derby-history button:hover,.derby-history button[aria-current=true]{border-color:#80cefc}
-.derby-history button[aria-current=true]{box-shadow:inset 0 0 0 1px #80cefc}
-.derby-history button::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#83d3ff;transform:scaleX(0);transform-origin:left;transition:transform .18s linear}
-.derby-history button[aria-current=true]::after{transform:scaleX(var(--chapter-progress,0))}
-.derby-history button[data-past]::after{transform:scaleX(1);opacity:.55}
-.derby-note{grid-area:note;margin:0;min-height:1.6em;color:#c4d3e1;font-size:.94rem;line-height:1.55;word-break:keep-all}
-@container(max-width:819px){
-  .derby-stage{grid-template-columns:1fr;grid-template-areas:"film" "note" "history";gap:10px}
-  .derby-history ol{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;height:auto}
-  .derby-history button{min-height:74px}
+/* 키 작은 창(1366×650 = 1366×768 노트북 · 1536×730 = 1536×864 노트북) — 두 판 다 문서가 창보다 40 · 48 길었다(Burrow Bound 는 12-07 전부터 690 > 650 · 778 > 730 · Snow Derby 는 이 양식으로 옮기며 같아짐).
+   영상 크기는 그대로 두고 위아래 여백만 줄인다 — 판 위 41 → 16 · 소개 줄 아래 24 → 14 · 판 아래 24 → 8 */
+@media(min-width:781px) and (max-height:760px){
+  #dev-burrowbound,#dev-snow-derby{margin-top:16px;margin-bottom:8px}
+  #dev-burrowbound .bb-intro,#dev-snow-derby .bb-intro{margin-bottom:14px}
 }
-@container(max-width:539px){
-  .derby-history ol{grid-template-columns:1fr;gap:4px}
-  .derby-history button{display:grid;grid-template-columns:68px 3.1em minmax(0,1fr);align-items:center;gap:10px;min-height:46px;padding:0 8px 0 0;background:#151c27}
-  .derby-history img{position:static;width:68px;height:44px;z-index:0}
-  .derby-history button::before{display:none}
-  .derby-history time{color:#adc4d9}
-  .derby-history button[aria-current=true]{background:#1b2a39}
-  .derby-history button::after{height:2px}
-}
-@media(prefers-reduced-motion:reduce){.derby-history button::after{transition:none}}
+/* 영상 아래 장면 설명 한 줄 — 지금 장면의 data-note 로 바뀐다(development.js). 글꼴은 Burrow Bound 「처음 소개 영상 보기」 · 3D MMORPG 제작 표기 줄과 같게 */
+.derby-note{margin:12px 0 0;min-height:1.5em;color:#a5b5c9;font-size:14px;font-weight:600;line-height:1.5;word-break:keep-all}
+@media(max-width:780px){.derby-note{font-size:13px}}
