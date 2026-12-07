@@ -5,43 +5,69 @@
 /* overflow-x:clip — 오른쪽 갈래 카드는 들어오기 전 56px 오른쪽에 있다가 미끄러져 들어온다. 판이 화면 오른쪽 20px 앞에서 끝나 그 사이 가로 스크롤이 생겼다(1440 에서 36px).
    hidden 이 아니라 clip 인 까닭 = 스크롤 상자를 만들지 않아야 갈래 머리(sticky)가 창 기준으로 붙는다 */
 #p-work{--az:#46b1ff;--am:#f5b13d;padding-bottom:30vh;overflow-x:clip}
-/* 머리 = 제목 · 한 줄(왼쪽) + DEV LOG 문(오른쪽 아래) */
+/* 머리 = 제목(왼쪽) + DEV LOG 문(오른쪽 아래) · 밑에 구분선, 제목 밑만 짧게 파랑(12-08 사용자 — 「개발이력」 밑 한 줄 문구는 지웠다) */
 .wk-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
 .wk-out{flex:0 0 auto}
 .wk-hd h1{margin:0;font-size:34px;letter-spacing:-.02em}
-.wk-hd p{margin:8px 0 0;color:#c3cde0;font-size:17px}
-/* 프로젝트 그림 카드(12-07 · 마크업 주석 panel-work.html) — 넓은 창은 일곱 장 한 줄. 폭은 work.js 가 갈래 끝에 맞춘다(머리와 같이) */
-/* 프로젝트 카드(12-07 · panel-work.html 주석) — 서버 넷 2×2 큰 카드 + 오른쪽 좁은 단(AI 세로 · 인디 작게 둘).
-   AI 카드는 첫 줄 높이를 채우고(그림 contain — 세로 판이라 잘리지 않게), 인디 둘은 둘째 줄 높이를 반씩 나눠 글을 그림 위에 얹는다 */
-.wk-pjs{display:grid;grid-template-columns:1fr 1fr minmax(220px,.62fr);grid-template-areas:"a b c" "d e f";gap:14px;margin:26px 0 0}
-.wk-pc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
-.wk-pc[data-k=mmo]{grid-area:a}.wk-pc[data-k="3d"]{grid-area:b}.wk-pc[data-k=ai]{grid-area:c}.wk-pc[data-k=nox]{grid-area:d}.wk-pc[data-k=sh]{grid-area:e}
-.wk-pc-side{grid-area:f;display:flex;flex-direction:column;gap:14px}
-.wk-pc-side .wk-pc{flex:1}
-a.wk-pc:hover{border-color:#3d5a85}
-a.wk-pc:focus-visible{outline:2px solid var(--net);outline-offset:3px}
-.wk-pc-tag{position:absolute;left:12px;top:12px;z-index:3;padding:4px 8px 3px;border-radius:6px;background:rgba(7,11,20,.8);border:1px solid #2c3f60;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:#8fd0ff}
-.wk-pc-pic{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#05080e}
-.wk-pc-pic img,.wk-pc-pic video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.wk-pc-pic video{opacity:0;transition:opacity .3s}
-.wk-pc-pic video.on{opacity:1}
-.wk-pc[data-k=ai] .wk-pc-pic{aspect-ratio:auto;flex:1 1 0;min-height:0;background:#0b101c}
-.wk-pc[data-k=ai] .wk-pc-pic img,.wk-pc[data-k=ai] .wk-pc-pic video{object-fit:contain}
-.wk-pc-tx{display:flex;flex-direction:column;gap:4px;padding:13px 16px 15px}
-.wk-pc-tx b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
-.wk-pc-tx span{font-size:14px;color:var(--mut);line-height:1.45}
-.wk-pc-tx em{font-style:normal;font-weight:800;color:#fff}
-.wk-pc-tx span i{font-style:normal;white-space:nowrap}
-.wk-pc.sm{justify-content:flex-end}
-.wk-pc.sm .wk-pc-pic{position:absolute;inset:0;aspect-ratio:auto}
-.wk-pc.sm .wk-pc-tx{position:relative;z-index:2;padding:34px 14px 12px;background:linear-gradient(rgba(5,8,14,0),rgba(5,8,14,.9) 50%)}
-.wk-pc.sm .wk-pc-tx b{font-size:16px}
-.wk-pc.sm .wk-pc-tx span{font-size:13px}
+/* 첫 화면(12-08 · panel-work.html 주석) — 머리 + 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추가 창 한 장. 높이(min-height)는 work.js 가 창에 맞추고,
+   큰 화면은 남는 높이 가운데에 선다(위아래 auto). 큰 화면 폭 = 판 폭 − 띠, 단 창이 낮으면 (창 높이 − 327) 의 16:9 로 멈춘다 — 머리 · 설명 줄 · 단추 자리.
+   띠 폭 = 그림 여섯 장이 큰 화면 높이에 맞게 들어가는 16:9 폭(창 높이 − 367 을 여섯으로 나눈 높이 · 최대 172). 띠는 판 오른쪽 끝(DEV LOG 문과 같은 끝)에 붙는다 */
+.wk-hero{display:flex;flex-direction:column}
+.wk-hero .wk-hd{position:relative;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.wk-hero .wk-hd::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:2px;background:var(--az)}
+.wk-pjs{--lw:min(172px,calc((100svh - 367px) * 16 / 54));display:grid;grid-template-columns:minmax(0,calc((100svh - 327px) * 16 / 9)) var(--lw);column-gap:14px;justify-content:space-between;margin:auto 0}
+/* 설명 줄 — 큰 화면 위. 고른 그림을 따라 work.js 가 바꾼다 */
+.wk-inf{grid-column:1;grid-row:1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-width:0;padding:0 4px 14px}
+.wk-inf-tx{min-width:0}
+.wk-inf-tx b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;color:#fff;line-height:1.3}
+.wk-inf-tx span{display:block;margin-top:3px;font-size:14px;color:var(--mut)}
+.wk-inf-tx em{font-style:normal;font-weight:700;color:#fff}.wk-inf-tx i{font-style:normal;white-space:nowrap}
+.wk-inf-go{flex:none;padding:9px 14px;border-radius:9px;border:1px solid var(--az);background:rgba(7,11,20,.88);color:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.wk-inf-go:hover{background:#10223a}.wk-inf-go[hidden]{display:none}
+/* 큰 화면 = 영상 한 판. 판(.wk-stg-h)은 work.js 가 고른 그림으로 다시 짓는다 · 바닥 막대 = 재생 위치 */
+.wk-stg{grid-column:1;grid-row:2;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#05080e;border:1px solid var(--line);cursor:pointer}
+.wk-stg-h{position:absolute;inset:0;overflow:hidden;background:#05080e}
+.wk-stg-h[data-k=ai]{background:#0b101c}
+.wk-stg-po,.wk-stg-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wk-stg-h[data-k=ai] .wk-stg-po,.wk-stg-h[data-k=ai] .wk-stg-v{object-fit:contain}
+.wk-stg-v{opacity:0;transition:opacity .35s}.wk-stg-v.on{opacity:1}
+.wk-stg-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(7,11,20,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:4;transition:transform .2s,background-color .2s,opacity .2s}
+.wk-stg-play svg{margin-left:4px}
+.wk-stg:hover .wk-stg-play{transform:scale(1.06);background:rgba(70,177,255,.8);border-color:var(--az)}
+.wk-stg.playing .wk-stg-play{opacity:0;pointer-events:none}
+.wk-stg-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.1);z-index:3;opacity:0;transition:opacity .3s}
+.wk-stg.playing .wk-stg-bar{opacity:1}
+.wk-stg-bar i{display:block;height:100%;width:0;background:var(--az)}
+/* 아이콘 — 그림이 둘인 칸(인디 게임)만. 화면을 나누지 않고 왼쪽 위 아이콘으로 고른다(12-08 사용자). 자막이 바닥에 있어 위에 둔다 */
+.wk-sw{position:absolute;left:14px;top:14px;z-index:5;display:flex;gap:6px;padding:6px;border-radius:14px;background:rgba(7,11,20,.72);border:1px solid #2c3f60;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.wk-sw button{width:56px;height:56px;padding:0;border-radius:9px;overflow:hidden;border:2px solid transparent;background:#05080e;cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s}
+.wk-sw img{width:100%;height:100%;object-fit:cover;display:block}
+.wk-sw button:hover{opacity:.85}.wk-sw button.on{opacity:1;border-color:var(--az)}
+.wk-sw button:focus-visible{outline:2px solid var(--net);outline-offset:2px}
+/* 그림 띠 — 큰 화면과 같은 높이(안쪽을 absolute 로 띄워 띠 길이가 줄 높이를 키우지 않게). 제목은 그림 위 · 고른 것만 밝고 파란 테 */
+.wk-pl{grid-column:2;grid-row:2;position:relative;min-height:0}
+.wk-pl-in{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.wk-pl-r{flex:1 1 0;min-height:0;display:flex;justify-content:flex-end;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.wk-pl-r:focus-visible{outline:2px solid var(--net);outline-offset:2px;border-radius:9px}
+.wk-pl-th{flex:none;position:relative;display:flex;gap:2px;height:100%;max-width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#05080e;outline:2px solid transparent;outline-offset:-2px;opacity:.6;transition:opacity .2s,outline-color .2s}
+.wk-pl-r[data-k=ai] .wk-pl-th{background:#0b101c}
+.wk-pl-th img{flex:1 1 0;min-width:0;height:100%;object-fit:cover}.wk-pl-r[data-k=ai] .wk-pl-th img{object-fit:contain}
+.wk-pl-r:hover .wk-pl-th{opacity:.9}.wk-pl-r.on .wk-pl-th{opacity:1;outline-color:var(--az)}
+.wk-pl-nm{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px 9px 6px;background:linear-gradient(rgba(5,8,14,0),rgba(5,8,14,.9));font-size:12px;font-weight:700;color:#fff;line-height:1.3}
+/* 아래로 — 셸 .subdown(common.css)과 같은 그림 · 움직임(subNudge · pinPulse 를 빌려 쓴다). 첫 화면 바닥 가운데(판 폭 기준 — work.js 가 .wk-hero 폭을 갈래 끝에 맞춘다) */
+.wk-down{position:relative;align-self:center;margin:22px 0 28px;padding:0;border:0;background:none;line-height:0;cursor:pointer}
+.wk-down-bg{fill:rgba(19,26,38,.85);stroke:var(--net);stroke-width:2;transition:fill .15s}
+.wk-down:hover .wk-down-bg{fill:rgba(36,52,76,.95)}
+.wk-down:focus-visible{outline:2px solid var(--net);outline-offset:3px;border-radius:50%}
+.wk-down svg{position:relative;animation:subNudge 2.6s ease-in-out infinite}
+.wk-down::before{content:"";position:absolute;inset:0;margin:auto;width:85%;height:85%;box-sizing:border-box;border:2px solid var(--net);border-radius:50%;pointer-events:none;animation:pinPulse 2s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.wk-down svg{animation:none}.wk-down::before{display:none}}
+/* 좁은 창 — 설명 줄 · 큰 화면 · 그림 띠(셋씩 두 줄)를 차례로 · 창 높이 맞추기와 단추는 끈다(work.js 도 900 이하에선 높이를 안 준다) */
+@media(max-width:900px){.wk-pjs{grid-template-columns:minmax(0,1fr);row-gap:12px;margin:0}.wk-inf,.wk-stg,.wk-pl{grid-column:1;grid-row:auto}.wk-inf{padding:0 2px}.wk-inf-go{padding:7px 11px;font-size:13px}
+ .wk-pl-in{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.wk-pl-r{display:block}.wk-pl-th{width:100%;height:auto}
+ .wk-sw{left:10px;top:10px;padding:4px;gap:4px}.wk-sw button{width:42px;height:42px}.wk-down{display:none}}
+@media(max-width:700px){.wk-stg-play{width:60px;height:60px;margin:-30px 0 0 -30px}}
 .wk-sub{margin:30px 0 0;color:var(--mut);font-size:14px}
-/* 좁은 창 — 두 장씩 · 오른쪽 단을 풀어 인디 둘도 보통 카드로(글은 그림 아래) */
-@media(max-width:1100px){.wk-pjs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:none} .wk-pc{grid-area:auto!important} .wk-pc-side{display:contents}
- .wk-pc[data-k=ai] .wk-pc-pic,.wk-pc.sm .wk-pc-pic{position:relative;inset:auto;aspect-ratio:16/9;flex:none} .wk-pc.sm{justify-content:flex-start} .wk-pc.sm .wk-pc-tx{padding:13px 16px 15px;background:none} .wk-pc.sm .wk-pc-tx b{font-size:20px} .wk-pc.sm .wk-pc-tx span{font-size:14px}}
-@media(max-width:700px){.wk-pc-tx,.wk-pc.sm .wk-pc-tx{padding:10px 12px 12px} .wk-pc-tx b,.wk-pc.sm .wk-pc-tx b{font-size:16px} .wk-pc-tx span,.wk-pc.sm .wk-pc-tx span{font-size:13px}}
 /* 갈래 머리 — 스크롤해도 위에 붙는다 */
 .wk-lh{position:sticky;top:0;z-index:6;display:grid;margin:26px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
 .wk-lh a{display:block;text-decoration:none;color:var(--ink);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .2s}

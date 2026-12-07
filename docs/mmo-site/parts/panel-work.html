@@ -1,31 +1,48 @@
 <!-- 히스토리(12-07 · 처음 이름 작업 현황) — 2025년 12월부터 지금까지 한 일을 날짜순 덩어리 카드로. 카드 표(E) · 자리 잡기는 work.js, 모양은 work.css.
      카드를 누르면 그 탭으로 간다(href 는 이 페이지 안 주소 — tabs.js 의 hashchange 가 연다). 갈래 머리도 같다. -->
-  <section class="panel" id="p-work" role="tabpanel" aria-label="히스토리" hidden>
-    <header class="wk-hd"><div><h1>히스토리</h1><p>게임 서버를 직접 짜고, 그 위에 게임을 올려 부하를 잽니다.</p></div>
-    <!-- DEV LOG(노션 개발 일지) — 링크 모음을 뺄 때 옮겨 왔다(셸 탭 줄 주석). 모양은 1-1 「자세히 보기」(.stage-door)와 같은 나가는 문 -->
-    <a class="stage-door wk-out" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><em>↗</em> 자세한 일지는 DEV LOG</a></header>
-    <!-- 프로젝트 카드(12-07) — 히스토리가 첫 화면이 되며 「다짜고짜 히스토리부터 나오는 건 좀 그러니까 간단하게 소개」(사용자).
-         그림 카드 한 줄(「너무 작다」) → 큰 영상 하나(「뭐야 이게」) → 큰 카드 표 → 태그 붙인 시안 6종 중 E 로 정함(사용자).
-         짜임 = 서버 넷(MMO 둘 · MO 둘)을 같은 큰 카드 2×2 로 — 서버 직무의 본체라 위계를 같게. 오른쪽 좁은 단 = AI 세로 + 인디 작게 둘(그림 위 글).
+  <section class="panel" id="p-work" role="tabpanel" aria-label="개발이력" hidden>
+    <!-- 첫 화면(12-08) = 머리 + 설명 줄 + 큰 화면 하나 + 옆 그림 띠, 화면 한 장을 채우고 아래 화살표로 날짜순 이력에 넘어간다(work.js 가 높이를 창에 맞춘다).
+         카드 표(E · 서버 넷 2×2 + AI 세로 + 인디 작게)를 걸어 보니 「뭐가 너무 많아 보이고 가독성 떨어져」(사용자) →
+         큰 화면 + 아래 그림 줄 · 화살표 · 위 버튼 셋 모두 「아쉽다」 → 「큰 화면 하나 + 옆 영상 목록」 + 「한 화면에 꽉 · 화살표로 이력으로」(사용자).
+         그 뒤 디자인 시안(좁은 목록 · 번호 글 목록 · 그림 띠 · 모니터 틀)에서 그림 띠(C)를 골랐고, 「설명은 위로 · 인디는 화면 나누지 말고 안에서 아이콘으로 골라 보게」
+         · 「개발이력 밑 문구는 지우자」 · 머리 밑 구분선(사용자 12-08). 시안 = _lab_design_preview.html(작업용).
+         띠의 그림을 누르면 큰 화면에서 그 영상(media/work-show-*.mp4 · 8초 · 소리 없음)이 바로 나오고, 위 설명 줄(제목 · 설명 · 「자세히 보기」)이 따라 바뀐다.
+         인디 둘(Burrow Bound · Snow Derby)은 한 그림으로 묶고, 큰 화면 왼쪽 위 아이콘 둘로 고른다 — 네 묶음(MMO · MO · AI · 인디 전부 묶기)도 시안으로 봤으나 「별론데 … 따로 두고 인디게임만 하나로」(사용자 12-08).
          제목 = 시점·형식 + 장르(12-07 사용자와 정함) — 2D 는 탭 부제와 같은 「탑뷰」, 3D 는 디아블로식 「쿼터뷰」. 「NOX」만 쓰면 녹스를 만든 것으로 읽혀 「호환 서버」,
-         Lyra 는 에픽 샘플 이름이라 설명 줄로 내림. 태그(MMO · MO · AI · INDIE)가 묶음을 말한다. 누르면 그 탭, AI 는 갈 탭이 없어 링크 없는 div.
-         마우스를 올린 카드만 그림 자리에서 영상(work.js · 휴대폰은 그림만). 영상 media/work-show-*.mp4 = 각 프로젝트 원본 영상에서 8초(960px · 소리 없음).
+         Lyra 는 에픽 샘플 이름이라 설명 줄로 내림. AI 는 갈 탭이 없어 data-h 가 비고 「자세히 보기」가 숨는다.
          AI 그림 · 영상 = 도사 주문 · 도깨비 포효 · 멧돼지 걷기 시트(ComfyUI b3 · b6 · b5)를 세로 판에 3배로. 그림은 타임라인 카드가 안 쓰는 것만(같은 그림 두 번 금지).
          숫자는 사이트 안 출처 그대로 — 동접 5,000(MMORPG 소개 판) · 416방(NOX 부하 한계 카드) · 26/27(AI 카드 칩).
          설명 줄은 「·」 마디마다 <i>(줄바꿈 금지)로 묶었다 — 좁은 창에서 「시험의 / 탑」처럼 낱말 하나만 다음 줄로 떨어졌다 -->
-    <nav class="wk-pjs" id="wk-pjs" aria-label="프로젝트">
-      <a class="wk-pc" data-k="mmo" href="#intro"><span class="wk-pc-tag">MMO</span><span class="wk-pc-pic"><img src="media/mmo-town.jpg" alt="" loading="lazy"></span><span class="wk-pc-tx"><b>2D 탑뷰 MMORPG</b><span><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></span></span></a>
-      <a class="wk-pc" data-k="3d" href="#projecth"><span class="wk-pc-tag">MMO</span><span class="wk-pc-pic"><img src="media/projecth/mage.webp" alt="" loading="lazy"></span><span class="wk-pc-tx"><b>3D 쿼터뷰 MMORPG</b><span><i>언리얼 ·</i> <i>영웅 넷 ·</i> <i>시험의 탑</i></span></span></a>
-      <a class="wk-pc" data-k="nox" href="#mo"><span class="wk-pc-tag">MO</span><span class="wk-pc-pic"><img src="media/mo-ov-s3.jpg" alt="" loading="lazy"></span><span class="wk-pc-tx"><b>NOX 호환 서버</b><span><i>상용 클라 ·</i> <i>게임 스레드 1개로 <em>416</em>방</i></span></span></a>
-      <a class="wk-pc" data-k="sh" href="#shooter"><span class="wk-pc-tag">MO</span><span class="wk-pc-pic"><img src="media/sh-play.jpg" alt="" loading="lazy"></span><span class="wk-pc-tx"><b>3인칭 슈팅 서버</b><span><i>Lyra 클라 ·</i> <i>판정은 내 서버</i></span></span></a>
-      <div class="wk-pc" data-k="ai"><span class="wk-pc-tag">AI</span><span class="wk-pc-pic"><img src="media/work-show-ai.webp" alt="" loading="lazy"></span><span class="wk-pc-tx"><b>원화 스프라이트 파이프라인</b><span><i>자동 판정 ·</i> <i>사람과 <em>26/27</em> 일치</i></span></span></div>
-      <div class="wk-pc-side"><a class="wk-pc sm" data-k="burrow" href="#burrowbound"><span class="wk-pc-tag">INDIE</span><span class="wk-pc-pic"><img src="media/burrowbound/ally.webp" alt="" loading="lazy"></span><span class="wk-pc-tx"><b>Burrow Bound</b><span><i>Godot ·</i> <i>굴 탐험 ·</i> <i>협동 방어</i></span></span></a><a class="wk-pc sm" data-k="snow" href="#snow-derby"><span class="wk-pc-tag">INDIE</span><span class="wk-pc-pic"><img src="media/snow-derby-scenes/lead.webp" alt="" loading="lazy"></span><span class="wk-pc-tx"><b>Snow Derby</b><span><i>Godot ·</i> <i>꼴찌일수록</i> <i>큰 눈덩이</i></span></span></a></div>
-    </nav>
-    <p class="wk-sub">지나온 일 — 2025년 12월부터 오늘까지 · 위에 있을수록 최근</p>
+    <div class="wk-hero" id="wk-hero">
+    <header class="wk-hd"><h1>개발이력</h1>
+    <!-- DEV LOG(노션 개발 일지) — 링크 모음을 뺄 때 옮겨 왔다(셸 탭 줄 주석). 모양은 1-1 「자세히 보기」(.stage-door)와 같은 나가는 문 -->
+    <a class="stage-door wk-out" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><em>↗</em> 자세한 일지는 DEV LOG</a></header>
+    <div class="wk-pjs" id="wk-pjs">
+      <!-- 설명 줄 — 고른 그림의 제목 · 설명 · 「자세히 보기」(work.js 가 바꿔 끼운다. 여기 적힌 것은 첫 줄 것) -->
+      <div class="wk-inf"><div class="wk-inf-tx"><b>2D 탑뷰 MMORPG</b><span><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></span></div><a class="wk-inf-go" href="#intro">자세히 보기 →</a></div>
+      <div class="wk-stg"><div class="wk-stg-h" data-k="mmo"><img class="wk-stg-po" src="media/mmo-town.jpg" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <button class="wk-stg-play" type="button" aria-label="영상 재생"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><span class="wk-stg-bar"><i></i></span></div>
+      <!-- 그림 하나 = 띠 한 칸. 작은 그림(img)마다 큰 화면 한 판 — data-k 영상(media/work-show-{k}.mp4) · data-h 「자세히 보기」 갈 곳(비면 없음) · data-t 설명 줄 제목(비면 띠 이름) ·
+           data-p 아이콘 자를 자리. template 은 img 와 같은 순서로 설명 줄 설명. 그림이 둘이면 큰 화면 왼쪽 위에 아이콘으로 고른다 -->
+      <div class="wk-pl" aria-label="프로젝트"><div class="wk-pl-in">
+        <button class="wk-pl-r on" type="button" data-k="mmo" aria-pressed="true"><span class="wk-pl-th"><img src="media/mmo-town.jpg" alt="" data-k="mmo" data-h="#intro"><span class="wk-pl-nm">2D 탑뷰 MMORPG</span></span><template><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="3d" aria-pressed="false"><span class="wk-pl-th"><img src="media/projecth/mage.webp" alt="" loading="lazy" data-k="3d" data-h="#projecth"><span class="wk-pl-nm">3D 쿼터뷰 MMORPG</span></span><template><i>언리얼 ·</i> <i>영웅 넷 ·</i> <i>시험의 탑</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="nox" aria-pressed="false"><span class="wk-pl-th"><img src="media/mo-ov-s3.jpg" alt="" loading="lazy" data-k="nox" data-h="#mo"><span class="wk-pl-nm">NOX 호환 서버</span></span><template><i>상용 클라 ·</i> <i>게임 스레드 1개로 <em>416</em>방</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="sh" aria-pressed="false"><span class="wk-pl-th"><img src="media/sh-play.jpg" alt="" loading="lazy" data-k="sh" data-h="#shooter"><span class="wk-pl-nm">3인칭 슈팅 서버</span></span><template><i>Lyra 클라 ·</i> <i>판정은 내 서버</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="ai" aria-pressed="false"><span class="wk-pl-th"><img src="media/work-show-ai.webp" alt="" loading="lazy" data-k="ai" data-h=""><span class="wk-pl-nm">원화 스프라이트 파이프라인</span></span><template><i>자동 판정 ·</i> <i>사람과 <em>26/27</em> 일치</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="indie" aria-pressed="false"><span class="wk-pl-th"><img src="media/burrowbound/ally.webp" alt="" loading="lazy" data-k="burrow" data-h="#burrowbound" data-t="Burrow Bound"><img src="media/snow-derby-scenes/lead.webp" alt="" loading="lazy" data-k="snow" data-h="#snow-derby" data-t="Snow Derby" data-p="22% 38%"><span class="wk-pl-nm">인디 게임</span></span><template><i>Godot ·</i> <i>굴 탐험 ·</i> <i>협동 방어</i></template><template><i>Godot ·</i> <i>꼴찌일수록 큰 눈덩이</i></template></button>
+      </div></div>
+    </div>
+    
+    <!-- 아래로 — 병목 탭 아래로 단추(셸 .subdown)와 같은 모양 · 움직임(살짝 내려앉기 + 퍼지는 고리). 화면 위에 뜨지 않고 첫 화면 바닥에 있어 내리면 같이 지나간다 -->
+    <button class="wk-down" type="button" aria-label="개발 이력으로"><svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" class="wk-down-bg"/><path d="M20 13v13M14.5 20.5 20 26l5.5-5.5" class="subtop-ar"/></svg></button>
+    </div>
+    <p class="wk-sub">지나온 일 — 위에 있을수록 최근</p>
     <div class="wk-lh" id="wk-lh"><div></div>
       <a href="#intro"><b>MMORPG</b><span>2D MMORPG · 3D MMORPG</span></a>
       <a href="#mo"><b>MO 서버</b><span>NOX · 슈팅</span></a>
-      <a href="#development"><b>AI 파이프라인 · 인디게임 프로토타입</b><span>도트 동작 · Burrow Bound · Snow Derby</span></a>
+      <a href="#development"><b>AI 파이프라인 · 인디게임 프로토타입</b><span>원화 스프라이트 · Burrow Bound · Snow Derby</span></a>
     </div>
     <div class="wk-board" id="wk-board"></div>
   </section>

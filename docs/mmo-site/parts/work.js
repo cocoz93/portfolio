@@ -3,7 +3,7 @@
      판이 숨은 채 로드될 수 있으므로(주소가 다른 탭을 가리키면 · 12-07 부터 주소 없는 첫 화면은 히스토리) 자리 잡기는 판 폭이 생길 때 한다 — 아래 ResizeObserver.
      카드 = 그 덩어리가 끝난 날 높이 · 날짜는 각 리포 git 기록(2026-12-07) · 칩 = 그 덩어리에서 한 일 넷(17px — work.css 주석)
      [끝난 날, 프로젝트, 이름, 한 줄, 그림(null = 준비 중), 갈 곳(이 페이지 안 주소 · 빈 값 = 갈 곳 없음), 진행 중, 기간, [[날짜, 칩]]] */
-  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd"), pjs=document.getElementById("wk-pjs");
+  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
   if(!board||!lh) return;
   const E=[
    ['2026.12.07','NOX 서버','서버 코드 구조 정리','동기화 함수 · 방 코드를 라이브러리로 분리','media/mo-ov-s2.jpg','#mo-tech',1,'11.30~12.07',[['12.03','동기화 함수 101개 분리'],['12.04','방 코드를 라이브러리로 분리'],['12.07','시험용 중계 함수 정리'],['12.07','순번 대신 개체 번호로 전환 중']]],
@@ -72,7 +72,8 @@
    const LX=k=>one?30:DC+30+k*(LW+G);
    if(!one)lh.style.gridTemplateColumns=`${DC+30-G}px repeat(3,${LW}px)`,lh.style.columnGap=G+'px';
    /* 머리(제목 · DEV LOG 문)도 갈래 오른쪽 끝에 맞춘다 — 갈래 폭이 440 에서 멈추는 넓은 창(1920)에서 문만 판 끝(85px 더 오른쪽)에 떠 있었다 */
-   hd.style.maxWidth=pjs.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) */
+   hd.style.maxWidth=pjs.style.maxWidth=hero.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) · 12-08 첫 화면 묶음(.wk-hero — 아래로 단추가 판 가운데에 서게) */
+   heroH();
    const PX=14,CAP=180,MIN=60,GAP=34,TOP=64;let prev=TOP,prevD=day(E[0][0]),last=[TOP,TOP,TOP],lastM='';const months=[];
    const pos=[];
    evs.forEach((el,i)=>{const d=E[i][0],p=E[i][1],L=LANE[p],m=d.slice(0,7);
@@ -99,19 +100,46 @@
   let lastW=0;new ResizeObserver(()=>{const w=board.clientWidth;if(w&&w!==lastW){lastW=w;layout();}}).observe(board);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 
-  /* 프로젝트 카드(12-07 · panel-work.html 주석) — 마우스를 올린(키보드로 고른) 카드만 그림 자리에서 8초 영상을 되풀이.
-     영상은 처음 올릴 때 만든다(안 올린 카드는 받지 않음). 내리면 멈추고 그림으로. 마우스 없는 기기 · 움직임 줄이기 설정이면 그림만 */
-  if(pjs&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   pjs.querySelectorAll('.wk-pc').forEach(c=>{
-    let v=null;
-    const on=()=>{
-     if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('aria-hidden','true');
-      v.src='media/work-show-'+c.dataset.k+'.mp4';v.addEventListener('playing',()=>v.classList.add('on'));c.querySelector('.wk-pc-pic').appendChild(v);}
-     v.play().catch(()=>{});
-    };
-    const off=()=>{if(v){v.pause();v.classList.remove('on');}};
-    c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off);
-    c.addEventListener('focus',on);c.addEventListener('blur',off);
-   });
+  /* 첫 화면(12-08 · panel-work.html 주석) — 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추.
+     높이 — 넓은 창(900 초과)에선 .wk-hero 를 창 바닥까지(머리 위 여백을 뺀 창 높이). 판이 숨어 있으면(offsetParent 없음) 건너뛰고 보일 때 layout 이 다시 부른다.
+     영상 — 띠의 그림을 누르면 그 그림으로 바꾸고 바로 재생, 큰 화면을 누르면 재생 · 멈춤. 그림이 둘인 칸(인디)은 큰 화면 왼쪽 위 아이콘으로 하나씩 고른다.
+     영상은 처음 틀 때 받는다(preload none · 안 고른 것은 안 받음) */
+  function heroH(){if(!hero)return;if(innerWidth<=900||!hero.offsetParent){hero.style.minHeight='';return;}
+   hero.style.minHeight=Math.max(0,innerHeight-(hero.getBoundingClientRect().top+scrollY))+'px';}
+  addEventListener('resize',heroH);
+  const stg=pjs&&pjs.querySelector('.wk-stg');
+  if(stg){
+   const btn=stg.querySelector('.wk-stg-play'),bar=stg.querySelector('.wk-stg-bar i'),rows=[...pjs.querySelectorAll('.wk-pl-r')],
+    inf=pjs.querySelector('.wk-inf'),infT=inf.querySelector('.wk-inf-tx b'),infD=inf.querySelector('.wk-inf-tx span'),go=inf.querySelector('.wk-inf-go');
+   let cur=rows[0],si=0,raf=0;
+   const vid=()=>stg.querySelector('.wk-stg-v');
+   const tick=()=>{const v=vid();if(v&&v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';raf=requestAnimationFrame(tick);};
+   const pause=()=>{const v=vid();if(v)v.pause();stg.classList.remove('playing');cancelAnimationFrame(raf);};
+   const play=()=>{const h=stg.querySelector('.wk-stg-h'),v=vid();
+     if(!v.getAttribute('src')){v.src='media/work-show-'+h.dataset.k+'.mp4';v.addEventListener('playing',()=>v.classList.add('on'));}
+     v.play().catch(()=>{});stg.classList.add('playing');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);};
+   /* 고른 칸의 si 번째 그림으로 큰 화면 · 아이콘 · 설명 줄을 다시 짓는다(받던 영상은 판과 같이 버린다 · 틀던 중이면 새 영상을 이어 튼다) */
+   const show=()=>{const was=stg.classList.contains('playing');pause();
+    const ims=[...cur.querySelectorAll('.wk-pl-th img')],im=ims[si],d=im.dataset;
+    stg.querySelectorAll('.wk-stg-h,.wk-sw').forEach(e=>e.remove());
+    const h=document.createElement('div');h.className='wk-stg-h';h.dataset.k=d.k;
+    h.innerHTML='<img class="wk-stg-po" src="'+im.getAttribute('src')+'" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video>';
+    stg.insertBefore(h,btn);
+    if(ims.length>1){const sw=document.createElement('div');sw.className='wk-sw';sw.setAttribute('role','group');sw.setAttribute('aria-label','게임 고르기');
+     sw.innerHTML=ims.map((m,n)=>'<button type="button" data-n="'+n+'"'+(n===si?' class="on"':'')+' aria-pressed="'+(n===si)+'" aria-label="'+m.dataset.t+'" title="'+m.dataset.t+'"><img src="'+m.getAttribute('src')+'" alt=""'+(m.dataset.p?' style="object-position:'+m.dataset.p+'"':'')+'></button>').join('');
+     stg.appendChild(sw);}
+    infT.textContent=d.t||cur.querySelector('.wk-pl-nm').textContent;
+    infD.innerHTML=cur.querySelectorAll('template')[si].innerHTML;
+    go.hidden=!d.h;if(d.h)go.setAttribute('href',d.h);
+    bar.style.width='0';if(was)play();};
+   const pick=r=>{cur=r;si=0;rows.forEach(o=>{o.classList.toggle('on',o===r);o.setAttribute('aria-pressed',o===r);});show();};
+   stg.addEventListener('click',e=>{const b=e.target.closest('.wk-sw button');
+    if(b){const n=+b.dataset.n;if(n!==si){si=n;show();}if(!stg.classList.contains('playing'))play();return;}
+    stg.classList.contains('playing')?pause():play();});
+   rows.forEach(r=>r.addEventListener('click',()=>{if(r!==cur)pick(r);if(!stg.classList.contains('playing'))play();}));
+   addEventListener('hashchange',pause);   /* 다른 탭으로 가면 멈춘다(판이 숨어도 소리 없는 영상이 계속 돌지 않게) */
   }
+  /* 아래로 — 날짜순 이력(.wk-sub 줄)으로 */
+  const down=document.querySelector('#p-work .wk-down'),sub=document.querySelector('#p-work .wk-sub');
+  if(down&&sub)down.addEventListener('click',()=>sub.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
 })();
