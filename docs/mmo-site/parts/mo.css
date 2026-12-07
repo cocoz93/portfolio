@@ -237,10 +237,11 @@
 #mo-build .ms-fig{border:0;background:none;padding:0}
 .ms-iso{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);overflow:visible}
 .ms-iso .nd{cursor:default}
-/* 카드 줄을 고르면(.sel) 그 구역 번호(data-k)가 든 것만 남고 나머지는 흐려진다 — 구역 바닥은 덜(.3) 흐려 자리가 남게 */
-.ms-iso [data-k],.ms-iso .nd,.ms-iso .rl,.ms-iso .lb,.ms-iso .ly-zone>g{transition:opacity .35s}
-.ms-iso.sel .ly-body>g:not(.on),.ms-iso.sel .ly-lane>g:not(.on),.ms-iso.sel .ly-chipB>*:not(.on),.ms-iso.sel .ly-lbl>g:not(.on),.ms-iso.sel .ly-shad>*,.ms-iso.sel .ly-lbl>text,.ms-iso.sel .ly-core>g:not(.on){opacity:.18}
-.ms-iso.sel .ly-zone>g:not(.on){opacity:.3}
+/* 카드 줄을 고르면(.sel) 그 구역 번호(data-k)가 든 것만 남고 나머지는 죽인다.
+   12-07 반투명(opacity .18 · 바닥 .3) → 2D 전체 구조와 같은 밝기 · 채도 죽이기(common.css --zdim · 사용자 「2D MMO에 누르면 밝기 조절되는 그것」).
+   반투명은 뒤 상자 · 레일이 비쳐 겹쳐 보였고, 밝기로 죽이면 상자 모양은 남은 채 어두워져 2D 와 같은 화면이 된다. 전이 .22s 도 2D 값 */
+.ms-iso [data-k],.ms-iso .nd,.ms-iso .rl,.ms-iso .lb,.ms-iso .ly-zone>g,.ms-iso .ly-shad>*,.ms-iso .ly-lbl>text{transition:filter .22s ease}
+.ms-iso.sel .ly-body>g:not(.on),.ms-iso.sel .ly-lane>g:not(.on),.ms-iso.sel .ly-chipB>*:not(.on),.ms-iso.sel .ly-lbl>g:not(.on),.ms-iso.sel .ly-shad>*,.ms-iso.sel .ly-lbl>text,.ms-iso.sel .ly-core>g:not(.on),.ms-iso.sel .ly-zone>g:not(.on){filter:var(--zdim)}
 .ms-iso.sel .ly-core>g.on polygon{stroke:#8fc4ff;stroke-width:1.4}
 /* 게임 서버 꼭대기 등 — 틱이 뛰는 자리(2D 게임 루프 위 등과 같은 뜻) */
 .ms-iso .ms-beacon{animation:msBeat 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
