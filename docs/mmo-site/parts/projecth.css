@@ -2,6 +2,7 @@
    여기는 이 판만 다른 것: Burrow Bound 판(#dev-burrowbound)과 같은 크기 규칙 + 영상 아래 제작 표기 한 줄. */
 #p-projecth{margin:0}
 #ph-reel{max-width:1450px;margin:clamp(22px,3vw,48px) auto 24px}
+@media(min-width:1280px){#ph-reel{margin-left:0}}   /* 넓은 화면에선 왼쪽에 붙인다(2026-12-09) — 까닭은 development.css 같은 줄 */
 #ph-reel h1{font-size:clamp(35px,3.05vw,54px);font-weight:820;letter-spacing:-.065em}
 #ph-reel .bb-intro{font-size:clamp(18px,1.53vw,26px);font-weight:650;letter-spacing:-.034em;margin:10px 0 24px;color:#dae2ec}
 /* 제작 표기 — 남의 것(Paragon 모델·애니메이션)과 직접 만든 것을 한 줄로 가른다. 글자 색은 .bb-first-film 과 같은 칸 */

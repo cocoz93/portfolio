@@ -7,7 +7,7 @@
 "use strict";
 
 /* 병목 개선 — [차수, 이름, 틱 합(ms/초 · 중앙값), 변화, 그 뒤 닿은 방 수, 병목 자리, 고친 것, 같은 결과 확인, 커밋]
-   6차는 틱 합이 오히려 올랐다(128.7 → 135.8 · 까닭 미결). 판정은 틱 밖 게임 바쁨으로 했다 — 그래서 막대 색을 가른다(.up) */
+   6차는 틱 합이 오히려 올랐다(128.7 → 135.8 · 까닭 미결). 판정은 틱 밖 게임 바쁨으로 했다 — 그래서 그 줄 오른쪽에 「게임 바쁨」 값을 적는다(막대 색으로 가르던 .up 은 12-09 에 걷었다) */
 const B=[
  ['기준','처음 잰 값',288.4,'','','','','',''],
  ['1차','시야 거르기',276.9,'−4.0%','','바닥 물건 소개 <code>AppendAoiStatics</code> — 틱의 21.4%','거리부터 보고 반경 안인 것만 「이미 소개했나」를 찾는다','패킷 종류별 개수 대조 폭 안 · 손실 0','b4d7a11'],
@@ -22,7 +22,7 @@ const rows=document.getElementById('mb-rows'),mbc=document.getElementById('mb-ca
 B.forEach((r,i)=>{
   const w=(r[2]/B[0][2]*100).toFixed(1);
   const b=document.createElement('button');
-  b.type='button';b.className='mb-r'+(i===0?' base':'')+(i===6?' up':'');b.dataset.i=i;
+  b.type='button';b.className='mb-r'+(i===0?' base':'');b.dataset.i=i;
   b.innerHTML='<span class="nm"><i>'+r[0]+'</i>'+r[1]+'</span>'
     +'<span class="tr"><b style="width:'+w+'%"></b>'+(r[4]?'<span class="rm" style="left:calc('+w+'% - 30px)">→ '+r[4]+'</span>':'')+'</span>'
     +'<span class="v">'+r[2].toFixed(1)+'<small>'+(r[3]||'ms/초')+'</small></span>';

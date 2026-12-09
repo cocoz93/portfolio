@@ -85,8 +85,16 @@
   .op-workspace{grid-template-columns:minmax(0,1fr) 400px}
   .op-detail{max-width:none}
 }
-/* 오른쪽 칸이 260px 아래로 줄면(1000 + 틈 28 + 260) 단추 → 그림 → 설명 한 줄로 쌓는다 */
-@container op-layout (max-width:1287px){
+/* 오른쪽 칸이 260px 아래로 줄면(1000 + 틈 28 + 260) 그림 칸을 줄이고 설명 칸 300 을 지킨다(2026-12-09) — 예전엔 여기서
+   바로 한 줄로 쌓아서, 노트북(1366~1536)에선 이름·효과·설명이 그림 아래 첫 화면 밖으로 밀리고 번호 탭만 보였다.
+   단추 칸 54 = 다섯 개 + 틈 6 넷이 300 안에 든다. 아래 1029 범위는 빼야 한다 — 거기 단추는 이름까지 쓰는 목록이라 54 로 좁히면 이름이 접힌다 */
+@container op-layout (min-width:1030px) and (max-width:1287px){
+  .op-workspace{grid-template-columns:minmax(0,1fr) 300px;gap:26px 24px}
+  .op-index button{width:54px}
+}
+/* 그림 칸이 660 아래로 줄면(판 1029 이하) 단추 → 그림 → 설명 한 줄로 쌓는다 — 그림 파일 안의 좁은 폭 규칙(659px)이
+   걸려 그림 짜임이 바뀌는 선이다. 판 폭 - 366(설명 300 + 틈 24 + 그림 카드 안쪽 여백) = 그림 폭 */
+@container op-layout (max-width:1029px){
   .op-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"nav" "detail" "exp";gap:14px}
   .op-explanation{padding:12px 0}
 }

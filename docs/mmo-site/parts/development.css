@@ -28,6 +28,8 @@
 .bb-controls{gap:5px;padding:0 5px}}
 /* 12-07 Snow Derby 도 Burrow Bound · 3D MMORPG(projecth.css)와 같은 양식 — 크기 규칙 · 장면 카드(.bb-chapters)를 같이 쓴다(panel-development.html 주석) */
 #dev-burrowbound,#dev-snow-derby{max-width:1450px;margin:clamp(22px,3vw,48px) auto 24px}
+/* 넓은 화면에선 판을 왼쪽에 붙인다(2026-12-09 · 3D MMORPG #ph-reel 도 같이) — 가운데 두면 1920 에서 제목 왼쪽 끝이 365px 로, 개발이력 · 게임 소개 290 과 달라 탭을 바꿀 때마다 튀었다 */
+@media(min-width:1280px){#dev-burrowbound,#dev-snow-derby{margin-left:0}}
 #dev-burrowbound h1,#dev-snow-derby h1{font-size:clamp(35px,3.05vw,54px);font-weight:820;letter-spacing:-.065em}
 #dev-burrowbound .bb-intro,#dev-snow-derby .bb-intro{font-size:clamp(18px,1.53vw,26px);font-weight:650;letter-spacing:-.034em;margin:10px 0 24px;color:#dae2ec}
 .bb-screening{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,21vw,330px);gap:clamp(16px,1.55vw,26px);align-items:start}

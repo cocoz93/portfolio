@@ -330,9 +330,11 @@ const NODES=[
       prism(g,sx,sy,bw(29),bw(23),-bw(2),bw(3),DBPLATE);
       prism(g,sx+bw(6),sy+bw(6),bw(17),bw(11),bw(1),bw(14),DBW,true); } },
   /* 「25fps 틱 방어」 줄의 여섯째 값 "card" = 1-1 그림에서는 안 그린다(2026-12-07) — 오른쪽 카드 「게임」 줄에 같은 말이 있다.
-     카드가 없는 병목 지도 판들에서는 그대로 그린다. 처리는 paintLabels */
+     카드가 없는 병목 지도 판들에서는 그대로 그린다. 처리는 paintLabels
+     첫 줄의 일곱째 값 = 병목 지도 판들에서 쓸 짧은 이름(2026-12-09) — 지도 창(scene.js VX~VX+VW)이 설계 탭보다 좁아
+     「(단일 코어)」가 창 오른쪽 끝을 23~49px 넘어 「게임 루프 (단일」에서 잘렸다(884~1920 실측). 사용자 판정으로 지도에서만 꼬리를 뺀다 */
   { name:"game", card:"loop", hit:[0,0,60,60,58],
-    lab:{anch:"start",lines:[["게임 루프 (단일 코어)",17,"#ffffff","800",0],["25fps 틱 방어",13,"#ffb648","700",20,"card"],["◆ BOTTLENECK",11.5,"#ff9d2e","800",39]]},
+    lab:{anch:"start",lines:[["게임 루프 (단일 코어)",17,"#ffffff","800",0,null,"게임 루프"],["25fps 틱 방어",13,"#ffb648","700",20,"card"],["◆ BOTTLENECK",11.5,"#ff9d2e","800",39]]},
     draw(g,u,v){ const w=bw(60),d=bw(60),h=bw(58), x=bo(u,60), y=bo(v,60); shadow(x,y,w,d);
       prism(g,x,y,w,d,0,h,GAME,true);
       g.appendChild(el("polygon",{points:[[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(p=>P(p[0],p[1],h)).join(" "),
@@ -619,14 +621,15 @@ NODES.forEach(n=>{ const c=center(n), az=n.hit[4]||0, base=LABELS[n.name]||{dx:0
   /* 이름표에도 같은 표를 붙인다 — 도형만 살리면 이름이 죽은 채로 남아 무엇이 켜진 건지 안 읽힌다.
      여섯째 값이 "card" 인 줄은 1-1 그림(TL===gLbl)에서만 건너뛰고, 그 아래 줄들을 다음 줄과의 간격만큼 올려 빈 줄이 안 남게 한다.
      FLAT 으로 가르면 안 된다 — 병목 지도는 아이소 판 둘(plate)도 이 함수로 그리고, 평면 판과 이름표 개수가 같아야
-     전환 애니가 짝을 맞춘다. 그래서 병목 지도 판들은 세 줄을 다 그린다 */
+     전환 애니가 짝을 맞춘다. 그래서 병목 지도 판들은 세 줄을 다 그린다.
+     일곱째 값이 있으면 병목 지도 판들(TL!==gLbl)에서는 그 글자를 쓴다 — 아이소·평면 판이 같은 글자라 전환 짝도 그대로다 */
   let lift=0;
   n.lab.lines.forEach((ln,i)=>{
     if(TL===gLbl && ln[5]==="card"){ const nx=n.lab.lines[i+1]; if(nx) lift+=nx[4]-ln[4]; return; }
     TL.appendChild(el("text",Object.assign({x:ax.toFixed(1),y:(ay+ln[4]-lift).toFixed(1),
     "text-anchor":n.lab.anch||"middle","font-size":ln[1],"font-weight":ln[3]||"800",fill:ln[2],"font-family":"var(--sans)",
     "data-z":z}, n.card?{"data-node":n.card}:null),
-    (off.texts&&off.texts[i]!=null)?off.texts[i]:ln[0])); }); }); }
+    (off.texts&&off.texts[i]!=null)?off.texts[i]:((TL!==gLbl&&ln[6])||ln[0]))); }); }); }
 paintLabels();
 /* 이름표 둘레에 바탕색 테두리(2026-10-27) — 바닥 글씨(DATA BASE 등) 위에 앉은 이름표('DB 워커'·'MySQL')가
    글자끼리 겹쳐 안 읽혔다. 속성으로 그룹에 걸어 자식 text 가 물려받게 한다 — 1-1 그림(gLbl)에만 걸고

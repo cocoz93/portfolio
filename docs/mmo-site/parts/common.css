@@ -721,9 +721,17 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
 .card .zn-it .t{display:flex; align-items:baseline; gap:8px; font-size:.92rem; font-weight:800; color:#e6edf8}
 .card .zn-it .t em{font-style:normal; font-family:var(--mono); font-size:.72rem; font-weight:700; color:var(--ac,var(--net))}
 .card .zn-it .d{display:block; margin:3px 0 5px; font-size:.79rem; font-weight:600; color:#93a3bd}
-/* 좁은 화면에서는 오른쪽에 비워 둘 열이 없다 — 글이 그림 위에 바로 얹히면 읽히지 않으므로 판을 되돌린다 */
+/* 창 폭 681~1279(태블릿 · 반쯤 줄인 창 · 큰 화면을 확대한 창)에서도 그림을 카드 자리만큼 줄인다(2026-12-09) — 식은 1280 이상 블록의 #scene 과 같다.
+   이 구간엔 그 식이 없어 카드(최소 318px)가 「게임 루프」 이름표 위에 21~166px 올라탔다(700~1279 실측). 1280 이상은 손대지 않는다.
+   그림이 줄면 판 높이도 줄어 카드(top 13% · 높이 상한 87%)의 끝 줄이 잘리므로 상한을 푼다 — 1280 이상 #card 와 같은 처리 */
+@media(min-width:681px) and (max-width:1279px){
+  #scene{width:min(100%, calc((100% - 356px) / .742))}
+  #card{max-height:none} }
+
+/* 좁은 화면에서는 오른쪽에 비워 둘 열이 없다 — 글이 그림 위에 바로 얹히면 읽히지 않으므로 판을 되돌린다.
+   자리는 그림 아래 빈 자리다(2026-12-09) — 그 전엔 씬 아래쪽에 얹혀 고른 구역을 카드가 통째로 덮었고, 그림 아래는 비어 있었다(390×844 실측) */
 @media(max-width:680px){
-  .card{width:auto; right:12px; left:12px; top:auto; bottom:12px; max-width:none; max-height:calc(100% - 24px);
+  .card{position:relative; width:auto; min-width:0; left:auto; right:auto; top:auto; bottom:auto; margin:16px 0 0; max-width:none; max-height:none;
     padding:14px 15px; background:rgba(16,22,34,.95); border:1px solid var(--line);
     border-left:2px solid var(--ac,var(--net)); border-radius:12px} }
 
@@ -769,14 +777,13 @@ body.pop-hold #scene .chips{opacity:0}
      '그 줄 끝' 을 맞출 짝이 사라졌고, 줄 끝 글자는 탭 줄의 일부로 보여 찾기 어려웠다.
      재생 버튼 옆은 씬 위에 얹히는 자리라 줄을 늘리지 않는다는 조건은 그대로 지킨다. */
 
-/* 좁은 화면에서는 카드가 오른쪽 열이 아니라 씬 아래쪽에 얹힌다(위 .card 의 max-width:680px 규칙).
+/* 좁은 화면에서는 카드가 오른쪽 열이 아니라 씬 아래 빈 자리로 내려간다(위 .card 의 max-width:680px 규칙 · 12-09 까지는 씬 아래쪽에 얹혔다).
    한때 이 자리에 씬 위 나가는 문이 같이 있어 카드와 재생 버튼을 그 줄만큼 올려 뒀는데,
    문이 소탭 줄로 올라가면서 그 보정도 걷어냈다. */
 @media(max-width:680px){
-  .card{bottom:10px; max-height:calc(100% - 22px)}
   .stage-ctl{bottom:16px}
-  /* 이 폭에서는 카드가 씬 위를 통째로 덮는다 — 씬에 붙어 있는 나가는 문이 카드 밑에 깔려
-     보이지도 눌리지도 않는다(카드 z-index 8 · 줄 6). 열려 있는 동안만 감춘다.
+  /* 이 폭에서는 카드가 판 안 그림 아래로 들어가 판 아래끝이 곧 카드 아래끝이다 — 판 아래끝에 붙는 나가는 문이 카드 글자 위에 얹힌다
+     (12-09 까지는 카드가 씬 위를 통째로 덮어 문이 카드 밑에 깔렸다 · 카드 z-index 8 · 줄 6). 열려 있는 동안만 감춘다.
      카드를 닫으면(같은 구역 버튼 다시 누르기) 그대로 돌아온다. (2026-11-20 까지는 '다시 재생' 도 같은 줄이었다) */
   .stage:has(#card.on) .stage-ctl{display:none} }
 

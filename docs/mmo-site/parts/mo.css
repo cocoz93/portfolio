@@ -188,14 +188,15 @@
 .mb-r.base{cursor:default}
 .mb-r.act{border-color:var(--net);background:rgba(108,199,255,.07);color:#fff}
 .mb-r .nm{font-size:.98rem;font-weight:700}
-.mb-r .nm i{font-style:normal;font-family:var(--mono);font-size:.74rem;color:var(--dim);margin-right:8px}
+.mb-r .nm i{font-style:normal;font-family:var(--mono);font-size:.74rem;color:var(--mut);margin-right:8px}
 .mb-r .tr{height:14px;border-radius:4px;background:rgba(255,255,255,.05);position:relative}
 .mb-r .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#2b86e0,var(--net))}
 .mb-r.base .tr b{background:#3a4766}
-/* 6차는 틱 합이 오히려 올랐다 — 판정을 다른 값(게임 바쁨)으로 했다는 걸 색으로 가른다 */
-.mb-r.up .tr b{background:linear-gradient(90deg,#8a6a2c,var(--game))}
+/* 6차 막대도 다른 차수와 같은 파랑이다(2026-12-09) — 주황이 이 그림에서 「→ 224방」 표시와 겹쳐 두 뜻이 됐고, 사이트에선 강한 강조라
+   6차가 가장 중요한 줄처럼 보였다. 판정을 게임 바쁨으로 했다는 건 오른쪽 「게임 바쁨 −17.4%」 글자가 맡는다 */
 .mb-r .v{font-family:var(--mono);font-size:.92rem;color:var(--ink);text-align:right}
-.mb-r .v small{display:block;font-size:.74rem;color:var(--dim)}
+.mb-r .v small{display:block;font-size:.74rem;color:var(--mut)}
+/* 차수(1차 …)와 변화율(−4.0% …)은 --mut(2026-12-09) — --dim 은 바탕 대비 3.28:1 로 작은 글자 기준 4.5:1 에 못 미쳤고, 변화율은 이 그림의 결론 숫자다 */
 .mb-r .rm{position:absolute;top:-20px;font-family:var(--mono);font-size:.72rem;color:var(--game);white-space:nowrap}
 .mb .mo-card dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:10px 14px;font-size:.93rem}
 .mb .mo-card dt{color:var(--dim);font-weight:600}
