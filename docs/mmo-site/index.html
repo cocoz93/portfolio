@@ -738,9 +738,17 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
 .card .zn-it .t{display:flex; align-items:baseline; gap:8px; font-size:.92rem; font-weight:800; color:#e6edf8}
 .card .zn-it .t em{font-style:normal; font-family:var(--mono); font-size:.72rem; font-weight:700; color:var(--ac,var(--net))}
 .card .zn-it .d{display:block; margin:3px 0 5px; font-size:.79rem; font-weight:600; color:#93a3bd}
-/* 좁은 화면에서는 오른쪽에 비워 둘 열이 없다 — 글이 그림 위에 바로 얹히면 읽히지 않으므로 판을 되돌린다 */
+/* 창 폭 681~1279(태블릿 · 반쯤 줄인 창 · 큰 화면을 확대한 창)에서도 그림을 카드 자리만큼 줄인다(2026-12-09) — 식은 1280 이상 블록의 #scene 과 같다.
+   이 구간엔 그 식이 없어 카드(최소 318px)가 「게임 루프」 이름표 위에 21~166px 올라탔다(700~1279 실측). 1280 이상은 손대지 않는다.
+   그림이 줄면 판 높이도 줄어 카드(top 13% · 높이 상한 87%)의 끝 줄이 잘리므로 상한을 푼다 — 1280 이상 #card 와 같은 처리 */
+@media(min-width:681px) and (max-width:1279px){
+  #scene{width:min(100%, calc((100% - 356px) / .742))}
+  #card{max-height:none} }
+
+/* 좁은 화면에서는 오른쪽에 비워 둘 열이 없다 — 글이 그림 위에 바로 얹히면 읽히지 않으므로 판을 되돌린다.
+   자리는 그림 아래 빈 자리다(2026-12-09) — 그 전엔 씬 아래쪽에 얹혀 고른 구역을 카드가 통째로 덮었고, 그림 아래는 비어 있었다(390×844 실측) */
 @media(max-width:680px){
-  .card{width:auto; right:12px; left:12px; top:auto; bottom:12px; max-width:none; max-height:calc(100% - 24px);
+  .card{position:relative; width:auto; min-width:0; left:auto; right:auto; top:auto; bottom:auto; margin:16px 0 0; max-width:none; max-height:none;
     padding:14px 15px; background:rgba(16,22,34,.95); border:1px solid var(--line);
     border-left:2px solid var(--ac,var(--net)); border-radius:12px} }
 
@@ -786,14 +794,13 @@ body.pop-hold #scene .chips{opacity:0}
      '그 줄 끝' 을 맞출 짝이 사라졌고, 줄 끝 글자는 탭 줄의 일부로 보여 찾기 어려웠다.
      재생 버튼 옆은 씬 위에 얹히는 자리라 줄을 늘리지 않는다는 조건은 그대로 지킨다. */
 
-/* 좁은 화면에서는 카드가 오른쪽 열이 아니라 씬 아래쪽에 얹힌다(위 .card 의 max-width:680px 규칙).
+/* 좁은 화면에서는 카드가 오른쪽 열이 아니라 씬 아래 빈 자리로 내려간다(위 .card 의 max-width:680px 규칙 · 12-09 까지는 씬 아래쪽에 얹혔다).
    한때 이 자리에 씬 위 나가는 문이 같이 있어 카드와 재생 버튼을 그 줄만큼 올려 뒀는데,
    문이 소탭 줄로 올라가면서 그 보정도 걷어냈다. */
 @media(max-width:680px){
-  .card{bottom:10px; max-height:calc(100% - 22px)}
   .stage-ctl{bottom:16px}
-  /* 이 폭에서는 카드가 씬 위를 통째로 덮는다 — 씬에 붙어 있는 나가는 문이 카드 밑에 깔려
-     보이지도 눌리지도 않는다(카드 z-index 8 · 줄 6). 열려 있는 동안만 감춘다.
+  /* 이 폭에서는 카드가 판 안 그림 아래로 들어가 판 아래끝이 곧 카드 아래끝이다 — 판 아래끝에 붙는 나가는 문이 카드 글자 위에 얹힌다
+     (12-09 까지는 카드가 씬 위를 통째로 덮어 문이 카드 밑에 깔렸다 · 카드 z-index 8 · 줄 6). 열려 있는 동안만 감춘다.
      카드를 닫으면(같은 구역 버튼 다시 누르기) 그대로 돌아온다. (2026-11-20 까지는 '다시 재생' 도 같은 줄이었다) */
   .stage:has(#card.on) .stage-ctl{display:none} }
 
@@ -1707,8 +1714,16 @@ body.pop-hold #scene .chips{opacity:0}
   .op-workspace{grid-template-columns:minmax(0,1fr) 400px}
   .op-detail{max-width:none}
 }
-/* 오른쪽 칸이 260px 아래로 줄면(1000 + 틈 28 + 260) 단추 → 그림 → 설명 한 줄로 쌓는다 */
-@container op-layout (max-width:1287px){
+/* 오른쪽 칸이 260px 아래로 줄면(1000 + 틈 28 + 260) 그림 칸을 줄이고 설명 칸 300 을 지킨다(2026-12-09) — 예전엔 여기서
+   바로 한 줄로 쌓아서, 노트북(1366~1536)에선 이름·효과·설명이 그림 아래 첫 화면 밖으로 밀리고 번호 탭만 보였다.
+   단추 칸 54 = 다섯 개 + 틈 6 넷이 300 안에 든다. 아래 1029 범위는 빼야 한다 — 거기 단추는 이름까지 쓰는 목록이라 54 로 좁히면 이름이 접힌다 */
+@container op-layout (min-width:1030px) and (max-width:1287px){
+  .op-workspace{grid-template-columns:minmax(0,1fr) 300px;gap:26px 24px}
+  .op-index button{width:54px}
+}
+/* 그림 칸이 660 아래로 줄면(판 1029 이하) 단추 → 그림 → 설명 한 줄로 쌓는다 — 그림 파일 안의 좁은 폭 규칙(659px)이
+   걸려 그림 짜임이 바뀌는 선이다. 판 폭 - 366(설명 300 + 틈 24 + 그림 카드 안쪽 여백) = 그림 폭 */
+@container op-layout (max-width:1029px){
   .op-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"nav" "detail" "exp";gap:14px}
   .op-explanation{padding:12px 0}
 }
@@ -1967,14 +1982,15 @@ body.pop-hold #scene .chips{opacity:0}
 .mb-r.base{cursor:default}
 .mb-r.act{border-color:var(--net);background:rgba(108,199,255,.07);color:#fff}
 .mb-r .nm{font-size:.98rem;font-weight:700}
-.mb-r .nm i{font-style:normal;font-family:var(--mono);font-size:.74rem;color:var(--dim);margin-right:8px}
+.mb-r .nm i{font-style:normal;font-family:var(--mono);font-size:.74rem;color:var(--mut);margin-right:8px}
 .mb-r .tr{height:14px;border-radius:4px;background:rgba(255,255,255,.05);position:relative}
 .mb-r .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#2b86e0,var(--net))}
 .mb-r.base .tr b{background:#3a4766}
-/* 6차는 틱 합이 오히려 올랐다 — 판정을 다른 값(게임 바쁨)으로 했다는 걸 색으로 가른다 */
-.mb-r.up .tr b{background:linear-gradient(90deg,#8a6a2c,var(--game))}
+/* 6차 막대도 다른 차수와 같은 파랑이다(2026-12-09) — 주황이 이 그림에서 「→ 224방」 표시와 겹쳐 두 뜻이 됐고, 사이트에선 강한 강조라
+   6차가 가장 중요한 줄처럼 보였다. 판정을 게임 바쁨으로 했다는 건 오른쪽 「게임 바쁨 −17.4%」 글자가 맡는다 */
 .mb-r .v{font-family:var(--mono);font-size:.92rem;color:var(--ink);text-align:right}
-.mb-r .v small{display:block;font-size:.74rem;color:var(--dim)}
+.mb-r .v small{display:block;font-size:.74rem;color:var(--mut)}
+/* 차수(1차 …)와 변화율(−4.0% …)은 --mut(2026-12-09) — --dim 은 바탕 대비 3.28:1 로 작은 글자 기준 4.5:1 에 못 미쳤고, 변화율은 이 그림의 결론 숫자다 */
 .mb-r .rm{position:absolute;top:-20px;font-family:var(--mono);font-size:.72rem;color:var(--game);white-space:nowrap}
 .mb .mo-card dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:10px 14px;font-size:.93rem}
 .mb .mo-card dt{color:var(--dim);font-weight:600}
@@ -2449,8 +2465,11 @@ body.pop-hold #scene .chips{opacity:0}
   #mo-intro #mo-intro-overview .gi-lead .video-groups{padding-top:8px}
 }
 /* 사진, 설명, 미리보기 순으로 읽는 MMORPG 게임 소개 */
-#p-intro .mmo-album{--album-rule:#2b3740;--album-accent:#a4d9c5;display:block;max-width:1320px;margin:clamp(16px,2.8vw,44px) auto 0;color:var(--ink)}
+#p-intro .mmo-album{--album-rule:#2b3740;--album-accent:var(--net);display:block;max-width:1320px;margin:clamp(16px,2.8vw,44px) auto 0;color:var(--ink)}
 .mmo-album [hidden]{display:none!important}
+/* 강조색은 다른 판과 같은 파랑(2026-12-09 · 그 전엔 이 판만 민트 #a4d9c5 — 고른 탭이 판마다 다른 색이라 같은 장치로 안 읽혔다).
+   넓은 화면에선 왼쪽에 붙인다(같은 날) — 가운데 두면 1920 에서 제목 왼쪽 끝이 430px 로, 개발이력 290 · 3D 365 와 달라 탭을 바꿀 때마다 튀었다 */
+@media(min-width:1280px){#p-intro .mmo-album{margin-left:0}}
 .mmo-album button,.mmo-album a{font-family:inherit}
 .mmo-album button:focus-visible,.mmo-album a:focus-visible,.album-stage:focus-visible{outline:2px solid var(--album-accent);outline-offset:3px}
 .mmo-album .gi-list{margin-bottom:20px}
@@ -2469,7 +2488,7 @@ body.pop-hold #scene .chips{opacity:0}
 .album-categories.album-icon-menu button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0;border:0;font-size:clamp(.76rem,1vw,.88rem);line-height:1.3}
 .album-icon-menu svg{width:44px;height:44px;padding:10px;border:1px solid var(--album-rule);border-radius:12px;background:var(--panel);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .album-icon-menu button:hover svg{border-color:var(--mut)}
-.album-icon-menu button[aria-pressed="true"] svg{border-color:var(--album-accent);background:#1d3434}
+.album-icon-menu button[aria-pressed="true"] svg{border-color:var(--album-accent);background:#18283b}
 .album-layout{display:grid;grid-template-columns:minmax(0,3.35fr) minmax(190px,1fr);gap:clamp(18px,2vw,32px);align-items:stretch}
 .album-stage{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#0b1017;touch-action:pan-y pinch-zoom}
 .album-stage img,.album-stage video{display:block;width:100%;height:100%;object-fit:contain}
@@ -2554,6 +2573,8 @@ body.pop-hold #scene .chips{opacity:0}
 .bb-controls{gap:5px;padding:0 5px}}
 /* 12-07 Snow Derby 도 Burrow Bound · 3D MMORPG(projecth.css)와 같은 양식 — 크기 규칙 · 장면 카드(.bb-chapters)를 같이 쓴다(panel-development.html 주석) */
 #dev-burrowbound,#dev-snow-derby{max-width:1450px;margin:clamp(22px,3vw,48px) auto 24px}
+/* 넓은 화면에선 판을 왼쪽에 붙인다(2026-12-09 · 3D MMORPG #ph-reel 도 같이) — 가운데 두면 1920 에서 제목 왼쪽 끝이 365px 로, 개발이력 · 게임 소개 290 과 달라 탭을 바꿀 때마다 튀었다 */
+@media(min-width:1280px){#dev-burrowbound,#dev-snow-derby{margin-left:0}}
 #dev-burrowbound h1,#dev-snow-derby h1{font-size:clamp(35px,3.05vw,54px);font-weight:820;letter-spacing:-.065em}
 #dev-burrowbound .bb-intro,#dev-snow-derby .bb-intro{font-size:clamp(18px,1.53vw,26px);font-weight:650;letter-spacing:-.034em;margin:10px 0 24px;color:#dae2ec}
 .bb-screening{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,21vw,330px);gap:clamp(16px,1.55vw,26px);align-items:start}
@@ -2740,6 +2761,7 @@ body.pop-hold #scene .chips{opacity:0}
    여기는 이 판만 다른 것: Burrow Bound 판(#dev-burrowbound)과 같은 크기 규칙 + 영상 아래 제작 표기 한 줄. */
 #p-projecth{margin:0}
 #ph-reel{max-width:1450px;margin:clamp(22px,3vw,48px) auto 24px}
+@media(min-width:1280px){#ph-reel{margin-left:0}}   /* 넓은 화면에선 왼쪽에 붙인다(2026-12-09) — 까닭은 development.css 같은 줄 */
 #ph-reel h1{font-size:clamp(35px,3.05vw,54px);font-weight:820;letter-spacing:-.065em}
 #ph-reel .bb-intro{font-size:clamp(18px,1.53vw,26px);font-weight:650;letter-spacing:-.034em;margin:10px 0 24px;color:#dae2ec}
 /* 제작 표기 — 남의 것(Paragon 모델·애니메이션)과 직접 만든 것을 한 줄로 가른다. 글자 색은 .bb-first-film 과 같은 칸 */
@@ -4345,9 +4367,11 @@ const NODES=[
       prism(g,sx,sy,bw(29),bw(23),-bw(2),bw(3),DBPLATE);
       prism(g,sx+bw(6),sy+bw(6),bw(17),bw(11),bw(1),bw(14),DBW,true); } },
   /* 「25fps 틱 방어」 줄의 여섯째 값 "card" = 1-1 그림에서는 안 그린다(2026-12-07) — 오른쪽 카드 「게임」 줄에 같은 말이 있다.
-     카드가 없는 병목 지도 판들에서는 그대로 그린다. 처리는 paintLabels */
+     카드가 없는 병목 지도 판들에서는 그대로 그린다. 처리는 paintLabels
+     첫 줄의 일곱째 값 = 병목 지도 판들에서 쓸 짧은 이름(2026-12-09) — 지도 창(scene.js VX~VX+VW)이 설계 탭보다 좁아
+     「(단일 코어)」가 창 오른쪽 끝을 23~49px 넘어 「게임 루프 (단일」에서 잘렸다(884~1920 실측). 사용자 판정으로 지도에서만 꼬리를 뺀다 */
   { name:"game", card:"loop", hit:[0,0,60,60,58],
-    lab:{anch:"start",lines:[["게임 루프 (단일 코어)",17,"#ffffff","800",0],["25fps 틱 방어",13,"#ffb648","700",20,"card"],["◆ BOTTLENECK",11.5,"#ff9d2e","800",39]]},
+    lab:{anch:"start",lines:[["게임 루프 (단일 코어)",17,"#ffffff","800",0,null,"게임 루프"],["25fps 틱 방어",13,"#ffb648","700",20,"card"],["◆ BOTTLENECK",11.5,"#ff9d2e","800",39]]},
     draw(g,u,v){ const w=bw(60),d=bw(60),h=bw(58), x=bo(u,60), y=bo(v,60); shadow(x,y,w,d);
       prism(g,x,y,w,d,0,h,GAME,true);
       g.appendChild(el("polygon",{points:[[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map(p=>P(p[0],p[1],h)).join(" "),
@@ -4634,14 +4658,15 @@ NODES.forEach(n=>{ const c=center(n), az=n.hit[4]||0, base=LABELS[n.name]||{dx:0
   /* 이름표에도 같은 표를 붙인다 — 도형만 살리면 이름이 죽은 채로 남아 무엇이 켜진 건지 안 읽힌다.
      여섯째 값이 "card" 인 줄은 1-1 그림(TL===gLbl)에서만 건너뛰고, 그 아래 줄들을 다음 줄과의 간격만큼 올려 빈 줄이 안 남게 한다.
      FLAT 으로 가르면 안 된다 — 병목 지도는 아이소 판 둘(plate)도 이 함수로 그리고, 평면 판과 이름표 개수가 같아야
-     전환 애니가 짝을 맞춘다. 그래서 병목 지도 판들은 세 줄을 다 그린다 */
+     전환 애니가 짝을 맞춘다. 그래서 병목 지도 판들은 세 줄을 다 그린다.
+     일곱째 값이 있으면 병목 지도 판들(TL!==gLbl)에서는 그 글자를 쓴다 — 아이소·평면 판이 같은 글자라 전환 짝도 그대로다 */
   let lift=0;
   n.lab.lines.forEach((ln,i)=>{
     if(TL===gLbl && ln[5]==="card"){ const nx=n.lab.lines[i+1]; if(nx) lift+=nx[4]-ln[4]; return; }
     TL.appendChild(el("text",Object.assign({x:ax.toFixed(1),y:(ay+ln[4]-lift).toFixed(1),
     "text-anchor":n.lab.anch||"middle","font-size":ln[1],"font-weight":ln[3]||"800",fill:ln[2],"font-family":"var(--sans)",
     "data-z":z}, n.card?{"data-node":n.card}:null),
-    (off.texts&&off.texts[i]!=null)?off.texts[i]:ln[0])); }); }); }
+    (off.texts&&off.texts[i]!=null)?off.texts[i]:((TL!==gLbl&&ln[6])||ln[0]))); }); }); }
 paintLabels();
 /* 이름표 둘레에 바탕색 테두리(2026-10-27) — 바닥 글씨(DATA BASE 등) 위에 앉은 이름표('DB 워커'·'MySQL')가
    글자끼리 겹쳐 안 읽혔다. 속성으로 그룹에 걸어 자식 text 가 물려받게 한다 — 1-1 그림(gLbl)에만 걸고
@@ -7738,7 +7763,7 @@ if(!pane.hidden) window.__crenderPlay();
 "use strict";
 
 /* 병목 개선 — [차수, 이름, 틱 합(ms/초 · 중앙값), 변화, 그 뒤 닿은 방 수, 병목 자리, 고친 것, 같은 결과 확인, 커밋]
-   6차는 틱 합이 오히려 올랐다(128.7 → 135.8 · 까닭 미결). 판정은 틱 밖 게임 바쁨으로 했다 — 그래서 막대 색을 가른다(.up) */
+   6차는 틱 합이 오히려 올랐다(128.7 → 135.8 · 까닭 미결). 판정은 틱 밖 게임 바쁨으로 했다 — 그래서 그 줄 오른쪽에 「게임 바쁨」 값을 적는다(막대 색으로 가르던 .up 은 12-09 에 걷었다) */
 const B=[
  ['기준','처음 잰 값',288.4,'','','','','',''],
  ['1차','시야 거르기',276.9,'−4.0%','','바닥 물건 소개 <code>AppendAoiStatics</code> — 틱의 21.4%','거리부터 보고 반경 안인 것만 「이미 소개했나」를 찾는다','패킷 종류별 개수 대조 폭 안 · 손실 0','b4d7a11'],
@@ -7753,7 +7778,7 @@ const rows=document.getElementById('mb-rows'),mbc=document.getElementById('mb-ca
 B.forEach((r,i)=>{
   const w=(r[2]/B[0][2]*100).toFixed(1);
   const b=document.createElement('button');
-  b.type='button';b.className='mb-r'+(i===0?' base':'')+(i===6?' up':'');b.dataset.i=i;
+  b.type='button';b.className='mb-r'+(i===0?' base':'');b.dataset.i=i;
   b.innerHTML='<span class="nm"><i>'+r[0]+'</i>'+r[1]+'</span>'
     +'<span class="tr"><b style="width:'+w+'%"></b>'+(r[4]?'<span class="rm" style="left:calc('+w+'% - 30px)">→ '+r[4]+'</span>':'')+'</span>'
     +'<span class="v">'+r[2].toFixed(1)+'<small>'+(r[3]||'ms/초')+'</small></span>';
@@ -8733,7 +8758,7 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
   const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
   if(!board||!lh) return;
   const E=[
-   ['2026.12.07','NOX 서버','서버 코드 구조 정리','동기화 함수 · 방 코드를 라이브러리로 분리','media/mo-ov-s2.jpg','#mo-tech',1,'11.30~12.07',[['12.03','동기화 함수 101개 분리'],['12.04','방 코드를 라이브러리로 분리'],['12.07','시험용 중계 함수 정리'],['12.07','순번 대신 개체 번호로 전환 중']]],
+   ['2026.12.07','NOX 서버','서버 코드 구조 정리','동기화 함수 · 방 코드를 라이브러리로 분리','media/mo-match.jpg','#mo-tech',1,'11.30~12.07',[['12.03','동기화 함수 101개 분리'],['12.04','방 코드를 라이브러리로 분리'],['12.07','시험용 중계 함수 정리'],['12.07','순번 대신 개체 번호로 전환 중']]],
    ['2026.12.06','AI 파이프라인','AI 도트 동작 파이프라인','유료 도구 없이 내 PC 에서 도트 동작 생성','media/work-ai-pipeline.webp','',0,'11.25~12.06',[['12.06','세 방법 비교 · 그림→영상 채택'],['12.05','자세 인식 실패 → 뼈대 손으로 찍음'],['12.06','원화 3장 → 게임 시트 명령 하나로'],['12.06','자동 판정 · 사람과 26/27 일치']]],
    ['2026.12.03','3D MMORPG','영웅 다듬기 · 로비','궁수 · 로비 시작 화면 · 전투 HUD','media/projecth/archer.webp','#projecth',0,'11.29~12.03',[['11.29','궁수 V 스킬 「금빛 날개」'],['11.30','로비 전투 영상 · 전투 HUD'],['12.01','GM 궁극기 · 성기사 벽'],['12.03','로비 시작 화면 연출']]],
    ['2026.12.03','Burrow Bound','땅굴 생존 시제품','Godot 생존 시제품 · 굴 탐험 · 협동 방어','media/burrowbound-poster.webp','#development',0,'11.29~12.03',[['11.29','Godot 생존 시제품 시작'],['11.29','벽 재료 · 곤충 공격 · 방어'],['12.03','세 맵 · 친구 초대'],['12.03','열 명이 한 굴에서 출발']]],
