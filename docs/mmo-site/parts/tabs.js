@@ -293,7 +293,7 @@
   const side=document.getElementById("side"); if(!side) return;
   const wrap=document.querySelector(".wrap");
   const SUB={mmo:"subtabs", mo:"mosel", development:"devsub"};      /* 상위 탭 → 그 하위 줄(MO 서버는 프로젝트 줄) */
-  const LIST={mmo:"p-intro", development:"p-development"};  /* 상위 탭 → 소개 판 목록이 든 판(MO 서버 두 판의 목록은 mo-player.js 가 걷는다 — 아래 VIEW) */
+  const LIST={development:"p-development"};  /* 상위 탭 → 소개 판 목록이 든 판(MO 서버 두 판 · 12-09 부터 2D MMORPG 판의 목록은 mo-player.js 가 걷는다 — 아래 VIEW) */
   /* MO 서버 프로젝트 → 그 보기 줄(12-03 시안 mo-server/ 의 왼쪽 메뉴 — MO 서버 → NOX 서버 · 슈팅 서버 → 게임 소개 · 구조·개선 · 12-07 부터 녹스는 게임 소개 · 전체 구조 · 병목 개선, 슈팅은 게임 소개 · 전체 구조).
      보기 칸의 gate 는 프로젝트 단추 — 안 고른 프로젝트의 보기 줄은 접는다(시안 그대로 · sync) */
   const VIEW={nox:"mosub", shooter:"shsub"};

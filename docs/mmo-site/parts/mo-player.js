@@ -1,4 +1,5 @@
 /* MO 서버 게임 소개 판(12-03) — 시안 mo-server/player.js 를 옮김. NOX(#mo-intro) · 슈팅(#sh-intro) 두 판의 .gi[data-player] 를 다시 세운다.
+   12-09 부터 2D MMORPG 게임 소개(#mm-intro)도 이 파일이 녹스와 같은 구간 판으로 세운다(옛 사진 앨범 · mmo-album.js 판을 갈음).
    마크업은 옛 소개 판 짜임(왼쪽 목록 .gi-it · 세부 카드 .gi-card 안 .gi-sub)을 그대로 들고 있고, 이 파일이 그걸 표로 읽어
    ① 목록을 걷고 ② 개요 카드 안에 「개요 영상 · ○○ 영상 · ○○ 영상」 단추를 달고 ③ 영상 아래 세부 아이콘 줄(.clip-picker)과
    대전 장면 띠(.clip-steps)를 붙인다. 그래서 intro.js 는 data-player 판을 건너뛴다(짝 검사 · 영상 이중 생성 방지).
@@ -198,4 +199,5 @@
   }
   setupPlayer('mo','nox',[['overview','개요'],['jobs','직업'],['matches','대전']],true);   // 단추 이름 뒤에 영상 수가 붙는다(직업 3 · 대전 2)
   setupPlayer('sh','shooter',[['overview','개요 영상'],['movement','이동 영상'],['combat','전투 영상']]);
+  setupPlayer('mm','mmo',[['overview','개요'],['combat','전투'],['systems','컨텐츠'],['world','월드']],true);   // 12-09 2D MMORPG(#mm-intro · panel-intro.html) — 녹스와 같은 구간 판
 })();

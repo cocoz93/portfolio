@@ -214,6 +214,7 @@
 .mmo-view-pair figcaption{margin-top:5px}
 @media(max-width:620px){.mmo-view-pair{grid-template-columns:minmax(0,1fr)}}
 /* ═══ MO 서버 게임 소개 판(12-03 · 시안 mo-server/layout.css 에서 옮김) — 짜임을 세우는 건 mo-player.js ═══
+   12-09 2D MMORPG 게임 소개(#mm-intro)도 녹스 짜임으로 바꿨다(사용자 「다른쪽이랑 양식 맞춰서」 → 시안 B) — 녹스 규칙을 :is(… #mm-intro …) 로 같이 건다. 액자는 녹스처럼 4:3(2D 영상은 16:9 라 위아래 검은 띠 · 위 띠에 딱지 · 아이콘 줄).
    시안은 이 파일 · mo.css 뒤에 실렸다 — 같은 차례가 되도록 이 파일 맨 끝에 둔다(뒤 조각 mmo-album · development · projecth 는 이 판 선택자를 안 쓴다).
    폭 규칙은 시안 값 그대로다 — 시안 본문 = 화면 − 20 − 기둥 240 − 틈 40 = 화면 − 300 이 이 사이트 1280 이상 본문(common.css 기둥 블록 「화면 − 300」)과 같다.
    1280 미만은 기둥이 없어 이 사이트 본문이 더 넓다(화면 − 40) — 1000 이상 두 칸은 그대로 두고 더 좁은 폭은 한 칸.
@@ -222,12 +223,12 @@
    좁은 폭 블록(1050 · 650 이하 — 시안 서랍 껍데기 몫. 남는 .gi-fr .gi-mi 따위는 아래 .clip-picker 규칙이 id 선택자라 어차피 진다) */
 .intro-chapter{scroll-margin-top:20px}
 .chapter-heading{margin:0 0 16px;font-size:clamp(22px,2.1vw,32px);line-height:1.2;letter-spacing:-.04em}
-:is(#mo-intro-overview,#sh-intro-overview) .gi-cards{align-self:start}
+:is(#mo-intro-overview,#sh-intro-overview,#mm-intro-overview) .gi-cards{align-self:start}
 .video-groups{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 4px}
 .video-groups button{font:inherit;color:var(--ink);font-size:14px;font-weight:650;line-height:1.2;border:1px solid #42556d;background:var(--panel2);border-radius:7px;padding:10px 12px;cursor:pointer}
 .video-groups button:hover,.video-groups button:focus-visible,.video-groups button[aria-pressed=true]{background:#203952;border-color:var(--net)}
-#mo-intro .media-fixed .gi-fr video{object-fit:contain;object-position:center}
-#mo-intro #mo-intro-overview .media-fixed .gi-fr{aspect-ratio:4/3;margin-bottom:0;overflow:hidden}
+:is(#mo-intro,#mm-intro) .media-fixed .gi-fr video{object-fit:contain;object-position:center}
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed .gi-fr{aspect-ratio:4/3;margin-bottom:0;overflow:hidden}
 /* 12-05 녹스는 아이콘 줄을 액자 아래 줄(영상을 줄여 낸 자리)에서 영상 위 검은 띠(.clip-bar · 아래 녹스 구간 판 블록)로 옮겼다 — 아래 세 규칙은 슈팅 몫만 */
 #sh-intro #sh-intro-overview .clip-picker:not([hidden]){
   inset:auto 0 0;transform:none;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:clamp(5px,1vw,18px);
@@ -261,18 +262,18 @@
 /* 녹스도 슈팅처럼 카드를 영상 옆에 — 1280~1460 에서 카드와 영상 고르기 단추가 첫 화면 밖(1440×900 에서 917px 아래)으로 밀렸다.
    띠는 영상 아래 같은 칸, 카드는 두 줄을 걸친다. 둘째 줄을 1fr 로 둬야 카드가 영상보다 길 때 남는 높이가 영상 줄로 안 가서 띠가 영상에 붙어 있다 */
 @media(min-width:1000px){
-  :is(#sh-intro #sh-intro-overview,#mo-intro #mo-intro-overview) .media-fixed{display:grid;width:auto;max-width:none;margin:0;grid-template-columns:minmax(0,1fr) clamp(278px,24vw,400px)}
+  :is(#sh-intro #sh-intro-overview,#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{display:grid;width:auto;max-width:none;margin:0;grid-template-columns:minmax(0,1fr) clamp(278px,24vw,400px)}
   /* 슈팅 카드 칸 최소 폭 316(시안 278) — 카드가 지금 글이라 안쪽 여백이 좌우 30(시안 새 글 카드는 19)이고, 영상 단추 셋 한 줄
      = 77.7 × 3 + 틈 9 × 2 = 251(12-03 1280 실측)이 278 칸(안쪽 218)에 안 들어가 「전투 영상」이 둘째 줄로 떨어졌다. 251 + 60 + 여유 5 */
   #sh-intro #sh-intro-overview .media-fixed{grid-template-columns:minmax(0,1fr) clamp(316px,24vw,400px)}
   /* 녹스 카드는 「한 일」 네 줄이 있어 슈팅 카드보다 길다 — 24vw(1280 에서 307)면 줄이 접혀 카드가 887px 로 800 창을 넘었다. 최소 330 이면 한 줄씩 든다 */
-  #mo-intro #mo-intro-overview .media-fixed{grid-template-columns:minmax(0,1fr) clamp(330px,27vw,400px);grid-template-rows:auto 1fr}
-  #mo-intro #mo-intro-overview .media-fixed > .gi-fr{grid-column:1;grid-row:1}
-  #mo-intro #mo-intro-overview .media-fixed > .clip-steps{grid-column:1;grid-row:2}
-  #mo-intro #mo-intro-overview .media-fixed > .gi-cards{grid-column:2;grid-row:1 / span 2}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{grid-template-columns:minmax(0,1fr) clamp(330px,27vw,400px);grid-template-rows:auto 1fr}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed > .gi-fr{grid-column:1;grid-row:1}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed > .clip-steps{grid-column:1;grid-row:2}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed > .gi-cards{grid-column:2;grid-row:1 / span 2}
   /* 브라우저를 90% 로 줄인 것처럼(12-01 사용자 「화면이 너무 큰 거 같은데 약간만 · 정사각형 화면 · 옆에 카드도 · 스크롤 90% 정도 느낌」) —
      zoom 이 글자 · 칸(px)을, width 가 차지 폭을 줄인다. 왼쪽 끝은 슈팅 · 구조 판과 같은 자리라 오른쪽이 빈다 */
-  #mo-intro #mo-intro-overview .media-fixed{zoom:.9;width:90%}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{zoom:.9;width:90%}
 }
 /* 녹스 구간 판(12-05 · mo-player.js chapters 판) — 카드 단추(개요 · 직업 3 · 대전 2)로 묶음을 고르고, 영상이 둘 이상인 묶음은 영상 위 오른쪽 아이콘 줄(.clip-bar)로 영상을 고른다.
    영상 밑엔 그 영상의 구간 칸(.clip-steps — 유튜브 챕터처럼 · 개요 · 직업 4칸 · 대전 6칸 · 12-06 걷음 — 차례 계산만 남아 아래 띠 서버 한 줄을 바꾼다), 대전의 서버 한 줄 · 작은 글은 액자 아래 검은 띠(.clip-cap).
@@ -283,31 +284,31 @@
    3차 = 카드 단추를 되살리고 영상 사진 줄(.clip-list)은 고른 묶음만(「개요/직업3/대전2 버튼은 살아있고 각 영상에대한 래퍼런스가 남아있으면」) →
    4차 = 사진 줄 대신 영상마다 구간 칸 · 아이콘은 영상 위(「유투브에서 저렇게 구간나누는것처럼 쪼개달라구 · 직업은 위에 아이콘 띄우고」 · 7칸 초안에 「화면 너무많지않아」 → 4칸).
    접두어 .clip-* = 같은 판의 .clip-steps · .clip-picker 와 한 집안(.cl-* 는 클라 갈래 몫이라 12-05 에 바꿈 · parts/README.md) */
-#mo-intro #mo-intro-overview .gi-fr{container-type:inline-size}   /* 아래 @container = 액자 폭 */
-#mo-intro #mo-intro-overview .mo-own{top:calc((100% - 56.25cqw) / 4);transform:translateY(-50%)}   /* 딱지를 위 띠 가운데로 — 옆 아이콘 줄과 한 줄 */
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-fr{container-type:inline-size}   /* 아래 @container = 액자 폭 */
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .mo-own{top:calc((100% - 56.25cqw) / 4);transform:translateY(-50%)}   /* 딱지를 위 띠 가운데로 — 옆 아이콘 줄과 한 줄 */
 .clip-bar{position:absolute;top:calc((100% - 56.25cqw) / 4);right:14px;z-index:3;transform:translateY(-50%);display:flex;align-items:center;gap:8px}
-#mo-intro #mo-intro-overview .clip-bar .clip-picker:not([hidden]){position:static;transform:none;display:flex;flex-direction:row;gap:6px;width:auto;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none}
-#mo-intro #mo-intro-overview .clip-bar .gi-mi{height:32px;flex-direction:row;gap:5px;padding:0 12px 0 6px;border:1px solid rgba(150,170,210,.3);border-radius:999px;background:rgba(10,15,25,.72);font-size:.82rem;line-height:1;color:#c3cde0;white-space:nowrap}
-#mo-intro #mo-intro-overview .clip-bar .gi-mo{width:22px;height:22px;border:0;background:none;box-shadow:none}
-#mo-intro #mo-intro-overview .clip-bar .gi-mo svg{width:17px;height:17px}
-#mo-intro #mo-intro-overview .clip-bar .gi-mi:hover{color:#fff;border-color:rgba(200,215,240,.6)}
-#mo-intro #mo-intro-overview .clip-bar .gi-mi.act{color:#fff;border-color:var(--net);background:rgba(28,62,92,.92)}   /* 고른 영상 = 소리 단추 켜짐과 같은 파랑 테두리 */
-#mo-intro #mo-intro-overview .clip-bar .gi-mi:focus-visible{outline:2px solid var(--net);outline-offset:2px}
-#mo-intro #mo-intro-overview .clip-bar .mo-snd{position:static}
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .clip-picker:not([hidden]){position:static;transform:none;display:flex;flex-direction:row;gap:6px;width:auto;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none}
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mi{height:32px;flex-direction:row;gap:5px;padding:0 12px 0 6px;border:1px solid rgba(150,170,210,.3);border-radius:999px;background:rgba(10,15,25,.72);font-size:.82rem;line-height:1;color:#c3cde0;white-space:nowrap}
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mo{width:22px;height:22px;border:0;background:none;box-shadow:none}
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mo svg{width:17px;height:17px}
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mi:hover{color:#fff;border-color:rgba(200,215,240,.6)}
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mi.act{color:#fff;border-color:var(--net);background:rgba(28,62,92,.92)}   /* 고른 영상 = 소리 단추 켜짐과 같은 파랑 테두리 */
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mi:focus-visible{outline:2px solid var(--net);outline-offset:2px}
+:is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .mo-snd{position:static}
 /* 좁은 액자(1366×650 = 672) — 딱지 301 + 아이콘 셋 · 소리 단추가 틈 3 으로 붙었다(실측). 안쪽 여백 · 글자만 줄인다(아이콘 · 이름은 그대로) */
 @container (max-width:759.9px){
-  #mo-intro #mo-intro-overview .mo-own{left:10px;font-size:.74rem}
-  #mo-intro #mo-intro-overview .mo-own :is(span,b){padding:6px 8px}
-  #mo-intro #mo-intro-overview .clip-bar{right:10px;gap:5px}
-  #mo-intro #mo-intro-overview .clip-bar .clip-picker:not([hidden]){gap:4px}
-  #mo-intro #mo-intro-overview .clip-bar .gi-mi{height:30px;gap:3px;padding:0 9px 0 4px;font-size:.76rem}
-  #mo-intro #mo-intro-overview .clip-bar .mo-snd{width:30px;height:30px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .mo-own{left:10px;font-size:.74rem}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .mo-own :is(span,b){padding:6px 8px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar{right:10px;gap:5px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .clip-picker:not([hidden]){gap:4px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mi{height:30px;gap:3px;padding:0 9px 0 4px;font-size:.76rem}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .mo-snd{width:30px;height:30px}
 }
 /* 폰 액자(390 = 350) — 줄여도 딱지 133 과 아이콘 줄 292 가 98 겹쳤다(실측). 이름은 읽기 프로그램에만 남기고 아이콘만(동그라미 30) ·
    아래 띠(33)의 작은 글은 한 줄이면 잘려서 두 줄로(12-06 서버 한 줄이 같이 들며 한 줄로 되돌림) */
 @container (max-width:559.9px){
-  #mo-intro #mo-intro-overview .clip-bar .gi-mi{width:30px;padding:0;justify-content:center}
-  #mo-intro #mo-intro-overview .clip-bar .gi-mt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mi{width:30px;padding:0;justify-content:center}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .clip-bar .gi-mt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .clip-cap{padding:0 10px}
   .clip-cap .mo-dt{font-size:.72rem;line-height:1.3}   /* 12-06 서버 한 줄이 띠(33)에 같이 들어 작은 글은 한 줄로 되돌린다(넘치는 끝은 …) */
   .clip-cap .mo-fine{font-size:.66rem;line-height:1.3}
@@ -330,8 +331,8 @@
      --H = 창 높이에서 잰 영상 폭 · --cw = 카드 폭(남는 폭을 360~440 안으로) · --F = 둘 중 작은 쪽 영상 폭 — 남는 폭이 360 보다 적으면 영상이 줄어 카드 360 을 지킨다(옛 셈과 같다).
      영상을 바꿔도 판 크기가 그대로다 — 어느 영상이든 밑에 같은 높이 구간 칸 한 줄이고, 대전의 서버 한 줄은 액자 안 아래 검은 띠(.clip-cap)에 얹는다.
      옛 zoom .9 · width 90%(12-01 「약간만 작게」)는 이 판에서 걷었다 — 높이에서 잰 폭이 같은 일(첫 화면에 다 든다)을 한다 */
-  #mo-intro #mo-intro-overview{container-type:inline-size}   /* 아래 100cqw = 판이 쓸 수 있는 폭 */
-  #mo-intro #mo-intro-overview .media-fixed{
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview){container-type:inline-size}   /* 아래 100cqw = 판이 쓸 수 있는 폭 */
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{
     --top:240px;   /* 1000~1279 는 위에 탭 줄이 있다(실측 241) */
     --H:calc((100dvh - var(--top) - 24px) * 4 / 3);   /* 12-06 구간 칸을 걷어 그 높이(칸 --th + 틈 22)를 뺐다 */
     --cw:clamp(360px, calc(100cqw - var(--H) - 22px), 440px);   /* 360 = 카드 최소(330 이면 옛 「한 일」 줄 · 링크 줄이 접혀 카드가 638 → 701) · 440 = 12-06 전→후 그림이 13px 글자로 한 줄씩 드는 폭(시안 3) · 12-07 글 넷(.mo-pts)은 360 에서도 줄마다 한 줄(실측) */
@@ -342,28 +343,28 @@
      옛 판은 영상 밑 칸(높이 --th)이 카드와 영상의 키 차이를 메웠다(1fr 둘째 줄). 칸이 빠지면 영상이 창 폭에 막히는 창(노트북 · 1280×720)에서
      카드가 4:3 영상보다 길다 — 액자 최소 높이를 4:3 으로 두고 카드가 더 길면 액자를 카드 높이까지 늘린다. 영상은 액자 가운데(contain),
      위 딱지 · 아래 띠는 영상 밖 검은 띠 가운데로(아래 녹스 구간 판 블록의 calc) */
-  #mo-intro #mo-intro-overview .media-fixed > .gi-fr{grid-column:1;grid-row:1;aspect-ratio:auto;min-height:calc(var(--F) * 3 / 4);align-self:stretch}
-  #mo-intro #mo-intro-overview .media-fixed > .gi-fr img{object-fit:contain;object-position:center}   /* 늘린 액자에서 cover 면 정지 화면 좌우가 잘린다 */
-  #mo-intro #mo-intro-overview .media-fixed > .gi-cards{grid-column:2;grid-row:1;align-self:stretch}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed > .gi-fr{grid-column:1;grid-row:1;aspect-ratio:auto;min-height:calc(var(--F) * 3 / 4);align-self:stretch}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed > .gi-fr img{object-fit:contain;object-position:center}   /* 늘린 액자에서 cover 면 정지 화면 좌우가 잘린다 */
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed > .gi-cards{grid-column:2;grid-row:1;align-self:stretch}
   /* 카드가 왼쪽 기둥 높이로 늘며 남는 높이를 묶음 사이 세 틈에 똑같이 나눈다 — 머리 | 한 일 | 숫자 | 영상 단추 · GitHub · 저작권.
      한 틈에 몰면(숫자 ~ GitHub) 1920×940 에서 220 · 1920×1080 에서 360 이 빈다(2차 실측). 원래 틈(12 · 16 · 16)은 앞 요소의 아래 여백으로 옮기고
      뒤 요소의 위 여백을 auto 로 — 남는 높이가 없으면(1366×650) 원래 틈 그대로다. 영상 단추는 바닥 묶음 맨 위 — 옆 구간 칸과 같은 높이대에 선다.
      12-06 묶음을 둘로 — 위 = 머리 · 전→후 그림 · 글 한 줄 · 숫자(무엇을 했나) | 아래 = 영상 단추 · GitHub · 저작권(영상 조작). 남는 높이는 숫자와 영상 단추 사이 한 틈에만(시안 3).
      전→후 그림이 옛 「한 일」 넷보다 높이를 더 써서 그 틈은 1920×940 에서 100 안팎이다.
      12-07 그림 → 글 넷(.mo-pts)으로 그림이 쓰던 높이가 줄어 그 틈이 1920×940 154 · 1920×1080 191 로 벌어졌다 — 이 페이지 밀도 기준(여유)이라 둔다 */
-  #mo-intro #mo-intro-overview .gi-lead .gi-num{margin-top:28px;margin-bottom:0}
-  #mo-intro #mo-intro-overview .gi-lead .video-groups{margin-top:auto;padding-top:20px}
-  #mo-intro #mo-intro-overview .gi-lead .gi-fine{margin-top:0!important}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-num{margin-top:28px;margin-bottom:0}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .video-groups{margin-top:auto;padding-top:20px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-fine{margin-top:0!important}
 }
 @media(min-width:1280px){
-  #mo-intro #mo-intro-overview .media-fixed{--top:40px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{--top:40px}
 }
 /* 키 작은 창(1366×650 = 1366×768 노트북 · 1536×730 = 1536×864 노트북) — 카드가 창을 넘는다(3차 영상 단추 줄을 되살린 뒤 실측 카드 자연 높이 695 + 위 여백 40 = 735 → 창 높이 740 미만이면 넘침).
    간격만 줄인다 — 카드 안쪽 위아래 여백 30 · 26 → 16 · 14 · 묶음 사이 최소 틈 16 → 8 · 「한 일」 줄 위아래 안쪽 여백 7 → 3 · 영상 단추 위아래 안쪽 여백 10 → 7 · 숫자 칸 위아래 안쪽 여백 14 → 12 */
 @media(min-width:1000px) and (max-height:760px){
-  #mo-intro #mo-intro-overview .gi-card.gi-lead{padding-top:16px;padding-bottom:14px}
-  #mo-intro #mo-intro-overview .gi-lead .video-groups{margin-bottom:0}
-  #mo-intro #mo-intro-overview .gi-lead .video-groups button{padding-top:7px;padding-bottom:7px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-card.gi-lead{padding-top:16px;padding-bottom:14px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .video-groups{margin-bottom:0}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .video-groups button{padding-top:7px;padding-bottom:7px}
 }
 /* 12-05 영상이 창 폭에 막히면(카드 최소 360) 영상 + 구간 칸 기둥이 카드 자연 높이보다 짧아, 칸이 카드 밑끝으로 내려가며 영상과 사이가 벌어졌다(정상 22).
    실측 — 1440×800(= 1440×900 노트북) 카드 697 · 기둥 662 → 틈 57 / 1366×650 카드 605 · 기둥 586 → 틈 41. 간격만 더 줄여 카드를 기둥 높이 밑으로 —
@@ -372,24 +373,25 @@
    1280 폭(카드 605 · 기둥 ~530)은 간격으로 못 메운다 — 남는 틈은 그대로.
    12-06 「한 일」 줄 · 소개 줄을 걷으며 그 몫(위 두 블록의 「한 일」 · 소개 줄 · 숫자 칸 값)도 걷었다 — 숫자 칸 · 그림은 맨 아래 820 이하 블록이 맡는다 */
 @media(min-width:1000px) and (760px < height <= 820px){
-  #mo-intro #mo-intro-overview .gi-card.gi-lead{padding-top:20px;padding-bottom:18px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-card.gi-lead{padding-top:20px;padding-bottom:18px}
 }
 @media(min-width:1000px) and (max-height:680px){
-  #mo-intro #mo-intro-overview .gi-card.gi-lead{padding-top:12px;padding-bottom:10px}
-  #mo-intro #mo-intro-overview .gi-lead .gi-h{margin-top:6px!important;margin-bottom:8px!important}   /* 66줄 .gi-h 가 !important 라 같이 */
-  #mo-intro #mo-intro-overview .gi-lead .gi-links{margin-top:10px}
-  #mo-intro #mo-intro-overview .gi-lead .gi-fine{padding-top:8px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-card.gi-lead{padding-top:12px;padding-bottom:10px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-h{margin-top:6px!important;margin-bottom:8px!important}   /* 66줄 .gi-h 가 !important 라 같이 */
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-links{margin-top:10px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-fine{padding-top:8px}
 }
 /* 12-06 전→후 그림 판의 키 작은 창(820 이하 — 1440×800 · 1536×730 · 1366×650). 영상이 폭에 막혀 기둥이 짧아지는 크기라 그림 · 제목 · 숫자 글자와 틈을 줄인다.
    안 줄이면(시안 실측) 1366×650 카드 732 > 창 안 586 으로 넘치고 · 1440×800 은 카드가 기둥보다 74 길어 구간 칸이 영상에서 96 떨어졌다(정상 22).
    줄인 뒤 실측 — 1440×800 카드 663 · 1536×730 666 · 1366×650 586 (셋 다 문서 높이 = 창 높이 · 영상 ~ 구간 칸 22). 위 680 이하 블록 뒤에 두어 제목 위 여백은 이 값이 이긴다
    12-07 그림 자리가 글 넷(.mo-pts · mo.css)으로 바뀌어 그림 줄이던 값을 글 넷 값으로 갈았다(제목 · 숫자 칸 값은 그대로) — 실측 1440×800 카드 576 · 1536×730 641 · 1366×650 538 · 1280×720 558 (넷 다 문서 높이 = 창 높이 · 넘침 0 · 글 넷 줄마다 한 줄) */
 @media(min-width:1000px) and (max-height:820px){
-  #mo-intro #mo-intro-overview .gi-lead .gi-h{font-size:1.85rem!important;margin-top:4px!important}   /* .gi-h 가 !important 라 같이 */
-  #mo-intro #mo-intro-overview .gi-lead .mo-pts{margin-top:10px;gap:6px}
-  #mo-intro #mo-intro-overview .gi-lead .mo-pts b{font-size:13.5px;line-height:1.3}
-  #mo-intro #mo-intro-overview .gi-lead .mo-pts span{font-size:12px;line-height:1.3;margin-top:0}
-  #mo-intro #mo-intro-overview .gi-lead .gi-num{margin-top:10px;padding-top:10px;padding-bottom:6px}
-  #mo-intro #mo-intro-overview .gi-lead .gi-num b{font-size:2.2rem}
-  #mo-intro #mo-intro-overview .gi-lead .video-groups{padding-top:8px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-h{font-size:1.85rem!important;margin-top:4px!important}   /* .gi-h 가 !important 라 같이 */
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .mo-pts{margin-top:10px;gap:6px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .mo-pts b{font-size:13.5px;line-height:1.3}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .mo-pts span{font-size:12px;line-height:1.3;margin-top:0}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-num{margin-top:10px;padding-top:10px;padding-bottom:6px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-num b{font-size:2.2rem}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .video-groups{padding-top:8px}
 }
+#mm-intro .gi-fine a{color:inherit;text-decoration-color:rgba(160,175,200,.4)}   /* 2D 저작권 줄의 [LPC] Monsters · CC BY-SA 링크 — 기본 파란 밑줄이 카드 맨 아래서 튀었다 */

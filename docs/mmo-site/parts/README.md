@@ -29,6 +29,7 @@ MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js`
 그림은 `media/mo-*.jpg` 외부 파일이다(시험 캡처에서 창 테두리를 잘라 낸 1280×960).
 
 소개 갈래(2026-11-17)는 세 상위 탭의 하위 줄을 소개 · 전체 구조 · 병목 개선 셋으로 맞추며 생겼다.
+2026-12-09 MMORPG 게임 소개(`#p-intro` 안 `#mm-intro`)를 사진 앨범에서 녹스 짜임으로 바꿨다 — 마크업은 녹스와 같은 `.gi[data-player]` 형식이라 `mo-player.js` 가 세우고(`setupPlayer('mm',…)` · 묶음 개요 · 전투 · 컨텐츠 · 월드), 짜임 규칙은 `intro.css` 끝 블록 · `mo.css` `.mo-pts` 의 녹스 선택자를 `:is(#mo-intro …,#mm-intro …)` 로 같이 건다. 기둥에 소개 목록은 안 선다(`tabs.js` `LIST` 에서 mmo 를 뺐다). `mmo-album.css` · `mmo-album.js` 는 셸에 남아 있으나 걸 판이 없다.
 소개 판의 표는 스크립트가 아니라 **마크업**이 들고 있다 — 버튼 n번째(`.gi-it`) = 카드 n번째(`.gi-card`), 그림은 버튼의 `data-img`.
 짝이 어긋나면 `intro.js` 가 콘솔 오류를 남기고 그 판을 건너뛴다. 슈팅 서버 판의 보기 줄은 `tabs.js` 가 연다(12-03 · 옛 `intro.js` `nav[data-panes]` 는 걷었다).
 슈팅 전체 구조의 상자 고르기는 `intro.js` 의 `.ms[data-pick]` 이 한다(상자 `.nd[data-n]` = 같은 `data-n` 의 `.mo-card`). 구조도 짜임 `.ms` · `.nd` · `.mo-card` 는 `mo.css` 것을 빌려 쓴다.

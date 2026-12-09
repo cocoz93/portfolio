@@ -29,11 +29,11 @@
 #mo-intro .gi:has(#mo-job-card:not([hidden])) > .gi-cards{display:none}
 /* 개요 카드의 글 넷(12-07 · 12-06 전→후 그림 .mo-ba 와 그 아래 한 줄 .mo-one 자리) — 줄마다 굵은 머리 한 줄 + 흐린 풀이 한 줄, 왼쪽 2px 선으로 묶음을 가른다.
    .gi-card p · .gi-dense p(intro.css)와 안 엮이게 ul · li · b · span 으로. 키 작은 창(820 이하)은 intro.css 녹스 판 끝 블록이 줄인다 */
-#mo-intro .gi-lead .mo-pts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:13px}
-#mo-intro .gi-lead .mo-pts li{margin:0;padding:0 0 0 12px;border-left:2px solid #3a4a64}
-#mo-intro .gi-lead .mo-pts b{display:block;font-size:15.5px;line-height:1.35;font-weight:700;color:var(--ink)}
-#mo-intro .gi-lead .mo-pts span{display:block;font-size:13.5px;line-height:1.4;color:var(--mut);margin-top:2px}
-#mo-intro .gi-lead .sv{margin-top:10px}   /* intro.css(.gi-card .sv · 뒤에 실림)보다 한 단계 높게 */
+:is(#mo-intro,#mm-intro) .gi-lead .mo-pts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:13px}
+:is(#mo-intro,#mm-intro) .gi-lead .mo-pts li{margin:0;padding:0 0 0 12px;border-left:2px solid #3a4a64}
+:is(#mo-intro,#mm-intro) .gi-lead .mo-pts b{display:block;font-size:15.5px;line-height:1.35;font-weight:700;color:var(--ink)}
+:is(#mo-intro,#mm-intro) .gi-lead .mo-pts span{display:block;font-size:13.5px;line-height:1.4;color:var(--mut);margin-top:2px}
+:is(#mo-intro,#mm-intro) .gi-lead .sv{margin-top:10px}   /* intro.css(.gi-card .sv · 뒤에 실림)보다 한 단계 높게 */
 /* 일반 대전 · 랭크 매칭(11-25) — 흐름 영상의 차례 줄. 영상 시각이 그 줄에 오면 켜진다(.on · mo.js) · 누르면 그 장면으로.
    줄 = 시각 | 화면 한 줄 + 서버가 하는 일 한 줄(small).
    11-26 펼침 띠(시안 G · 사용자 고름) — 흐름 카드가 보이면 판을 한 칸으로 내려 영상이 본문 폭 전부를 쓰고, 카드는 상자 없이 영상 아래 띠가 된다.
