@@ -2652,6 +2652,10 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-stg-po,.wk-stg-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .wk-stg-h[data-k=ai] .wk-stg-po,.wk-stg-h[data-k=ai] .wk-stg-v{object-fit:contain}
 .wk-stg-v{opacity:0;transition:opacity .35s}.wk-stg-v.on{opacity:1}
+/* AI 파이프라인 칸(12-08 · work.js .still) — 영상이 없어 재생 단추 · 막대를 숨긴다. 12-10 부터 큰 화면은 저절로 도는 판(media/work-ai-board.html · 1280×720)을 iframe 으로 채운다 —
+   판이 제 폭에 맞춰 줄이고(판 안 스크립트), 누름은 판을 지나 칸이 받는다(pointer-events none) · 밑의 img 는 판이 뜨기 전 자리 그림(띠 그림과 같은 것) */
+.wk-stg.still{cursor:default}.wk-stg.still .wk-stg-play,.wk-stg.still .wk-stg-bar{display:none}
+.wk-stg-fr{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
 .wk-stg-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(7,11,20,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:4;transition:transform .2s,background-color .2s,opacity .2s}
 .wk-stg-play svg{margin-left:4px}
 .wk-stg:hover .wk-stg-play{transform:scale(1.06);background:rgba(70,177,255,.8);border-color:var(--az)}
@@ -3715,7 +3719,7 @@ body.pop-hold #scene .chips{opacity:0}
          인디 둘(Burrow Bound · Snow Derby)은 한 그림으로 묶고, 큰 화면 왼쪽 위 아이콘 둘로 고른다 — 네 묶음(MMO · MO · AI · 인디 전부 묶기)도 시안으로 봤으나 「별론데 … 따로 두고 인디게임만 하나로」(사용자 12-08).
          제목 = 시점·형식 + 장르(12-07 사용자와 정함) — 2D 는 탭 부제와 같은 「탑뷰」, 3D 는 디아블로식 「쿼터뷰」. 「NOX」만 쓰면 녹스를 만든 것으로 읽혀 「호환 서버」,
          Lyra 는 에픽 샘플 이름이라 설명 줄로 내림. AI 는 갈 탭이 없어 data-h 가 비고 「자세히 보기」가 숨는다.
-         AI 그림 · 영상 = 도사 주문 · 도깨비 포효 · 멧돼지 걷기 시트(ComfyUI b3 · b6 · b5)를 세로 판에 3배로. 그림은 타임라인 카드가 안 쓰는 것만(같은 그림 두 번 금지).
+         AI 칸 = 영상 없는 한 판(12-08 · work.js .still) — 12-10 부터 일 둘(병목 지점 개선 · 컨텐츠 제작 · 유지보수)이 띠를 타고 고리 하나로 들어가 사람 없이 도는 판(data-fr · media/work-ai-board.html = _lab_ai_add/make_board_feed2.py b → make_site_board.py · iframe). 그 전 판(서버 반복 고리 그림 + 원화 시트 28장 캔버스)은 「다 별로」로 바꿨다. img(work-show-ai.webp)는 띠 그림 겸 판이 뜨기 전 자리 그림 = 그 판을 4.5초에 찍은 것(_lab_ai_add/f2b_4500.png). 「자세히 보기」는 서버 반복의 출처인 NOX 병목 개선. 그림은 타임라인 카드가 안 쓰는 것만(같은 그림 두 번 금지).
          숫자는 사이트 안 출처 그대로 — 동접 5,000(MMORPG 소개 판) · 416방(NOX 부하 한계 카드) · 26/27(AI 카드 칩).
          설명 줄은 「·」 마디마다 <i>(줄바꿈 금지)로 묶었다 — 좁은 창에서 「시험의 / 탑」처럼 낱말 하나만 다음 줄로 떨어졌다 -->
     <div class="wk-hero" id="wk-hero">
@@ -3734,7 +3738,7 @@ body.pop-hold #scene .chips{opacity:0}
         <button class="wk-pl-r" type="button" data-k="3d" aria-pressed="false"><span class="wk-pl-th"><img src="media/projecth/mage.webp" alt="" loading="lazy" data-k="3d" data-h="#projecth"><span class="wk-pl-nm">3D 쿼터뷰 MMORPG</span></span><template><i>언리얼 ·</i> <i>영웅 넷 ·</i> <i>시험의 탑</i></template></button>
         <button class="wk-pl-r" type="button" data-k="nox" aria-pressed="false"><span class="wk-pl-th"><img src="media/mo-ov-s3.jpg" alt="" loading="lazy" data-k="nox" data-h="#mo"><span class="wk-pl-nm">NOX 호환 서버</span></span><template><i>상용 클라 ·</i> <i>게임 스레드 1개로 <em>416</em>방</i></template></button>
         <button class="wk-pl-r" type="button" data-k="sh" aria-pressed="false"><span class="wk-pl-th"><img src="media/sh-play.jpg" alt="" loading="lazy" data-k="sh" data-h="#shooter"><span class="wk-pl-nm">3인칭 슈팅 서버</span></span><template><i>Lyra 클라 ·</i> <i>판정은 내 서버</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="ai" aria-pressed="false"><span class="wk-pl-th"><img src="media/work-show-ai.webp" alt="" loading="lazy" data-k="ai" data-h=""><span class="wk-pl-nm">원화 스프라이트 파이프라인</span></span><template><i>자동 판정 ·</i> <i>사람과 <em>26/27</em> 일치</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="ai" aria-pressed="false"><span class="wk-pl-th"><img src="media/work-show-ai.webp" alt="" loading="lazy" data-k="ai" data-h="#mo-bneck" data-fr="media/work-ai-board.html"><span class="wk-pl-nm">AI 파이프라인</span></span><template><i>AI가 사람 없이 <em>7</em>바퀴 ·</i> <i>처리 시간 <em>−59%</em> ·</i> <i>원화 자동 판정 · 사람과 <em>26/27</em> 일치</i></template></button>
         <button class="wk-pl-r" type="button" data-k="indie" aria-pressed="false"><span class="wk-pl-th"><img src="media/burrowbound/ally.webp" alt="" loading="lazy" data-k="burrow" data-h="#burrowbound" data-t="Burrow Bound"><img src="media/snow-derby-scenes/lead.webp" alt="" loading="lazy" data-k="snow" data-h="#snow-derby" data-t="Snow Derby" data-p="22% 38%"><span class="wk-pl-nm">인디 게임</span></span><template><i>Godot ·</i> <i>굴 탐험 ·</i> <i>협동 방어</i></template><template><i>Godot ·</i> <i>꼴찌일수록 큰 눈덩이</i></template></button>
       </div></div>
     </div>
@@ -8481,6 +8485,7 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
   const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
   if(!board||!lh) return;
   const E=[
+   ['2026.12.08','AI 파이프라인','쓰러짐 · 주문 · 공격 원화','캐릭터 3 · 동작 7벌 · 4방향 시트 28장','media/work-ai-motions.webp','',1,'12.06~12.08',[['12.06','도사 · 도깨비 쓰러짐 4방향'],['12.07','주문 색 번쩍임 → 원화 색에 맞춤'],['12.07','쓰러짐 끝 자세를 원화로 정해 생성'],['12.08','공격 원화 색을 기준 팔레트로 고정']]],
    ['2026.12.07','NOX 서버','서버 코드 구조 정리','동기화 함수 · 방 코드를 라이브러리로 분리','media/mo-match.jpg','#mo-tech',1,'11.30~12.07',[['12.03','동기화 함수 101개 분리'],['12.04','방 코드를 라이브러리로 분리'],['12.07','시험용 중계 함수 정리'],['12.07','순번 대신 개체 번호로 전환 중']]],
    ['2026.12.06','AI 파이프라인','AI 도트 동작 파이프라인','유료 도구 없이 내 PC 에서 도트 동작 생성','media/work-ai-pipeline.webp','',0,'11.25~12.06',[['12.06','세 방법 비교 · 그림→영상 채택'],['12.05','자세 인식 실패 → 뼈대 손으로 찍음'],['12.06','원화 3장 → 게임 시트 명령 하나로'],['12.06','자동 판정 · 사람과 26/27 일치']]],
    ['2026.12.03','3D MMORPG','영웅 다듬기 · 로비','궁수 · 로비 시작 화면 · 전투 HUD','media/projecth/archer.webp','#projecth',0,'11.29~12.03',[['11.29','궁수 V 스킬 「금빛 날개」'],['11.30','로비 전투 영상 · 전투 HUD'],['12.01','GM 궁극기 · 성기사 벽'],['12.03','로비 시작 화면 연출']]],
@@ -8578,7 +8583,7 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
   /* 첫 화면(12-08 · panel-work.html 주석) — 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추.
      높이 — 넓은 창(900 초과)에선 .wk-hero 를 창 바닥까지(머리 위 여백을 뺀 창 높이). 판이 숨어 있으면(offsetParent 없음) 건너뛰고 보일 때 layout 이 다시 부른다.
      영상 — 띠의 그림을 누르면 그 그림으로 바꾸고 바로 재생, 큰 화면을 누르면 재생 · 멈춤. 그림이 둘인 칸(인디)은 큰 화면 왼쪽 위 아이콘으로 하나씩 고른다.
-     영상은 처음 틀 때 받는다(preload none · 안 고른 것은 안 받음) */
+     영상은 처음 틀 때 받는다(preload none · 안 고른 것은 안 받음). AI 파이프라인 칸은 영상이 없다(.still — 재생 단추 · 막대 숨김): 저절로 도는 판(data-fr · media/work-ai-board.html)을 iframe 으로 칸에 채운다(12-10 — 판이 제 폭에 맞춰 줄이고, 누름은 칸이 받는다) */
   function heroH(){if(!hero)return;if(innerWidth<=900||!hero.offsetParent){hero.style.minHeight='';return;}
    hero.style.minHeight=Math.max(0,innerHeight-(hero.getBoundingClientRect().top+scrollY))+'px';}
   addEventListener('resize',heroH);
@@ -8590,7 +8595,7 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
    const vid=()=>stg.querySelector('.wk-stg-v');
    const tick=()=>{const v=vid();if(v&&v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';raf=requestAnimationFrame(tick);};
    const pause=()=>{const v=vid();if(v)v.pause();stg.classList.remove('playing');cancelAnimationFrame(raf);};
-   const play=()=>{const h=stg.querySelector('.wk-stg-h'),v=vid();
+   const play=()=>{if(stg.classList.contains('still'))return;const h=stg.querySelector('.wk-stg-h'),v=vid();
      if(!v.getAttribute('src')){v.src='media/work-show-'+h.dataset.k+'.mp4';v.addEventListener('playing',()=>v.classList.add('on'));}
      v.play().catch(()=>{});stg.classList.add('playing');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);};
    /* 고른 칸의 si 번째 그림으로 큰 화면 · 아이콘 · 설명 줄을 다시 짓는다(받던 영상은 판과 같이 버린다 · 틀던 중이면 새 영상을 이어 튼다) */
@@ -8598,7 +8603,8 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
     const ims=[...cur.querySelectorAll('.wk-pl-th img')],im=ims[si],d=im.dataset;
     stg.querySelectorAll('.wk-stg-h,.wk-sw').forEach(e=>e.remove());
     const h=document.createElement('div');h.className='wk-stg-h';h.dataset.k=d.k;
-    h.innerHTML='<img class="wk-stg-po" src="'+im.getAttribute('src')+'" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video>';
+    const still=d.fr!=null;stg.classList.toggle('still',still);
+    h.innerHTML='<img class="wk-stg-po" src="'+im.getAttribute('src')+'" alt="">'+(still?'<iframe class="wk-stg-fr" src="'+d.fr+'" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>':'<video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video>');
     stg.insertBefore(h,btn);
     if(ims.length>1){const sw=document.createElement('div');sw.className='wk-sw';sw.setAttribute('role','group');sw.setAttribute('aria-label','게임 고르기');
      sw.innerHTML=ims.map((m,n)=>'<button type="button" data-n="'+n+'"'+(n===si?' class="on"':'')+' aria-pressed="'+(n===si)+'" aria-label="'+m.dataset.t+'" title="'+m.dataset.t+'"><img src="'+m.getAttribute('src')+'" alt=""'+(m.dataset.p?' style="object-position:'+m.dataset.p+'"':'')+'></button>').join('');
