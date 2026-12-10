@@ -2678,9 +2678,40 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-pl-th{position:absolute;inset:0;display:flex;gap:2px;width:100%;height:100%;border-radius:7px;overflow:hidden;background:#101824}
 .wk-pl-th img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;filter:brightness(.69) saturate(.87)}
 .wk-pl-r:hover img{filter:none}
-.wk-pl-th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,21,.88),rgba(8,12,21,.33) 49%,rgba(8,12,21,.13))}
-.wk-pl-nm{position:absolute;z-index:2;inset:17px auto auto 50%;transform:translateX(-50%);writing-mode:vertical-rl;text-orientation:mixed;
-  white-space:nowrap;color:#fff;font-size:clamp(14px,1.13vw,18px);font-weight:700;line-height:1.3;letter-spacing:.025em}
+/* 접힌 표지와 펼친 영상의 첫 장면은 따로 둔다. */
+.wk-pl-r[data-k="mmo"]{--cover-color:#30321e;--cover-image:url("media/side-mmo.jpg");--cover-focus:51% 62%}
+.wk-pl-r[data-k="3d"]{--cover-color:#29251f;--cover-image:url("media/work-covers/sparrow.webp");--cover-focus:45% 26%}
+.wk-pl-r[data-k="nox"]{--cover-color:#332015;--cover-image:url("media/side-mo.jpg");--cover-focus:48% 37%}
+.wk-pl-r[data-k="sh"]{--cover-color:#19262e;--cover-image:url("media/side-shooter.jpg");--cover-focus:42% 28%}
+.wk-pl-r[data-k="ai"]{--cover-color:#132938}
+.wk-pl-r[data-k="indie"]{--cover-color:#422526;--cover-image:url("media/burrowbound/ally.webp");--cover-focus:56% 48%}
+.wk-pl-nm{position:absolute;z-index:3;left:0;right:0;display:grid;justify-items:center;align-content:start;gap:.15em;
+  color:#f7f9fc;font-weight:700;line-height:1.12;letter-spacing:0;white-space:nowrap;text-align:center}
+.wk-pl-mark{pointer-events:none}
+.wk-pl-r[data-k="ai"] .wk-pl-th{container-type:size;background:var(--cover-color)}
+.wk-pl-r[data-k="ai"] .wk-pl-th::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 48% 32%,#22546a 0%,#193a4b 21%,#122936 49%,#101b27 90%)}
+.wk-pl-r[data-k="ai"] .wk-pl-th::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;
+  background:radial-gradient(circle,rgba(150,205,225,.24) .8px,transparent 1px) center/9px 9px;
+  mask-image:linear-gradient(transparent,black 20%,rgba(0,0,0,.7) 43%,transparent 68%)}
+.wk-pl-r[data-k="ai"] .wk-pl-mark{position:absolute;z-index:2;left:50%;top:32%;width:90%;max-width:128px;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:url("media/work-covers/gear-cycle.svg") center/contain no-repeat}
+@media(min-width:901px){
+ .wk-pl-th{container-type:size;background:var(--cover-color)}
+ .wk-pl-th>img{display:none}
+ .wk-pl-th::before{content:"";position:absolute;inset:0 0 33%;background:var(--cover-image) var(--cover-focus)/cover no-repeat}
+ .wk-pl-th::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(255 255 255 / 9%);
+   background:linear-gradient(transparent 34%,color-mix(in srgb,var(--cover-color) 30%,transparent) 46%,var(--cover-color) 68%,color-mix(in srgb,var(--cover-color) 50%,#0a1019) 100%)}
+ .wk-pl-nm{top:60%;font-size:min(clamp(12px,1.13vw,18px),30cqw);text-shadow:0 1px 5px #07101980}
+ .wk-pl-mark{position:absolute;z-index:2}
+ .wk-pl-r[data-k="nox"] .wk-pl-th::before{filter:brightness(.44) saturate(.8)}
+ .wk-pl-r[data-k="nox"] .wk-pl-mark{inset:21% 0 auto;height:17%;background:url("media/work-covers/nox-mark.webp") center/contain no-repeat;
+   mask-image:radial-gradient(ellipse 72% 63% at center,#000 42%,transparent 100%)}
+ .wk-pl-r[data-k="sh"] .wk-pl-mark{inset:42% 6% auto;height:8%;background:url("media/work-covers/lyra.webp") center/contain no-repeat}
+ .wk-pl-r[data-k="indie"] .wk-pl-th::before{bottom:65%}
+ .wk-pl-r[data-k="indie"] .wk-pl-mark{inset:26% 0 auto;height:28%;z-index:0;background:url("media/snow-derby-scenes/lead.webp") 44% 32%/cover;
+   mask-image:linear-gradient(transparent,#000 22%,#000 76%,transparent)}
+ .wk-pl-r:is(:hover,:focus-visible) .wk-pl-th{filter:brightness(1.16)}
+}
 /* 아래 이력으로 이동하는 작은 꺾쇠. 누르는 영역은 44px로 둔다. */
 .wk-down{display:flex;position:relative;align-self:center;align-items:center;justify-content:center;flex:none;width:44px;height:44px;
   margin:8px 0 0;padding:0;border:0;background:none;line-height:0;cursor:pointer}
@@ -2698,9 +2729,12 @@ body.pop-hold #scene .chips{opacity:0}
  .wk-pl-r,.wk-pl-r.on{display:block;width:100%;aspect-ratio:4/3}
  .wk-pl-r.on{outline:2px solid var(--az);outline-offset:-2px;z-index:1}
  .wk-pl-r.on .wk-pl-th{inset:2px;width:auto;height:auto}
- .wk-pl-th::after{display:none}
- .wk-pl-nm{inset:auto 0 0;transform:none;writing-mode:horizontal-tb;padding:14px 6px 6px;white-space:normal;letter-spacing:0;
-   font-size:12px;background:linear-gradient(transparent,#070e19)}
+ .wk-pl-nm{bottom:0;gap:.03em;padding:10px 4px 4px;font-size:12px;background:linear-gradient(transparent,#070e19e8)}
+ .wk-pl-r:is([data-k="3d"],[data-k="nox"],[data-k="sh"]) .wk-pl-th{background:var(--cover-image) var(--cover-focus)/cover}
+ .wk-pl-r:is([data-k="3d"],[data-k="nox"],[data-k="sh"],[data-k="ai"]) .wk-pl-th>img{opacity:0}
+ .wk-pl-r[data-k="nox"] .wk-pl-th{background-image:url("media/mo-job-logo.jpg");background-position:center}
+ .wk-pl-r[data-k="sh"] .wk-pl-mark{position:absolute;left:8%;top:12%;width:37%;height:17%;background:url("media/work-covers/lyra.webp") center/contain no-repeat}
+ .wk-pl-r[data-k="ai"] .wk-pl-mark{inset:2px 0 34px;width:auto;max-width:none;aspect-ratio:auto;transform:none;background-size:auto min(88%,72px)}
  .wk-sw{left:10px;top:10px;padding:4px;gap:4px}.wk-sw button{width:42px;height:42px}.wk-down{display:none}
 }
 @media(max-width:700px){.wk-stg-play{width:60px;height:60px;margin:-30px 0 0 -30px}}
@@ -3731,7 +3765,7 @@ body.pop-hold #scene .chips{opacity:0}
          인디 둘(Burrow Bound · Snow Derby)은 한 그림으로 묶고, 큰 화면 왼쪽 위 아이콘 둘로 고른다 — 네 묶음(MMO · MO · AI · 인디 전부 묶기)도 시안으로 봤으나 「별론데 … 따로 두고 인디게임만 하나로」(사용자 12-08).
          제목 = 시점·형식 + 장르(12-07 사용자와 정함) — 2D 는 탭 부제와 같은 「탑뷰」, 3D 는 디아블로식 「쿼터뷰」. 「NOX」만 쓰면 녹스를 만든 것으로 읽혀 「호환 서버」,
          Lyra 는 에픽 샘플 이름이라 설명 줄로 내림. AI 는 갈 탭이 없어 data-h 가 비고 「자세히 보기」가 숨는다.
-         AI 칸 = 영상 없는 한 판(12-08 · work.js .still) — 12-10 부터 일 둘(병목 지점 개선 · 컨텐츠 제작 · 유지보수)이 띠를 타고 고리 하나로 들어가 사람 없이 도는 판(data-fr · media/work-ai-board.html = _lab_ai_add/make_board_feed2.py b → make_site_board.py · iframe). 그 전 판(서버 반복 고리 그림 + 원화 시트 28장 캔버스)은 「다 별로」로 바꿨다. img(work-show-ai.webp)는 띠 그림 겸 판이 뜨기 전 자리 그림 = 그 판을 4.5초에 찍은 것(_lab_ai_add/f2b_4500.png). 「자세히 보기」는 서버 반복의 출처인 NOX 병목 개선. 그림은 타임라인 카드가 안 쓰는 것만(같은 그림 두 번 금지).
+         AI 칸 = 영상 없는 한 판(12-08 · work.js .still) — 12-10 부터 일 둘(병목 지점 개선 · 컨텐츠 제작 · 유지보수)이 띠를 타고 고리 하나로 들어가 사람 없이 도는 판(data-fr · media/work-ai-board.html = _lab_ai_add/make_board_feed2.py b → make_site_board.py · iframe). 그 전 판(서버 반복 고리 그림 + 원화 시트 28장 캔버스)은 「다 별로」로 바꿨다. img(work-show-ai.webp)는 판이 뜨기 전 자리 그림 = 그 판을 4.5초에 찍은 것(_lab_ai_add/f2b_4500.png). 「자세히 보기」는 서버 반복의 출처인 NOX 병목 개선. 그림은 타임라인 카드가 안 쓰는 것만(같은 그림 두 번 금지).
          숫자는 사이트 안 출처 그대로 — 동접 5,000(MMORPG 소개 판) · 416방(NOX 부하 한계 카드) · 26/27(AI 카드 칩).
          설명 줄은 「·」 마디마다 <i>(줄바꿈 금지)로 묶었다 — 좁은 창에서 「시험의 / 탑」처럼 낱말 하나만 다음 줄로 떨어졌다 -->
     <div class="wk-hero" id="wk-hero">
@@ -3748,12 +3782,12 @@ body.pop-hold #scene .chips{opacity:0}
       <!-- 그림 하나 = 띠 한 칸. 작은 그림(img)마다 큰 화면 한 판 — data-k 영상(media/work-show-{k}.mp4) · data-h 「자세히 보기」 갈 곳(비면 없음) · data-t 설명 줄 제목(비면 띠 이름) ·
            data-p 아이콘 자를 자리. template 은 img 와 같은 순서로 설명 줄 설명. 그림이 둘이면 큰 화면 왼쪽 위에 아이콘으로 고른다 -->
       <div class="wk-pl" aria-label="프로젝트"><div class="wk-pl-in">
-        <button class="wk-pl-r on" type="button" data-k="mmo" aria-pressed="true"><span class="wk-pl-th"><img src="media/mmo-town.jpg" alt="" data-k="mmo" data-h="#intro"><span class="wk-pl-nm">2D 탑뷰 MMORPG</span></span><template><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="3d" aria-pressed="false"><span class="wk-pl-th"><img src="media/projecth/mage.webp" alt="" loading="lazy" data-k="3d" data-h="#projecth"><span class="wk-pl-nm">3D 쿼터뷰 MMORPG</span></span><template><i>언리얼 ·</i> <i>영웅 넷 ·</i> <i>시험의 탑</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="nox" aria-pressed="false"><span class="wk-pl-th"><img src="media/mo-ov-s3.jpg" alt="" loading="lazy" data-k="nox" data-h="#mo"><span class="wk-pl-nm">NOX 호환 서버</span></span><template><i>상용 클라 ·</i> <i>게임 스레드 1개로 <em>416</em>방</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="sh" aria-pressed="false"><span class="wk-pl-th"><img src="media/sh-play.jpg" alt="" loading="lazy" data-k="sh" data-h="#shooter"><span class="wk-pl-nm">3인칭 슈팅 서버</span></span><template><i>Lyra 클라 ·</i> <i>판정은 내 서버</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="ai" aria-pressed="false"><span class="wk-pl-th"><img src="media/work-show-ai.webp" alt="" loading="lazy" data-k="ai" data-h="#mo-bneck" data-fr="media/work-ai-board.html"><span class="wk-pl-nm">AI 파이프라인</span></span><template><i>AI가 사람 없이 <em>7</em>바퀴 ·</i> <i>처리 시간 <em>−59%</em> ·</i> <i>원화 자동 판정 · 사람과 <em>26/27</em> 일치</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="indie" aria-pressed="false"><span class="wk-pl-th"><img src="media/burrowbound/ally.webp" alt="" loading="lazy" data-k="burrow" data-h="#burrowbound" data-t="Burrow Bound"><img src="media/snow-derby-scenes/lead.webp" alt="" loading="lazy" data-k="snow" data-h="#snow-derby" data-t="Snow Derby" data-p="22% 38%"><span class="wk-pl-nm">인디 게임</span></span><template><i>Godot ·</i> <i>굴 탐험 ·</i> <i>협동 방어</i></template><template><i>Godot ·</i> <i>꼴찌일수록 큰 눈덩이</i></template></button>
+        <button class="wk-pl-r on" type="button" data-k="mmo" aria-pressed="true"><span class="wk-pl-th"><img src="media/mmo-town.jpg" alt="" data-t="2D 탑뷰 MMORPG" data-k="mmo" data-h="#intro"><span class="wk-pl-nm"><span>2D</span> <span>MMO</span></span></span><template><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="3d" aria-pressed="false"><span class="wk-pl-th"><img src="media/projecth/mage.webp" alt="" loading="lazy" data-t="3D 쿼터뷰 MMORPG" data-k="3d" data-h="#projecth"><span class="wk-pl-nm"><span>3D</span> <span>MMO</span></span></span><template><i>언리얼 ·</i> <i>영웅 넷 ·</i> <i>시험의 탑</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="nox" aria-pressed="false"><span class="wk-pl-th"><img src="media/mo-ov-s3.jpg" alt="" loading="lazy" data-t="NOX 호환 서버" data-k="nox" data-h="#mo"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>NOX</span></span></span><template><i>상용 클라 ·</i> <i>게임 스레드 1개로 <em>416</em>방</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="sh" aria-pressed="false"><span class="wk-pl-th"><img src="media/sh-play.jpg" alt="" loading="lazy" data-t="3인칭 슈팅 서버" data-k="sh" data-h="#shooter"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>슈터</span></span></span><template><i>Lyra 클라 ·</i> <i>판정은 내 서버</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="ai" aria-pressed="false"><span class="wk-pl-th"><img src="media/work-show-ai.webp" alt="" loading="lazy" data-t="AI 파이프라인" data-k="ai" data-h="#mo-bneck" data-fr="media/work-ai-board.html"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>AI</span> <span>자동화</span></span></span><template><i>AI가 사람 없이 <em>7</em>바퀴 ·</i> <i>처리 시간 <em>−59%</em> ·</i> <i>원화 자동 판정 · 사람과 <em>26/27</em> 일치</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="indie" aria-pressed="false"><span class="wk-pl-th"><img src="media/burrowbound/ally.webp" alt="" loading="lazy" data-k="burrow" data-h="#burrowbound" data-t="Burrow Bound"><img src="media/snow-derby-scenes/lead.webp" alt="" loading="lazy" data-k="snow" data-h="#snow-derby" data-t="Snow Derby" data-p="22% 38%"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>인디</span></span></span><template><i>Godot ·</i> <i>굴 탐험 ·</i> <i>협동 방어</i></template><template><i>Godot ·</i> <i>꼴찌일수록 큰 눈덩이</i></template></button>
       </div></div>
     </div>
     
