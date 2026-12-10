@@ -2628,25 +2628,25 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
 .wk-out{flex:0 0 auto}
 .wk-hd h1{margin:0;font-size:34px;letter-spacing:-.02em}
-/* 첫 화면(12-08 · panel-work.html 주석) — 머리 + 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추가 창 한 장. 높이(min-height)는 work.js 가 창에 맞추고,
-   큰 화면은 남는 높이 가운데에 선다(위아래 auto). 큰 화면 폭 = 판 폭 − 띠, 단 창이 낮으면 (창 높이 − 327) 의 16:9 로 멈춘다 — 머리 · 설명 줄 · 단추 자리.
-   띠 폭 = 그림 여섯 장이 큰 화면 높이에 맞게 들어가는 16:9 폭(창 높이 − 367 을 여섯으로 나눈 높이 · 최대 172). 띠는 판 오른쪽 끝(DEV LOG 문과 같은 끝)에 붙는다 */
-/* 첫 화면 폭 = 큰 화면 최대 폭 + 띠 — 창이 낮아 큰 화면이 높이에서 멈추면 남는 폭이 큰 화면과 띠 사이에 빈 칸으로 벌어졌다(1920×947 에서 242px · 12-08 사용자 「중간에 빈공간」).
-   머리 · 구분선도 같이 줄어 띠 오른쪽 끝에서 끝나고, 남는 폭은 판 오른쪽 여백이 된다 */
-.wk-hero{display:flex;flex-direction:column;width:min(100%,calc((100svh - 327px) * 16 / 9 + 14px + min(172px,calc((100svh - 367px) * 16 / 54))))}
-.wk-hero .wk-hd{position:relative;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+/* 첫 화면 폭은 아래 이력 카드 끝에 맞춘다(work.js의 layout). */
+.wk-hero{display:flex;flex-direction:column}
+.wk-hero .wk-hd{position:relative;margin-bottom:clamp(14px,1.4vw,24px);padding-bottom:18px;border-bottom:1px solid var(--line)}
 .wk-hero .wk-hd::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:2px;background:var(--az)}
-.wk-pjs{--lw:min(172px,calc((100svh - 367px) * 16 / 54));display:grid;grid-template-columns:minmax(0,calc((100svh - 327px) * 16 / 9)) var(--lw);column-gap:14px;justify-content:space-between;margin:auto 0}
-/* 설명 줄 — 큰 화면 위. 고른 그림을 따라 work.js 가 바꾼다 */
-.wk-inf{grid-column:1;grid-row:1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-width:0;padding:0 4px 14px}
+/* 접힌 포스터 다섯 장 사이에서 선택한 칸이 펼쳐진다. 낮고 넓은 창에서는 영상의 16:9 높이도 고려한다. */
+.wk-pjs{display:flex;align-items:stretch;gap:6px;
+  --strip:clamp(40px,max(4.8%,calc((100% - (100svh - 255px) * 16 / 9 - 30px) / 5)),8.4%)}
+.wk-open{display:flex;flex-direction:column;flex:1 1 0;min-width:0;order:var(--wk-position,0);
+  background:#111a28;border-radius:9px;overflow:hidden}
+/* 설명 줄 — 큰 화면 아래. 고른 그림을 따라 work.js 가 바꾼다 */
+.wk-inf{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:12px 16px}
 .wk-inf-tx{min-width:0}
 .wk-inf-tx b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;color:#fff;line-height:1.3}
-.wk-inf-tx span{display:block;margin-top:3px;font-size:14px;color:var(--mut)}
+.wk-inf-tx span{display:block;margin-top:1px;font-size:14px;color:var(--mut)}
 .wk-inf-tx em{font-style:normal;font-weight:700;color:#fff}.wk-inf-tx i{font-style:normal;white-space:nowrap}
 .wk-inf-go{flex:none;padding:9px 14px;border-radius:9px;border:1px solid var(--az);background:rgba(7,11,20,.88);color:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .wk-inf-go:hover{background:#10223a}.wk-inf-go[hidden]{display:none}
 /* 큰 화면 = 영상 한 판. 판(.wk-stg-h)은 work.js 가 고른 그림으로 다시 짓는다 · 바닥 막대 = 재생 위치 */
-.wk-stg{grid-column:1;grid-row:2;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#05080e;border:1px solid var(--line);cursor:pointer}
+.wk-stg{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px 8px 0 0;overflow:hidden;background:#05080e;border:1px solid var(--line);cursor:pointer}
 .wk-stg-h{position:absolute;inset:0;overflow:hidden;background:#05080e}
 .wk-stg-h[data-k=ai]{background:#0b101c}
 .wk-stg-po,.wk-stg-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -2669,30 +2669,42 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-sw img{width:100%;height:100%;object-fit:cover;display:block}
 .wk-sw button:hover{opacity:.85}.wk-sw button.on{opacity:1;border-color:var(--az)}
 .wk-sw button:focus-visible{outline:2px solid var(--net);outline-offset:2px}
-/* 그림 띠 — 큰 화면과 같은 높이(안쪽을 absolute 로 띄워 띠 길이가 줄 높이를 키우지 않게). 제목은 그림 위 · 고른 것만 밝고 파란 테 */
-.wk-pl{grid-column:2;grid-row:2;position:relative;min-height:0}
-.wk-pl-in{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
-.wk-pl-r{flex:1 1 0;min-height:0;display:flex;justify-content:flex-end;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.wk-pl-r:focus-visible{outline:2px solid var(--net);outline-offset:2px;border-radius:9px}
-.wk-pl-th{flex:none;position:relative;display:flex;gap:2px;height:100%;max-width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#05080e;outline:2px solid transparent;outline-offset:-2px;opacity:.6;transition:opacity .2s,outline-color .2s}
-.wk-pl-r[data-k=ai] .wk-pl-th{background:#0b101c}
-.wk-pl-th img{flex:1 1 0;min-width:0;height:100%;object-fit:cover}.wk-pl-r[data-k=ai] .wk-pl-th img{object-fit:contain}
-.wk-pl-r:hover .wk-pl-th{opacity:.9}.wk-pl-r.on .wk-pl-th{opacity:1;outline-color:var(--az)}
-.wk-pl-nm{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px 9px 6px;background:linear-gradient(rgba(5,8,14,0),rgba(5,8,14,.9));font-size:12px;font-weight:700;color:#fff;line-height:1.3}
-/* 아래로 — 셸 .subdown(common.css)과 같은 그림 · 움직임(subNudge · pinPulse 를 빌려 쓴다). 첫 화면 바닥 가운데(판 폭 기준 — work.js 가 .wk-hero 폭을 갈래 끝에 맞춘다) */
-.wk-down{position:relative;align-self:center;margin:22px 0 28px;padding:0;border:0;background:none;line-height:0;cursor:pointer}
-.wk-down-bg{fill:rgba(19,26,38,.85);stroke:var(--net);stroke-width:2;transition:fill .15s}
-.wk-down:hover .wk-down-bg{fill:rgba(36,52,76,.95)}
+/* 세로 포스터는 양옆에서 고른 위치를 유지한다. 선택된 버튼 자리를 영상과 설명이 차지한다. */
+.wk-pl,.wk-pl-in{display:contents}
+.wk-pl-r{display:block;flex:0 0 var(--strip);position:relative;align-self:stretch;min-width:0;min-height:0;
+  padding:0;border:0;border-radius:7px;overflow:hidden;isolation:isolate;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.wk-pl-r.on{display:none}
+.wk-pl-r:focus-visible{outline:2px solid var(--net);outline-offset:2px}
+.wk-pl-th{position:absolute;inset:0;display:flex;gap:2px;width:100%;height:100%;border-radius:7px;overflow:hidden;background:#101824}
+.wk-pl-th img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;filter:brightness(.69) saturate(.87)}
+.wk-pl-r:hover img{filter:none}
+.wk-pl-th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,21,.88),rgba(8,12,21,.33) 49%,rgba(8,12,21,.13))}
+.wk-pl-nm{position:absolute;z-index:2;inset:17px auto auto 50%;transform:translateX(-50%);writing-mode:vertical-rl;text-orientation:mixed;
+  white-space:nowrap;color:#fff;font-size:clamp(14px,1.13vw,18px);font-weight:700;line-height:1.3;letter-spacing:.025em}
+/* 아래 이력으로 이동하는 작은 꺾쇠. 누르는 영역은 44px로 둔다. */
+.wk-down{display:flex;position:relative;align-self:center;align-items:center;justify-content:center;flex:none;width:44px;height:44px;
+  margin:8px 0 0;padding:0;border:0;background:none;line-height:0;cursor:pointer}
+.wk-down::after{content:"";display:block;width:11px;height:11px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.wk-down:hover::after{border-color:var(--net)}
 .wk-down:focus-visible{outline:2px solid var(--net);outline-offset:3px;border-radius:50%}
-.wk-down svg{position:relative;animation:subNudge 2.6s ease-in-out infinite}
-.wk-down::before{content:"";position:absolute;inset:0;margin:auto;width:85%;height:85%;box-sizing:border-box;border:2px solid var(--net);border-radius:50%;pointer-events:none;animation:pinPulse 2s ease-out infinite}
-@media(prefers-reduced-motion:reduce){.wk-down svg{animation:none}.wk-down::before{display:none}}
-/* 좁은 창 — 설명 줄 · 큰 화면 · 그림 띠(셋씩 두 줄)를 차례로 · 창 높이 맞추기와 단추는 끈다(work.js 도 900 이하에선 높이를 안 준다) */
-@media(max-width:900px){.wk-hero{width:auto}.wk-pjs{grid-template-columns:minmax(0,1fr);row-gap:12px;margin:0}.wk-inf,.wk-stg,.wk-pl{grid-column:1;grid-row:auto}.wk-inf{padding:0 2px}.wk-inf-go{padding:7px 11px;font-size:13px}
- .wk-pl-in{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.wk-pl-r{display:block}.wk-pl-th{width:100%;height:auto}
- .wk-sw{left:10px;top:10px;padding:4px;gap:4px}.wk-sw button{width:42px;height:42px}.wk-down{display:none}}
+@media(min-width:901px){.wk-hero .wk-hd{flex:none;padding-bottom:10px}}
+/* 좁은 창에서는 영상과 설명이 먼저 오고, 포스터는 가로 제목을 쓴 3열 목록으로 이어진다. */
+@media(max-width:900px){
+ .wk-pjs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .wk-open{order:0}
+ .wk-inf{padding:10px}.wk-inf-go{padding:7px 11px;font-size:13px}
+ .wk-pl{display:block;order:1}
+ .wk-pl-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .wk-pl-r,.wk-pl-r.on{display:block;width:100%;aspect-ratio:4/3}
+ .wk-pl-r.on{outline:2px solid var(--az);outline-offset:-2px;z-index:1}
+ .wk-pl-r.on .wk-pl-th{inset:2px;width:auto;height:auto}
+ .wk-pl-th::after{display:none}
+ .wk-pl-nm{inset:auto 0 0;transform:none;writing-mode:horizontal-tb;padding:14px 6px 6px;white-space:normal;letter-spacing:0;
+   font-size:12px;background:linear-gradient(transparent,#070e19)}
+ .wk-sw{left:10px;top:10px;padding:4px;gap:4px}.wk-sw button{width:42px;height:42px}.wk-down{display:none}
+}
 @media(max-width:700px){.wk-stg-play{width:60px;height:60px;margin:-30px 0 0 -30px}}
-.wk-sub{margin:30px 0 0;color:var(--mut);font-size:14px}
+.wk-sub{margin:20px 0 0;color:var(--mut);font-size:14px}
 /* 갈래 머리 — 스크롤해도 위에 붙는다 */
 .wk-lh{position:sticky;top:0;z-index:6;display:grid;margin:26px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
 .wk-lh a{display:block;text-decoration:none;color:var(--ink);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .2s}
@@ -3710,12 +3722,12 @@ body.pop-hold #scene .chips{opacity:0}
 <!-- 히스토리(12-07 · 처음 이름 작업 현황) — 2025년 12월부터 지금까지 한 일을 날짜순 덩어리 카드로. 카드 표(E) · 자리 잡기는 work.js, 모양은 work.css.
      카드를 누르면 그 탭으로 간다(href 는 이 페이지 안 주소 — tabs.js 의 hashchange 가 연다). 갈래 머리도 같다. -->
   <section class="panel" id="p-work" role="tabpanel" aria-label="개발이력" hidden>
-    <!-- 첫 화면(12-08) = 머리 + 설명 줄 + 큰 화면 하나 + 옆 그림 띠, 화면 한 장을 채우고 아래 화살표로 날짜순 이력에 넘어간다(work.js 가 높이를 창에 맞춘다).
+    <!-- 첫 화면(12-08) = 머리 + 설명 줄 + 큰 화면 하나 + 옆 그림 띠, 아래 화살표로 날짜순 이력에 넘어간다. 12-10부터는 선택한 세로 포스터 자리에서 영상과 설명이 펼쳐진다.
          카드 표(E · 서버 넷 2×2 + AI 세로 + 인디 작게)를 걸어 보니 「뭐가 너무 많아 보이고 가독성 떨어져」(사용자) →
          큰 화면 + 아래 그림 줄 · 화살표 · 위 버튼 셋 모두 「아쉽다」 → 「큰 화면 하나 + 옆 영상 목록」 + 「한 화면에 꽉 · 화살표로 이력으로」(사용자).
          그 뒤 디자인 시안(좁은 목록 · 번호 글 목록 · 그림 띠 · 모니터 틀)에서 그림 띠(C)를 골랐고, 「설명은 위로 · 인디는 화면 나누지 말고 안에서 아이콘으로 골라 보게」
          · 「개발이력 밑 문구는 지우자」 · 머리 밑 구분선(사용자 12-08). 시안 = _lab_design_preview.html(작업용).
-         띠의 그림을 누르면 큰 화면에서 그 영상(media/work-show-*.mp4 · 8초 · 소리 없음)이 바로 나오고, 위 설명 줄(제목 · 설명 · 「자세히 보기」)이 따라 바뀐다.
+         띠의 그림을 누르면 큰 화면에서 그 영상(media/work-show-*.mp4 · 8초 · 소리 없음)이 바로 나오고, 설명 줄(제목 · 설명 · 「자세히 보기」)이 따라 바뀐다.
          인디 둘(Burrow Bound · Snow Derby)은 한 그림으로 묶고, 큰 화면 왼쪽 위 아이콘 둘로 고른다 — 네 묶음(MMO · MO · AI · 인디 전부 묶기)도 시안으로 봤으나 「별론데 … 따로 두고 인디게임만 하나로」(사용자 12-08).
          제목 = 시점·형식 + 장르(12-07 사용자와 정함) — 2D 는 탭 부제와 같은 「탑뷰」, 3D 는 디아블로식 「쿼터뷰」. 「NOX」만 쓰면 녹스를 만든 것으로 읽혀 「호환 서버」,
          Lyra 는 에픽 샘플 이름이라 설명 줄로 내림. AI 는 갈 탭이 없어 data-h 가 비고 「자세히 보기」가 숨는다.
@@ -3727,10 +3739,12 @@ body.pop-hold #scene .chips{opacity:0}
     <!-- DEV LOG(노션 개발 일지) — 링크 모음을 뺄 때 옮겨 왔다(셸 탭 줄 주석). 모양은 1-1 「자세히 보기」(.stage-door)와 같은 나가는 문 -->
     <a class="stage-door wk-out" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><em>↗</em> 자세한 일지는 DEV LOG</a></header>
     <div class="wk-pjs" id="wk-pjs">
-      <!-- 설명 줄 — 고른 그림의 제목 · 설명 · 「자세히 보기」(work.js 가 바꿔 끼운다. 여기 적힌 것은 첫 줄 것) -->
-      <div class="wk-inf"><div class="wk-inf-tx"><b>2D 탑뷰 MMORPG</b><span><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></span></div><a class="wk-inf-go" href="#intro">자세히 보기 →</a></div>
-      <div class="wk-stg"><div class="wk-stg-h" data-k="mmo"><img class="wk-stg-po" src="media/mmo-town.jpg" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-        <button class="wk-stg-play" type="button" aria-label="영상 재생"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><span class="wk-stg-bar"><i></i></span></div>
+      <div class="wk-open">
+        <div class="wk-stg"><div class="wk-stg-h" data-k="mmo"><img class="wk-stg-po" src="media/mmo-town.jpg" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <button class="wk-stg-play" type="button" aria-label="영상 재생"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><span class="wk-stg-bar"><i></i></span></div>
+        <!-- 설명 줄 — 고른 그림의 제목 · 설명 · 「자세히 보기」(work.js 가 바꿔 끼운다. 여기 적힌 것은 첫 줄 것) -->
+        <div class="wk-inf"><div class="wk-inf-tx"><b>2D 탑뷰 MMORPG</b><span><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></span></div><a class="wk-inf-go" href="#intro">자세히 보기 →</a></div>
+      </div>
       <!-- 그림 하나 = 띠 한 칸. 작은 그림(img)마다 큰 화면 한 판 — data-k 영상(media/work-show-{k}.mp4) · data-h 「자세히 보기」 갈 곳(비면 없음) · data-t 설명 줄 제목(비면 띠 이름) ·
            data-p 아이콘 자를 자리. template 은 img 와 같은 순서로 설명 줄 설명. 그림이 둘이면 큰 화면 왼쪽 위에 아이콘으로 고른다 -->
       <div class="wk-pl" aria-label="프로젝트"><div class="wk-pl-in">
@@ -3743,9 +3757,8 @@ body.pop-hold #scene .chips{opacity:0}
       </div></div>
     </div>
     
-    <!-- 아래로 — 병목 탭 아래로 단추(셸 .subdown)와 같은 모양 · 움직임(살짝 내려앉기 + 퍼지는 고리). 화면 위에 뜨지 않고 첫 화면 바닥에 있어 내리면 같이 지나간다 -->
-    <button class="wk-down" type="button" aria-label="개발 이력으로"><svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true">
-      <circle cx="20" cy="20" r="17" class="wk-down-bg"/><path d="M20 13v13M14.5 20.5 20 26l5.5-5.5" class="subtop-ar"/></svg></button>
+    <!-- 아래 꺾쇠를 누르면 날짜순 개발 이력으로 이동한다. -->
+    <button class="wk-down" type="button" aria-label="개발 이력으로"></button>
     </div>
     <p class="wk-sub">지나온 일 — 위에 있을수록 최근</p>
     <div class="wk-lh" id="wk-lh"><div></div>
@@ -8553,7 +8566,6 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
    if(!one)lh.style.gridTemplateColumns=`${DC+30-G}px repeat(3,${LW}px)`,lh.style.columnGap=G+'px';
    /* 머리(제목 · DEV LOG 문)도 갈래 오른쪽 끝에 맞춘다 — 갈래 폭이 440 에서 멈추는 넓은 창(1920)에서 문만 판 끝(85px 더 오른쪽)에 떠 있었다 */
    hd.style.maxWidth=pjs.style.maxWidth=hero.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) · 12-08 첫 화면 묶음(.wk-hero — 아래로 단추가 판 가운데에 서게) */
-   heroH();
    const PX=14,CAP=180,MIN=60,GAP=34,TOP=64;let prev=TOP,prevD=day(E[0][0]),last=[TOP,TOP,TOP],lastM='';const months=[];
    const pos=[];
    evs.forEach((el,i)=>{const d=E[i][0],p=E[i][1],L=LANE[p],m=d.slice(0,7);
@@ -8581,16 +8593,15 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 
   /* 첫 화면(12-08 · panel-work.html 주석) — 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추.
-     높이 — 넓은 창(900 초과)에선 .wk-hero 를 창 바닥까지(머리 위 여백을 뺀 창 높이). 판이 숨어 있으면(offsetParent 없음) 건너뛰고 보일 때 layout 이 다시 부른다.
+     넓은 창에서는 선택한 세로 포스터 자리에서 영상과 설명이 펼쳐지고, 좁은 창에서는 영상 아래 목록에서 고른다.
      영상 — 띠의 그림을 누르면 그 그림으로 바꾸고 바로 재생, 큰 화면을 누르면 재생 · 멈춤. 그림이 둘인 칸(인디)은 큰 화면 왼쪽 위 아이콘으로 하나씩 고른다.
      영상은 처음 틀 때 받는다(preload none · 안 고른 것은 안 받음). AI 파이프라인 칸은 영상이 없다(.still — 재생 단추 · 막대 숨김): 저절로 도는 판(data-fr · media/work-ai-board.html)을 iframe 으로 칸에 채운다(12-10 — 판이 제 폭에 맞춰 줄이고, 누름은 칸이 받는다) */
-  function heroH(){if(!hero)return;if(innerWidth<=900||!hero.offsetParent){hero.style.minHeight='';return;}
-   hero.style.minHeight=Math.max(0,innerHeight-(hero.getBoundingClientRect().top+scrollY))+'px';}
-  addEventListener('resize',heroH);
   const stg=pjs&&pjs.querySelector('.wk-stg');
   if(stg){
    const btn=stg.querySelector('.wk-stg-play'),bar=stg.querySelector('.wk-stg-bar i'),rows=[...pjs.querySelectorAll('.wk-pl-r')],
     inf=pjs.querySelector('.wk-inf'),infT=inf.querySelector('.wk-inf-tx b'),infD=inf.querySelector('.wk-inf-tx span'),go=inf.querySelector('.wk-inf-go');
+   const openPanel=stg.parentElement;
+   const foldMotion=matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)');
    let cur=rows[0],si=0,raf=0;
    const vid=()=>stg.querySelector('.wk-stg-v');
    const tick=()=>{const v=vid();if(v&&v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';raf=requestAnimationFrame(tick);};
@@ -8613,11 +8624,32 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
     infD.innerHTML=cur.querySelectorAll('template')[si].innerHTML;
     go.hidden=!d.h;if(d.h)go.setAttribute('href',d.h);
     bar.style.width='0';if(was)play();};
-   const pick=r=>{cur=r;si=0;rows.forEach(o=>{o.classList.toggle('on',o===r);o.setAttribute('aria-pressed',o===r);});show();};
+   function pick(row,index){
+     const poster=foldMotion.matches ? row.getBoundingClientRect() : null;
+     cur=row;si=0;
+     rows.forEach(o=>{o.classList.toggle('on',o===row);o.setAttribute('aria-pressed',o===row);});
+     openPanel.style.setProperty('--wk-position',index);
+     show();
+     openPanel.getAnimations().forEach(a=>a.cancel());
+     if(!poster)return;
+     const panel=openPanel.getBoundingClientRect();
+     const left=Math.max(0,Math.min(panel.width-1,poster.left-panel.left));
+     const right=Math.max(0,Math.min(panel.width-left-1,panel.right-poster.right));
+     openPanel.animate([{clipPath:`inset(0 ${right}px 0 ${left}px round 8px)`},{clipPath:'inset(0 0 0 0 round 8px)'}],
+       {duration:240,easing:'cubic-bezier(.22,.65,.24,1)'});
+   }
    stg.addEventListener('click',e=>{const b=e.target.closest('.wk-sw button');
     if(b){const n=+b.dataset.n;if(n!==si){si=n;show();}if(!stg.classList.contains('playing'))play();return;}
     stg.classList.contains('playing')?pause():play();});
-   rows.forEach(r=>r.addEventListener('click',()=>{if(r!==cur)pick(r);if(!stg.classList.contains('playing'))play();}));
+   rows.forEach((row,index)=>{
+     row.style.order=index;
+     row.addEventListener('click',event=>{
+       if(row!==cur)pick(row,index);
+       if(!stg.classList.contains('playing'))play();
+       /* 데스크톱에서 펼쳐진 포스터 버튼은 숨는다. 키보드로 골랐으면 열린 프로젝트 안에서 탐색을 이어 간다. */
+       if(event.detail===0 && row.offsetParent===null)(go.hidden ? btn : go).focus({preventScroll:true});
+     });
+   });
    addEventListener('hashchange',pause);   /* 다른 탭으로 가면 멈춘다(판이 숨어도 소리 없는 영상이 계속 돌지 않게) */
   }
   /* 아래로 — 날짜순 이력(.wk-sub 줄)으로 */

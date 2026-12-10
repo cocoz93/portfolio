@@ -1,12 +1,12 @@
 <!-- 히스토리(12-07 · 처음 이름 작업 현황) — 2025년 12월부터 지금까지 한 일을 날짜순 덩어리 카드로. 카드 표(E) · 자리 잡기는 work.js, 모양은 work.css.
      카드를 누르면 그 탭으로 간다(href 는 이 페이지 안 주소 — tabs.js 의 hashchange 가 연다). 갈래 머리도 같다. -->
   <section class="panel" id="p-work" role="tabpanel" aria-label="개발이력" hidden>
-    <!-- 첫 화면(12-08) = 머리 + 설명 줄 + 큰 화면 하나 + 옆 그림 띠, 화면 한 장을 채우고 아래 화살표로 날짜순 이력에 넘어간다(work.js 가 높이를 창에 맞춘다).
+    <!-- 첫 화면(12-08) = 머리 + 설명 줄 + 큰 화면 하나 + 옆 그림 띠, 아래 화살표로 날짜순 이력에 넘어간다. 12-10부터는 선택한 세로 포스터 자리에서 영상과 설명이 펼쳐진다.
          카드 표(E · 서버 넷 2×2 + AI 세로 + 인디 작게)를 걸어 보니 「뭐가 너무 많아 보이고 가독성 떨어져」(사용자) →
          큰 화면 + 아래 그림 줄 · 화살표 · 위 버튼 셋 모두 「아쉽다」 → 「큰 화면 하나 + 옆 영상 목록」 + 「한 화면에 꽉 · 화살표로 이력으로」(사용자).
          그 뒤 디자인 시안(좁은 목록 · 번호 글 목록 · 그림 띠 · 모니터 틀)에서 그림 띠(C)를 골랐고, 「설명은 위로 · 인디는 화면 나누지 말고 안에서 아이콘으로 골라 보게」
          · 「개발이력 밑 문구는 지우자」 · 머리 밑 구분선(사용자 12-08). 시안 = _lab_design_preview.html(작업용).
-         띠의 그림을 누르면 큰 화면에서 그 영상(media/work-show-*.mp4 · 8초 · 소리 없음)이 바로 나오고, 위 설명 줄(제목 · 설명 · 「자세히 보기」)이 따라 바뀐다.
+         띠의 그림을 누르면 큰 화면에서 그 영상(media/work-show-*.mp4 · 8초 · 소리 없음)이 바로 나오고, 설명 줄(제목 · 설명 · 「자세히 보기」)이 따라 바뀐다.
          인디 둘(Burrow Bound · Snow Derby)은 한 그림으로 묶고, 큰 화면 왼쪽 위 아이콘 둘로 고른다 — 네 묶음(MMO · MO · AI · 인디 전부 묶기)도 시안으로 봤으나 「별론데 … 따로 두고 인디게임만 하나로」(사용자 12-08).
          제목 = 시점·형식 + 장르(12-07 사용자와 정함) — 2D 는 탭 부제와 같은 「탑뷰」, 3D 는 디아블로식 「쿼터뷰」. 「NOX」만 쓰면 녹스를 만든 것으로 읽혀 「호환 서버」,
          Lyra 는 에픽 샘플 이름이라 설명 줄로 내림. AI 는 갈 탭이 없어 data-h 가 비고 「자세히 보기」가 숨는다.
@@ -18,10 +18,12 @@
     <!-- DEV LOG(노션 개발 일지) — 링크 모음을 뺄 때 옮겨 왔다(셸 탭 줄 주석). 모양은 1-1 「자세히 보기」(.stage-door)와 같은 나가는 문 -->
     <a class="stage-door wk-out" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><em>↗</em> 자세한 일지는 DEV LOG</a></header>
     <div class="wk-pjs" id="wk-pjs">
-      <!-- 설명 줄 — 고른 그림의 제목 · 설명 · 「자세히 보기」(work.js 가 바꿔 끼운다. 여기 적힌 것은 첫 줄 것) -->
-      <div class="wk-inf"><div class="wk-inf-tx"><b>2D 탑뷰 MMORPG</b><span><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></span></div><a class="wk-inf-go" href="#intro">자세히 보기 →</a></div>
-      <div class="wk-stg"><div class="wk-stg-h" data-k="mmo"><img class="wk-stg-po" src="media/mmo-town.jpg" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-        <button class="wk-stg-play" type="button" aria-label="영상 재생"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><span class="wk-stg-bar"><i></i></span></div>
+      <div class="wk-open">
+        <div class="wk-stg"><div class="wk-stg-h" data-k="mmo"><img class="wk-stg-po" src="media/mmo-town.jpg" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <button class="wk-stg-play" type="button" aria-label="영상 재생"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><span class="wk-stg-bar"><i></i></span></div>
+        <!-- 설명 줄 — 고른 그림의 제목 · 설명 · 「자세히 보기」(work.js 가 바꿔 끼운다. 여기 적힌 것은 첫 줄 것) -->
+        <div class="wk-inf"><div class="wk-inf-tx"><b>2D 탑뷰 MMORPG</b><span><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></span></div><a class="wk-inf-go" href="#intro">자세히 보기 →</a></div>
+      </div>
       <!-- 그림 하나 = 띠 한 칸. 작은 그림(img)마다 큰 화면 한 판 — data-k 영상(media/work-show-{k}.mp4) · data-h 「자세히 보기」 갈 곳(비면 없음) · data-t 설명 줄 제목(비면 띠 이름) ·
            data-p 아이콘 자를 자리. template 은 img 와 같은 순서로 설명 줄 설명. 그림이 둘이면 큰 화면 왼쪽 위에 아이콘으로 고른다 -->
       <div class="wk-pl" aria-label="프로젝트"><div class="wk-pl-in">
@@ -34,9 +36,8 @@
       </div></div>
     </div>
     
-    <!-- 아래로 — 병목 탭 아래로 단추(셸 .subdown)와 같은 모양 · 움직임(살짝 내려앉기 + 퍼지는 고리). 화면 위에 뜨지 않고 첫 화면 바닥에 있어 내리면 같이 지나간다 -->
-    <button class="wk-down" type="button" aria-label="개발 이력으로"><svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true">
-      <circle cx="20" cy="20" r="17" class="wk-down-bg"/><path d="M20 13v13M14.5 20.5 20 26l5.5-5.5" class="subtop-ar"/></svg></button>
+    <!-- 아래 꺾쇠를 누르면 날짜순 개발 이력으로 이동한다. -->
+    <button class="wk-down" type="button" aria-label="개발 이력으로"></button>
     </div>
     <p class="wk-sub">지나온 일 — 위에 있을수록 최근</p>
     <div class="wk-lh" id="wk-lh"><div></div>

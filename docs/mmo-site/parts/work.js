@@ -74,7 +74,6 @@
    if(!one)lh.style.gridTemplateColumns=`${DC+30-G}px repeat(3,${LW}px)`,lh.style.columnGap=G+'px';
    /* 머리(제목 · DEV LOG 문)도 갈래 오른쪽 끝에 맞춘다 — 갈래 폭이 440 에서 멈추는 넓은 창(1920)에서 문만 판 끝(85px 더 오른쪽)에 떠 있었다 */
    hd.style.maxWidth=pjs.style.maxWidth=hero.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) · 12-08 첫 화면 묶음(.wk-hero — 아래로 단추가 판 가운데에 서게) */
-   heroH();
    const PX=14,CAP=180,MIN=60,GAP=34,TOP=64;let prev=TOP,prevD=day(E[0][0]),last=[TOP,TOP,TOP],lastM='';const months=[];
    const pos=[];
    evs.forEach((el,i)=>{const d=E[i][0],p=E[i][1],L=LANE[p],m=d.slice(0,7);
@@ -102,16 +101,15 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 
   /* 첫 화면(12-08 · panel-work.html 주석) — 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추.
-     높이 — 넓은 창(900 초과)에선 .wk-hero 를 창 바닥까지(머리 위 여백을 뺀 창 높이). 판이 숨어 있으면(offsetParent 없음) 건너뛰고 보일 때 layout 이 다시 부른다.
+     넓은 창에서는 선택한 세로 포스터 자리에서 영상과 설명이 펼쳐지고, 좁은 창에서는 영상 아래 목록에서 고른다.
      영상 — 띠의 그림을 누르면 그 그림으로 바꾸고 바로 재생, 큰 화면을 누르면 재생 · 멈춤. 그림이 둘인 칸(인디)은 큰 화면 왼쪽 위 아이콘으로 하나씩 고른다.
      영상은 처음 틀 때 받는다(preload none · 안 고른 것은 안 받음). AI 파이프라인 칸은 영상이 없다(.still — 재생 단추 · 막대 숨김): 저절로 도는 판(data-fr · media/work-ai-board.html)을 iframe 으로 칸에 채운다(12-10 — 판이 제 폭에 맞춰 줄이고, 누름은 칸이 받는다) */
-  function heroH(){if(!hero)return;if(innerWidth<=900||!hero.offsetParent){hero.style.minHeight='';return;}
-   hero.style.minHeight=Math.max(0,innerHeight-(hero.getBoundingClientRect().top+scrollY))+'px';}
-  addEventListener('resize',heroH);
   const stg=pjs&&pjs.querySelector('.wk-stg');
   if(stg){
    const btn=stg.querySelector('.wk-stg-play'),bar=stg.querySelector('.wk-stg-bar i'),rows=[...pjs.querySelectorAll('.wk-pl-r')],
     inf=pjs.querySelector('.wk-inf'),infT=inf.querySelector('.wk-inf-tx b'),infD=inf.querySelector('.wk-inf-tx span'),go=inf.querySelector('.wk-inf-go');
+   const openPanel=stg.parentElement;
+   const foldMotion=matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)');
    let cur=rows[0],si=0,raf=0;
    const vid=()=>stg.querySelector('.wk-stg-v');
    const tick=()=>{const v=vid();if(v&&v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';raf=requestAnimationFrame(tick);};
@@ -134,11 +132,32 @@
     infD.innerHTML=cur.querySelectorAll('template')[si].innerHTML;
     go.hidden=!d.h;if(d.h)go.setAttribute('href',d.h);
     bar.style.width='0';if(was)play();};
-   const pick=r=>{cur=r;si=0;rows.forEach(o=>{o.classList.toggle('on',o===r);o.setAttribute('aria-pressed',o===r);});show();};
+   function pick(row,index){
+     const poster=foldMotion.matches ? row.getBoundingClientRect() : null;
+     cur=row;si=0;
+     rows.forEach(o=>{o.classList.toggle('on',o===row);o.setAttribute('aria-pressed',o===row);});
+     openPanel.style.setProperty('--wk-position',index);
+     show();
+     openPanel.getAnimations().forEach(a=>a.cancel());
+     if(!poster)return;
+     const panel=openPanel.getBoundingClientRect();
+     const left=Math.max(0,Math.min(panel.width-1,poster.left-panel.left));
+     const right=Math.max(0,Math.min(panel.width-left-1,panel.right-poster.right));
+     openPanel.animate([{clipPath:`inset(0 ${right}px 0 ${left}px round 8px)`},{clipPath:'inset(0 0 0 0 round 8px)'}],
+       {duration:240,easing:'cubic-bezier(.22,.65,.24,1)'});
+   }
    stg.addEventListener('click',e=>{const b=e.target.closest('.wk-sw button');
     if(b){const n=+b.dataset.n;if(n!==si){si=n;show();}if(!stg.classList.contains('playing'))play();return;}
     stg.classList.contains('playing')?pause():play();});
-   rows.forEach(r=>r.addEventListener('click',()=>{if(r!==cur)pick(r);if(!stg.classList.contains('playing'))play();}));
+   rows.forEach((row,index)=>{
+     row.style.order=index;
+     row.addEventListener('click',event=>{
+       if(row!==cur)pick(row,index);
+       if(!stg.classList.contains('playing'))play();
+       /* 데스크톱에서 펼쳐진 포스터 버튼은 숨는다. 키보드로 골랐으면 열린 프로젝트 안에서 탐색을 이어 간다. */
+       if(event.detail===0 && row.offsetParent===null)(go.hidden ? btn : go).focus({preventScroll:true});
+     });
+   });
    addEventListener('hashchange',pause);   /* 다른 탭으로 가면 멈춘다(판이 숨어도 소리 없는 영상이 계속 돌지 않게) */
   }
   /* 아래로 — 날짜순 이력(.wk-sub 줄)으로 */
