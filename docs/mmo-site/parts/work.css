@@ -33,6 +33,10 @@
 .wk-stg-po,.wk-stg-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .wk-stg-h[data-k=ai] .wk-stg-po,.wk-stg-h[data-k=ai] .wk-stg-v{object-fit:contain}
 .wk-stg-v{opacity:0;transition:opacity .35s}.wk-stg-v.on{opacity:1}
+/* AI 파이프라인 칸(12-08 · work.js .still) — 영상이 없어 재생 단추 · 막대를 숨긴다. 12-10 부터 큰 화면은 저절로 도는 판(media/work-ai-board.html · 1280×720)을 iframe 으로 채운다 —
+   판이 제 폭에 맞춰 줄이고(판 안 스크립트), 누름은 판을 지나 칸이 받는다(pointer-events none) · 밑의 img 는 판이 뜨기 전 자리 그림(띠 그림과 같은 것) */
+.wk-stg.still{cursor:default}.wk-stg.still .wk-stg-play,.wk-stg.still .wk-stg-bar{display:none}
+.wk-stg-fr{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
 .wk-stg-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(7,11,20,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:4;transition:transform .2s,background-color .2s,opacity .2s}
 .wk-stg-play svg{margin-left:4px}
 .wk-stg:hover .wk-stg-play{transform:scale(1.06);background:rgba(70,177,255,.8);border-color:var(--az)}

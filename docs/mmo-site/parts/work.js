@@ -6,6 +6,7 @@
   const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
   if(!board||!lh) return;
   const E=[
+   ['2026.12.08','AI 파이프라인','쓰러짐 · 주문 · 공격 원화','캐릭터 3 · 동작 7벌 · 4방향 시트 28장','media/work-ai-motions.webp','',1,'12.06~12.08',[['12.06','도사 · 도깨비 쓰러짐 4방향'],['12.07','주문 색 번쩍임 → 원화 색에 맞춤'],['12.07','쓰러짐 끝 자세를 원화로 정해 생성'],['12.08','공격 원화 색을 기준 팔레트로 고정']]],
    ['2026.12.07','NOX 서버','서버 코드 구조 정리','동기화 함수 · 방 코드를 라이브러리로 분리','media/mo-match.jpg','#mo-tech',1,'11.30~12.07',[['12.03','동기화 함수 101개 분리'],['12.04','방 코드를 라이브러리로 분리'],['12.07','시험용 중계 함수 정리'],['12.07','순번 대신 개체 번호로 전환 중']]],
    ['2026.12.06','AI 파이프라인','AI 도트 동작 파이프라인','유료 도구 없이 내 PC 에서 도트 동작 생성','media/work-ai-pipeline.webp','',0,'11.25~12.06',[['12.06','세 방법 비교 · 그림→영상 채택'],['12.05','자세 인식 실패 → 뼈대 손으로 찍음'],['12.06','원화 3장 → 게임 시트 명령 하나로'],['12.06','자동 판정 · 사람과 26/27 일치']]],
    ['2026.12.03','3D MMORPG','영웅 다듬기 · 로비','궁수 · 로비 시작 화면 · 전투 HUD','media/projecth/archer.webp','#projecth',0,'11.29~12.03',[['11.29','궁수 V 스킬 「금빛 날개」'],['11.30','로비 전투 영상 · 전투 HUD'],['12.01','GM 궁극기 · 성기사 벽'],['12.03','로비 시작 화면 연출']]],
@@ -103,7 +104,7 @@
   /* 첫 화면(12-08 · panel-work.html 주석) — 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추.
      높이 — 넓은 창(900 초과)에선 .wk-hero 를 창 바닥까지(머리 위 여백을 뺀 창 높이). 판이 숨어 있으면(offsetParent 없음) 건너뛰고 보일 때 layout 이 다시 부른다.
      영상 — 띠의 그림을 누르면 그 그림으로 바꾸고 바로 재생, 큰 화면을 누르면 재생 · 멈춤. 그림이 둘인 칸(인디)은 큰 화면 왼쪽 위 아이콘으로 하나씩 고른다.
-     영상은 처음 틀 때 받는다(preload none · 안 고른 것은 안 받음) */
+     영상은 처음 틀 때 받는다(preload none · 안 고른 것은 안 받음). AI 파이프라인 칸은 영상이 없다(.still — 재생 단추 · 막대 숨김): 저절로 도는 판(data-fr · media/work-ai-board.html)을 iframe 으로 칸에 채운다(12-10 — 판이 제 폭에 맞춰 줄이고, 누름은 칸이 받는다) */
   function heroH(){if(!hero)return;if(innerWidth<=900||!hero.offsetParent){hero.style.minHeight='';return;}
    hero.style.minHeight=Math.max(0,innerHeight-(hero.getBoundingClientRect().top+scrollY))+'px';}
   addEventListener('resize',heroH);
@@ -115,7 +116,7 @@
    const vid=()=>stg.querySelector('.wk-stg-v');
    const tick=()=>{const v=vid();if(v&&v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';raf=requestAnimationFrame(tick);};
    const pause=()=>{const v=vid();if(v)v.pause();stg.classList.remove('playing');cancelAnimationFrame(raf);};
-   const play=()=>{const h=stg.querySelector('.wk-stg-h'),v=vid();
+   const play=()=>{if(stg.classList.contains('still'))return;const h=stg.querySelector('.wk-stg-h'),v=vid();
      if(!v.getAttribute('src')){v.src='media/work-show-'+h.dataset.k+'.mp4';v.addEventListener('playing',()=>v.classList.add('on'));}
      v.play().catch(()=>{});stg.classList.add('playing');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);};
    /* 고른 칸의 si 번째 그림으로 큰 화면 · 아이콘 · 설명 줄을 다시 짓는다(받던 영상은 판과 같이 버린다 · 틀던 중이면 새 영상을 이어 튼다) */
@@ -123,7 +124,8 @@
     const ims=[...cur.querySelectorAll('.wk-pl-th img')],im=ims[si],d=im.dataset;
     stg.querySelectorAll('.wk-stg-h,.wk-sw').forEach(e=>e.remove());
     const h=document.createElement('div');h.className='wk-stg-h';h.dataset.k=d.k;
-    h.innerHTML='<img class="wk-stg-po" src="'+im.getAttribute('src')+'" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video>';
+    const still=d.fr!=null;stg.classList.toggle('still',still);
+    h.innerHTML='<img class="wk-stg-po" src="'+im.getAttribute('src')+'" alt="">'+(still?'<iframe class="wk-stg-fr" src="'+d.fr+'" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>':'<video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video>');
     stg.insertBefore(h,btn);
     if(ims.length>1){const sw=document.createElement('div');sw.className='wk-sw';sw.setAttribute('role','group');sw.setAttribute('aria-label','게임 고르기');
      sw.innerHTML=ims.map((m,n)=>'<button type="button" data-n="'+n+'"'+(n===si?' class="on"':'')+' aria-pressed="'+(n===si)+'" aria-label="'+m.dataset.t+'" title="'+m.dataset.t+'"><img src="'+m.getAttribute('src')+'" alt=""'+(m.dataset.p?' style="object-position:'+m.dataset.p+'"':'')+'></button>').join('');
