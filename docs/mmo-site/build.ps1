@@ -39,6 +39,16 @@ $orphan = @(Get-ChildItem $parts -File | Where-Object { $_.Extension -in '.css',
             Select-Object -ExpandProperty Name | Where-Object { -not $used.ContainsKey($_) })
 if ($orphan.Count) { throw ('part not included by shell: ' + ($orphan -join ', ')) }
 
+# 공개 산출물에서 HTML 주석(<!-- -->)을 지운다. 조각의 주석은 작업 이력(날짜 · 요청 인용)이라 화면엔 안 보여도
+# 「페이지 소스 보기」로 누구나 읽는다 — 조각(parts/)에는 그대로 남고 index.html 에서만 빠진다.
+# script · style 은 통째로 건너뛴다: JS 문자열 안의 '<!--' 까지 지우면 코드가 깨진다. 왼쪽부터 먼저 걸리는 쪽이
+# 이기므로 주석 안에 든 '<script' 글자도, 스크립트 안에 든 '<!--' 글자도 서로를 오판하지 않는다.
+# 아래 서브셋 텍스트($textFile)보다 먼저 지워야 주석에만 있던 글자가 폰트에 실리지 않는다.
+$html = [regex]::Replace($html, '<script\b[\s\S]*?</script\s*>|<style\b[\s\S]*?</style\s*>|<!--[\s\S]*?-->', {
+  param($m)
+  if ($m.Value.StartsWith('<!--')) { '' } else { $m.Value }
+}, [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+
 function Get-FontB64([string]$full) {
   if ($Fast) { return [Convert]::ToBase64String([IO.File]::ReadAllBytes($full)) }
   try {
