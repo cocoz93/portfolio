@@ -186,6 +186,7 @@
 #p-intro .gi-num{margin:10px 0 0;padding:12px 0;gap:12px}
 #p-intro .gi-num b{font-size:1.7rem}
 #p-intro .gi-num span{margin-top:3px}
+#mm-intro .gi-lead .gi-num b i{margin-left:7px}
 #p-intro .gi-mi{height:min(var(--sh),10.4cqw);gap:min(1cqw,6px)}
 #p-intro .gi-mo{width:min(7cqw,54px);height:min(7cqw,54px)}
 #p-intro .gi-mo svg{width:min(3.6cqw,26px);height:min(3.6cqw,26px)}
