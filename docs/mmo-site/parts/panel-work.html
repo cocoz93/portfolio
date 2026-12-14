@@ -1,7 +1,8 @@
 <!-- 히스토리(12-07 · 처음 이름 작업 현황) — 2025년 12월부터 지금까지 한 일을 날짜순 덩어리 카드로. 카드 표(E) · 자리 잡기는 work.js, 모양은 work.css.
      카드를 누르면 그 탭으로 간다(href 는 이 페이지 안 주소 — tabs.js 의 hashchange 가 연다). 갈래 머리는 링크 없이 분류만 표시한다. -->
   <section class="panel" id="p-work" role="tabpanel" aria-label="프로젝트" hidden>
-    <!-- 첫 화면(12-08) = 머리 + 설명 줄 + 큰 화면 하나 + 옆 그림 띠, 아래 화살표로 날짜순 이력에 넘어간다. 12-10부터는 선택한 세로 포스터 자리에서 영상과 설명이 펼쳐진다.
+    <!-- 이전 포스터형 이력. 12-14부터 아래 영상 카드로 교체.
+         첫 화면(12-08) = 머리 + 설명 줄 + 큰 화면 하나 + 옆 그림 띠, 아래 화살표로 날짜순 이력에 넘어간다. 12-10부터는 선택한 세로 포스터 자리에서 영상과 설명이 펼쳐진다.
          카드 표(E · 서버 넷 2×2 + AI 세로 + 인디 작게)를 걸어 보니 「뭐가 너무 많아 보이고 가독성 떨어져」(사용자) →
          큰 화면 + 아래 그림 줄 · 화살표 · 위 버튼 셋 모두 「아쉽다」 → 「큰 화면 하나 + 옆 영상 목록」 + 「한 화면에 꽉 · 화살표로 이력으로」(사용자).
          그 뒤 디자인 시안(좁은 목록 · 번호 글 목록 · 그림 띠 · 모니터 틀)에서 그림 띠(C)를 골랐고, 「설명은 위로 · 인디는 화면 나누지 말고 안에서 아이콘으로 골라 보게」
@@ -17,25 +18,81 @@
     <header class="wk-hd"><h1>프로젝트</h1>
     <!-- DEV LOG(노션 개발 일지) — 링크 모음을 뺄 때 옮겨 왔다(셸 탭 줄 주석). 모양은 1-1 「자세히 보기」(.stage-door)와 같은 나가는 문 -->
     <a class="stage-door wk-out" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><em>↗</em> 자세한 일지는 DEV LOG</a></header>
-    <div class="wk-pjs" id="wk-pjs">
-      <div class="wk-open">
-        <div class="wk-stg"><div class="wk-stg-h" data-k="mmo"><img class="wk-stg-po" src="media/mmo-town.jpg" alt=""><video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-          <button class="wk-stg-play" type="button" aria-label="영상 재생"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><span class="wk-stg-bar"><i></i></span></div>
-        <!-- 설명 줄 — 고른 그림의 제목 · 설명 · 「자세히 보기」(work.js 가 바꿔 끼운다. 여기 적힌 것은 첫 줄 것) -->
-        <div class="wk-inf"><div class="wk-inf-tx"><b>2D 탑뷰 MMORPG</b><span><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></span></div><a class="wk-inf-go" href="#intro">자세히 보기 →</a></div>
+<!-- 홈과 같은 방식으로 한 장씩 넘긴다. 아래 표시점 순서가 카드 순서이며 인디 두 편만 한 장에 둔다. -->
+    <div class="wk-pjs" id="wk-pjs" role="group" aria-label="프로젝트" aria-roledescription="슬라이드">
+      <div class="wk-carousel">
+        <button class="wk-peek" type="button" data-step="-1" hidden><img alt="" draggable="false"><span></span></button>
+        <div class="wk-feature" data-k="mmo">
+          <div class="wk-vbox">
+            <video class="wk-video" muted playsinline loop preload="none" poster="media/mmo-town.jpg" aria-label="2D MMO 무음 미리보기"></video>
+          </div>
+          <div class="wk-shade"></div>
+<!-- data-k는 work-show-{k}.mp4의 이름. 홈과 같은 영상을 쓰면 data-video로 경로를 지정한다. -->
+          <div class="wk-short" data-k="mmo" data-poster="media/mmo-town.jpg">
+            <div class="wk-kicker">2D 탑뷰 MMORPG</div>
+            <h3>한 맵에 <em>5,000명</em></h3>
+            <p>게임 스레드 1개 · 봇 부하 테스트</p>
+            <a class="wk-go" href="#intro">게임 소개 보기<span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="wk-short" data-k="3d" data-poster="media/projecth/mage.webp" data-poster-label="마법사 · Black Hole" hidden>
+            <div class="wk-kicker">3D MMORPG · ProjectH</div>
+            <h3>직업 4종 <em>스킬 27개</em></h3>
+            <p>언리얼 엔진 5.8 · 시험의 탑</p>
+            <a class="wk-go" href="#projecth">소개 영상 보기<span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="wk-short" data-k="nox" data-poster="media/mo-ov-s3.jpg" hidden>
+            <div class="wk-kicker">NOX 호환 서버</div>
+            <h3>동시에 <em>416방</em></h3>
+            <p>게임 스레드 1개 · 30분 부하 테스트</p>
+            <a class="wk-go" href="#mo">NOX 서버 보기<span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="wk-short" data-k="sh" data-poster="media/sh-play.jpg" hidden>
+            <div class="wk-kicker">3인칭 슈팅 서버</div>
+            <h3>게임 루프 <em>60Hz</em></h3>
+            <p>언리얼 Lyra 클라이언트 연동</p>
+            <a class="wk-go" href="#shooter">슈팅 서버 보기<span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="wk-short" data-k="ai" data-poster="../home/media/rnd-ai.jpg" data-video="../home/media/rnd-ai.mp4" hidden>
+            <div class="wk-kicker">AI 파이프라인</div>
+            <h3>처리 시간 <em>59% 단축</em></h3>
+            <p>NOX 서버 · 성능 실험 7회<br>원화 판정 27건 중 26건이 사람과 일치</p>
+            <a class="wk-go" href="#mo-bneck">NOX 실험 보기<span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="wk-short" data-k="burrow" data-poster="media/burrowbound/ally.webp" hidden>
+            <div class="wk-kicker">인디게임 · Burrow Bound</div>
+            <h3>땅굴 탐험과 <em>협동 방어</em></h3>
+            <p>Godot · 멀티플레이 생존 게임</p>
+            <a class="wk-go" href="#burrowbound">게임 소개 보기<span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="wk-short" data-k="snow" data-poster="media/snow-derby-scenes/lead.webp" hidden>
+            <div class="wk-kicker">인디게임 · Snow Derby</div>
+            <h3>6인 눈싸움 <em>레이스</em></h3>
+            <p>뒤처질수록 커지는 눈덩이</p>
+            <a class="wk-go" href="#snow-derby">게임 소개 보기<span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="wk-sw" role="group" aria-label="인디게임 선택" hidden>
+            <button type="button" data-k="burrow" aria-label="Burrow Bound"><img src="media/burrowbound/ally.webp" alt=""></button>
+            <button type="button" data-k="snow" aria-label="Snow Derby"><img src="media/snow-derby-scenes/lead.webp" alt=""></button>
+          </div>
+          <div class="wk-under" hidden>
+            <span class="wk-stamp"></span>
+            <button type="button" class="wk-pause" aria-label="영상 재생"><i aria-hidden="true"></i></button>
+          </div>
+          <div class="wk-progress" aria-hidden="true"><i></i></div>
+        </div>
+        <button class="wk-peek" type="button" data-step="1" hidden><img alt="" draggable="false"><span></span></button>
       </div>
-      <!-- 그림 하나 = 띠 한 칸. 작은 그림(img)마다 큰 화면 한 판 — data-k 영상(media/work-show-{k}.mp4) · data-h 이동할 곳(비면 없음) · data-link-text 버튼 문구(기본 「자세히 보기 →」) · data-t 설명 줄 제목(비면 띠 이름) ·
-           data-p 아이콘 자를 자리. template 은 img 와 같은 순서로 설명 줄 설명. 그림이 둘이면 큰 화면 왼쪽 위에 아이콘으로 고른다 -->
-      <div class="wk-pl" aria-label="프로젝트"><div class="wk-pl-in">
-        <button class="wk-pl-r on" type="button" data-k="mmo" aria-pressed="true"><span class="wk-pl-th"><img src="media/mmo-town.jpg" alt="" data-t="2D 탑뷰 MMORPG" data-k="mmo" data-h="#intro"><span class="wk-pl-nm"><span>2D</span> <span>MMO</span></span></span><template><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="3d" aria-pressed="false"><span class="wk-pl-th"><img src="media/projecth/mage.webp" alt="" loading="lazy" data-t="3D 쿼터뷰 MMORPG" data-k="3d" data-h="#projecth"><span class="wk-pl-nm"><span>3D</span> <span>MMO</span></span></span><template><i>언리얼 ·</i> <i>영웅 넷 ·</i> <i>시험의 탑</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="nox" aria-pressed="false"><span class="wk-pl-th"><img src="media/mo-ov-s3.jpg" alt="" loading="lazy" data-t="NOX 호환 서버" data-k="nox" data-h="#mo"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>NOX</span></span></span><template><i>상용 클라 ·</i> <i>게임 스레드 1개로 <em>416</em>방</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="sh" aria-pressed="false"><span class="wk-pl-th"><img src="media/sh-play.jpg" alt="" loading="lazy" data-t="3인칭 슈팅 서버" data-k="sh" data-h="#shooter"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>슈터</span></span></span><template><i>Lyra 클라 ·</i> <i>판정은 내 서버</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="ai" aria-pressed="false"><span class="wk-pl-th"><img src="media/work-show-ai.webp" alt="" loading="lazy" data-t="AI 파이프라인" data-k="ai" data-h="#mo-bneck" data-link-text="NOX 서버 실험 보기 →" data-fr="media/work-ai-board.html"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>AI</span> <span>자동화</span></span></span><template><i>AI가 사람 없이 <em>7</em>바퀴 ·</i> <i>처리 시간 <em>−59%</em> ·</i> <i>원화 자동 판정 · 사람과 <em>26/27</em> 일치</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="indie" aria-pressed="false"><span class="wk-pl-th"><img src="media/burrowbound/ally.webp" alt="" loading="lazy" data-k="burrow" data-h="#burrowbound" data-t="Burrow Bound"><img src="media/snow-derby-scenes/lead.webp" alt="" loading="lazy" data-k="snow" data-h="#snow-derby" data-t="Snow Derby" data-p="22% 38%"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>인디</span></span></span><template><i>Godot ·</i> <i>굴 탐험 ·</i> <i>협동 방어</i></template><template><i>Godot ·</i> <i>꼴찌일수록 큰 눈덩이</i></template></button>
-      </div></div>
+      <div class="wk-status" role="status"></div>
+      <div class="wk-dots" role="group" aria-label="프로젝트 선택" hidden>
+        <button type="button" data-k="mmo" data-art="media/mmo-album/07-wraith.webp" aria-label="2D MMO" title="2D MMO"></button>
+        <button type="button" data-k="3d" data-art="media/work-covers/sparrow.webp" aria-label="3D MMO" title="3D MMO"></button>
+        <button type="button" data-k="nox" data-art="media/side-mo.jpg" aria-label="NOX" title="NOX"></button>
+        <button type="button" data-k="sh" data-art="media/side-shooter.jpg" aria-label="슈터" title="슈터"></button>
+        <button type="button" data-k="ai" data-art="../home/media/rnd-sprites.jpg" aria-label="AI 자동화" title="AI 자동화"></button>
+        <button type="button" data-k="burrow" data-art="media/snow-derby-scenes/lead.webp" aria-label="인디게임" title="인디게임"></button>
+      </div>
     </div>
-    
+
     <!-- 아래 꺾쇠를 누르면 날짜순 개발 이력으로 이동한다. -->
     <button class="wk-down" type="button" aria-label="개발 이력으로"></button>
     </div>

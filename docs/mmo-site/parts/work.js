@@ -100,68 +100,144 @@
   let lastW=0;new ResizeObserver(()=>{const w=board.clientWidth;if(w&&w!==lastW){lastW=w;layout();}}).observe(board);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 
-  /* 첫 화면(12-08 · panel-work.html 주석) — 설명 줄 + 큰 화면 + 옆 그림 띠 + 아래로 단추.
-     넓은 창에서는 선택한 세로 포스터 자리에서 영상과 설명이 펼쳐지고, 좁은 창에서는 영상 아래 목록에서 고른다.
-     영상 — 띠의 그림을 누르면 그 그림으로 바꾸고 바로 재생, 큰 화면을 누르면 재생 · 멈춤. 그림이 둘인 칸(인디)은 큰 화면 왼쪽 위 아이콘으로 하나씩 고른다.
-     영상은 처음 틀 때 받는다(preload none · 안 고른 것은 안 받음). AI 파이프라인 칸은 영상이 없다(.still — 재생 단추 · 막대 숨김): 저절로 도는 판(data-fr · media/work-ai-board.html)을 iframe 으로 칸에 채운다(12-10 — 판이 제 폭에 맞춰 줄이고, 누름은 칸이 받는다) */
-  const stg=pjs&&pjs.querySelector('.wk-stg');
-  if(stg){
-   const btn=stg.querySelector('.wk-stg-play'),bar=stg.querySelector('.wk-stg-bar i'),rows=[...pjs.querySelectorAll('.wk-pl-r')],
-    inf=pjs.querySelector('.wk-inf'),infT=inf.querySelector('.wk-inf-tx b'),infD=inf.querySelector('.wk-inf-tx span'),go=inf.querySelector('.wk-inf-go');
-   const defaultGoText=go.textContent;
-   const openPanel=stg.parentElement;
-   const foldMotion=matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)');
-   let cur=rows[0],si=0,raf=0;
-   const vid=()=>stg.querySelector('.wk-stg-v');
-   const tick=()=>{const v=vid();if(v&&v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';raf=requestAnimationFrame(tick);};
-   const pause=()=>{const v=vid();if(v)v.pause();stg.classList.remove('playing');cancelAnimationFrame(raf);};
-   const play=()=>{if(stg.classList.contains('still'))return;const h=stg.querySelector('.wk-stg-h'),v=vid();
-     if(!v.getAttribute('src')){v.src='media/work-show-'+h.dataset.k+'.mp4';v.addEventListener('playing',()=>v.classList.add('on'));}
-     v.play().catch(()=>{});stg.classList.add('playing');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);};
-   /* 고른 칸의 si 번째 그림으로 큰 화면 · 아이콘 · 설명 줄을 다시 짓는다(받던 영상은 판과 같이 버린다 · 틀던 중이면 새 영상을 이어 튼다) */
-   const show=()=>{const was=stg.classList.contains('playing');pause();
-    const ims=[...cur.querySelectorAll('.wk-pl-th img')],im=ims[si],d=im.dataset;
-    stg.querySelectorAll('.wk-stg-h,.wk-sw').forEach(e=>e.remove());
-    const h=document.createElement('div');h.className='wk-stg-h';h.dataset.k=d.k;
-    const still=d.fr!=null;stg.classList.toggle('still',still);
-    h.innerHTML='<img class="wk-stg-po" src="'+im.getAttribute('src')+'" alt="">'+(still?'<iframe class="wk-stg-fr" src="'+d.fr+'" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>':'<video class="wk-stg-v" muted loop playsinline preload="none" aria-hidden="true"></video>');
-    stg.insertBefore(h,btn);
-    if(ims.length>1){const sw=document.createElement('div');sw.className='wk-sw';sw.setAttribute('role','group');sw.setAttribute('aria-label','게임 고르기');
-     sw.innerHTML=ims.map((m,n)=>'<button type="button" data-n="'+n+'"'+(n===si?' class="on"':'')+' aria-pressed="'+(n===si)+'" aria-label="'+m.dataset.t+'" title="'+m.dataset.t+'"><img src="'+m.getAttribute('src')+'" alt=""'+(m.dataset.p?' style="object-position:'+m.dataset.p+'"':'')+'></button>').join('');
-     stg.appendChild(sw);}
-    infT.textContent=d.t||cur.querySelector('.wk-pl-nm').textContent;
-    infD.innerHTML=cur.querySelectorAll('template')[si].innerHTML;
-    go.hidden=!d.h;if(d.h)go.setAttribute('href',d.h);
-    go.textContent=d.linkText||defaultGoText;
-    bar.style.width='0';if(was)play();};
-   function pick(row,index){
-     const poster=foldMotion.matches ? row.getBoundingClientRect() : null;
-     cur=row;si=0;
-     rows.forEach(o=>{o.classList.toggle('on',o===row);o.setAttribute('aria-pressed',o===row);});
-     openPanel.style.setProperty('--wk-position',index);
-     show();
-     openPanel.getAnimations().forEach(a=>a.cancel());
-     if(!poster)return;
-     const panel=openPanel.getBoundingClientRect();
-     const left=Math.max(0,Math.min(panel.width-1,poster.left-panel.left));
-     const right=Math.max(0,Math.min(panel.width-left-1,panel.right-poster.right));
-     openPanel.animate([{clipPath:`inset(0 ${right}px 0 ${left}px round 8px)`},{clipPath:'inset(0 0 0 0 round 8px)'}],
-       {duration:240,easing:'cubic-bezier(.22,.65,.24,1)'});
-   }
-   stg.addEventListener('click',e=>{const b=e.target.closest('.wk-sw button');
-    if(b){const n=+b.dataset.n;if(n!==si){si=n;show();}if(!stg.classList.contains('playing'))play();return;}
-    stg.classList.contains('playing')?pause():play();});
-   rows.forEach((row,index)=>{
-     row.style.order=index;
-     row.addEventListener('click',event=>{
-       if(row!==cur)pick(row,index);
-       if(!stg.classList.contains('playing'))play();
-       /* 데스크톱에서 펼쳐진 포스터 버튼은 숨는다. 키보드로 골랐으면 열린 프로젝트 안에서 탐색을 이어 간다. */
-       if(event.detail===0 && row.offsetParent===null)(go.hidden ? btn : go).focus({preventScroll:true});
-     });
-   });
-   addEventListener('hashchange',pause);   /* 다른 탭으로 가면 멈춘다(판이 숨어도 소리 없는 영상이 계속 돌지 않게) */
+  /* 프로젝트는 직접 넘기고 화면에 보이는 영상 하나만 반복한다. 스크롤·탭 이동으로
+     멈춘 영상은 돌아오면 이어 재생하지만 직접 멈춘 경우에는 다음 카드에서도 기다린다. */
+  function initProjects(root){
+    const feature=root.querySelector('.wk-feature'),video=root.querySelector('.wk-video');
+    const pause=root.querySelector('.wk-pause'),stamp=root.querySelector('.wk-stamp'),bar=root.querySelector('.wk-progress i');
+    const status=root.querySelector('.wk-status'),picker=root.querySelector('.wk-sw');
+    const games=[...picker.querySelectorAll('button')],dots=[...root.querySelectorAll('.wk-dots button')];
+    const sides=root.querySelectorAll('.wk-peek'),copies=[...root.querySelectorAll('.wk-short')];
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    const scenes={
+      mmo:[[0,'게임 플레이']],
+      '3d':[[0,'마법사 · Star Fall'],[1.33,'마법사 · Void Ray'],[3.67,'마법사 · Black Hole'],[7.17,'검사 · 빙검 횡단']],
+      nox:[[0,'NOX']], sh:[[0,'슈팅 플레이']],
+      ai:[[0,'측정 · 수정 · 검증'],[3.9,'AI 도트 동작 생성']],
+      burrow:[[0,'Burrow Bound']], snow:[[0,'Snow Derby']]
+    };
+    const wrap=i=>(i+dots.length)%dots.length;
+    let current=0,copy,visible=false,stopped=reduce.matches,frame=0;
+
+    function updateProgress(){
+      const time=video.currentTime;
+      const progress=video.duration ? time/video.duration : 0;
+      bar.style.transform='scaleX('+progress+')';
+      // ProjectH의 정지 그림은 첫 장면과 다른 스킬이다.
+      let name=copy.dataset.posterLabel;
+      if(!name||video.readyState>=2){
+        for(const [start,label] of scenes[copy.dataset.k]){
+          if(time<start)break;
+          name=label;
+        }
+      }
+      if(stamp.textContent!==name)stamp.textContent=name;
+    }
+    function tick(){
+      updateProgress();
+      if(!video.paused)frame=requestAnimationFrame(tick);
+    }
+    function reflect(){
+      cancelAnimationFrame(frame);
+      pause.classList.toggle('playing',!video.paused);
+      pause.setAttribute('aria-label',video.paused?'영상 재생':'영상 일시정지');
+      if(!video.paused)tick();
+    }
+    function sync(){
+      if(!visible||document.hidden||stopped||video.error){
+        video.pause();
+        return;
+      }
+      if(!video.hasAttribute('src'))video.src=copy.dataset.video||'media/work-show-'+copy.dataset.k+'.mp4';
+      if(video.paused)video.play().catch(reflect);
+    }
+    video.addEventListener('playing',reflect);
+    video.addEventListener('pause',reflect);
+    video.addEventListener('seeked',updateProgress);
+    video.addEventListener('error',()=>{
+      if(!video.error)return;
+      cancelAnimationFrame(frame);
+      pause.hidden=true;
+      stamp.textContent='미리보기 이미지';
+    });
+    pause.addEventListener('click',()=>{stopped=!video.paused;sync();});
+    document.addEventListener('visibilitychange',sync);
+
+    // 표시점 여섯 개 중 인디만 같은 자리에서 두 설명·영상·상세 링크를 바꾼다.
+    function select(index,direction,game){
+      current=wrap(index);
+      const dot=dots[current],key=game||dot.dataset.k;
+      const name=dot.getAttribute('aria-label');
+      copy=copies.find(item=>item.dataset.k===key);
+      feature.dataset.k=key;
+      copies.forEach(item=>item.hidden=item!==copy);
+      picker.hidden=!games.some(item=>item.dataset.k===key);
+      games.forEach(item=>item.setAttribute('aria-pressed',item.dataset.k===key));
+      dots.forEach(item=>item.setAttribute('aria-pressed',item===dot));
+      sides.forEach(side=>{
+        const step=Number(side.dataset.step),next=dots[wrap(current+step)];
+        const label=next.getAttribute('aria-label');
+        side.dataset.k=next.dataset.k;
+        side.querySelector('img').src=next.dataset.art;
+        side.querySelector('span').textContent=label;
+        side.setAttribute('aria-label',(step<0?'이전':'다음')+' 프로젝트 · '+label);
+        side.hidden=false;
+      });
+      video.pause();
+      video.removeAttribute('src');
+      video.poster=copy.dataset.poster;
+      video.load();
+      video.setAttribute('aria-label',name+' 무음 미리보기');
+      pause.hidden=false;
+      reflect();
+      updateProgress();
+      if(direction){
+        status.textContent=copy.querySelector('.wk-kicker').textContent+' · '+copy.querySelector('h3').textContent;
+        if(!reduce.matches){
+          feature.animate([{opacity:.25,transform:'translateX('+(direction*18)+'px)'},{opacity:1,transform:'translateX(0)'}],
+            {duration:220,easing:'ease-out'});
+        }
+      }
+      sync();
+    }
+    function stepBy(step){select(current+step,step);}
+    sides.forEach(side=>side.addEventListener('click',()=>stepBy(Number(side.dataset.step))));
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
+      if(current!==i)select(i,i>current?1:-1);
+    }));
+    games.forEach(game=>game.addEventListener('click',()=>{
+      if(copy.dataset.k!==game.dataset.k)select(current,1,game.dataset.k);
+    }));
+    root.addEventListener('keydown',e=>{
+      if(e.altKey||e.metaKey||e.ctrlKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
+      e.preventDefault();
+      stepBy(e.key==='ArrowLeft'?-1:1);
+      dots[current].focus({preventScroll:true});
+    });
+    let touch;
+    root.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null;},{passive:true});
+    root.addEventListener('touchcancel',()=>touch=null);
+    root.addEventListener('touchend',e=>{
+      if(!touch)return;
+      const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+      touch=null;
+      if(Math.abs(dx)>45&&Math.abs(dx)>1.35*Math.abs(dy)){
+        if(e.cancelable)e.preventDefault();
+        stepBy(dx<0?1:-1);
+      }
+    },{passive:false});
+
+    select(0,0);
+    root.querySelector('.wk-under').hidden=false;
+    root.querySelector('.wk-dots').hidden=false;
+    // 다른 탭으로 가서 판이 숨겨지는 경우도 함께 처리한다.
+    new IntersectionObserver(entries=>{
+      visible=entries[entries.length-1].intersectionRatio>=.24;
+      sync();
+    },{threshold:.24}).observe(video);
   }
+  initProjects(pjs);
+
   /* 아래로 — 날짜순 이력(.wk-sub 줄)으로 */
   const down=document.querySelector('#p-work .wk-down'),sub=document.querySelector('#p-work .wk-sub');
   if(down&&sub)down.addEventListener('click',()=>sub.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
