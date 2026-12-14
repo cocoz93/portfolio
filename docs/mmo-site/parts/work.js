@@ -11,7 +11,7 @@
    ['2026.12.06','AI 파이프라인','AI 도트 동작 파이프라인','유료 도구 없이 내 PC 에서 도트 동작 생성','media/work-ai-pipeline.webp','',0,'11.25~12.06',[['12.06','세 방법 비교 · 그림→영상 채택'],['12.05','자세 인식 실패 → 뼈대 손으로 찍음'],['12.06','원화 3장 → 게임 시트 명령 하나로'],['12.06','자동 판정 · 사람과 26/27 일치']]],
    ['2026.12.03','3D MMORPG','영웅 다듬기 · 로비','궁수 · 로비 시작 화면 · 전투 HUD','media/projecth/archer.webp','#projecth',0,'11.29~12.03',[['11.29','궁수 V 스킬 「금빛 날개」'],['11.30','로비 전투 영상 · 전투 HUD'],['12.01','GM 궁극기 · 성기사 벽'],['12.03','로비 시작 화면 연출']]],
    ['2026.12.03','Burrow Bound','땅굴 생존 시제품','Godot 생존 시제품 · 굴 탐험 · 협동 방어','media/burrowbound-poster.webp','#development',0,'11.29~12.03',[['11.29','Godot 생존 시제품 시작'],['11.29','벽 재료 · 곤충 공격 · 방어'],['12.03','세 맵 · 친구 초대'],['12.03','열 명이 한 굴에서 출발']]],
-   ['2026.12.03','Snow Derby','눈덩이 레이스 첫 판','꼴찌일수록 큰 눈덩이','media/snow-derby-poster.webp','#development',0,'12.03',[['12.03','꼴찌일수록 큰 눈덩이']]],
+   ['2026.12.03','Snow Derby','눈덩이 레이스 첫 판','꼴찌일수록 큰 눈덩이','media/snow-derby-poster.webp','#snow-derby',0,'12.03',[['12.03','꼴찌일수록 큰 눈덩이']]],
    ['2026.11.29','NOX 서버','원작 컨텐츠 추가 이식','흡혈 · 연쇄 번개 · 무너지는 바닥 · 더미 봇','media/mo-job-warrior.jpg','#mo',0,'11.19~11.29',[['11.20','흡혈 · 독 · 마나 흡수 이식'],['11.21','연쇄 번개 이식'],['11.28','더미 봇이 상대를 골라 추격'],['11.29','무너지는 바닥 · 화약통']]],
    ['2026.11.28','3D MMORPG','서버 권위 온라인 월드','개인 탑 판정을 서버로 옮길 기준 마련',null,'#projecth',0,'11.26~11.28',[['11.26','개인 탑 서버 전환 계획'],['11.26','패키지 빌드 투사체 궤적 검증'],['11.27','개인 탑 보스 개편'],['11.28','서버 내비메시 실측']]],
    ['2026.11.27','2D MMORPG','도트 · 사냥터 · 퀘스트','88px 도트 · 사냥터 13장 · 퀘스트 · 필드 보스','media/mmo-field-boss.jpg','#intro',0,'11.18~11.27',[['11.18','전사 · 살수 88px 도트'],['11.23','사냥터 13장 · 몬스터 33종'],['11.24','퀘스트 · NPC 대화창'],['11.27','필드 보스 이무기']]],
@@ -108,6 +108,7 @@
   if(stg){
    const btn=stg.querySelector('.wk-stg-play'),bar=stg.querySelector('.wk-stg-bar i'),rows=[...pjs.querySelectorAll('.wk-pl-r')],
     inf=pjs.querySelector('.wk-inf'),infT=inf.querySelector('.wk-inf-tx b'),infD=inf.querySelector('.wk-inf-tx span'),go=inf.querySelector('.wk-inf-go');
+   const defaultGoText=go.textContent;
    const openPanel=stg.parentElement;
    const foldMotion=matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)');
    let cur=rows[0],si=0,raf=0;
@@ -131,6 +132,7 @@
     infT.textContent=d.t||cur.querySelector('.wk-pl-nm').textContent;
     infD.innerHTML=cur.querySelectorAll('template')[si].innerHTML;
     go.hidden=!d.h;if(d.h)go.setAttribute('href',d.h);
+    go.textContent=d.linkText||defaultGoText;
     bar.style.width='0';if(was)play();};
    function pick(row,index){
      const poster=foldMotion.matches ? row.getBoundingClientRect() : null;

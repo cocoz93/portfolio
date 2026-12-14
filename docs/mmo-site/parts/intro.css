@@ -187,6 +187,9 @@
 #p-intro .gi-num b{font-size:1.7rem}
 #p-intro .gi-num span{margin-top:3px}
 #mm-intro .gi-lead .gi-num b i{margin-left:7px}
+#mm-intro [data-clip-copy]:not([hidden]){display:contents}
+#mm-intro .trade-example{grid-column:1/-1;font-size:15px;font-weight:700;color:#8dcdfd}
+#mm-intro .trade-example p{margin:5px 0 0;font-weight:600;color:#e7f1fc}
 #p-intro .gi-mi{height:min(var(--sh),10.4cqw);gap:min(1cqw,6px)}
 #p-intro .gi-mo{width:min(7cqw,54px);height:min(7cqw,54px)}
 #p-intro .gi-mo svg{width:min(3.6cqw,26px);height:min(3.6cqw,26px)}

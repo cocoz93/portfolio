@@ -1,6 +1,6 @@
 <!-- 히스토리(12-07 · 처음 이름 작업 현황) — 2025년 12월부터 지금까지 한 일을 날짜순 덩어리 카드로. 카드 표(E) · 자리 잡기는 work.js, 모양은 work.css.
-     카드를 누르면 그 탭으로 간다(href 는 이 페이지 안 주소 — tabs.js 의 hashchange 가 연다). 갈래 머리도 같다. -->
-  <section class="panel" id="p-work" role="tabpanel" aria-label="개발이력" hidden>
+     카드를 누르면 그 탭으로 간다(href 는 이 페이지 안 주소 — tabs.js 의 hashchange 가 연다). 갈래 머리는 링크 없이 분류만 표시한다. -->
+  <section class="panel" id="p-work" role="tabpanel" aria-label="프로젝트" hidden>
     <!-- 첫 화면(12-08) = 머리 + 설명 줄 + 큰 화면 하나 + 옆 그림 띠, 아래 화살표로 날짜순 이력에 넘어간다. 12-10부터는 선택한 세로 포스터 자리에서 영상과 설명이 펼쳐진다.
          카드 표(E · 서버 넷 2×2 + AI 세로 + 인디 작게)를 걸어 보니 「뭐가 너무 많아 보이고 가독성 떨어져」(사용자) →
          큰 화면 + 아래 그림 줄 · 화살표 · 위 버튼 셋 모두 「아쉽다」 → 「큰 화면 하나 + 옆 영상 목록」 + 「한 화면에 꽉 · 화살표로 이력으로」(사용자).
@@ -14,7 +14,7 @@
          숫자는 사이트 안 출처 그대로 — 동접 5,000(MMORPG 소개 판) · 416방(NOX 부하 한계 카드) · 26/27(AI 카드 칩).
          설명 줄은 「·」 마디마다 <i>(줄바꿈 금지)로 묶었다 — 좁은 창에서 「시험의 / 탑」처럼 낱말 하나만 다음 줄로 떨어졌다 -->
     <div class="wk-hero" id="wk-hero">
-    <header class="wk-hd"><h1>개발이력</h1>
+    <header class="wk-hd"><h1>프로젝트</h1>
     <!-- DEV LOG(노션 개발 일지) — 링크 모음을 뺄 때 옮겨 왔다(셸 탭 줄 주석). 모양은 1-1 「자세히 보기」(.stage-door)와 같은 나가는 문 -->
     <a class="stage-door wk-out" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><em>↗</em> 자세한 일지는 DEV LOG</a></header>
     <div class="wk-pjs" id="wk-pjs">
@@ -24,14 +24,14 @@
         <!-- 설명 줄 — 고른 그림의 제목 · 설명 · 「자세히 보기」(work.js 가 바꿔 끼운다. 여기 적힌 것은 첫 줄 것) -->
         <div class="wk-inf"><div class="wk-inf-tx"><b>2D 탑뷰 MMORPG</b><span><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></span></div><a class="wk-inf-go" href="#intro">자세히 보기 →</a></div>
       </div>
-      <!-- 그림 하나 = 띠 한 칸. 작은 그림(img)마다 큰 화면 한 판 — data-k 영상(media/work-show-{k}.mp4) · data-h 「자세히 보기」 갈 곳(비면 없음) · data-t 설명 줄 제목(비면 띠 이름) ·
+      <!-- 그림 하나 = 띠 한 칸. 작은 그림(img)마다 큰 화면 한 판 — data-k 영상(media/work-show-{k}.mp4) · data-h 이동할 곳(비면 없음) · data-link-text 버튼 문구(기본 「자세히 보기 →」) · data-t 설명 줄 제목(비면 띠 이름) ·
            data-p 아이콘 자를 자리. template 은 img 와 같은 순서로 설명 줄 설명. 그림이 둘이면 큰 화면 왼쪽 위에 아이콘으로 고른다 -->
       <div class="wk-pl" aria-label="프로젝트"><div class="wk-pl-in">
         <button class="wk-pl-r on" type="button" data-k="mmo" aria-pressed="true"><span class="wk-pl-th"><img src="media/mmo-town.jpg" alt="" data-t="2D 탑뷰 MMORPG" data-k="mmo" data-h="#intro"><span class="wk-pl-nm"><span>2D</span> <span>MMO</span></span></span><template><i>동접 <em>5,000</em> ·</i> <i>게임 스레드 1개</i></template></button>
         <button class="wk-pl-r" type="button" data-k="3d" aria-pressed="false"><span class="wk-pl-th"><img src="media/projecth/mage.webp" alt="" loading="lazy" data-t="3D 쿼터뷰 MMORPG" data-k="3d" data-h="#projecth"><span class="wk-pl-nm"><span>3D</span> <span>MMO</span></span></span><template><i>언리얼 ·</i> <i>영웅 넷 ·</i> <i>시험의 탑</i></template></button>
         <button class="wk-pl-r" type="button" data-k="nox" aria-pressed="false"><span class="wk-pl-th"><img src="media/mo-ov-s3.jpg" alt="" loading="lazy" data-t="NOX 호환 서버" data-k="nox" data-h="#mo"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>NOX</span></span></span><template><i>상용 클라 ·</i> <i>게임 스레드 1개로 <em>416</em>방</i></template></button>
         <button class="wk-pl-r" type="button" data-k="sh" aria-pressed="false"><span class="wk-pl-th"><img src="media/sh-play.jpg" alt="" loading="lazy" data-t="3인칭 슈팅 서버" data-k="sh" data-h="#shooter"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>슈터</span></span></span><template><i>Lyra 클라 ·</i> <i>판정은 내 서버</i></template></button>
-        <button class="wk-pl-r" type="button" data-k="ai" aria-pressed="false"><span class="wk-pl-th"><img src="media/work-show-ai.webp" alt="" loading="lazy" data-t="AI 파이프라인" data-k="ai" data-h="#mo-bneck" data-fr="media/work-ai-board.html"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>AI</span> <span>자동화</span></span></span><template><i>AI가 사람 없이 <em>7</em>바퀴 ·</i> <i>처리 시간 <em>−59%</em> ·</i> <i>원화 자동 판정 · 사람과 <em>26/27</em> 일치</i></template></button>
+        <button class="wk-pl-r" type="button" data-k="ai" aria-pressed="false"><span class="wk-pl-th"><img src="media/work-show-ai.webp" alt="" loading="lazy" data-t="AI 파이프라인" data-k="ai" data-h="#mo-bneck" data-link-text="NOX 서버 실험 보기 →" data-fr="media/work-ai-board.html"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>AI</span> <span>자동화</span></span></span><template><i>AI가 사람 없이 <em>7</em>바퀴 ·</i> <i>처리 시간 <em>−59%</em> ·</i> <i>원화 자동 판정 · 사람과 <em>26/27</em> 일치</i></template></button>
         <button class="wk-pl-r" type="button" data-k="indie" aria-pressed="false"><span class="wk-pl-th"><img src="media/burrowbound/ally.webp" alt="" loading="lazy" data-k="burrow" data-h="#burrowbound" data-t="Burrow Bound"><img src="media/snow-derby-scenes/lead.webp" alt="" loading="lazy" data-k="snow" data-h="#snow-derby" data-t="Snow Derby" data-p="22% 38%"><span class="wk-pl-mark" aria-hidden="true"></span><span class="wk-pl-nm"><span>인디</span></span></span><template><i>Godot ·</i> <i>굴 탐험 ·</i> <i>협동 방어</i></template><template><i>Godot ·</i> <i>꼴찌일수록 큰 눈덩이</i></template></button>
       </div></div>
     </div>
@@ -39,11 +39,11 @@
     <!-- 아래 꺾쇠를 누르면 날짜순 개발 이력으로 이동한다. -->
     <button class="wk-down" type="button" aria-label="개발 이력으로"></button>
     </div>
-    <p class="wk-sub">지나온 일 — 위에 있을수록 최근</p>
+    <p class="wk-sub">개발 이력 · 최신순</p>
     <div class="wk-lh" id="wk-lh"><div></div>
-      <a href="#intro"><b>MMORPG</b><span>2D MMORPG · 3D MMORPG</span></a>
-      <a href="#mo"><b>MO 서버</b><span>NOX · 슈팅</span></a>
-      <a href="#development"><b>AI 파이프라인 · 인디게임 프로토타입</b><span>원화 스프라이트 · Burrow Bound · Snow Derby</span></a>
+      <div class="wk-group"><b>MMORPG</b><span>2D MMORPG · 3D MMORPG</span></div>
+      <div class="wk-group"><b>MO 서버</b><span>NOX · 슈팅</span></div>
+      <div class="wk-group"><b>AI 파이프라인 · 인디게임 프로토타입</b><span>원화 스프라이트 · Burrow Bound · Snow Derby</span></div>
     </div>
     <div class="wk-board" id="wk-board"></div>
   </section>

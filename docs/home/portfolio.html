@@ -307,32 +307,6 @@ section{scroll-margin-top:76px}
 @media(max-width:840px){
 }
 
-/* ── Live Service · 듀얼 패널 (장애/컨텐츠) ── */
-.ivsplit{display:grid; grid-template-columns:1fr 1fr; margin-top:8px}
-.ivhalf{padding:8px clamp(24px,4vw,52px) 4px 0}
-.ivhalf + .ivhalf{border-left:1px solid var(--line2); padding-left:clamp(24px,4vw,52px); padding-right:0}
-.ivbig{margin:0; font-size:clamp(1.7rem,3vw,2.3rem); font-weight:800; letter-spacing:-.03em; line-height:1.16; color:var(--ink)}
-.ivgood{color:var(--good)}
-.ivsub{margin:12px 0 0; font-size:.9rem; color:var(--muted); line-height:1.6}
-.ivlist{margin-top:22px}
-.ivit{display:flex; gap:13px; align-items:center; padding:13px 0; border-top:1px solid var(--line)}
-.ivit .ic{width:32px; height:32px; border-radius:9px; display:grid; place-items:center; flex:0 0 auto;
-  background:rgba(70,177,255,.09); border:1px solid rgba(70,177,255,.2); color:var(--hot-soft)}
-.ivit .ic svg{width:15px; height:15px}
-.ivhalf.gd .ivit .ic{background:rgba(52,211,153,.09); border-color:rgba(52,211,153,.22); color:var(--good)}
-.ivit .bd{flex:1 1 auto; min-width:0}
-.ivit .tt{font-size:.96rem; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.3}
-.ivit .dd{margin-top:2px; font-size:.84rem; color:var(--muted); line-height:1.45}
-.ivit .dd b{color:var(--ink2); font-weight:700}
-/* 결과 배지는 단색 고정 — 순차 점등·발광·확대 없이 네 개가 같은 무게로 읽히게 한다. */
-.ivit .r{flex:0 0 auto; margin-left:auto; align-self:center; font-size:.9rem; font-weight:800;
-  color:var(--hot-soft); white-space:nowrap}
-@media(max-width:760px){
-  .ivsplit{grid-template-columns:1fr}
-  .ivhalf{padding:8px 0 4px}
-  .ivhalf + .ivhalf{border-left:0; border-top:1px solid var(--line2); margin-top:26px; padding:26px 0 4px}
-}
-
 .skills{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:8px}
 .skgrp{background:rgba(21,29,46,.4); border:1px solid rgba(51,64,95,.4); border-radius:16px; padding:22px 24px}
 .skgrp h4{margin:0 0 14px; font-family:var(--mono); font-size:.79rem; letter-spacing:.1em; text-transform:uppercase;
@@ -539,42 +513,6 @@ body.inv #about,body.inv #contact{filter:invert(1) hue-rotate(180deg)}
           <div class="chips"><span class="chip">C/C++</span><span class="chip">MFC</span><span class="chip">IOCP</span><span class="chip">MSSQL</span><span class="chip">Windows</span><span class="chip">git</span></div>
           <span class="jgo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="incident" class="block alt">
-    <div class="wrap">
-      <div class="sec-head" data-reveal style="margin-bottom:20px">
-        <span class="eyebrow"><span class="dot"></span>Live Service · 그라비티 라그나로크 2.5y</span>
-      </div>
-      <div class="ivsplit">
-        <div class="ivhalf" data-reveal>
-          <h2 class="ivbig">장애는 <span class="hot">원인까지</span></h2>
-          <div class="ivlist">
-            <div class="ivit">
-              <div class="bd"><div class="tt">zone 간 비동기 레이스 컨디션</div><div class="dd">CPU 100%·존 다운 — ms 로그 <b>역추적</b>으로 원천 차단</div></div>
-              <span class="r">재발 0</span>
-            </div>
-            <div class="ivit">
-              <div class="bd"><div class="tt">Overlapped 풀 스레드 경합</div><div class="dd">중복 사용 thread-unsafe — 풀 <b>클래스별 분리</b>로 격리</div></div>
-              <span class="r">경합 0</span>
-            </div>
-          </div>
-        </div>
-        <div class="ivhalf" data-reveal style="--d:1">
-          <h2 class="ivbig">컨텐츠는 <span class="hot">라이브까지</span></h2>
-          <div class="ivlist">
-            <div class="ivit">
-              <div class="bd"><div class="tt">신규 스킬 17종</div><div class="dd">만렙 확장 <b>8종 개발</b>(전체 29종 A/S) · MD 보스 <span class="nb">9종(<b>A–Z 단독</b>)</span></div></div>
-              <span class="r">라이브</span>
-            </div>
-            <div class="ivit">
-              <div class="bd"><div class="tt">라이브 서비스 운영·유지보수</div><div class="dd">한국·해외 실서버 <b>이슈 대응</b>부터 유지보수까지 직접 담당</div></div>
-              <span class="r">단독 담당 3개국</span>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>

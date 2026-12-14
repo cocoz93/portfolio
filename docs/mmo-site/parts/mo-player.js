@@ -45,6 +45,7 @@
     });
     layout.querySelector('.gi-list').remove();
     const overview=layout.querySelector('.gi-lead');
+    const clipCopies=overview.querySelectorAll('[data-clip-copy]');
     const sourceLinks=overview.querySelector('.gi-links');
     const credits=overview.querySelector('.gi-fine');
     const controls=document.createElement('div');
@@ -149,6 +150,8 @@
     function play(){ if(!video.hidden&&frame.getClientRects().length) video.play().catch(()=>{}); }
     function selectClip(group,index,fromButton){
       const data=sources[group][index].dataset;
+      // 별도 설명이 없는 장면은 기본 개요로 돌아간다. 영상 선택 단추는 그대로 둔다.
+      clipCopies.forEach(el=>{ el.hidden=el.dataset.clipCopy!==(data.copy||''); });
       video.hidden=!data.vid;
       still.hidden=!!data.vid;
       status.hidden=!data.wip;

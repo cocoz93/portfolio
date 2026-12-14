@@ -119,13 +119,15 @@
  .wk-sw{left:10px;top:10px;padding:4px;gap:4px}.wk-sw button{width:42px;height:42px}.wk-down{display:none}
 }
 @media(max-width:700px){.wk-stg-play{width:60px;height:60px;margin:-30px 0 0 -30px}}
+@media(max-width:480px){
+ .wk-open:has(.wk-stg-h[data-k="ai"]) .wk-inf{align-items:flex-start;flex-direction:column;gap:10px}
+}
 .wk-sub{margin:20px 0 0;color:var(--mut);font-size:14px}
 /* 갈래 머리 — 스크롤해도 위에 붙는다 */
 .wk-lh{position:sticky;top:0;z-index:6;display:grid;margin:26px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
-.wk-lh a{display:block;text-decoration:none;color:var(--ink);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .2s}
-.wk-lh a:hover{border-color:#3d5a85}
-.wk-lh a b{display:block;font-size:17px}
-.wk-lh a span{display:block;font-size:12.5px;color:var(--mut)}
+.wk-lh .wk-group{display:flex;flex-direction:column;justify-content:center;padding:8px 0;border-bottom:1px solid #344761;color:var(--ink)}
+.wk-lh .wk-group b{font-size:17px;line-height:1.45}
+.wk-lh .wk-group span{font-size:12.5px;color:var(--mut);line-height:1.5}
 /* 판 — 높이 = 날짜. 같은 날이면 같은 높이, 며칠 차이면 그만큼 어긋난다 */
 .wk-board{position:relative}
 .wk-mk{position:absolute;left:0;font:700 16px var(--mono);color:#cfd8e6;line-height:1.15}
