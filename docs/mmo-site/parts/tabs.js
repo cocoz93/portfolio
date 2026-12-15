@@ -1,5 +1,5 @@
 (function(){
-  /* 탭은 2단이다: 상위(mmo·mo·projecth·development·work) 아래 mmo 만 하위(intro·build·bneck)를 갖는다.
+  /* 프로젝트 전환은 상단 탭이 맡는다. 넓은 화면에서는 목차를 왼쪽에 둔다. work·projecth에는 목차가 없다.
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
      12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · bneck · 판 안 #mosub · #shsub 의 data-view)
      두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 · bneck = 병목 개선(녹스만).
@@ -20,6 +20,8 @@
   const subs=[].slice.call(document.querySelectorAll(".subtab[data-sub]"));
   const games=Array.from(document.querySelectorAll("#devsub [data-game]"));
   let game="burrowbound";
+  const cases=Array.from(document.querySelectorAll("#aisub [data-case]"));
+  let aiCase="ai";
   const subbar=document.getElementById("subtabs");
   /* 구역 필터는 이 줄의 오른쪽 끝에 살지만 1-1 화면 전용이다 —
      1-2 나 다른 상위 탭에서는 눌러도 아무 일이 없는 버튼이 되므로 숨긴다.
@@ -40,11 +42,24 @@
      offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭 목록과의 상대 좌표로 잰다.
      중간 폭에서만 맞춘다. 더 좁으면 왼쪽 정렬, 더 넓으면 왼쪽 목차를 쓴다. */
   const tabsNav=document.querySelector(".tabs"), wrapEl=document.querySelector(".wrap");
-  const indent=matchMedia("(min-width:761px) and (max-width:1279px)");
-  function alignSub(){
-    if(!indent.matches) return;
+  const tabRow=tabsNav.closest(".tabrow");
+  const SPLIT=matchMedia("(min-width:1280px)");
+  const indent=matchMedia("(min-width:841px) and (max-width:1279px)");
+  let previousTab=null;
+  function alignTabs(){
+    if(!SPLIT.matches && !indent.matches) return;
     const at=tabsNav.querySelector(".tab.act");
     if(!at) return;
+    if(SPLIT.matches){
+      /* 프로젝트 아이콘은 빼고 이름만 잰다. 첫 표시와 창 크기·글꼴 변경 때는 즉시 맞춘다. */
+      const label=at.querySelector("b").getBoundingClientRect();
+      const x=label.left-tabRow.getBoundingClientRect().left;
+      tabRow.classList.toggle("slide",previousTab!==null && previousTab!==at);
+      tabRow.style.setProperty("--bar-x",x+"px");
+      tabRow.style.setProperty("--bar-width",label.width+"px");
+      previousTab=at;
+      return;
+    }
     const x=at.getBoundingClientRect().left-tabsNav.getBoundingClientRect().left;
     /* 들여쓴 하위 줄이 오른쪽 끝을 넘을 때는 왼쪽 정렬한다(12-03) — 884 폭에서 「Snow Derby」가 23px 잘렸다. */
     const over=[].some.call(document.querySelectorAll(".subtabs"), function(b){
@@ -52,10 +67,10 @@
     });
     wrapEl.style.setProperty("--tabx", (over ? 0 : x)+"px");
   }
-  addEventListener("resize", alignSub);
+  addEventListener("resize", alignTabs);
   /* 폰트가 늦게 얹히면 탭 폭이 바뀌어 좌표가 어긋난다 — 딥링크(#dummy 등)로 둘째·셋째 탭이
      처음부터 활성인 경우에 실제로 틀어진다. 글꼴이 준비된 뒤 한 번 더 잰다. */
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignSub);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignTabs);
   /* 탭을 옮기면 주소창 끝도 같이 바뀐다 — 새로고침·즐겨찾기·링크 넘기기가 보던 화면으로 돌아온다.
      아래 딥링크(읽기)의 짝이다. 읽기만 있고 쓰기가 없어서, 주소는 늘 첫 화면 하나뿐이었다.
      첫 화면(히스토리 · 12-07 전엔 MMORPG 소개)만 표시가 없다 — 기본값을 주소에 적으면 같은 화면에 주소가 둘 생긴다
@@ -73,6 +88,7 @@
     const h = (top==="work")  ? ""
             : (top==="mmo")   ? (sub==="bneck" && SPLIT.matches ? bnHash(wrapEl.dataset.bn) : sub)
             : top==="development" ? game
+            : top==="ai" ? aiCase
             : top==="mo" ? moHash(view)
             : top;
     /* 옛 주소 ?mo=build 는 들어올 때 한 번만 읽는다 — 남겨 두면 탭을 옮긴 뒤 새로고침했을 때 그 보기로 되돌아간다 */
@@ -80,13 +96,12 @@
     const search=q.toString() ? "?"+q : "";
     history.replaceState(null, "", location.pathname+search+(h ? "#"+h : ""));
   }
-  /* 1-2 판 셋을 한 화면씩(2026-11-20) — 넓은 화면(기둥이 있는 1280 이상)에서는 병목 지도 · 핵심 최적화 · 실서버 화면 중
+  /* 1-2 판 셋을 한 화면씩(2026-11-20) — 넓은 화면(1280 이상)에서는 병목 지도 · 핵심 최적화 · 실서버 화면 중
      하나만 보인다. PC 목차와 개별 링크는 해당 판을 바로 연다.
      세 판의 hidden 은 그대로 두고(1-2 면 셋 다 열림) .wrap 의 data-bn 하나로 CSS 가 나머지를 끈다(common.css 같은 날 주석) —
      hidden 을 만지면 예열(scene.js prewarm) · 녹화 재생(client-render.js) · 핵심 최적화 그림 장전(optimization.js)이
      「판이 열렸다」로 읽는 값이 같이 흔들린다. 좁은 화면은 그 CSS 가 안 걸려 예전처럼 이어 붙은 채 스크롤한다 —
      그래서 좁은 화면이면 false 를 돌려주고, 부른 쪽이 예전처럼 그 판까지 내려 준다. */
-  const SPLIT=matchMedia("(min-width:1280px)");
   function bnHash(id){
     if(id==="p-crender") return "crender";
     if(id==="p-optimization") return window.__optimizationHash ? window.__optimizationHash() : "optimization";
@@ -95,24 +110,26 @@
   /* 넓은 화면 왼쪽에는 이동할 수 있는 목적지만 한 단계로 둔다.
      2D의 병목 개선은 좁은 화면에서만 탭이다. PC에서는 그 안의 세 판이 각각 독립 항목이다.
      실제 탭 전환과 주소 처리는 원래 단추와 showBn이 맡는다. */
-  const side=document.getElementById("side");
+  const chapters=document.getElementById("chapters");
   const groups=new Map();
   const sections=[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"],["p-crender","실서버 화면"]];
   function addGroup(key, sources){
-    const group=document.createElement("div"), indicator=document.createElement("div");
-    group.className="sd-grp";
+    const group=document.createElement("div");
+    group.className="chapter-list";
+    group.dataset.project=key;
     group.hidden=true;
-    indicator.className="sd-ind";
-    indicator.setAttribute("aria-hidden","true");
-    group.append(indicator);
+    const title=document.createElement("h2");
+    title.textContent=tabs.find(tab=>tab.dataset.tab===key).querySelector("b").textContent;
+    group.append(title);
     const items=[];
     function add(source, label, panel){
       const button=document.createElement("button");
       button.type="button";
-      button.className="sd-s";
+      button.className="chapter";
       button.textContent=label;
       const target=panel || source.getAttribute("aria-controls");
       if(target) button.setAttribute("aria-controls",target);
+      else if(source.dataset.proj) button.setAttribute("aria-controls",source.dataset.proj==="shooter" ? "p-shooter" : "p-mo");
       button.addEventListener("click",function(){
         if(scrollY>0) scrollTo(0,0);
         if(!panel){ source.click(); return; }
@@ -126,36 +143,26 @@
       if(source.dataset.sub==="bneck") sections.forEach(([id,label])=>add(source,label,id));
       else add(source,source.textContent);
     });
-    side.append(group);
-    groups.set(key,{group,indicator,items});
+    chapters.append(group);
+    groups.set(key,{group,items});
   }
   addGroup("mmo",subs);
   addGroup("mo",projs);
+  addGroup("ai",cases);
   addGroup("development",games);
 
-  /* 선택 바는 한 개만 움직인다. 글꼴이 로드되거나 폭이 바뀔 때에는 애니메이션 없이 다시 맞춘다. */
-  function syncSide(jump){
+  /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */
+  function syncChapters(){
     const current=groups.get(top);
+    chapters.hidden=!current;
     groups.forEach(function(entry){ entry.group.hidden=entry!==current; });
     if(!current) return;
-    const {group,indicator,items}=current;
-    let active;
-    items.forEach(function({button,source,panel}){
+    current.items.forEach(function({button,source,panel}){
       const on=source.classList.contains("act") && (!panel || panel===wrapEl.dataset.bn);
-      button.classList.toggle("act",on);
-      if(on){ button.setAttribute("aria-current","page"); active=button; }
+      if(on) button.setAttribute("aria-current","page");
       else button.removeAttribute("aria-current");
     });
-    if(!active || !SPLIT.matches) return;
-    /* offsetTop은 정수로 반올림되어 낮은 창에서 바탕이 1px 어긋난다. */
-    const r=active.getBoundingClientRect(), q=group.getBoundingClientRect();
-    if(jump) indicator.style.transition="none";
-    indicator.style.top=(r.top-q.top)+"px";
-    indicator.style.height=r.height+"px";
-    if(jump){ void indicator.offsetHeight; indicator.style.transition=""; }
   }
-  addEventListener("resize",function(){ syncSide(true); });
-  if(document.fonts) document.fonts.ready.then(function(){ syncSide(true); });
 
   /* MO 서버는 PC에서 한 게임의 설명을 이어서 읽고, 좁은 화면에서는 기존 보기 하나만 연다.
      view는 두 레이아웃에서 같은 주소와 방문 위치를 가리킨다. */
@@ -194,7 +201,7 @@
     }
     if(top!=="mo") return;
     paintMo();
-    alignSub();
+    alignTabs();
     positionMo();
   });
   /* 각 설명이 화면 중앙에 들어오면 공유 주소만 바꾼다. 스크롤 중 영상이나 도표를 다시 그리지 않는다. */
@@ -214,7 +221,7 @@
     const was=wrapEl.dataset.bn;
     wrapEl.dataset.bn=id;
     if(!SPLIT.matches) return false;
-    syncSide();
+    syncChapters();
     if(scrollY>0) scrollTo(0,0);
     if(was===id) return true;
     /* 다른 탭 전환과 같은 0.24초 페이드(아래 탭 전환 페이드 IIFE) — 그쪽은 원래 단추를 누를 때만 걸려 여기서 직접 건다 */
@@ -255,16 +262,13 @@
     projs.forEach(function(b){ const on=(b.dataset.proj===proj); b.classList.toggle("act",on); b.setAttribute("aria-selected",on?"true":"false"); });
     if(top==="mo") paintMo();
     document.getElementById("p-projecth").hidden = (top!=="projecth");
+    document.getElementById("p-ai").hidden = (top!=="ai");
+    selectPage(cases,"case",aiCase);
     document.getElementById("p-development").hidden = (top!=="development");
-    for(const button of games){
-      const on=button.dataset.game===game;
-      button.classList.toggle("act",on);
-      if(on) button.setAttribute("aria-current","page"); else button.removeAttribute("aria-current");
-      document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
-    }
+    selectPage(games,"game",game);
     document.getElementById("p-work").hidden  = (top!=="work");   /* 히스토리(12-07 · 처음 이름 작업 현황) */
-    syncSide();
-    alignSub();   /* 활성 탭이 방금 바뀌었으니 하위 줄 들여쓰기도 그 탭에 맞춘다(12-03 판 여닫기 뒤로 옮김 — 넘침은 보이는 하위 줄로 잰다) */
+    syncChapters();
+    alignTabs();   /* 활성 탭이 방금 바뀌었으니 하위 줄 들여쓰기도 그 탭에 맞춘다(12-03 판 여닫기 뒤로 옮김 — 넘침은 보이는 하위 줄로 잰다) */
     if(window.__optimizationVisibility)window.__optimizationVisibility(top==="mmo"&&sub==="bneck");
     /* 구조도 화면으로 올 때마다 구역 강조는 전체로 — 켜 둔 구역을 들고 다니지 않는다 */
     if(top==="mmo" && sub==="build" && window.resetZone) window.resetZone();
@@ -287,6 +291,14 @@
     if(top==="mmo" && sub==="bneck" && window.__crenderPlay) window.__crenderPlay();
     syncHash();
   }
+  function selectPage(buttons,key,value){
+    for(const button of buttons){
+      const on=button.dataset[key]===value;
+      button.classList.toggle("act",on);
+      if(on) button.setAttribute("aria-current","page"); else button.removeAttribute("aria-current");
+      document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
+    }
+  }
   /* 고정 탭은 개발 이력 아래에서도 누를 수 있다. 같은 탭을 다시 눌러도 첫 화면으로 돌아간다. */
   tabs.forEach(function(t){ t.addEventListener("click",function(){
     if(scrollY>0) scrollTo(0,0);
@@ -300,6 +312,7 @@
     top="mmo"; sub=t.getAttribute("data-sub"); paint();
   }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
+  cases.forEach(button=>button.addEventListener("click",()=>{top="ai"; aiCase=button.dataset.case; paint();}));
   projs.forEach(function(b){ b.addEventListener("click",function(){
     top="mo";
     if(SPLIT.matches || proj!==b.dataset.proj) view="intro";
@@ -319,6 +332,7 @@
     else if(h0==="content"){ top="mmo"; sub="intro"; }
     /* 옛 1-3 주소(#optimization · #optimization-<그림>)는 1-2 를 열고 핵심 최적화 판까지 내려 준다 */
     else if(h0==="optimization"||h0.indexOf("optimization-")===0){ top="mmo"; sub="bneck"; toOpt=true; }
+    else if(cases.some(button=>button.dataset.case===h0)){top="ai"; aiCase=h0;}
     else if(h0==="development" || games.some(button=>button.dataset.game===h0)){
       top="development"; game=h0==="development" ? "burrowbound" : h0;
     }
@@ -417,7 +431,7 @@
 })();
 
 /* 탭 전환 페이드(2026-11-20) — 원래 단추(.tabrow .tab · .subtab · .gi-it)를 누르면 새로 보이게 된 판이
-   0.24초 동안 흐릿하게 나타난다. 왼쪽 기둥은 원래 단추를 대신 누르므로 저절로 같이 걸린다.
+   0.24초 동안 흐릿하게 나타난다. 왼쪽 목차는 원래 단추를 대신 누르므로 저절로 같이 걸린다.
    시안 넷(A 페이드 · B 떠오르기 · C 방향 밀기 · D 겹쳐 바꾸기)을 실제 판에 얹어 비교하고 A 를 골랐다(사용자 선택).
    D 는 섞이는 중간에 구조도와 게임 화면 글자가 겹쳐 보였고, A 가 이 페이지의 차분한 톤에 가장 가깝다.
    - 병목 개선으로 들어갈 때는 걸지 않는다 — 구조도가 병목 지도로 펴지는 장면(playBneckIntro)이 이미 전환이다.
@@ -429,7 +443,7 @@
    - 움직임 줄이기 설정이면 아무것도 안 한다. */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)");
-  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-projecth,#p-development,#p-work,.mo-pane,.sh-pane,.gi-card";
+  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-projecth,#p-ai,.ai-case,#p-development,#p-work,.mo-pane,.sh-pane,.gi-card";
   function vis(){ return [].slice.call(document.querySelectorAll(TGT)).filter(function(e){ return e.getClientRects().length>0; }); }
   let before=null;
   function run(){

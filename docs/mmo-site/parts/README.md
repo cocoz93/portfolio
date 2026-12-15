@@ -9,7 +9,7 @@
 |---|---|
 | **서버** — 설계 탭 + 병목 탭 + 핵심 최적화(병목 탭 아래 판) | `common.css` `bneck.css` `bneck-tail.css` `optimization.css` `panel-build.html` `panel-bneck.html` `panel-optimization.html` `scene.js` `wave.js` `bneck.js` `optimization.js` |
 | **클라** — 1-2 맨 아래 결과 판 = 실행 화면 녹화(옛 클라이언트 2-1) | `client.css` `panel-client.html` `client-render.js` |
-| **공통** — 단독 작업만 | 셸 `mmo.src.html` · `tabs.js` · 왼쪽 기둥(`common.css` 의 1280 블록) |
+| **공통** — 단독 작업만 | 셸 `mmo.src.html` · `tabs.js` · 상단 탭과 왼쪽 목차(`common.css` 의 1280 블록) |
 | **MO 서버** — 상위 탭 MO 서버(NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
 | **소개 판** — MMORPG 첫 하위 탭(목록 · 그림 · 카드) + 슈팅 서버 판 마크업 + MO 게임 소개 판 짜임(`intro.css` 끝 블록) | `intro.css` `intro.js` `panel-intro.html` `panel-shooter.html` |
 | **개발이력** — 맨 위 상위 탭이자 주소 없는 첫 화면(12-07 히스토리 · 12-08 개발이력 · 처음 이름 작업 현황 · 위 = 좌우로 넘기는 프로젝트 영상 카드, 아래 = 날짜순 덩어리 카드) | `work.css` `panel-work.html` `work.js` |
@@ -52,9 +52,10 @@ MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js`
 MMORPG 첫 화면이 소개가 되면서 `#p-build` 는 **숨은 채 로드된다** — `wave.js` 는 등장 지연을 로드 때가 아니라 처음 보일 때(`play`) 잰다.
 포폴 홈 정지 컷을 뽑는 `docs/home/sync-scene.ps1` 도 그래서 `#build` 로 연다.
 
-프로젝트 탭은 모든 화면에서 상단에 고정한다. 프로젝트 첫 화면과 3D MMORPG에는 왼쪽 목차가 없다.
-1280px 이상에서는 왼쪽에 현재 프로젝트의 목차를 한 단계로 표시한다. 상단과 목차는 `--page-inset`으로 정렬하고, 고정 요소와 본문의 높이 계산에는 `--nav-h`를 쓴다.
-`tabs.js`의 `addGroup`이 원래 단추를 읽어 목차를 구성하고 `syncSide`가 선택 표시와 배경(`.sd-ind`)을 맞춘다.
+프로젝트 탭은 화면 상단에 고정한다. 1280px 이상에서는 현재 프로젝트의 표지, 이름, 한 단계 목차를 본문 왼쪽에 둔다. 프로젝트 첫 화면과 3D MMORPG에는 목차가 없다.
+스크롤 위치와 목차의 높이는 상단 탭 한 줄의 높이인 `--nav-h`를 기준으로 계산한다.
+`tabs.js`의 `addGroup`이 원래 단추를 읽어 목차를 구성하고 `syncChapters`가 선택 항목의 `aria-current`를 맞춘다.
+AI 파이프라인(`panel-ai.html` · `ai.css`)은 서버 성능 실험(`#ai`)과 도트 원화 제작(`#ai-art`)을 보여준다. 서버 실험 차트는 `mo.js`의 NOX 실험 기록을 그대로 쓴다.
 2D MMORPG의 병목 지도, 핵심 최적화, 실서버 화면은 `sections`에서 하나씩 만들고 `data-bn`으로 판을 바꾼다. 좁은 화면은 기존 병목 개선 탭에 세 판을 이어 둔다.
 MO 서버와 인디게임은 게임명만 표시한다. MO 서버의 소개, 전체 구조, 병목 개선은 PC에서 같은 본문에 이어지고 소개 카드에서 바로 갈 수 있다.
 MO 설명을 추가할 때는 `PANES`와 주소 처리, 본문 링크 및 좁은 화면의 보기 단추(`#mosub` · `#shsub`)를 함께 확인한다.
@@ -84,9 +85,9 @@ bneck-tail.css 는 760px 이하 3열). 위로 올리면 좁은 화면에서 규�
    (`bneckRing` 은 2026-10-29 — bneck.js 가 내놓고 scene.js 가 판을 켤 때 불러 고리를 다시 칠한다.)
    이름·인자를 바꾸려면 단독 작업으로.
    (`__bnPickLoc` 은 2026-08-04 에 없앴다 — 핀에서 클릭을 걷어내면서 부를 곳이 사라졌다.)
-3. **DOM id** — `#p-intro` `#p-build` `#p-bneck` `#p-optimization` `#p-crender` `#p-mo` `#p-shooter` `#p-work` `#scene`
-   `#subtabs` `#mosel` `#mosub` `#shsub` `#side` · 판 안 `#mo-intro` `#mo-build` `#mo-bneck` `#sh-intro` `#sh-build`(`PANES`).
-   `tabs.js` 가 전부 하드코딩한다(`#side`는 `addGroup`에서 `#subtabs` `#mosel` `#devsub`의 단추로 구성한다).
+3. **DOM id** — `#p-intro` `#p-build` `#p-bneck` `#p-optimization` `#p-crender` `#p-mo` `#p-shooter` `#p-ai` `#p-work` `#scene`
+   `#subtabs` `#mosel` `#mosub` `#shsub` `#chapters` · 판 안 `#mo-intro` `#mo-build` `#mo-bneck` `#sh-intro` `#sh-build`(`PANES`).
+   `tabs.js` 가 전부 하드코딩한다(`#chapters`는 `addGroup`에서 `#subtabs` `#mosel` `#aisub` `#devsub`의 단추로 구성한다).
    (`#builddoor` 는 2026-10-27 에 없앴다 — 1-1 의 나가는 문은 `#p-build` 안 `.stage-ctl` 로 내려가 판과 함께 숨는다.
    2026-11-20 '다시 재생' 을 빼서 wave.js 는 이 줄을 더는 안 만진다. 대신 1280 이상에서 `scene.js` 가 문(`#p-build .stage-door`)을
    `#card` 맨 끝으로 옮긴다 — 그래서 문과 `#card`(그 안 `#cardbd` 만 갈아 끼운다)는 panel-build.html ↔ scene.js 의 계약이다.)
@@ -109,13 +110,8 @@ bneck-tail.css 는 760px 이하 3열). 위로 올리면 좁은 화면에서 규�
      (핀 지연 간격은 scene.js `animationDelay`, 드롭 길이는 common.css `bnPinDrop`).
      계수 5 는 `PINS` 배열의 마지막 인덱스다 — 자리가 여섯이던 시절엔 2.12s 였고 그때 2140 이 정해졌다.
      작으면 마지막 핀이 공중에서 규칙을 잃고 제자리로 점프한다 — 핀을 더 꽂거나 간격을 늘리면 여기부터 볼 것.
-   - *왼쪽 기둥의 폭 환산* — 1280 이상에서 기둥(220) + 틈(40)이 본문을 **260px** 줄인다(`common.css` 기둥 블록).
-     그래서 화면 폭을 보는 규칙은 「옛 폭 + 260」 범위를 하나 더 가진다: `intro.css` · `mo.css` 1460(옛 1200) ·
-     `client.css` · `optimization.css` 1280~1460(옛 1200) · `bneck.css` 1820(옛 1560) · 1280~1360(옛 1100) ·
-     `bneck-tail.css` 1541~1580 · 1540(옛 1281~1320 · 1280). 기둥 폭이나 틈을 바꾸면 이 숫자들을 같이 옮길 것.
-     폭 규칙을 새로 넣을 때도 1280 이상이면 같은 환산이 필요하다.
-     12-03 시안(`mo-server/` · 옮긴 뒤 지움, 커밋 이력에 남음)에서 가져온 MO 블록(`intro.css` 끝 「MO 서버 게임 소개 판」 · `mo.css` 끝 「구조·개선」)은
-     시안 본문도 화면 − 300 이라 숫자를 옮기지 않고 그대로 썼다(시안과 요소 상자 대조 다름 0).
+   - *본문 폭* — PC에서 목차가 열리면 본문은 왼쪽 목차와 간격, 오른쪽 `--page-inset`을 제외한 폭을 쓴다. 목차가 없는 페이지는 양쪽에 `--page-inset`을 적용한다.
+     일부 판의 CSS에는 과거 왼쪽 기둥에 맞춘 1280~1460 분기가 남아 있다. 새 규칙은 실제 본문 폭을 기준으로 정한다.
      1-1 구조도는 폭 규칙 대신 `common.css` 의 `#scene{width:min(100%, calc((100% - 356px) / .742))}` 로 카드 자리를 비운다
      (356 = `.card` 최소 318 + 오른쪽 18 + 틈 20 · .742 = 「게임 루프」 라벨 오른쪽 끝의 그림 폭 비율, viewBox 341~1423 기준).
      카드 최소 폭이나 viewBox 를 바꾸면 이 둘을 다시 잴 것. 같은 식이 681~1279 블록에도 한 벌 있다(12-09 · 그 아래 680 이하는 카드가 그림 아래로 내려간다).

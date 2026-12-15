@@ -1,0 +1,46 @@
+<section class="panel" id="p-ai" role="tabpanel" aria-label="AI 파이프라인" hidden>
+  <div class="subtabs" id="aisub">
+    <nav class="subnav" aria-label="AI 파이프라인 사례">
+      <button class="subtab act" type="button" data-case="ai" aria-controls="ai-server" aria-current="page">서버 성능 실험</button>
+      <button class="subtab" type="button" data-case="ai-art" aria-controls="ai-artwork">도트 원화 제작</button>
+    </nav>
+  </div>
+  <section id="ai-server" class="ai-case">
+    <header><h1>NOX 서버 성능 실험 자동화</h1><a href="#mo-bneck">회차별 개선 기록 보기 ↗</a></header>
+    <div class="ai-layout">
+      <article>
+        <div class="ai-flow">
+          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>부하 측정</div>
+          <div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M7 11l2-2 2 2 2-3"/></svg>병목 분석</div>
+          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>코드 수정</div>
+          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5M8 11l4 4 9-10"/></svg>재측정 · 검증</div>
+        </div>
+        <div class="ai-chart-caption"><b>초당 틱 처리 시간 합계</b><span>ms/초</span></div>
+        <svg class="ai-chart" viewBox="0 0 760 226" aria-hidden="true"></svg>
+        <ol class="ai-rows" aria-label="회차별 초당 틱 처리 시간, 밀리초"></ol>
+      </article>
+      <aside>
+        <small>NOX 서버 · 실험 <span id="ai-count"></span>회</small>
+        <h2>틱 처리 시간<br><em><span id="ai-reduction"></span>% 단축</em></h2>
+        <p><span id="ai-range"></span> ms/초</p>
+        <dl><dt>동시 실행</dt><dd>64방</dd><dt>측정 시간</dt><dd>5분</dd><dt>비교 기준</dt><dd>3회 중앙값</dd></dl>
+        <p class="ai-note">6차에서는 틱 처리 시간이 늘었습니다. 틱 밖에서 처리한 작업의 개선 효과는 별도 지표로 확인했습니다.</p>
+      </aside>
+    </div>
+  </section>
+  <section id="ai-artwork" class="ai-case" hidden>
+    <header><h1>도트 원화 제작과 검수</h1></header>
+    <div class="ai-layout">
+      <div class="ai-images">
+        <img loading="lazy" decoding="async" src="media/work-ai-motions.webp" alt="도트 캐릭터 동작 시트">
+        <img loading="lazy" decoding="async" src="media/work-ai-pipeline.webp" alt="캐릭터의 방향별 도트 동작 시트">
+      </div>
+      <aside>
+        <small>원화 자동 판정</small>
+        <h2>사람과 일치한 판정<br><em>27건 중 26건</em></h2>
+        <dl><dt>캐릭터</dt><dd>3종</dd><dt>동작</dt><dd>7벌</dd><dt>4방향 시트</dt><dd>28장</dd></dl>
+        <p class="ai-note">원화의 색을 기준으로 고정하고 쓰러짐, 주문, 공격 동작을 만들었습니다.</p>
+      </aside>
+    </div>
+  </section>
+</section>

@@ -55,10 +55,10 @@ html{scroll-padding-top:var(--nav-h)}
 /* tabs */
 /* 탭 이름에는 기술 약어(IOCP·RIO)를 넣지 않는다 — 탭 축은 '만든 서버'고, 전송 방식은 그 안에서 바뀌는 것이다.
    탭 줄 오른쪽 끝은 DEV LOG와 포트폴리오 홈에서 쓴다.
-   밑선은 .tabs 가 아니라 이 줄이 갖는다 — 탭의 ::after가 이 선을 덮는다.
-   한 줄로 화면 끝까지 긋는다. 활성 탭의 파란 밑줄(3px)이 그 자리를 덮어,
-   '끝까지 이어지는 한 줄인데 켜진 구간만 파랗다' 로 읽힌다. 아래 하위 줄도 같은 짜임이다. */
-.tabrow{position:sticky; top:0; z-index:64; display:flex; align-items:center; height:var(--nav-h);
+   구분선은 .tabrow가 화면 끝까지 긋는다. 좁은 화면은 각 탭의 3px 밑줄이 구분선을 덮고,
+   PC는 구분선 위에서 4px 밑줄 하나가 탭 이름을 따라 움직인다. */
+.project-nav{position:sticky; top:0; z-index:64}
+.tabrow{display:flex; align-items:center; height:var(--nav-h);
   padding:0 var(--page-inset); gap:clamp(16px,1.7vw,32px); border-bottom:1px solid #293751;
   background:rgba(13,18,32,.96); backdrop-filter:blur(18px)}
 /* ※ 좁은 화면 규칙은 이 파일 아래쪽, 탭 규칙을 다 쓴 뒤에 있다.
@@ -84,6 +84,63 @@ html{scroll-padding-top:var(--nav-h)}
 .tr-home:hover, .tr-log:hover{color:var(--ink)}
 .tr-home:focus-visible, .tr-log:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:4px}
 .tab:focus-visible{outline:2px solid var(--net); outline-offset:-2px; border-radius:6px}
+.tab svg, #chapters{display:none}
+/* PC에서는 상단 프로젝트 탭 한 줄과 왼쪽 목차를 각각 고정한다. */
+@media(min-width:1280px){
+  :root{--nav-h:clamp(66px,5.1vw,80px); --tab-divider:#536B87}
+  .tabrow{position:relative; background:#0c1220; border-bottom-color:#35465e}
+  .tab::after{content:none}
+  .tabrow::after{content:""; position:absolute; bottom:-1px; left:0; pointer-events:none;
+    width:var(--bar-width,0px); height:4px; transform:translateX(var(--bar-x,0px));
+    border-radius:3px 3px 0 0; background:#65c1ff}
+  .tabs{gap:clamp(25px,2.75vw,52px)}
+  .tab{color:#a7b6cb}
+  .tab b{font-size:clamp(18px,1.48vw,24px); letter-spacing:-.03em; line-height:1.25}
+  .tab[data-tab=work]{gap:10px; color:#d3deed}
+  .tab svg{display:block}
+  .tab:hover{color:#f7fbff}
+  .tab.act{color:#a4dcff}
+  .tabrow>a{font-size:clamp(13px,1.03vw,16px)}
+
+  /* 목차가 없는 프로젝트 목록과 3D 화면은 양쪽 여백을 그대로 쓴다. */
+  .wrap:has(> #chapters:not([hidden])){display:flex; align-items:flex-start; gap:clamp(24px,2.35vw,42px); padding-left:0}
+  .main{flex:1 1 0; min-width:0}
+  /* 핵심 최적화의 전체 폭 배경보다 위, 상단 탭보다 아래에 놓는다. */
+  #chapters:not([hidden]){display:block; position:sticky; top:var(--nav-h); z-index:50;
+    flex:0 0 clamp(168px,12vw,204px); height:calc(100dvh - var(--nav-h)); overflow-y:auto;
+    margin-top:-10px; background:#101a2a; border-right:1px solid #29364b}
+  .chapter-list{--item-margin:clamp(6px,.5vw,9px); --item-padding:clamp(9px,.7vw,12px)}
+  .chapter-list[data-project=mmo]{--cover:url("media/mmo-town.jpg")}
+  .chapter-list[data-project=mo]{--cover:url("media/mo-ov-s3.jpg")}
+  .chapter-list[data-project=ai]{--cover:url("../home/media/rnd-sprites.jpg")}
+  .chapter-list[data-project=development]{--cover:url("media/burrowbound/ally.webp")}
+  .chapter-list:has([aria-controls=p-shooter][aria-current]){--cover:url("media/sh-play.jpg")}
+  .chapter-list:has([aria-controls=dev-snow-derby][aria-current]){--cover:url("media/snow-derby-scenes/lead.webp")}
+  .chapter-list:not([hidden]){display:flex; flex-direction:column; padding-bottom:12px}
+  .chapter-list h2{position:relative; height:clamp(116px,15.5vh,160px); margin:0; padding:0 0 14px calc(var(--item-margin) + var(--item-padding));
+    display:flex; align-items:flex-end; font:780 clamp(21px,1.6vw,26px)/1.24 var(--sans); letter-spacing:-.04em;
+    color:#fff; text-shadow:0 2px 12px #030e1b;
+    background:linear-gradient(180deg,#101a2a17,#101a2a33 37%,#101a2aee 80%,#101a2a),var(--cover) center/cover}
+  .chapter-list h2::after{content:""; position:absolute; inset:auto 14px 5px; border-top:1px solid var(--tab-divider)}
+  .chapter{margin:0 var(--item-margin); padding:11px var(--item-padding);
+    border:0; border-radius:9px; background:none; cursor:pointer; text-align:left; color:#abbdd4;
+    font:600 17px/21px var(--sans); letter-spacing:-.02em; white-space:nowrap}
+  .chapter+.chapter{margin-top:3px}
+  .chapter:hover{color:white; background:#ffffff09}
+  .chapter:focus-visible{outline:2px solid var(--net); outline-offset:-2px}
+  .chapter[aria-current]{color:#e7f5ff; font-weight:730; background:#203d5b}
+  .chapter-list[data-project=ai] .chapter{letter-spacing:-.045em; word-spacing:-.075em}
+  /* Burrow Bound가 한 줄에 들어가도록 목차 폭이 168~174px일 때 글자를 맞춘다. */
+  .chapter-list[data-project=development]{--item-margin:6px; --item-padding:7px}
+  .chapter-list[data-project=development] .chapter{font-size:clamp(16px,2vw - 12px,17px); letter-spacing:-.045em}
+}
+@media(min-width:1280px) and (prefers-reduced-motion:no-preference){
+  .tabrow.slide::after{transition:transform .24s ease, width .24s ease}
+}
+@media(min-width:1280px) and (max-height:600px){
+  .chapter-list h2{height:clamp(78px,15.5vh,93px); padding-bottom:10px}
+  .chapter{padding-block:8px}
+}
 /* 하위 탭 — 상위 탭(MMO 서버) 안에서만 뜬다. 이 둘은 나란한 선택지가 아니라 순서다:
    만들었다(전체 구조) → 재서 고쳤다(병목 개선).
    두 층은 같은 말을 쓴다: '화면 끝까지 가는 가로선 한 줄 + 켜진 항목 아래만 파랗게'.
@@ -152,7 +209,7 @@ html{scroll-padding-top:var(--nav-h)}
   .tabrow{gap:14px} .tabs{gap:clamp(16px,2.4vw,24px)} .tab b{font-size:16px}
   .tr-home::before{margin-right:7px}
 }
-@media(max-width:760px){
+@media(max-width:840px){
   :root{--nav-h:82px}
   .tabrow{display:grid; grid-template-columns:1fr auto; grid-template-rows:34px 1fr; row-gap:0}
   .tabs{grid-column:1 / -1; grid-row:2; justify-content:space-between; gap:0}
@@ -160,7 +217,13 @@ html{scroll-padding-top:var(--nav-h)}
   .tab b{font-size:clamp(13px,3.4vw,16px)} .tr-home, .tr-log{font-size:12px}
   .subtabs{padding-left:0; gap:12px}
 }
-@media(max-width:460px){.tab b span{display:none}}
+/* 좁은 화면에서는 프로젝트 목록을 홈 링크 옆줄에 두고 다섯 탭은 한 줄에 유지한다. */
+@media(max-width:520px){
+  .tabrow{position:relative; padding-inline:clamp(10px,3.6vw,18px)}
+  .tr-home{justify-self:end}
+  .tab[data-tab=work]{position:absolute; top:0; left:clamp(10px,3.6vw,18px); height:34px}
+  .tab b span{display:none}
+}
 /* ※ .subtabs 아래 여백을 줄이면 .subtab 의 margin-bottom 도 같이 줄여야 한다
      (= -(아래 여백 + 1)). 안 맞추면 파란 밑줄이 바닥선에서 떠오르거나 파고든다. */
 @media(max-width:680px){
@@ -225,28 +288,18 @@ html{scroll-padding-top:var(--nav-h)}
 @media(prefers-reduced-motion:reduce){ .subdown.idle svg{animation:none} .subdown.idle::before{display:none} }
 @media(max-width:680px){ .subdown{bottom:14px} .subdown svg{width:40px; height:40px} }
 
-/* ═══ 왼쪽 기둥 — 넓은 화면(1280 이상)의 메뉴 (2026-11-18) ═══
-   처음에는 위 두 줄(.tabrow · .subtabs) + 소개 판 왼쪽 목록이 세 겹으로 쌓이고 왼쪽 끝이 셋으로 갈려
-   메뉴가 본문의 머리로 안 읽혔다. 세 겹을 왼쪽 한 줄기로 모으고 본문을 화면 위끝부터 시작했다.
-   12-15부터 상위 탭은 위에 유지하고 현재 프로젝트 목차를 왼쪽 한 단계로 모은다.
-   채우기와 대신 누르기는 tabs.js가 맡는다. 좁은 화면에서는 원래의 하위 줄을 쓴다.
-   1280~1604px 본문 폭 = 화면 − 300(양옆 44씩 + 목차 188 + 틈 24). intro.css · mo.css의 1460 분기에서 본문 1160을 유지한다.
-   기둥 폭이나 틈을 바꾸면 그 둘도 같이 고칠 것. */
-.side{display:none}
+/* 넓은 화면의 고정 목차는 본문 왼쪽에 둔다. 본문에서는 기존 구역 필터와 판 전환만 유지한다. */
 @media(min-width:1280px){
-  /* 아래 여백 22 는 넓은 화면에서 뺀다(2026-11-20, 사용자 요청 「스크롤 안 내려도 한 화면에」) — 첫 화면 높이를 꼭 채우는 판(소개 그림 ·
-     병목 지도)이 그 여백만큼 늘 스크롤을 만들었다(1920×940 에서 MMORPG · 슈팅 소개 22 · NOX 소개 6px). 기둥의 -22 도 같이 뺐다(아래 .side) */
-  .wrap{display:flex; align-items:flex-start; gap:24px; padding-bottom:0}
-  .main{flex:1 1 0; min-width:0}
-  #mosel, #mosub, #shsub, #subtabs .subnav{display:none}   /* #mosel = MO 서버 프로젝트 줄(12-03 · 셸) */
+  /* 소개 그림과 병목 지도가 첫 화면 높이를 채우므로 마지막 여백을 더하지 않는다. */
+  .wrap{padding-bottom:0}
+  #mosel, #mosub, #shsub, #aisub, #subtabs .subnav{display:none}
   /* MMORPG 하위 줄은 통째로 숨기지 않는다 — 1-1 구역 필터 · 1-2 맨 위로 단추가 이 줄에 산다. 높이만 0 으로 */
   #subtabs{min-height:0; padding:0; border-bottom:0}
-  /* 1-2 에서 화면 위에 붙던 하위 줄은 기둥이 대신한다(기둥도 화면에 붙어 따라온다) — 붙이기와 바탕 띠를 끈다.
+  /* 1-2의 고정 하위 줄은 왼쪽 목차가 대신한다 — 붙이기와 바탕 띠를 끈다.
      clip-path 를 끄는 것은 아래 맨 위로 단추의 fixed 가 잘리지 않게 하려는 것이기도 하다(셸 .subdown 주석) */
   .wrap:has(#p-bneck:not([hidden])) .subtabs{position:relative; top:auto; background:none; box-shadow:none; clip-path:none}
   .wrap:has(#p-bneck:not([hidden])) .subtop{position:fixed; right:28px; bottom:28px; z-index:45}
-  /* 아래로 단추(.subdown)는 끈다 — 기둥의 1-2 차례(tabs.js sections)가 「아래에 판이 더 있다」와 「그리로 가기」를 같이 한다(2026-11-18).
-     좁은 화면은 기둥이 없어 단추가 그대로 남는다 */
+  /* 아래로 단추(.subdown)는 왼쪽 목차에 목적지가 없는 좁은 화면에서만 쓴다. */
   .wrap:has(#p-bneck:not([hidden])) .subdown{display:none}
   /* 1-2 판 셋을 한 화면씩(2026-11-20, 사용자 요청 「스크롤 안 내려도 한 화면에」) — 고른 판(.wrap 의 data-bn · tabs.js showBn)만 남긴다.
      hidden 이 아니라 여기서 끄는 까닭은 tabs.js 같은 날 주석. 나뉘기 전 쪽 길이는 1920×940 에서 3,021px(화면 3.2장)였다.
@@ -287,38 +340,6 @@ html{scroll-padding-top:var(--nav-h)}
   #card>.stage-door{align-self:flex-start; margin-top:22px}
   #p-build .stage-ctl{display:none}
 
-  /* z-index — 1-2 핵심 최적화 띠(optimization.css #p-optimization)가 그림자 + clip-path 로 화면 끝까지 칠하는데,
-     clip-path 가 쌓임 맥락을 만들어 DOM 상 뒤에 오는 그 띠가 붙어 따라오는 기둥을 덮었다(2026-11-18 렌더) */
-  /* 경계선(2026-11-18) — 기둥 오른쪽에 화면 위아래 끝까지 닿는 선(#2e3a56)을 세워 메뉴와 본문을 가른다.
-     바탕은 페이지 색 그대로 — 밝은 띠(#1a2234)를 깔아 봤다가 「원래 색에 선만」으로 뺐다. 떠 있는 카드 · 남색 띠는 시안에서 기각.
-     상단 메뉴 아래부터 선을 긋는다. 왼쪽 20px은 선택 배경과 초점 테두리용으로 두고 음수 여백으로 글자의 시작선을 맞춘다. */
-  .side:has(.sd-grp:not([hidden])){display:flex}
-  .side{flex-direction:column; flex:0 0 208px; height:calc(100dvh - var(--nav-h));
-    margin:-10px 0 0 -20px; padding:34px 0 12px 4px; border-right:1px solid #2e3a56;
-    position:sticky; top:var(--nav-h); z-index:50; overflow-y:auto; font-family:var(--sans);
-    --row-space:clamp(6px,1.2vh,14px); --sd-ease:cubic-bezier(.3,.8,.25,1)}
-  /* 본문 첫 카드와 같은 높이부터 시작한다. 버튼의 들여쓰기는 상단 탭의 글자 시작선에 맞춘다. */
-  .sd-grp:not([hidden]){position:relative; display:flex; flex-direction:column; flex-shrink:0;
-    margin:6px 12px 16px 6px; gap:var(--row-space)}
-  .sd-s{position:relative; display:flex; align-items:center; padding:7px 0 7px 10px; border:0;
-    border-radius:9px; background:none; cursor:pointer; font:inherit; font-size:1.28rem; font-weight:600;
-    text-align:left; color:#b4c2d8; transition:color .15s, background-color .15s}
-  .sd-s:focus-visible{outline:2px solid var(--net); outline-offset:-2px}
-  .sd-s:not(.act):hover{color:var(--ink); background-color:rgba(255,255,255,.05)}
-  .sd-s.act{font-weight:650; color:#9fdcff}
-  /* 선택 배경은 첫 자식으로 두고 글자 아래에서 움직인다. */
-  .sd-ind{position:absolute; left:0; right:0; border-radius:8px; background:rgba(108,199,255,.10);
-    pointer-events:none; transition:top .32s var(--sd-ease), height .32s var(--sd-ease)}
-  @media(prefers-reduced-motion:reduce){.sd-ind{transition:none}}
-}
-/* 낮은 창에서는 목차의 행 간격을 줄이고, 그래도 넘치면 기둥 안에서 스크롤한다. */
-@media (min-width:1280px) and (max-height:760px){
-  .side{padding-bottom:6px}
-  .sd-grp{margin-bottom:10px}
-  .sd-s{font-size:1.18rem; padding-block:6px}
-}
-@media (min-width:1280px) and (max-height:600px){
-  .side{padding-top:16px; --row-space:4px}
 }
 
 .panel{margin-top:8px}

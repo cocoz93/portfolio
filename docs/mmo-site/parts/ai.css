@@ -1,0 +1,67 @@
+#p-ai{margin-top:0}
+.ai-case{padding-top:clamp(18px,2.1vw,38px)}
+#p-ai header{display:flex; gap:24px; justify-content:space-between; align-items:flex-end; margin-bottom:clamp(19px,1.65vw,30px)}
+#p-ai header h1{font:760 clamp(25px,2.2vw,36px)/1.24 var(--sans); letter-spacing:-.04em; color:#f1f5ff; margin:0}
+#p-ai header h1::before{content:''; display:block; width:44px; height:4px; border-radius:3px; background:#72c9ff; margin-bottom:16px}
+#p-ai header a{color:#82cbff; font-size:16px; font-weight:600; text-decoration:none; padding-bottom:4px}
+#p-ai header a:hover{text-decoration:underline}
+.ai-layout{display:grid; grid-template-columns:minmax(0,2.18fr) minmax(292px,1fr); gap:clamp(28px,3vw,60px); align-items:start}
+.ai-layout article{background:#0e1929; border:1px solid #2e4158; border-radius:17px; padding:clamp(22px,2.4vw,44px) clamp(16px,1.85vw,32px) 24px}
+.ai-flow{display:flex; align-items:center; justify-content:space-between; margin:0 2% 30px}
+.ai-flow div{font-weight:620; font-size:clamp(16px,1.2vw,20px); flex:1; display:grid; justify-items:center; gap:11px; color:#e2ecff; position:relative}
+.ai-flow div:not(:last-child)::after{content:""; position:absolute; top:28px; left:calc(50% + 46px); width:calc(100% - 92px); height:10px; clip-path:polygon(0 42%,calc(100% - 7px) 42%,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,calc(100% - 7px) 58%,0 58%); background:#517a9d}
+.ai-flow svg{display:block; width:66px; height:66px; padding:16px; fill:none; stroke:#85ceff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; background:#152e47; border-radius:50%; border:1px solid #284763}
+.ai-flow div:last-child svg{stroke:#74e4bf; background:#133432; border-color:#24534c}
+.ai-chart-caption{padding:26px 6px 14px; border-top:1px solid #29384e; display:flex; justify-content:space-between; align-items:center; font-size:16px}
+.ai-chart-caption span{color:#9bacc5; font-size:14px}
+.ai-chart{width:100%; height:auto; display:block; font-family:var(--sans); font-variant-numeric:tabular-nums}
+.ai-layout aside{padding-top:13px; letter-spacing:-.02em}
+.ai-layout aside small{font-size:16px; color:#a7bad3; font-weight:580}
+.ai-layout aside h2{color:#f2f7ff; font-size:clamp(29px,2.25vw,41px); letter-spacing:-.045em; line-height:1.32; margin:17px 0 9px}
+.ai-layout aside em{font-weight:820; color:#80d2ff; font-style:normal; font-size:1.3em}
+.ai-layout p{color:#cfddf3; font-weight:550; font-size:20px; margin:0}
+.ai-layout dl{border-block:1px solid #29364b; margin:24px 0 20px; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; row-gap:9px; font-size:16px}
+.ai-layout dt{color:#9dafc6}
+.ai-layout dd{margin:0; text-align:right; font-weight:620}
+.ai-layout .ai-note{font-size:16px; font-weight:450; line-height:1.72; color:#a6b8d2; word-break:keep-all}
+.ai-images img{width:100%; display:block; border-radius:12px; margin-bottom:20px}
+.ai-rows{margin:0; padding:0; list-style:none}
+@media(min-width:701px){
+  .ai-rows{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+}
+@media(max-height:770px){
+  .ai-case{padding-top:15px}
+  #p-ai header{margin-bottom:16px}
+  .ai-layout article{padding-top:22px}
+  .ai-flow{margin-bottom:19px}
+  .ai-chart-caption{padding-top:14px}
+}
+@media(max-width:1020px){
+  .ai-layout{grid-template-columns:minmax(0,1fr); gap:18px}
+  .ai-layout aside{padding:0}
+  .ai-layout aside h2{margin-top:6px}
+  .ai-layout aside h2 br{display:none}
+  .ai-layout aside em{margin-left:.3em}
+}
+@media(max-width:700px){
+  #p-ai header{align-items:flex-start; flex-direction:column; gap:8px}
+  #p-ai header h1{font-size:clamp(21px,5.4vw,27px)}
+  #p-ai header h1::before{display:none}
+  #p-ai header a{font-size:14px}
+  .ai-layout article{padding:18px 12px}
+  .ai-flow{margin:0 0 16px; gap:4px}
+  .ai-flow div{font-size:clamp(12px,3.2vw,15px); text-align:center; gap:8px; align-self:start}
+  .ai-flow svg{width:42px; height:42px; padding:9px}
+  .ai-flow div:not(:last-child)::after{top:16px; left:calc(50% + 23px); width:calc(100% - 42px)}
+  .ai-chart-caption{font-size:15px; padding:15px 0 8px}
+  .ai-chart{display:none}
+  .ai-rows li{display:grid; grid-template-columns:30px 1fr 42px; align-items:center; gap:9px; font-size:14px; line-height:2; color:#bdd0e7}
+  .ai-rows i{height:6px; border-radius:3px}
+  .ai-rows b{text-align:right; font-weight:600; color:var(--ink)}
+  .ai-layout aside h2{font-size:21px}
+  .ai-layout aside em{font-size:1.12em}
+  .ai-layout p{font-size:17px}
+}
+@media(max-width:360px){
+  .ai-flow div:last-child{flex:1.15}
+}
