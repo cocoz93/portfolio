@@ -26,6 +26,8 @@ B.forEach((r,i)=>{
   b.innerHTML='<span class="nm"><i>'+r[0]+'</i>'+r[1]+'</span>'
     +'<span class="tr"><b style="width:'+w+'%"></b>'+(r[4]?'<span class="rm" style="left:calc('+w+'% - 30px)">→ '+r[4]+'</span>':'')+'</span>'
     +'<span class="v">'+r[2].toFixed(1)+'<small>'+(r[3]||'ms/초')+'</small></span>';
+  /* 좁은 화면에서는 방 수를 이름 옆에 표시한다. .nm의 마지막 텍스트는 상세 제목에도 쓰인다. */
+  if(r[4]) b.querySelector('.nm').dataset.room='→ '+r[4];
   if(i>0)b.addEventListener('click',()=>step(i));
   rows.appendChild(b);
 });

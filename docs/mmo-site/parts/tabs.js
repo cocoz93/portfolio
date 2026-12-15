@@ -325,7 +325,8 @@
   document.querySelectorAll(".tabrow .tab").forEach(function(t){
     const k=t.getAttribute("data-tab");
     const bar=SUB[k] && document.getElementById(SUB[k]); if(!bar) return;
-    const b=mk("button","sd-t");
+    /* 게임명이 첫 항목인 두 목차는 상단과 같은 제목을 반복하지 않는다. */
+    const b=mk("button",k==="mo" || k==="development" ? "sd-t sd-direct" : "sd-t");
     /* 상단은 휴대폰에서 RPG만 숨긴다. 목차는 전체 이름과 부제를 그대로 쓴다. */
     b.appendChild(mk("b","")).textContent=t.querySelector("b").textContent;
     const sp=t.querySelector(":scope > span");
@@ -366,19 +367,15 @@
   /* 켜진 프로젝트 덮기 그림(2026-11-24 · 모양 · 값 · 고른 경위는 common.css .sd-t · .sd-cover 주석) — 띠 위끝부터 묶음 끝 10px 아래까지
      그 프로젝트의 게임 화면 한 장을 깐다. 그림은 사용자가 시안 여덟 판에서 골랐다 — 상자(1920 창 191 × 380~549)에 맞춰 세로로 자르고 주인공은 오른쪽 위.
        mmo     = 마을 장터 · media/mmo-town.jpg 의 (620,0)–(840,632)
-       nox     = 전사 번개 · 불길 · 사용자 녹스 녹화(11-23 13:28 · 22초쯤)의 (600,230)–(820,716)  (11-24 ~ 12-03 열쇠는 상위 탭 mo)
-       shooter = 실제 맵에서 총 겨눈 뒷모습 · 사용자가 무적 판에서 직접 찍은 사진(11-24)의 (381,180)–(665,745) — 이름표 · 조준점 · 체력 막대는 잘라 냈다
-     열쇠는 원래 단추의 data-tab. 표에 없는 탭(3D MMORPG · 개발 중 · 히스토리)은 그림이 없다(묶음도 없어 띠도 안 된다 — common.css).
-     MO 서버(12-03)는 상위 탭 하나에 프로젝트가 둘이라 고른 프로젝트(#mosel 켜진 단추의 data-proj)가 열쇠다 — 시안처럼 프로젝트마다 그림이 바뀐다.
+     MO 서버와 인디게임은 상위 제목 없이 목록만 보여 배경을 읽지 않는다.
      자리는 place 끝에서 재고, 묶음이 펴지고 접히는 동안은 ResizeObserver 가 매 프레임 다시 잰다 — 묶음 높이가 바뀌면 그 아래 띠도 움직인다.
      처음 놓을 때는 그대로, 프로젝트를 바꿀 때만 새 그림이 흐릿하게 나타난다(.in). 기둥이 안 서는 폭에서는 끈다. */
-  const COVER={mmo:"media/side-mmo.jpg", nox:"media/side-mo.jpg", shooter:"media/side-shooter.jpg"};
+  const COVER={mmo:"media/side-mmo.jpg"};
   const cov=mk("div","sd-cover"); cov.setAttribute("aria-hidden","true"); side.prepend(cov);
   Object.keys(COVER).forEach(function(k){ new Image().src=COVER[k]; });   /* 처음 바꿀 때 그림 없는 상자가 비치지 않게 미리 받아 둔다 */
   function cover(){
     const x=side.offsetWidth ? grps.find(function(x){ return x[1].classList.contains("act"); }) : null;
-    const t=x && x[1].getAttribute("data-tab"), pb=(t==="mo") && document.querySelector("#mosel .subtab.act");
-    const k=pb ? pb.dataset.proj : t, src=k && COVER[k];
+    const k=x && x[1].getAttribute("data-tab"), src=k && COVER[k];
     cov.classList.toggle("on", !!src); if(!src) return;
     if(cov.dataset.k!==k){
       const first=!cov.dataset.k; cov.dataset.k=k; cov.style.setProperty("--img", 'url("'+src+'")');

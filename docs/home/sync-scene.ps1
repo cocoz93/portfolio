@@ -24,6 +24,12 @@ $siteBuilt = Join-Path $here '..\mmo-site\index.html'
 $target    = Join-Path $here 'portfolio.html'
 foreach ($f in @($siteBuilt, $target)) { if (-not (Test-Path $f)) { throw "not found: $f" } }
 
+# 영상 카드로 교체한 홈에는 동기화할 구조도 정지 컷이 없다.
+if (Select-String -LiteralPath $target -SimpleMatch 'id="rd-heading"' -Quiet) {
+  Write-Host '[sync] Home uses project videos. No static scene to refresh.'
+  return
+}
+
 $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 if (-not (Test-Path $chrome)) { $chrome = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" }
 if (-not (Test-Path $chrome)) { throw "Chrome/Edge not found" }

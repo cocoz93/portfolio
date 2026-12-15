@@ -1,4 +1,4 @@
-﻿# Build a fully self-contained index.html — inlines Pretendard, JetBrains Mono, and career background art as base64.
+﻿# Inline fonts and career backgrounds. Project videos and posters load separately from docs/.
 # Fonts are subset to only the glyphs used in portfolio.html (Pretendard 2MB -> ~85KB) via fonttools.
 # Falls back to the full font automatically if python/fonttools is unavailable.
 # Usage:  powershell -ExecutionPolicy Bypass -File build.ps1

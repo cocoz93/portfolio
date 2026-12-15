@@ -710,7 +710,7 @@ const card=document.getElementById("card"), cbd=document.getElementById("cardbd"
 function closeCard(){ if(card) card.classList.remove("on"); }
 /* 나가는 문(.stage-door) 자리 — 1280 이상에서는 카드 맨 끝, 그 아래는 씬 왼쪽 아래 줄(panel-build.html .stage-ctl).
    (2026-11-20) 넓은 화면에서는 오른쪽 열 카드가 늘 떠 있어 설명을 다 읽은 자리가 곧 나가는 자리다.
-   좁은 화면에서는 옮기지 않는다 — ≤680 은 전체 상태에 카드를 안 띄워(구역 강조 IIFE apply) 문이 같이 사라진다.
+   좁은 화면에서는 문을 원래 줄에 둔다. 680px 이하는 그 줄이 그림과 카드 아래로 내려간다.
    카드 글은 #cardbd 만 갈아 끼우므로(innerHTML) 그 옆에 붙인 문은 살아남는다. */
 (function(){
   const door=document.querySelector("#p-build .stage-door"); if(!door||!card) return;
@@ -2316,26 +2316,27 @@ window.__flowReset=function(){
 (function(){
   const bar=document.querySelector(".zonebar"); if(!bar||!svg) return;
   const btns=[].slice.call(bar.querySelectorAll(".zb"));
-  /* 카드가 오른쪽 열이 아니라 씬 위에 얹히는 폭 — 기준값은 common.css 의 .card 미디어쿼리와 같은 680 이다 */
-  const cardOverlay=matchMedia("(max-width:680px)");
+  /* 680px 이하는 카드가 아래로 내려가므로 오른쪽 열을 빼고 그린다.
+     병목 전환도 이 viewBox의 폭을 읽어 같은 배율로 시작한다. */
+  const compactScene=matchMedia("(max-width:680px)");
+  const wideView=svg.getAttribute("viewBox");
+  function fitScene(){
+    svg.setAttribute("viewBox",compactScene.matches?"341 190 820 500":wideView);
+  }
+  fitScene();
+  compactScene.addEventListener("change",fitScene);
   function apply(z){
     if(z) svg.setAttribute("data-zone",z); else svg.removeAttribute("data-zone");
     btns.forEach(function(b){ const on=(b.getAttribute("data-z")||"")===z;
       b.classList.toggle("act",on); b.setAttribute("aria-pressed",on?"true":"false"); });
+    /* 휴대폰의 자동 순회는 그림만 강조한다. 아래 요약을 그대로 두면
+       매 구역마다 버튼이 위아래로 움직이지 않는다. 직접 고른 구역은 개요를 연다. */
+    if(z && tourOn && compactScene.matches) return;
     closeCard();   /* 열려 있던 상세 카드가 죽은 노드의 것일 수 있다 — 강조를 바꿀 때는 접는다 */
-    /* 구역을 골랐으면 그 개요를 같은 자리에 띄운다. '전체'(z="")는 강조 해제라 아무것도 안 띄운다 —
-       네 버튼 중 하나만 다른 성격의 글을 갖는 것을 피한다.
-       진입 순회 중에도 띄운다. 한때 막아 뒀는데, 그러면 순회가 알리려던 것의 절반만 보여 준다 —
-       씬이 어두워지는 것만 보이고 정작 버튼의 결과물인 오른쪽 글은 2.5초 내내 빈칸이었다.
-       대신 순회본은 미리보기(brief)다: 620ms 에 다 읽힐 만큼만 짓는다(openZone 주석).
-       단 좁은 화면(≤680px)에서는 순회 중에 안 띄운다. 거기서는 카드가 오른쪽 열이 아니라
-       씬 위에 얹히는 판이라(common.css 의 max-width:680px), 씬 높이 162px 을 카드 138px 이
-       거의 덮는다(실측) — 순회가 보여 주려던 강조가 카드 뒤로 사라진다. 눌러서 여는 것은 그대로다. */
-    if(z && !(tourOn && cardOverlay.matches)) openZone(z,tourOn);
-    /* 전체('')면 구역 넷을 세운 화면을 띄운다 — 오른쪽 열이 비는 것을 없앤다(openAll 주석).
-       좁은 화면(≤680px)에서는 안 띄운다. 순회 때와 같은 이유인데 여기가 더 나쁘다 —
-       전체는 늘 머무는 상태라, 씬 위에 얹히는 카드가 그림을 상시로 덮는다. */
-    else if(!z && !cardOverlay.matches && window.__openAll) window.__openAll();
+    /* 넓은 화면에서는 순회 중에 짧은 미리보기를 보여 준다(openZone 주석).
+       전체는 화면 폭에 관계없이 같은 네 구역 요약을 쓴다. */
+    if(z) openZone(z,tourOn);
+    else if(window.__openAll) window.__openAll();
   }
   btns.forEach(function(b){ b.addEventListener("click",function(){
     const z=b.getAttribute("data-z")||"";
@@ -2431,9 +2432,5 @@ window.__flowReset=function(){
      apply() 는 tourOn 을 보지만 z="" 에서는 단축 평가로 안 읽히므로 선언 전이어도 안전하다
      — 그래도 값이 다 선 뒤에 부르는 편이 안전해서 이 IIFE 의 맨 끝에 둔다. */
   apply("");
-  /* 창 폭이 카드 경계(680px)를 넘나들 때 — 넓히면 빈 열이 다시 생기고, 좁히면 카드가 그림을 덮는다.
-     구역을 골라 둔 상태는 건드리지 않는다(그 카드는 사용자가 연 것이다). */
-  cardOverlay.addEventListener("change",function(){
-    if(!svg.getAttribute("data-zone")) apply(""); });
 })();
 })();

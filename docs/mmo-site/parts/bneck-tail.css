@@ -58,5 +58,4 @@
   .bx-nm{ align-self:start }
   .bx-kl, .bx-ba, .bx-big, .bx-sub, .bx-m, .bx-out{ grid-column:1 / -1 }
   .bx-rw[hidden] + .bx-tx > .bx-st, .bx-rw[hidden] + .bx-tx > .bx-nm{ grid-column:1 / -1 }   /* 고리 없는 카드(⑤⑯) */
-  .bx-pg .t{ white-space:normal; text-wrap:balance }
 }

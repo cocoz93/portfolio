@@ -146,7 +146,15 @@
 .bx-pg button.n{ justify-content:flex-end; text-align:right }
 .bx-pg .w{ flex:1 1 auto; min-width:0; align-self:center; padding:13px 18px }
 .bx-pg .k{ display:block; font-size:.76rem; font-weight:700; color:#66748c }
-.bx-pg .t{ display:block; margin-top:2px; font-size:1.05rem; font-weight:800; color:#e8eefb; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+/* 모든 폭에서 실험 이름을 끝까지 표시한다. 긴 영문 이름은 한 단어가 칸보다 길 때만 나눈다. */
+.bx-pg .t{ display:block; margin-top:2px; font-size:1.05rem; font-weight:800; color:#e8eefb; white-space:normal; text-wrap:balance; overflow-wrap:anywhere }
+@media (max-width:1279px){
+  .bx-pg .k{ color:#98abc7 }
+}
+/* 지도와 카드가 나란히 서는 좁은 창에서는 한 줄 제목에도 두 줄 높이를 남긴다. */
+@media (min-width:901px) and (max-width:1279px){
+  .bx-pg button{ min-height:86px }
+}
 /* 화살표 크기는 여기서 — bneck.js 의 width/height 16 은 CSS 가 덮는다
    ※ 2026-10-28 「< > 가 더 눈에 띄었으면」 — 회색 꺾쇠만으로는 단추가 아니라 글 한 줄처럼 읽혔다.
      꺾쇠를 파란 동그라미 안에 넣는다(svg 자체에 안 여백 · 바탕 — 마크업은 그대로). 높이는 글 두 줄(37px)
@@ -223,9 +231,27 @@
   .bx-nums button{ height:28px; font-size:.78rem }
 }
 @media (max-width:560px){
-  .bx-pg .w{ padding:9px 10px } .bx-pg .t{ font-size:.86rem } .bx-pg svg{ width:36px; padding:0 10px }
+  .bx-pg{ gap:8px }
+  .bx-pg button{ min-height:74px }
+  .bx-pg .w{ padding:8px 7px }
+  .bx-pg button.p .w{ padding-right:3px }
+  .bx-pg button.n .w{ padding-left:3px }
+  .bx-pg .t{ font-size:13px; line-height:1.32; word-break:keep-all }
+  .bx-pg svg{ width:27px; padding:0 6px }
   .bx-strip{ --sh:36px; margin-top:24px }
   .bx-nums button{ height:30px; font-size:.72rem }
+}
+
+/* 휴대폰 최저 폭과 지도가 옆에 다시 나타나는 폭에서만 화살표 칸을 더 줄인다. */
+@media (min-width:901px) and (max-width:1023px){
+  .bx-pg .w{ padding-inline:6px }
+  .bx-pg svg{ width:32px; padding-inline:8px }
+}
+@media (max-width:359px){
+  .bx-pg{ gap:6px }
+  .bx-pg .t{ letter-spacing:-.035em }
+  .bx-pg .w{ padding-inline:3px }
+  .bx-pg svg{ width:22px; padding-inline:4px }
 }
 
 /* ── 노션 원문으로 나가는 문 ──
