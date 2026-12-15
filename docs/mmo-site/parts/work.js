@@ -103,6 +103,7 @@
   /* 프로젝트는 직접 넘기고 화면에 보이는 영상 하나만 반복한다. 스크롤·탭 이동으로
      멈춘 영상은 돌아오면 이어 재생하지만 직접 멈춘 경우에는 다음 카드에서도 기다린다. */
   function initProjects(root){
+    const carousel=root.querySelector('.wk-carousel');
     const feature=root.querySelector('.wk-feature'),video=root.querySelector('.wk-video');
     const pause=root.querySelector('.wk-pause'),stamp=root.querySelector('.wk-stamp'),bar=root.querySelector('.wk-progress i');
     const status=root.querySelector('.wk-status'),picker=root.querySelector('.wk-sw');
@@ -163,9 +164,67 @@
     pause.addEventListener('click',()=>{stopped=!video.paused;sync();});
     document.addEventListener('visibilitychange',sync);
 
+    // 넘기는 동안만 직전 화면을 한 장 남긴다. 재생기와 조작 단추는 복제하지 않는다.
+    function holdCard(step){
+      const old=feature.cloneNode(false),box=feature.querySelector('.wk-vbox').cloneNode(false);
+      old.classList.add('wk-leaving');
+      old.inert=true;
+      let still;
+      if(video.readyState>=2){
+        const canvas=document.createElement('canvas');
+        canvas.width=video.videoWidth;
+        canvas.height=video.videoHeight;
+        const ctx=canvas.getContext('2d');
+        if(ctx){
+          ctx.drawImage(video,0,0);
+          still=canvas;
+        }
+      }
+      if(!still){
+        still=new Image();
+        still.src=video.poster;
+      }
+      still.className='wk-video';
+      box.append(still);
+      // 선택했던 표지를 잠시 유지해 뒤쪽 카드가 펼쳐지면서 영상으로 이어지게 한다.
+      const side=sides[step>0?1:0],art=side.querySelector('img'),cover=art.cloneNode(false);
+      cover.className='wk-turn-cover';
+      cover.style.objectPosition=getComputedStyle(art).objectPosition;
+      cover.style[step>0?'right':'left']='0';
+      old.append(box,feature.querySelector('.wk-shade').cloneNode(false),copy.cloneNode(true));
+      feature.after(old);
+      feature.append(cover);
+      return {old,cover};
+    }
+
+    // 양옆 카드의 실제 폭과 높이로 시작 위치를 잡아 작은 화면에서도 같은 비율로 펼친다.
+    function turnCard({old,cover},step){
+      const edge=feature.offsetLeft,width=feature.offsetWidth,scale=sides[0].offsetHeight/feature.offsetHeight;
+      const shift=step*(edge+width*(1-scale)/2);
+      const cut=(100-100*edge/(width*scale))+'%';
+      const mask=step>0?'0 0 0 '+cut:'0 '+cut+' 0 0';
+      const motion={duration:530,easing:'cubic-bezier(.32,.07,.21,1)'};
+      const sideTransform=x=>'translateX('+x+'px) scale('+scale+')';
+      cover.style.width=sides[0].offsetWidth/scale+'px';
+      cover.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});
+      feature.animate([{transform:sideTransform(shift),clipPath:'inset('+mask+' round var(--tuck))'},
+        {transform:'none',clipPath:'inset(0 round var(--tuck))'}],motion);
+      const out=old.animate([{transform:'none',opacity:1},{opacity:1,offset:.45},{transform:sideTransform(-shift),opacity:0}],motion);
+      out.onfinish=out.oncancel=()=>{old.remove();cover.remove();};
+      old.querySelector('.wk-short').animate([{opacity:1},{opacity:0}],{duration:146,fill:'forwards'});
+      copy.animate([{opacity:0},{opacity:1}],{delay:260,duration:220,fill:'backwards'});
+      sides.forEach(side=>side.animate([{opacity:.2},{opacity:1}],{duration:360,easing:'ease-in'}));
+    }
+
     // 표시점 여섯 개 중 인디만 같은 자리에서 두 설명·영상·상세 링크를 바꾼다.
     function select(index,direction,game){
-      current=wrap(index);
+      // 연속 입력 때는 마지막 선택만 남긴다. 멀리 떨어진 표시점과 인디 전환은 짧게 바꾼다.
+      carousel.getAnimations({subtree:true}).forEach(animation=>{if(!animation.transitionProperty)animation.cancel();});
+      carousel.querySelectorAll('.wk-leaving,.wk-turn-cover').forEach(el=>el.remove());
+      const nextIndex=wrap(index);
+      const step=nextIndex===wrap(current+1)?1:nextIndex===wrap(current-1)?-1:0;
+      const transition=step&&!reduce.matches&&feature.offsetWidth?holdCard(step):null;
+      current=nextIndex;
       const dot=dots[current],key=game||dot.dataset.k;
       const name=dot.getAttribute('aria-label');
       copy=copies.find(item=>item.dataset.k===key);
@@ -193,7 +252,8 @@
       updateProgress();
       if(direction){
         status.textContent=copy.querySelector('.wk-kicker').textContent+' · '+copy.querySelector('h3').textContent;
-        if(!reduce.matches){
+        if(transition)turnCard(transition,step);
+        else if(!reduce.matches){
           feature.animate([{opacity:.25,transform:'translateX('+(direction*18)+'px)'},{opacity:1,transform:'translateX(0)'}],
             {duration:220,easing:'ease-out'});
         }
@@ -214,18 +274,25 @@
       stepBy(e.key==='ArrowLeft'?-1:1);
       dots[current].focus({preventScroll:true});
     });
-    let touch;
-    root.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null;},{passive:true});
-    root.addEventListener('touchcancel',()=>touch=null);
-    root.addEventListener('touchend',e=>{
-      if(!touch)return;
-      const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
-      touch=null;
+    // 위아래 스크롤은 브라우저에 맡기고, 가로로 넘긴 뒤 생기는 클릭만 막는다.
+    let start,swiped=false;
+    root.addEventListener('pointerdown',e=>{
+      swiped=false;
+      start=e.isPrimary&&e.button===0?e:null;
+    });
+    root.addEventListener('pointercancel',()=>start=null);
+    root.addEventListener('pointerup',e=>{
+      if(!start||start.pointerId!==e.pointerId)return;
+      const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;
+      start=null;
       if(Math.abs(dx)>45&&Math.abs(dx)>1.35*Math.abs(dy)){
-        if(e.cancelable)e.preventDefault();
+        swiped=true;
         stepBy(dx<0?1:-1);
       }
-    },{passive:false});
+    });
+    root.addEventListener('click',e=>{
+      if(swiped&&e.detail){swiped=false;e.preventDefault();e.stopPropagation();}
+    },true);
 
     select(0,0);
     root.querySelector('.wk-under').hidden=false;

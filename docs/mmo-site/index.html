@@ -112,7 +112,7 @@ html{scroll-padding-top:var(--nav-h)}
     border-radius:3px 3px 0 0; background:#65c1ff}
   .tabs{gap:clamp(25px,2.75vw,52px)}
   .tab{color:#a7b6cb}
-  .tab b{font-size:clamp(18px,1.48vw,24px); letter-spacing:-.03em; line-height:1.25}
+  .tab b{font-size:clamp(20px,1.6vw,26px); letter-spacing:-.03em; line-height:1.25}
   .tab[data-tab=work]{gap:10px; color:#d3deed}
   .tab svg{display:block}
   .tab:hover{color:#f7fbff}
@@ -124,9 +124,9 @@ html{scroll-padding-top:var(--nav-h)}
   .main{flex:1 1 0; min-width:0}
   /* 핵심 최적화의 전체 폭 배경보다 위, 상단 탭보다 아래에 놓는다. */
   #chapters:not([hidden]){display:block; position:sticky; top:var(--nav-h); z-index:50;
-    flex:0 0 clamp(168px,12vw,204px); height:calc(100dvh - var(--nav-h)); overflow-y:auto;
+    flex:0 0 clamp(148px,11vw,184px); height:calc(100dvh - var(--nav-h)); overflow-y:auto;
     margin-top:-10px; background:#101a2a; border-right:1px solid #29364b}
-  .chapter-list{--item-margin:clamp(6px,.5vw,9px); --item-padding:clamp(9px,.7vw,12px)}
+  .chapter-list{--item-margin:clamp(6px,.45vw,8px); --item-padding:clamp(7px,.5vw,8px)}
   .chapter-list[data-project=mmo]{--cover:url("media/mmo-town.jpg")}
   .chapter-list[data-project=mo]{--cover:url("media/mo-ov-s3.jpg")}
   .chapter-list[data-project=ai]{--cover:url("../home/media/rnd-sprites.jpg")}
@@ -291,18 +291,18 @@ html{scroll-padding-top:var(--nav-h)}
   opacity:0; visibility:hidden; transition:opacity .2s, visibility .2s}
 .wrap:has(#p-bneck:not([hidden])) .subdown.on{opacity:1; visibility:visible}
 .subdown-bg{fill:rgba(19,26,38,.85); stroke:var(--net); stroke-width:2; transition:fill .15s}
-.subdown:hover .subdown-bg{fill:rgba(36,52,76,.95)}
-.subdown:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:50%}
-.subdown.idle svg{animation:subNudge 2.6s ease-in-out infinite}
+.subdown:hover .subdown-bg, .wk-down:hover .subdown-bg{fill:rgba(36,52,76,.95)}
+.subdown:focus-visible, .wk-down:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:50%}
+.subdown.idle svg, .wk-down svg{animation:subNudge 2.6s ease-in-out infinite}
 @keyframes subNudge{0%,60%,100%{transform:translateY(0)} 75%{transform:translateY(7px)} 88%{transform:translateY(0)}}
-/* 퍼지는 고리 — 지도 핀 파문(pinPulse)과 같은 움직임. 흔들림과 같이 맨 위에서만(.idle).
+/* 퍼지는 고리 — 지도 핀 파문(pinPulse)과 같은 움직임. 고정 단추는 맨 위에서만(.idle), 이력 단추는 카드 아래에서 재생한다.
    svg 가 아니라 단추(::before)에 달아 흔들리는 화살표와 따로 제자리에서 퍼진다.
    지름 85% = 동그라미 지름 34 / viewBox 40 — 동그라미 테두리와 같은 크기로 서고, .55배에서 출발하니 처음엔 바탕 뒤에 숨어 있다.
    2초 = 비교 화면에서 고른 값(핀은 2.4초). svg 에 position 을 줘야 고리가 동그라미 아래로 깔린다. */
-.subdown svg{position:relative}
-.subdown.idle::before{content:""; position:absolute; inset:0; margin:auto; width:85%; height:85%; box-sizing:border-box;
+.subdown svg, .wk-down svg{position:relative}
+.subdown.idle::before, .wk-down::before{content:""; position:absolute; inset:0; margin:auto; width:85%; height:85%; box-sizing:border-box;
   border:2px solid var(--net); border-radius:50%; pointer-events:none; animation:pinPulse 2s ease-out infinite}
-@media(prefers-reduced-motion:reduce){ .subdown.idle svg{animation:none} .subdown.idle::before{display:none} }
+@media(prefers-reduced-motion:reduce){ .subdown.idle svg, .wk-down svg{animation:none} .subdown.idle::before, .wk-down::before{display:none} }
 @media(max-width:680px){ .subdown{bottom:14px} .subdown svg{width:40px; height:40px} }
 
 /* 넓은 화면의 고정 목차는 본문 왼쪽에 둔다. 본문에서는 기존 구역 필터와 판 전환만 유지한다. */
@@ -2689,29 +2689,38 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-pjs button{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
 .wk-pjs :focus-visible{outline:2px solid #92d8ff;outline-offset:3px}
 .wk-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.wk-carousel{display:grid;grid-template-columns:8% minmax(0,1fr) 8%;gap:clamp(10px,1.25cqw,20px);align-items:center}
-.wk-carousel .wk-peek{position:relative;display:flex;overflow:hidden;height:86%;align-items:flex-end;
-  justify-content:center;border:1px solid #2a3850;border-radius:16px;background:#0c1322}
-.wk-peek img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:brightness(.6);pointer-events:none}
+/* 양옆은 중앙 카드의 둥근 모서리 밑까지 넣고, 화살표와 제목은 보이는 폭 안에 맞춘다. */
+.wk-carousel{--edge:12%;--tuck:20px;position:relative;isolation:isolate;display:grid;user-select:none;
+  grid-template-columns:var(--edge) minmax(0,1fr) var(--edge);align-items:center}
+.wk-carousel .wk-peek{position:relative;display:flex;overflow:hidden;height:84%;align-items:flex-end;
+  width:calc(100% + var(--tuck));justify-self:start;--middle:calc(50% - var(--tuck)/2);
+  border:1px solid #2a3850;border-radius:16px;background:#0c1322}
+.wk-carousel .wk-peek[data-step="1"]{justify-self:end;--middle:calc(50% + var(--tuck)/2)}
+.wk-peek img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:brightness(.78) saturate(.9);pointer-events:none}
 .wk-peek[data-k="3d"] img{object-position:44.5% 26%}
 .wk-peek[data-k="burrow"] img{object-position:30.5% 38%}
 .wk-peek[data-k="sh"] img{object-position:42% 28%}
 .wk-peek[data-k="nox"] img{object-position:48% 37%}
-.wk-peek span{position:relative;width:100%;text-align:center;background:linear-gradient(transparent,#071020 90%);
-  font-size:clamp(12px,1.3cqw,17px);letter-spacing:-.025em;padding:50px 0 20px;color:#ebf1fa;font-weight:700}
-.wk-peek::before,.wk-peek::after{content:"";position:absolute;left:50%;top:50%;z-index:1}
-.wk-peek::before{width:34px;height:34px;border-radius:50%;transform:translate(-50%,-50%);background:#070d1a9e;
+.wk-peek span{position:relative;width:100%;text-align:center;background:linear-gradient(transparent,#060d1dfc);
+  font-size:clamp(12px,1.38cqw,18px);letter-spacing:-.025em;padding:clamp(55px,9cqw,130px) 0 2.12cqw;color:#ebf1fa;font-weight:700}
+.wk-peek[data-step="-1"] span{padding-right:var(--tuck)}
+.wk-peek[data-step="1"] span{padding-left:var(--tuck)}
+.wk-peek::before,.wk-peek::after{content:"";position:absolute;left:var(--middle);top:50%;z-index:1}
+.wk-peek::before{width:clamp(26px,3.15cqw,44px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#070d1a9e;
   box-shadow:0 1px 5px #080d1933;backdrop-filter:blur(5px)}
 .wk-peek::after{width:12px;height:12px;border:solid white;border-width:0 2px 2px 0;
   transform:translate(-66%,-50%) rotate(-45deg);filter:drop-shadow(0 1px 3px #030916)}
 .wk-peek:first-child::after{transform:translate(-34%,-50%) rotate(135deg)}
 @media(hover:hover){
  .wk-carousel .wk-peek:hover{border-color:#62baff}
- .wk-peek:hover img{filter:brightness(.8)}
+ .wk-peek:hover img{filter:brightness(.97)}
  .wk-pjs .wk-go:hover{color:#b9e3ff;text-decoration:underline;text-underline-offset:5px}
 }
-.wk-feature{grid-column:2;position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;
+.wk-feature{grid-column:2;position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;z-index:2;
+  box-shadow:0 1.2cqw 3.3cqw #0107148c,0 0 1.5cqw #050a16a8;
   height:clamp(337px,44cqw,min(635px,calc(100svh - var(--nav-h) - 151px)));border-radius:20px;background:#0a1220;border:1px solid #30435e}
+.wk-feature.wk-leaving{position:absolute;grid-area:1/2/2/3;inset:0;height:100%;z-index:1;pointer-events:none}
+.wk-turn-cover{position:absolute;top:0;height:100%;object-fit:cover;z-index:6;pointer-events:none;filter:brightness(.78) saturate(.9)}
 .wk-vbox{position:absolute;inset:0 0 0 31%;overflow:hidden;z-index:-2}
 .wk-video{display:block;width:100%;height:100%;object-fit:cover}
 /* 영상에 새겨진 자막은 카드의 장면명과 겹치므로 화면 밖으로 뺀다. */
@@ -2761,12 +2770,11 @@ body.pop-hold #scene .chips{opacity:0}
 @media(max-width:760px){
  /* 날짜순 카드가 바깥으로 튀지 않게 하는 clip 영역에 양옆 미리보기까지 넣는다. */
  #p-work{margin-inline:-20px;padding-inline:20px;padding-top:6px}
- .wk-carousel{display:flex;justify-content:center;position:relative;gap:14px}
- .wk-carousel .wk-peek{position:absolute;width:24px;left:-19px;height:84%;border-radius:0 8px 8px 0}
- .wk-carousel .wk-peek:last-child{left:auto;right:-19px;border-radius:8px 0 0 8px}
- .wk-peek span,.wk-peek::before,.wk-peek::after{display:none}
+ .wk-carousel{--tuck:14px;margin-inline:-12px}
+ .wk-carousel .wk-peek{border-radius:12px}
+ .wk-peek::after{width:9px;height:9px}
  .wk-peek img{filter:brightness(.72)}
- .wk-feature{width:93%;border-radius:14px;height:auto;align-items:stretch;flex-direction:column;--mv:clamp(139px,52cqw,335px)}
+ .wk-feature{border-radius:14px;height:auto;align-items:stretch;flex-direction:column;--mv:clamp(139px,46cqw,335px)}
  .wk-vbox{inset:auto;position:relative;z-index:0;height:var(--mv)}
  .wk-shade{height:var(--mv);z-index:1;bottom:auto;background:linear-gradient(0deg,#0a1220bb,transparent 23%)}
  .wk-short{width:100%;padding:21px 19px 23px}
@@ -2786,16 +2794,15 @@ body.pop-hold #scene .chips{opacity:0}
  .wk-dots button::before{height:7px;width:7px}
  .wk-dots button[aria-pressed="true"]::before{width:24px}
 }
+@media(max-width:540px){
+ .wk-peek span{display:none}
+ .wk-short h3{font-size:clamp(20px,5.65vw,28px)}
+}
 @media(max-width:365px){
  .wk-short{padding:18px 14px}
- .wk-short h3{font-size:22px}
 }
-/* 아래 이력으로 이동하는 작은 꺾쇠. 누르는 영역은 44px로 둔다. */
-.wk-down{display:flex;position:relative;align-self:center;align-items:center;justify-content:center;flex:none;width:44px;height:44px;
-  margin:0;padding:0;border:0;background:none;line-height:0;cursor:pointer}
-.wk-down::after{content:"";display:block;width:11px;height:11px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
-.wk-down:hover::after{border-color:var(--net)}
-.wk-down:focus-visible{outline:2px solid var(--net);outline-offset:3px;border-radius:50%}
+/* 개발 이력으로 이동하는 원형 단추. 그림과 움직임은 common.css의 .subdown과 공유한다. */
+.wk-down{position:relative;align-self:center;flex:none;margin:0;padding:0;border:0;background:none;line-height:0;cursor:pointer}
 @media(max-width:900px){.wk-down{display:none}}
 .wk-sub{margin:10px 0 0;color:var(--mut);font-size:14px}
 /* 갈래 머리 — 스크롤해도 위에 붙는다 */
@@ -3676,7 +3683,12 @@ body.pop-hold #scene .chips{opacity:0}
     </div>
 
     
-    <button class="wk-down" type="button" aria-label="개발 이력으로"></button>
+    <button class="wk-down" type="button" aria-label="개발 이력으로">
+      <svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" class="subdown-bg"/>
+        <path d="M20 13v13M14.5 20.5 20 26l5.5-5.5" class="subtop-ar"/>
+      </svg>
+    </button>
     </div>
     <p class="wk-sub">개발 이력 · 최신순</p>
     <div class="wk-lh" id="wk-lh"><div></div>
@@ -8530,6 +8542,7 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
   /* 프로젝트는 직접 넘기고 화면에 보이는 영상 하나만 반복한다. 스크롤·탭 이동으로
      멈춘 영상은 돌아오면 이어 재생하지만 직접 멈춘 경우에는 다음 카드에서도 기다린다. */
   function initProjects(root){
+    const carousel=root.querySelector('.wk-carousel');
     const feature=root.querySelector('.wk-feature'),video=root.querySelector('.wk-video');
     const pause=root.querySelector('.wk-pause'),stamp=root.querySelector('.wk-stamp'),bar=root.querySelector('.wk-progress i');
     const status=root.querySelector('.wk-status'),picker=root.querySelector('.wk-sw');
@@ -8590,9 +8603,67 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
     pause.addEventListener('click',()=>{stopped=!video.paused;sync();});
     document.addEventListener('visibilitychange',sync);
 
+    // 넘기는 동안만 직전 화면을 한 장 남긴다. 재생기와 조작 단추는 복제하지 않는다.
+    function holdCard(step){
+      const old=feature.cloneNode(false),box=feature.querySelector('.wk-vbox').cloneNode(false);
+      old.classList.add('wk-leaving');
+      old.inert=true;
+      let still;
+      if(video.readyState>=2){
+        const canvas=document.createElement('canvas');
+        canvas.width=video.videoWidth;
+        canvas.height=video.videoHeight;
+        const ctx=canvas.getContext('2d');
+        if(ctx){
+          ctx.drawImage(video,0,0);
+          still=canvas;
+        }
+      }
+      if(!still){
+        still=new Image();
+        still.src=video.poster;
+      }
+      still.className='wk-video';
+      box.append(still);
+      // 선택했던 표지를 잠시 유지해 뒤쪽 카드가 펼쳐지면서 영상으로 이어지게 한다.
+      const side=sides[step>0?1:0],art=side.querySelector('img'),cover=art.cloneNode(false);
+      cover.className='wk-turn-cover';
+      cover.style.objectPosition=getComputedStyle(art).objectPosition;
+      cover.style[step>0?'right':'left']='0';
+      old.append(box,feature.querySelector('.wk-shade').cloneNode(false),copy.cloneNode(true));
+      feature.after(old);
+      feature.append(cover);
+      return {old,cover};
+    }
+
+    // 양옆 카드의 실제 폭과 높이로 시작 위치를 잡아 작은 화면에서도 같은 비율로 펼친다.
+    function turnCard({old,cover},step){
+      const edge=feature.offsetLeft,width=feature.offsetWidth,scale=sides[0].offsetHeight/feature.offsetHeight;
+      const shift=step*(edge+width*(1-scale)/2);
+      const cut=(100-100*edge/(width*scale))+'%';
+      const mask=step>0?'0 0 0 '+cut:'0 '+cut+' 0 0';
+      const motion={duration:530,easing:'cubic-bezier(.32,.07,.21,1)'};
+      const sideTransform=x=>'translateX('+x+'px) scale('+scale+')';
+      cover.style.width=sides[0].offsetWidth/scale+'px';
+      cover.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});
+      feature.animate([{transform:sideTransform(shift),clipPath:'inset('+mask+' round var(--tuck))'},
+        {transform:'none',clipPath:'inset(0 round var(--tuck))'}],motion);
+      const out=old.animate([{transform:'none',opacity:1},{opacity:1,offset:.45},{transform:sideTransform(-shift),opacity:0}],motion);
+      out.onfinish=out.oncancel=()=>{old.remove();cover.remove();};
+      old.querySelector('.wk-short').animate([{opacity:1},{opacity:0}],{duration:146,fill:'forwards'});
+      copy.animate([{opacity:0},{opacity:1}],{delay:260,duration:220,fill:'backwards'});
+      sides.forEach(side=>side.animate([{opacity:.2},{opacity:1}],{duration:360,easing:'ease-in'}));
+    }
+
     // 표시점 여섯 개 중 인디만 같은 자리에서 두 설명·영상·상세 링크를 바꾼다.
     function select(index,direction,game){
-      current=wrap(index);
+      // 연속 입력 때는 마지막 선택만 남긴다. 멀리 떨어진 표시점과 인디 전환은 짧게 바꾼다.
+      carousel.getAnimations({subtree:true}).forEach(animation=>{if(!animation.transitionProperty)animation.cancel();});
+      carousel.querySelectorAll('.wk-leaving,.wk-turn-cover').forEach(el=>el.remove());
+      const nextIndex=wrap(index);
+      const step=nextIndex===wrap(current+1)?1:nextIndex===wrap(current-1)?-1:0;
+      const transition=step&&!reduce.matches&&feature.offsetWidth?holdCard(step):null;
+      current=nextIndex;
       const dot=dots[current],key=game||dot.dataset.k;
       const name=dot.getAttribute('aria-label');
       copy=copies.find(item=>item.dataset.k===key);
@@ -8620,7 +8691,8 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
       updateProgress();
       if(direction){
         status.textContent=copy.querySelector('.wk-kicker').textContent+' · '+copy.querySelector('h3').textContent;
-        if(!reduce.matches){
+        if(transition)turnCard(transition,step);
+        else if(!reduce.matches){
           feature.animate([{opacity:.25,transform:'translateX('+(direction*18)+'px)'},{opacity:1,transform:'translateX(0)'}],
             {duration:220,easing:'ease-out'});
         }
@@ -8641,18 +8713,25 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
       stepBy(e.key==='ArrowLeft'?-1:1);
       dots[current].focus({preventScroll:true});
     });
-    let touch;
-    root.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null;},{passive:true});
-    root.addEventListener('touchcancel',()=>touch=null);
-    root.addEventListener('touchend',e=>{
-      if(!touch)return;
-      const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
-      touch=null;
+    // 위아래 스크롤은 브라우저에 맡기고, 가로로 넘긴 뒤 생기는 클릭만 막는다.
+    let start,swiped=false;
+    root.addEventListener('pointerdown',e=>{
+      swiped=false;
+      start=e.isPrimary&&e.button===0?e:null;
+    });
+    root.addEventListener('pointercancel',()=>start=null);
+    root.addEventListener('pointerup',e=>{
+      if(!start||start.pointerId!==e.pointerId)return;
+      const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;
+      start=null;
       if(Math.abs(dx)>45&&Math.abs(dx)>1.35*Math.abs(dy)){
-        if(e.cancelable)e.preventDefault();
+        swiped=true;
         stepBy(dx<0?1:-1);
       }
-    },{passive:false});
+    });
+    root.addEventListener('click',e=>{
+      if(swiped&&e.detail){swiped=false;e.preventDefault();e.stopPropagation();}
+    },true);
 
     select(0,0);
     root.querySelector('.wk-under').hidden=false;

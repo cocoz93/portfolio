@@ -91,8 +91,13 @@
       </div>
     </div>
 
-    <!-- 아래 꺾쇠를 누르면 날짜순 개발 이력으로 이동한다. -->
-    <button class="wk-down" type="button" aria-label="개발 이력으로"></button>
+    <!-- 아래 화살표를 누르면 날짜순 개발 이력으로 이동한다. -->
+    <button class="wk-down" type="button" aria-label="개발 이력으로">
+      <svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" class="subdown-bg"/>
+        <path d="M20 13v13M14.5 20.5 20 26l5.5-5.5" class="subtop-ar"/>
+      </svg>
+    </button>
     </div>
     <p class="wk-sub">개발 이력 · 최신순</p>
     <div class="wk-lh" id="wk-lh"><div></div>

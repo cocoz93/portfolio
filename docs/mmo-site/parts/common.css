@@ -95,7 +95,7 @@ html{scroll-padding-top:var(--nav-h)}
     border-radius:3px 3px 0 0; background:#65c1ff}
   .tabs{gap:clamp(25px,2.75vw,52px)}
   .tab{color:#a7b6cb}
-  .tab b{font-size:clamp(18px,1.48vw,24px); letter-spacing:-.03em; line-height:1.25}
+  .tab b{font-size:clamp(20px,1.6vw,26px); letter-spacing:-.03em; line-height:1.25}
   .tab[data-tab=work]{gap:10px; color:#d3deed}
   .tab svg{display:block}
   .tab:hover{color:#f7fbff}
@@ -107,9 +107,9 @@ html{scroll-padding-top:var(--nav-h)}
   .main{flex:1 1 0; min-width:0}
   /* 핵심 최적화의 전체 폭 배경보다 위, 상단 탭보다 아래에 놓는다. */
   #chapters:not([hidden]){display:block; position:sticky; top:var(--nav-h); z-index:50;
-    flex:0 0 clamp(168px,12vw,204px); height:calc(100dvh - var(--nav-h)); overflow-y:auto;
+    flex:0 0 clamp(148px,11vw,184px); height:calc(100dvh - var(--nav-h)); overflow-y:auto;
     margin-top:-10px; background:#101a2a; border-right:1px solid #29364b}
-  .chapter-list{--item-margin:clamp(6px,.5vw,9px); --item-padding:clamp(9px,.7vw,12px)}
+  .chapter-list{--item-margin:clamp(6px,.45vw,8px); --item-padding:clamp(7px,.5vw,8px)}
   .chapter-list[data-project=mmo]{--cover:url("media/mmo-town.jpg")}
   .chapter-list[data-project=mo]{--cover:url("media/mo-ov-s3.jpg")}
   .chapter-list[data-project=ai]{--cover:url("../home/media/rnd-sprites.jpg")}
@@ -274,18 +274,18 @@ html{scroll-padding-top:var(--nav-h)}
   opacity:0; visibility:hidden; transition:opacity .2s, visibility .2s}
 .wrap:has(#p-bneck:not([hidden])) .subdown.on{opacity:1; visibility:visible}
 .subdown-bg{fill:rgba(19,26,38,.85); stroke:var(--net); stroke-width:2; transition:fill .15s}
-.subdown:hover .subdown-bg{fill:rgba(36,52,76,.95)}
-.subdown:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:50%}
-.subdown.idle svg{animation:subNudge 2.6s ease-in-out infinite}
+.subdown:hover .subdown-bg, .wk-down:hover .subdown-bg{fill:rgba(36,52,76,.95)}
+.subdown:focus-visible, .wk-down:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:50%}
+.subdown.idle svg, .wk-down svg{animation:subNudge 2.6s ease-in-out infinite}
 @keyframes subNudge{0%,60%,100%{transform:translateY(0)} 75%{transform:translateY(7px)} 88%{transform:translateY(0)}}
-/* 퍼지는 고리 — 지도 핀 파문(pinPulse)과 같은 움직임. 흔들림과 같이 맨 위에서만(.idle).
+/* 퍼지는 고리 — 지도 핀 파문(pinPulse)과 같은 움직임. 고정 단추는 맨 위에서만(.idle), 이력 단추는 카드 아래에서 재생한다.
    svg 가 아니라 단추(::before)에 달아 흔들리는 화살표와 따로 제자리에서 퍼진다.
    지름 85% = 동그라미 지름 34 / viewBox 40 — 동그라미 테두리와 같은 크기로 서고, .55배에서 출발하니 처음엔 바탕 뒤에 숨어 있다.
    2초 = 비교 화면에서 고른 값(핀은 2.4초). svg 에 position 을 줘야 고리가 동그라미 아래로 깔린다. */
-.subdown svg{position:relative}
-.subdown.idle::before{content:""; position:absolute; inset:0; margin:auto; width:85%; height:85%; box-sizing:border-box;
+.subdown svg, .wk-down svg{position:relative}
+.subdown.idle::before, .wk-down::before{content:""; position:absolute; inset:0; margin:auto; width:85%; height:85%; box-sizing:border-box;
   border:2px solid var(--net); border-radius:50%; pointer-events:none; animation:pinPulse 2s ease-out infinite}
-@media(prefers-reduced-motion:reduce){ .subdown.idle svg{animation:none} .subdown.idle::before{display:none} }
+@media(prefers-reduced-motion:reduce){ .subdown.idle svg, .wk-down svg{animation:none} .subdown.idle::before, .wk-down::before{display:none} }
 @media(max-width:680px){ .subdown{bottom:14px} .subdown svg{width:40px; height:40px} }
 
 /* 넓은 화면의 고정 목차는 본문 왼쪽에 둔다. 본문에서는 기존 구역 필터와 판 전환만 유지한다. */
