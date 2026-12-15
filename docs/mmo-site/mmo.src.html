@@ -47,7 +47,7 @@
       <button class="tab" data-tab="projecth" role="tab" aria-controls="p-projecth" aria-selected="false"><b>3D MMO<span>RPG</span></b><span>언리얼 · 스킬 액션</span></button>
       <!-- MO 서버(12-03) — 옛 상위 탭 「NOX 서버」 · 「슈팅 서버」를 하나로 묶었다(11-30 사용자 「Nox랑 Lyra는 서로묶을예정」 · 시안 mo-server/ 를 옮김).
            두 프로젝트는 아래 프로젝트 줄(#mosel), 각 판의 보기(녹스 게임 소개 · 전체 구조 · 병목 개선 / 슈팅 게임 소개 · 전체 구조 · 12-07)는 판 안 줄(#mosub · #shsub) — 상태 · 주소는 tabs.js.
-           data-tab 이 mo 인 까닭: 옛 주소 #mo 와 기둥 표(tabs.js SUB · COVER)의 열쇠를 그대로 쓰려고 -->
+           data-tab 이 mo 인 까닭: 옛 주소 #mo 와 왼쪽 목차(tabs.js addGroup)의 열쇠를 그대로 쓰려고 -->
       <button class="tab" data-tab="mo" role="tab" aria-selected="false"><b>MO 서버</b><span>NOX · 슈팅</span></button>
       <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>인디게임</b><span>개발 중</span></button>
     </nav>
@@ -112,7 +112,7 @@
     <path d="M20 13v13M14.5 20.5 20 26l5.5-5.5" class="subtop-ar"/></svg></button>
 
   <!-- MO 서버 프로젝트 줄(12-03) — 상위 탭이 MO 서버일 때 둘째 줄. 고르기 · 판 여닫기 · 주소는 tabs.js(proj),
-       넓은 화면(1280 이상)에선 숨고 왼쪽 기둥이 이 단추를 대신 누른다(common.css · tabs.js 기둥 IIFE). 판 밖에 두는 까닭 — 두 판(#p-mo · #p-shooter)이 같이 쓴다 -->
+       넓은 화면(1280 이상)에선 숨고 왼쪽 기둥이 이 단추를 대신 누른다(common.css · tabs.js addGroup). 판 밖에 두는 까닭 — 두 판(#p-mo · #p-shooter)이 같이 쓴다 -->
   <div class="subtabs" id="mosel" hidden>
     <nav class="subnav" role="tablist" aria-label="MO 서버 프로젝트">
       <button class="subtab act" data-proj="nox" role="tab" aria-selected="true">NOX 서버</button>

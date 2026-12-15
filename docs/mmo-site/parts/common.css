@@ -67,7 +67,7 @@ html{scroll-padding-top:var(--nav-h)}
 /* 12-15 이전 탭은 두 줄이다: 이름 + 안에 뭐가 있는지 한 줄.
    이름만 두면 '부하 테스트' 가 뭘 보여주는 탭인지 눌러 보기 전엔 알 수 없다 —
    탭이 안 눌리는 원인은 생김새가 아니라 정보가 없는 것이었다. */
-/* 12-15 — 탭 이름은 한 줄로 두고 부제는 왼쪽 목차에서만 보여 준다(tabs.js). */
+/* 12-15 — 탭 이름은 한 줄로 둔다. 2D 탑뷰와 존 방식은 게임 소개에서 설명한다. */
 .tab{position:relative; display:flex; justify-content:center; align-items:center; padding:0; border:0;
   color:#9aacc7; white-space:nowrap; background:none; cursor:pointer; transition:color .15s}
 .tab b{font:700 clamp(17px,1.4vw,22px)/1.3 var(--sans); letter-spacing:-.025em}
@@ -228,7 +228,7 @@ html{scroll-padding-top:var(--nav-h)}
 /* ═══ 왼쪽 기둥 — 넓은 화면(1280 이상)의 메뉴 (2026-11-18) ═══
    처음에는 위 두 줄(.tabrow · .subtabs) + 소개 판 왼쪽 목록이 세 겹으로 쌓이고 왼쪽 끝이 셋으로 갈려
    메뉴가 본문의 머리로 안 읽혔다. 세 겹을 왼쪽 한 줄기로 모으고 본문을 화면 위끝부터 시작했다.
-   12-15부터 상위 탭은 위에 유지하고 현재 프로젝트의 하위 탭과 목록만 왼쪽에 모은다.
+   12-15부터 상위 탭은 위에 유지하고 현재 프로젝트 목차를 왼쪽 한 단계로 모은다.
    채우기와 대신 누르기는 tabs.js가 맡는다. 좁은 화면에서는 원래의 하위 줄을 쓴다.
    1280~1604px 본문 폭 = 화면 − 300(양옆 44씩 + 목차 188 + 틈 24). intro.css · mo.css의 1460 분기에서 본문 1160을 유지한다.
    기둥 폭이나 틈을 바꾸면 그 둘도 같이 고칠 것. */
@@ -245,7 +245,7 @@ html{scroll-padding-top:var(--nav-h)}
      clip-path 를 끄는 것은 아래 맨 위로 단추의 fixed 가 잘리지 않게 하려는 것이기도 하다(셸 .subdown 주석) */
   .wrap:has(#p-bneck:not([hidden])) .subtabs{position:relative; top:auto; background:none; box-shadow:none; clip-path:none}
   .wrap:has(#p-bneck:not([hidden])) .subtop{position:fixed; right:28px; bottom:28px; z-index:45}
-  /* 아래로 단추(.subdown)는 끈다 — 기둥의 1-2 차례(tabs.js SECT)가 「아래에 판이 더 있다」와 「그리로 가기」를 같이 한다(2026-11-18).
+  /* 아래로 단추(.subdown)는 끈다 — 기둥의 1-2 차례(tabs.js sections)가 「아래에 판이 더 있다」와 「그리로 가기」를 같이 한다(2026-11-18).
      좁은 화면은 기둥이 없어 단추가 그대로 남는다 */
   .wrap:has(#p-bneck:not([hidden])) .subdown{display:none}
   /* 1-2 판 셋을 한 화면씩(2026-11-20, 사용자 요청 「스크롤 안 내려도 한 화면에」) — 고른 판(.wrap 의 data-bn · tabs.js showBn)만 남긴다.
@@ -291,165 +291,34 @@ html{scroll-padding-top:var(--nav-h)}
      clip-path 가 쌓임 맥락을 만들어 DOM 상 뒤에 오는 그 띠가 붙어 따라오는 기둥을 덮었다(2026-11-18 렌더) */
   /* 경계선(2026-11-18) — 기둥 오른쪽에 화면 위아래 끝까지 닿는 선(#2e3a56)을 세워 메뉴와 본문을 가른다.
      바탕은 페이지 색 그대로 — 밝은 띠(#1a2234)를 깔아 봤다가 「원래 색에 선만」으로 뺐다. 떠 있는 카드 · 남색 띠는 시안에서 기각.
-     상단 메뉴 아래부터 선을 긋는다. 왼쪽 20px은 배경 그림과 초점 테두리용으로 두고 음수 여백으로 글자의 시작선을 맞춘다. */
-  .side:has(.sd-t.act){display:flex}
+     상단 메뉴 아래부터 선을 긋는다. 왼쪽 20px은 선택 배경과 초점 테두리용으로 두고 음수 여백으로 글자의 시작선을 맞춘다. */
+  .side:has(.sd-grp:not([hidden])){display:flex}
   .side{flex-direction:column; flex:0 0 208px; height:calc(100dvh - var(--nav-h));
-    margin:-10px 0 0 -20px; padding:18px 0 12px 20px; border-right:1px solid #2e3a56;
-    position:sticky; top:var(--nav-h); z-index:50; overflow-y:auto; font-family:var(--sans)}
-  /* :where 로 특이도를 0 으로 — .side button(0,1,1)이 .sd-s · .sd-l(0,1,0)의 글자 크기 · 굵기를 이겨서
-     하위 탭 · 목록이 둘 다 16px 로 같았다(2026-11-18 계산값 실측 — 그 전에 넣은 1.08 · .86rem 은 한 번도 안 먹었다).
-     여백을 여기서 0 으로 덮지 않는 것도 같은 까닭이었다 */
-  :where(.side) button{font:inherit; text-align:left; background:none; border:0; cursor:pointer}
-  .side button:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:4px}
-  /* 상위 — 이름 + 안에 뭐가 있는지 한 줄(옛 .tab 과 같은 두 줄 · 그 까닭은 위 .tab 주석). 켜진 것만 흰 글자.
-     왼쪽 파란 막대는 2026-11-23 뺐다(사용자 「큰 글자(슈팅서버) 옆에 파란색 바 없애는게 어때」) — 켜진 탭은 흰 글자와
-     그 아래 펼쳐진 하위 탭이 이미 보여 줘서 막대는 겹치는 표시였다.
-     안 고른 탭은 어둡게(#4b576d) + 설명 줄을 빼고 이름만(2026-11-23 시안 1 · 사용자가 1 · 2 · 4 를 합쳐 골랐다 「음 좋네 일단 이거 적용해봐」).
-     30px · 800 인 안 고른 탭 셋이 지금 보는 하위 탭(24px · 700)보다 무거워 눈이 지금 위치로 안 갔다. 크기 · 굵기는 그대로 두고 밝기로만 물린다
-     (켜짐 따라 크기 · 굵기가 바뀌면 누를 때 글자가 튄다 — 아래 굵기 주석). 설명 줄이 켜짐 따라 생기고 없어져도 누른 탭이 튀는 경우는 전과 같다 —
-     상위 탭을 바꾸면 펼친 하위 묶음이 접히고 펴져 그 아래 칸은 원래 다 움직이고, 그 위 칸은 둘 다 꺼진 탭이라 그대로다.
-     프로젝트 사이 가는 가로선(같은 날 시안 4) — 어디서 어디까지가 한 프로젝트인지 줄로 보인다. 오른쪽 24px 은 기둥 경계선에 안 닿게.
-     펼침 화살표(이름 오른쪽 ▸ · ▾)는 2026-11-24 뺐다 — 사용자 「미안한데 그냥 MMORPG옆에 '>' 이표시들 지우자 전부」.
-     11-23 시안 6 에서 사용자 「그래도 붙여주는게 나을듯? 한번 붙여봐」로 붙였고, 그때 나는 겹치는 표시라 빼자고 했다(펼친 쪽은 아래 목록이,
-     안 고른 쪽은 어두운 색이 이미 말한다). 접기는 그대로 — 켜진 탭을 다시 누르면 묶음이 접힌다(aria-expanded 도 그대로 · tabs.js 기둥 IIFE ·
-     같은 날 사용자 「버튼저거 한번 더누르면 아래 접히는게 나을듯?」). 모든 상위 탭 오른쪽 24px 은 가로선 끝을 기둥 경계선에서 띄우는 몫이다.
-     켜진 프로젝트 띠(2026-11-24) — 묶음이 있는 켜진 상위 탭은 높이 78px 띠가 되고 이름 · 설명 줄이 띠 아래쪽에 선다. 띠 위끝부터 묶음 끝까지
-     그 프로젝트의 게임 화면이 옅게 깔린다(아래 .sd-cover). 고른 경위 — 11-23 사용자가 시안 B 를 보고 「지금 유지하면서, 클릭한곳만 니가 저렇게
-     만든 것처럼 활성화되는방시은어때」 → 「그림근데 너무진하다 좀 옅게해줘」 → 「저 애니메이션이.. 아예 다 덮는건어떄? 예를들어 슈팅서버는
-     링크모음 위까지 렌더되는거지 옅게.」. 덮기 두 판(아래 경계 있음 · 아래로 흐려짐) 중 아래로 흐려짐을 내가 권했고 사용자가 「좋아」로 이어 갔다.
-     그림은 여덟 판 시안에서 사용자가 골랐다(tabs.js COVER). 띠 위 빈 자리는 그림이 가장 잘 보이는 곳이다(아래로 갈수록 흐려지므로).
-     띠의 왼쪽 -10 · 오른쪽 안쪽 12 는 그림 상자가 글자보다 10px 밖에서 시작하고 글자가 상자 끝에 붙지 않게 — margin 음수 = padding 이라
-     이름 자리는 그대로다. 띠 위 가로선은 뺀다(그림 상자 위끝이 경계를 대신한다) */
-  /* 12-15 — 프로젝트 전환은 상단에서 하고, 목차에는 선택한 제목과 그 묶음만 표시한다. */
-  .sd-t, .sd-t:not(.act) + .sd-grp{display:none}
-  .sd-t.act{position:relative; display:flex; flex-direction:column; gap:3px; justify-content:flex-end; color:#fff;
-    min-height:72px; margin:0 20px 0 -10px; padding:10px 12px 9px 10px}
-  /* 굵기는 켜짐과 상관없이 고정(2026-11-20) — 상위 800 · 하위 탭 700. 전에는 켜지면 굵어졌다(상위 700→800 · 하위 400→700).
-     켜짐은 밝기(흰 글자) + 막대 · 점 · 알약(2026-11-23 부터 알약 하나)으로 이미 드러나서 굵기는 겹치는 신호였고, 누르는 순간 글자가 확 바뀌어 보였다.
-     값은 시안 1안 — 지금 켜진 칸의 굵기를 처음부터 쓴다. 한 단계 위(둘 다 900)는 한글 획이 뭉쳐 기각 */
-  /* 줄바꿈 금지 + 자간 −.03em(2026-12-01) — 첫 탭 이름을 「2D MMORPG」로 바꾸자 30px 에서 글자 폭이 글자 칸 182px(240 − 34 − 24)을
-     넘어 「2D / MMORPG」 두 줄로 꺾였다. 줄바꿈만 막으면 글자 끝(229px)이 켜진 탭 바탕판 끝(225px)보다 5px 밖으로 나가서(1920×1080 실측),
-     사용자가 맞춘 크기(30px) 대신 자간을 줄여 판 안에 넣는다 */
-  .sd-t b{font-size:1.5rem; font-weight:800; line-height:1.2; white-space:nowrap; letter-spacing:-.03em}
-  .sd-t span{font-size:.9rem; font-weight:600; color:var(--mut)}
-  /* 하위 — 글자만(2026-11-24 아이콘을 뺐다 · 아래). 그 전 차례:
-     옛 점(켜지면 파란 점)은 사용자 「게임소개 옆에 왼쪽에 점있는거 이 디자인 별로같은데」로 뺐다 — 켜짐은 흰 글자가 이미 말했다.
-     시안 다섯(선 칠하기 · 글자만 · 가지선 · 묶음 상자 · 아이콘) 중 사용자가 묶음 상자 + 아이콘을 골랐다(「묶음상자 +아이콘에 …」).
-     묶음 상자(고른 하위 탭 + 그 아래 목록을 연한 바탕 하나로)는 같은 날 넣었다가 뺐다 — 「그 배경칠하는거는 가장아래탭에
-     색칠하는거 말고는 색넣는거는빼줘」. 바탕색은 가장 깊은 켜진 칸의 알약 하나만 진다(아래 알약 주석).
-     묶음 왼쪽 회색 세로선(소속 표시)도 같은 날 뺐다(「왼쪽에 길다란 바 저건뭐야? 저거빼줘」) — 소속은 들여쓰기가 낸다.
-     하위 탭 앞 선 아이콘(게임패드 · 구조도 · 계기판 — 직접 그린 24칸 선 그림을 mask 로, 자리 순서로 붙였다)은 2026-11-24 뺐다.
-     11-23 사용자 「아이콘은 그냥뺄까? 니생각은어때」 → 「모양도 마음에안들고.. 옅게하는건 시안줘봐」로 옅게 한 넷과 뺀 판을 나란히 찍었고 내가 뺀 판을 권했다 —
-     옅게 해도 마음에 안 드는 모양이 남고, 들임을 두면 층은 들여쓰기와 글자 크기로 갈리고, 켜진 칸은 흰 글자와 파란 바탕이 이미 보인다.
-     덮기 그림(.sd-cover)과 같이 넣었다.
-     파랑은 알약 하나에만(같은 날 시안 1) — 켜짐 표시가 흰 글자 · 파란 아이콘 · 알약 셋으로 갈려 있었다. 처음엔 켜짐 --net 이었다.
-     왼쪽 시작선은 셋 — 상위 이름 줄 · 하위 탭 글자(18px 들임) · 목록 글자(34px 들임). 1920 창 44 · 60 · 78.
-     11-23 시안 2 에서 아이콘을 상위 이름 줄에 세워 맞춘 줄(하위 탭 · 목록 둘 다 78)을 아이콘을 뺀 뒤에도 그대로 뒀다가 11-24 하위 탭만 당겼다(아래 목록 주석).
-     그 전에는 상위 글자 44 · 아이콘 62 · 목록 알약 77 · 글자 95 로 넷이었다(1920 창).
-     움직임 셋(2026-11-23 · 사용자 「좋아 1,2,4적용해봐」) — ① 묶음 펼침 · 접힘(여기) ② 파란 바탕 미끄러짐(아래 .sd-ind) ③ 마우스 올린 칸의 옅은 바탕(아래).
-     시안 여섯(지금 · 미끄러짐 · 펼침 · 차례로 나타남 · 마우스 올림 · 다 합침)을 같은 각본 영상으로 찍어 골랐다. 「차례로 나타남」(칸이 하나씩 떠오름)은
-     열 때마다 칸이 다 나오기까지 0.4초를 기다리게 해서 뺐다 — 11-20 탭 전환도 차분한 흐림 하나를 골랐다(tabs.js 탭 전환 페이드 주석).
-     펼침 · 접힘 = 숨김(hidden)을 display:none 대신 높이 0 으로 — interpolate-size 로 height:auto ↔ 0 을 transition 한다(.side 에 켬).
-     안이 그대로 놓여 있어서 접힌 묶음의 칸 자리도 잴 수 있다(파란 바탕이 펼치기 전에 제자리에 선다 · tabs.js place).
-     위아래 틈은 padding 이 아니라 margin 에(전 margin 2 · padding 2 → margin 4, 아래도 14 + 2 → 16 · .side 가 flex 라 margin 이 안 겹친다) —
-     padding 이 0 → 2px 로 움직이면 그동안 칸만 내려가 처음 잰 파란 바탕이 2px 위에 남았다(렌더 대조).
-     flex-shrink:0 — overflow 를 주면 flex 칸의 최소 높이가 0 이 되어, 기둥(높이 100vh)보다 길 때 기둥이 스크롤되지 않고 묶음이 줄어 아래 칸이 잘렸다
-     (2026-11-24 1536×600 MMORPG 401 중 313 만 보임 · 움직임을 넣은 11-23 판부터. 그 전 판은 스크롤됐다).
-     visibility 는 다 접힌 뒤에 꺼서(0.32초 늦게) 접힌 칸에 Tab 이 안 머문다. overflow 가 칸 밖 테두리를 자르므로 묶음 안 포커스 테두리는 안쪽으로 그린다.
-     묶음을 왼쪽 10px 넓히던 것(margin 음수 = padding)은 칸 바탕이 아이콘 줄 10px 앞에서 시작해 overflow 에 잘려서였다 — 아이콘을 뺀 뒤(11-24)
-     바탕이 들임 안에서 시작해 넓힘을 뺐다(글자 자리는 그대로).
-     칸 상자는 켜짐과 상관없이 바탕 모양 그대로(글자 10px 앞부터 · 오른쪽 12 · 둥근 9) — 파란 바탕이 칸 상자를 그대로 따라가고 마우스 바탕도 같은 모양이 된다.
-     값(0.32초 · 곡선)은 시안 그대로. 움직임 끄기 설정이면 이 파일 맨 아래 prefers-reduced-motion 전역 규칙이 다 끈다 */
-  .side{--sd-ease:cubic-bezier(.3,.8,.25,1); interpolate-size:allow-keywords}
-  .sd-grp{position:relative; display:flex; flex-direction:column; flex-shrink:0; overflow:hidden; margin:4px 0 16px;
-    transition:height .32s var(--sd-ease), margin .32s var(--sd-ease), opacity .25s, visibility 0s}
-  .sd-grp[hidden]{display:flex; height:0; margin-top:0; margin-bottom:0; opacity:0; visibility:hidden;
-    transition:height .32s var(--sd-ease), margin .32s var(--sd-ease), opacity .2s, visibility 0s .32s}
-  .sd-grp button:focus-visible{outline-offset:-2px; border-radius:9px}
-  .sd-s{position:relative; display:flex; align-items:center; margin:0 12px 0 6px; padding:7px 0 7px 10px; border-radius:9px; font-size:1.28rem; font-weight:700; color:var(--mut); transition:color .15s, background-color .15s}
-  .sd-s:hover{color:var(--ink)}
-  .sd-s.act{color:#fff}
-  /* 소개 판 목록 — 셋째 겹이라 한 단 더 들이고 글자를 줄인다. 켜진 것은 파란 글자
-     (2026-11-18) 글자를 크게 — 상위 19.5 → 30 · 하위 16 → 24 · 목록 16 → 19.5px(시안 L1). 한 단계 더 큰 L2(35 · 27 · 22)는
-     1920×940 에서 기둥이 919px 까지 차 여유가 없어 기각. 목록 굵기는 보통(상속) — 시안에서 본 그대로다(하위 탭 굵기는 위 .sd-t b 주석).
-     들임 34px = 상위 이름 줄에서 목록 글자까지(2026-11-23 아이콘 24 + 틈 10 으로 맞춘 줄 · 처음 33 = 24 + 9). 아이콘을 뺀 뒤(11-24)에도 그대로 둬서
-     하위 탭과 목록이 한 글자 줄에 섰는데, 같은 날 하위 탭만 18px 당겼다(margin 24 → 6 · 1920 창 글자 78 → 60).
-     사용자 「게임소개, 전체구조, 병목개선 저건 약간 왼쪽으로 땡기는게 가독성이 더좋지않겠나」 — 층은 셋인데 시작선이 둘이라
-     「개요」가 「게임 소개」 아래 칸이라는 것이 글자 크기로만 보였다. 시안 일곱(하위 탭 60 · 52 · 44 · 56, 목록 78 · 84 · 66 · 90 · 100 · 112) 중
-     사용자가 이 판(하위 탭 60 · 목록 78 그대로)을 골랐다. 내 추천은 목록을 더 들인 판(56 · 100)이었다.
-     하위 탭은 54 보다 더 당기지 못한다 — 바탕이 글자 10px 앞부터라 묶음 왼쪽 끝(1920 창 44)을 넘으면 overflow 에 잘린다.
-     바탕은 둘 다 글자 10px 앞부터(하위 탭 margin 6 · 목록 margin 24, 둘 다 + padding 10).
-     전에는 30px = 하위 탭 글자 시작(점 8 + 틈 9 = 17)보다 13px 안쪽이었다.
-     원래 단추의 번호(<i>01</i>)는 기둥에서 끈다 — 목록은 차례가 아니고(사냥 · 파티 · 우편) 첫 칸 「개요」엔 번호가 없다 */
-  .sd-list{display:flex; flex-direction:column; margin:0 0 4px}
-  .sd-list[hidden]{display:none}   /* MO 서버 — 안 고른 프로젝트의 보기 줄(12-03 · tabs.js gated · 시안 그대로) */
-  .sd-l{position:relative; display:flex; align-items:baseline; margin:0 12px 0 24px; padding:5px 0 5px 10px; border-radius:9px; font-size:1.08rem; color:var(--mut); transition:color .15s, background-color .15s}
-  .sd-l i{display:none}
-  .sd-l:hover{color:var(--ink)}
-  .sd-l.act{color:var(--net)}
-  /* 지금 보는 칸은 채운 알약으로(2026-11-18) — 글자 색만으론 기둥이 글자 목록으로 읽혔다.
-     알약은 가장 깊은 켜진 칸 하나에만 — 아래 목록에 켜진 칸이 있으면 하위 탭엔 안 깐다(두 알약이 붙어 한 덩어리로 보였다).
-     margin 음수 = padding 이라 글자 자리는 그대로다. 왼쪽 끝은 하위 탭 · 목록 둘 다 글자 10px 앞(2026-11-24).
-     사용자 「근데 5번.. 저 색깔 칠한디자인이 아쉬운데.. 그 자기앞단 선에 맞춰야하지않을까?」 — 아이콘을 빼자 아이콘 자리까지 덮던 바탕이
-     글자 앞에 빈 파란 띠로 남아 글자가 바탕 안에서 오른쪽으로 쏠려 보였다. 11-23 시안 2 는 아이콘 줄 10px 앞, 그 전에는 52 · 77 로 갈렸다.
-     2026-11-23 부터 바탕은 칸이 아니라 묶음마다 하나인 .sd-ind 가 진다 — tabs.js place 가 켜진 칸 자리로 옮기고 top · height transition 이 미끄러뜨린다
-     (앞 칸에서 새 칸으로 가는 길이 보인다). .sd-ind 는 묶음의 첫 자식이고, 칸은 position:relative 라 문서 순서대로 바탕 위에 칠해진다.
-     처음 놓을 때는 opacity 0 → 1(.on). 마우스 바탕은 켜지지 않은 칸에만 — 켜진 칸은 파란 바탕이 이미 깔려 있다 */
-  .sd-s.act:not(:has(+ .sd-list .sd-l.act)), .sd-l.act{color:#9fdcff}
-  .sd-ind{position:absolute; left:0; top:0; border-radius:9px; background:rgba(108,199,255,.16); pointer-events:none; opacity:0;
-    transition:top .32s var(--sd-ease), height .32s var(--sd-ease), opacity .15s}
-  .sd-ind.on{opacity:1}
-  .sd-grp > .sd-s:not(.act):hover, .sd-l:not(.act):hover{background-color:rgba(255,255,255,.05)}
-  /* 켜진 프로젝트 덮기 그림(2026-11-24) — 띠(위 .sd-t 주석) 위끝부터 묶음 끝 10px 아래까지 그 프로젝트의 게임 화면 한 장을 옅게 깐다.
-     상자는 기둥의 첫 자식 하나(.sd-cover)이고 tabs.js cover 가 켜진 띠 · 묶음 자리를 재서 옮긴다 — 묶음이 펴지고 접히는 동안에는
-     ResizeObserver 가 매 프레임 다시 잰다(묶음 높이가 바뀌는 동안 그 아래 띠도 따라 움직인다). 그림 파일과 고른 경위는 tabs.js COVER 표.
-     그림 25% — 시안 40% 로 넣은 뒤 11-24 사용자 「좀만더 낮춰줄래? 배경 그림을. 더옅게. 지금은 너무 가독성 해치는거같아」로 내렸다
-     (40 → 25 는 왼쪽 글자 자리에 비치는 양이 막을 거쳐 11% → 7% 가 되는 한 단계).
-     채도 .8(그 전 「그림근데 너무진하다 좀 옅게해줘」), 어두운 막은 왼쪽 .86 → 70% 자리 .7 → 오른쪽 끝 .18(글자가 왼쪽에 있어
-     그림 주인공은 오른쪽에 둔다). 막은 시안 .72 → 60% .42 → .18 이었는데, 25% 로 내린 뒤 사용자 「더낮추는건 별로야? 니생각은어떄?」에
-     내가 전체를 더 낮추기보다 글자 쪽만 어둡게 하자고 권했고 「니권장대로해서 전후비교」로 넣었다 — 글자는 칸 폭의 5~78% 에 있어
-     70% 까지를 어둡게 두고 그 오른쪽만 그림이 살아난다(오른쪽 끝 비침 20% 는 그대로). 위 45% 까지 그대로 보이다 아래로 흐려져 끝난다(목록이 몰린 아래쪽이 가장 깨끗해 글자가 편하다).
-     진하게(그림 65%) 판도 찍었지만 밝은 바닥 그림에서 글자 대비가 2.5 까지 떨어져 뺐다.
-     그림 위 흐린 글씨(--mut)는 띠 · 묶음 안에서만 #8496b3 → #b4c2d8 — 글자 뒤 배경 밝기로 잰 대비가 NOX 그림에서 3.5 까지 내려갔다(읽기 기준 4.5).
-     밝힌 뒤 최저 MMORPG 7.1 · NOX 5.7 · 슈팅 8.1(그림 40% 때 · 1920×1080 게임 소개 화면 · 그림 없는 그 전 사이트 6.2),
-     25% 로 내린 뒤 7.8 · 7.0 · 8.5, 글자 쪽 막을 진하게 한 뒤 8.5 · 8.1 · 8.8(같은 셈).
-     띠 아래 틈은 10(전 4) — 띠 이름과 첫 하위 탭이 붙어 보이지 않게. 접히면 다른 묶음처럼 0 으로 간다.
-     프로젝트를 바꾸면 새 그림이 0.35초 흐릿하게 나타난다(움직임 끄기면 이 파일 맨 아래 전역 규칙이 끈다) */
-  .sd-cover{position:absolute; z-index:0; display:none; border-radius:12px 12px 0 0; overflow:hidden; pointer-events:none; isolation:isolate;
-    -webkit-mask:linear-gradient(#000 45%, transparent); mask:linear-gradient(#000 45%, transparent)}
-  .sd-cover.on{display:block}
-  .sd-cover.in{animation:sd-cover-in .35s ease}
-  @keyframes sd-cover-in{from{opacity:0}}
-  .sd-cover::after{content:""; position:absolute; inset:0; z-index:-2; background:var(--img) center top/cover; opacity:.25; filter:saturate(.8)}
-  .sd-cover::before{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(13,18,32,.86) 0%, rgba(13,18,32,.7) 70%, rgba(13,18,32,.18) 100%)}
-  .side > .sd-t, .side > .sd-grp{z-index:1}
-  .sd-t.act + .sd-grp:not([hidden]){margin-top:10px}
-  .sd-t.act:has(+ .sd-grp), .sd-t.act + .sd-grp{--mut:#b4c2d8}
+    margin:-10px 0 0 -20px; padding:34px 0 12px 4px; border-right:1px solid #2e3a56;
+    position:sticky; top:var(--nav-h); z-index:50; overflow-y:auto; font-family:var(--sans);
+    --row-space:clamp(6px,1.2vh,14px); --sd-ease:cubic-bezier(.3,.8,.25,1)}
+  /* 본문 첫 카드와 같은 높이부터 시작한다. 버튼의 들여쓰기는 상단 탭의 글자 시작선에 맞춘다. */
+  .sd-grp:not([hidden]){position:relative; display:flex; flex-direction:column; flex-shrink:0;
+    margin:6px 12px 16px 6px; gap:var(--row-space)}
+  .sd-s{position:relative; display:flex; align-items:center; padding:7px 0 7px 10px; border:0;
+    border-radius:9px; background:none; cursor:pointer; font:inherit; font-size:1.28rem; font-weight:600;
+    text-align:left; color:#b4c2d8; transition:color .15s, background-color .15s}
+  .sd-s:focus-visible{outline:2px solid var(--net); outline-offset:-2px}
+  .sd-s:not(.act):hover{color:var(--ink); background-color:rgba(255,255,255,.05)}
+  .sd-s.act{font-weight:650; color:#9fdcff}
+  /* 선택 배경은 첫 자식으로 두고 글자 아래에서 움직인다. */
+  .sd-ind{position:absolute; left:0; right:0; border-radius:8px; background:rgba(108,199,255,.10);
+    pointer-events:none; transition:top .32s var(--sd-ease), height .32s var(--sd-ease)}
+  @media(prefers-reduced-motion:reduce){.sd-ind{transition:none}}
 }
 /* 낮은 창에서는 목차의 행 간격을 줄이고, 그래도 넘치면 기둥 안에서 스크롤한다. */
 @media (min-width:1280px) and (max-height:760px){
-  .side{padding-top:12px; padding-bottom:6px}
-  .sd-t.act{min-height:59px} .sd-t span{font-size:.86rem}
-  .sd-grp{margin-bottom:10px}   /* 전 8 + padding 2 — 위 .sd-grp 주석 */
+  .side{padding-bottom:6px}
+  .sd-grp{margin-bottom:10px}
   .sd-s{font-size:1.18rem; padding-block:6px}
-  .sd-l{font-size:1.02rem; padding-block:3px}
-}
-
-/* MO 서버와 인디게임은 게임 목록부터 시작한다. 상위 제목을 접는 단추와 그 배경은 쓰지 않는다. */
-@media (min-width:1280px){
-  .side .sd-direct.act{display:none}
-  .sd-direct.act + .sd-grp:not([hidden]){margin-top:6px}
-  .side:has(.sd-direct.act){padding-top:34px; padding-left:4px;
-    --row-space:clamp(6px,1.2vh,14px); --sub-space:clamp(3px,.65vh,8px)}
-  .sd-direct + .sd-grp .sd-s{font-weight:600}
-  .sd-direct + .sd-grp .sd-s.act{font-weight:650}
-  .sd-direct + .sd-grp .sd-s + .sd-s{margin-block-start:var(--row-space)}
-  .sd-direct + .sd-grp .sd-list{gap:var(--sub-space); margin-top:2px}
-  .sd-direct + .sd-grp .sd-l{--mut:#9eafc8}
-  .sd-direct + .sd-grp .sd-ind{background:rgba(108,199,255,.10); border-radius:8px}
 }
 @media (min-width:1280px) and (max-height:600px){
-  .side:has(.sd-direct.act){padding-top:16px; --row-space:4px; --sub-space:2px}
+  .side{padding-top:16px; --row-space:4px}
 }
 
 .panel{margin-top:8px}
