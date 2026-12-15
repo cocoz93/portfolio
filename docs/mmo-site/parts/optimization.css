@@ -11,8 +11,8 @@
 #p-optimization{margin-top:120px;padding-bottom:44px;background:#121a2b;box-shadow:0 0 0 100vmax #121a2b;clip-path:inset(0 -100vmax);border-top:1px solid var(--line)}
 /* ※ 2026-11-20 1280 이상에서는 위 병목 지도 판이 첫 화면을 꼭 채운다(bneck-tail.css 끝 블록) — 120 틈을 남기면
      첫 화면 아래끝에 이 띠가 비친다. 틈을 0 으로 해 화면 바로 아래에서 시작하고, 기둥의 「핵심 최적화」로 건너오면
-     이 띠가 화면 한 장을 채우게 최소 높이를 100vh 로 둔다. */
-@media (min-width:1280px){#p-optimization{margin-top:0;min-height:100vh}}
+     이 띠가 상단 메뉴 아래 남은 화면을 채우도록 최소 높이를 정한다. */
+@media (min-width:1280px){#p-optimization{margin-top:0;min-height:calc(100vh - var(--nav-h))}}
 /* ※ 2026-11-20 1280 이상에서는 판 셋이 한 화면씩이다(common.css 같은 날 주석) — 이 판이 쪽 맨 위에 오면 .wrap 위 여백(10)만큼
      띠 위에 페이지 바탕 줄이 비치고 쪽이 화면보다 10px 길어진다. 그만큼 끌어올려 띠가 화면 위끝부터 깔리게 한다
      — 나뉘기 전 기둥으로 이 판까지 내려왔을 때와 같은 모습이다. */

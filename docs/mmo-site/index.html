@@ -37,6 +37,10 @@
      1536 은 양옆이 177px 씩 남아 휑했고, 1760 은 실서버 판 액자가 906px 로 화면을 꽉 채웠다(1640 은 852px — 10-29 에 정한 850 과 같다).
      녹화 쪽 하한(1400)은 client.css */
   --band-max:1640px;
+  /* 탭과 목차 제목, 프로젝트 카드가 같은 선에서 시작한다. 1516은 work.js의 개발 이력 최대 폭. */
+  --page-inset:max(clamp(28px, 4vw, 44px), (100% - 1516px) / 2);
+  --nav-h:clamp(62px, 5vw, 78px);
+  --sub-h:68px;   /* 병목 개선의 고정 하위 줄 = 위아래 여백 + 맨 위로 단추 + 경계선 */
   --sans:'Pretendard',-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --mono:'JetBrains Mono',ui-monospace,"Cascadia Code",Consolas,"D2Coding",monospace;
 }
@@ -44,7 +48,8 @@
 body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.6;
   -webkit-font-smoothing:antialiased; word-break:keep-all; font-variant-numeric:tabular-nums;
   background-image:radial-gradient(rgba(108,199,255,.05) 1px, transparent 1px); background-size:26px 26px}
-.wrap{max-width:1900px; margin:0 auto; padding:10px 20px 22px}
+html{scroll-padding-top:var(--nav-h)}
+.wrap{padding:10px var(--page-inset) 22px}
 
 /* stage (isometric diagram) */
 /* flow-root — 맨 끝 자식인 버튼 줄(.stage-ctl)의 아래 여백 16 이 판 밖으로 새지 않게 막는다(여백 겹침).
@@ -66,31 +71,35 @@ body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); 
 
 /* tabs */
 /* 탭 이름에는 기술 약어(IOCP·RIO)를 넣지 않는다 — 탭 축은 '만든 서버'고, 전송 방식은 그 안에서 바뀌는 것이다.
-   대신 스택은 탭 줄 오른쪽 끝 메타 텍스트로 뺐다(RIO 가 붙으면 이 줄만 늘리면 된다).
-   밑선은 .tabs 가 아니라 이 줄이 갖는다 — 탭의 margin-bottom:-1px 이 덮는 대상이 여기로 옮겨왔다.
+   탭 줄 오른쪽 끝은 DEV LOG와 포트폴리오 홈에서 쓴다.
+   밑선은 .tabs 가 아니라 이 줄이 갖는다 — 탭의 ::after가 이 선을 덮는다.
    한 줄로 화면 끝까지 긋는다. 활성 탭의 파란 밑줄(3px)이 그 자리를 덮어,
    '끝까지 이어지는 한 줄인데 켜진 구간만 파랗다' 로 읽힌다. 아래 하위 줄도 같은 짜임이다. */
-.tabrow{position:relative; display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap;
-  border-bottom:1px solid var(--line)}
+.tabrow{position:sticky; top:0; z-index:64; display:flex; align-items:center; height:var(--nav-h);
+  padding:0 var(--page-inset); gap:clamp(16px,1.7vw,32px); border-bottom:1px solid #293751;
+  background:rgba(13,18,32,.96); backdrop-filter:blur(18px)}
 /* ※ 좁은 화면 규칙은 이 파일 아래쪽, 탭 규칙을 다 쓴 뒤에 있다.
      여기(정의보다 위)에 두면 특정도가 같아 뒤에 오는 기본 규칙이 전부 덮어 버린다. */
-.tabs{display:flex; gap:6px; margin:0; flex-wrap:wrap}
-/* 포트폴리오 홈(12-07 · 링크 모음을 빼며 옮겨 옴 — 셸 탭 줄 주석) — 탭 줄 오른쪽 끝의 작은 글자 문. 넓은 화면에선 줄째 숨고 기둥 맨 아래 .sd-home 이 대신한다 */
-.tr-home{margin:0 4px 13px auto; font-size:.85rem; font-weight:600; color:#788aa6; text-decoration:none; white-space:nowrap; transition:color .15s}
-.tr-home em, .sd-home em{font-style:normal; color:var(--net)}
-.tr-home:hover, .sd-home:hover{color:var(--ink)}
-.tr-home:focus-visible, .sd-home:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:4px}
-/* 탭은 두 줄이다: 이름 + 안에 뭐가 있는지 한 줄.
+.tabs{display:flex; height:100%; gap:clamp(22px,3.3vw,60px)}
+/* 12-15 이전 탭은 두 줄이다: 이름 + 안에 뭐가 있는지 한 줄.
    이름만 두면 '부하 테스트' 가 뭘 보여주는 탭인지 눌러 보기 전엔 알 수 없다 —
    탭이 안 눌리는 원인은 생김새가 아니라 정보가 없는 것이었다. */
-.tab{display:flex; flex-direction:column; align-items:flex-start; gap:3px; line-height:1.2;
-  padding:14px 26px 15px; font-weight:700; color:var(--mut); background:none; border:none;
-  border-bottom:3px solid transparent; margin-bottom:-1px; cursor:pointer; transition:color .15s, border-color .15s}
-.tab b{font-size:1.42rem; font-weight:700}   /* 1.3 → 1.42 (2026-10-28) — 층을 더 벌린다 */
-.tab span{font-size:.78rem; font-weight:600; color:#788aa6; transition:color .15s}
-.tab:hover{color:var(--ink)}
-.tab.act{color:#fff; border-bottom-color:var(--net)}
-.tab.act span{color:var(--mut)}
+/* 12-15 — 탭 이름은 한 줄로 두고 부제는 왼쪽 목차에서만 보여 준다(tabs.js). */
+.tab{position:relative; display:flex; justify-content:center; align-items:center; padding:0; border:0;
+  color:#9aacc7; white-space:nowrap; background:none; cursor:pointer; transition:color .15s}
+.tab b{font:700 clamp(17px,1.4vw,22px)/1.3 var(--sans); letter-spacing:-.025em}
+.tab > span{display:none}
+.tab:hover, .tab.act{color:var(--ink)}
+.tab::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; border-radius:3px 3px 0 0;
+  background:#65c1ff; transform:scaleX(0); transition:transform .18s ease}
+.tab.act::after{transform:scaleX(1)}
+.tr-log, .tr-home{display:inline-flex; align-items:center; gap:7px; color:#9cafc9; white-space:nowrap; text-decoration:none;
+  line-height:1.3; font-weight:600; font-size:clamp(13px,1.08vw,16px); letter-spacing:-.01em; transition:color .15s}
+.tr-log{margin-left:auto}
+.tr-home::before{content:""; width:1px; height:14px; background:#34425c; margin-right:clamp(8px,1.3vw,24px)}
+.tr-home em, .tr-log em{font-style:normal; color:var(--net)}
+.tr-home:hover, .tr-log:hover{color:var(--ink)}
+.tr-home:focus-visible, .tr-log:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:4px}
 .tab:focus-visible{outline:2px solid var(--net); outline-offset:-2px; border-radius:6px}
 /* 하위 탭 — 상위 탭(MMO 서버) 안에서만 뜬다. 이 둘은 나란한 선택지가 아니라 순서다:
    만들었다(전체 구조) → 재서 고쳤다(병목 개선).
@@ -103,7 +112,7 @@ body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); 
    하위가 하위로 안 보이던 옛 원인은 둘 사이에 탭줄 밑선이 '혼자' 끼어 있던 것이었다.
    지금은 그 선이 양쪽 층에 하나씩 있어 층의 바닥으로 읽히고, 소속은 들여쓰기가 낸다:
    줄 전체는 화면 폭을 다 쓰되(그래야 바닥선이 끝까지 간다) 글자만 활성 탭 왼쪽 끝에 맞춘다.
-   --tabx 는 스크립트가 채우고, 26px 은 .tab 의 좌우 안쪽 여백이다(글자끼리 맞물리는 값).
+   --tabx 는 tabs.js에서 탭 목록 시작선과 현재 탭 사이의 거리로 채운다.
    ※ 여기까지 오면서 기각된 모양들. 되돌리지 않기 위해 남긴다:
      · 아래로 열린 상자(좌·우·아래 테두리 + 위 탭 밑선을 두 토막으로): 탭 두 층만 도형을 갖게 돼
        '위는 선, 아래는 상자' 로 말이 갈렸다. 화면 전체로 보면 이 판 하나가 씬과 시선을 다툰다.
@@ -120,7 +129,7 @@ body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); 
 .subtabs{position:relative;   /* 구역 필터가 이 줄 아래에 absolute 로 걸린다 */
   display:flex; align-items:baseline; gap:30px;
   margin:0; width:100%; min-height:62px;
-  padding:14px 0 13px calc(var(--tabx,0px) + 26px);
+  padding:14px 0 13px var(--tabx,0px);
   border-bottom:1px solid var(--line)}
 .subtabs[hidden]{display:none}
 /* 탭 목록은 한 겹 안에 모은다 — 줄의 오른쪽 끝은 그 줄의 부가물(1-1 은 구역 필터,
@@ -151,39 +160,49 @@ body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); 
 .subtab.act::before{background:var(--net); box-shadow:0 0 8px var(--net)}
 /* 담는 도형이 없으니 초점 테두리는 글자에서 조금 띄운다 */
 .subtab:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:4px}
-/* 창이 좁아 탭줄이 두 줄로 접히면 활성 탭의 x 를 따라가는 게 뜻을 잃는다(둘째 줄 기준이 된다).
-   그때는 들여쓰기를 포기하고 고정값으로 눕힌다 — 어긋난 자리보다 낫다. */
-body.subdetach .subtabs{padding-left:16px}
-
 /* ═══ 좁은 화면 — 탭 두 층 ═══
    반드시 위 규칙들 '뒤' 에 온다. 특정도가 같으므로 순서로만 이긴다(앞에 두면 한 줄도 안 먹는다).
-   메타 텍스트는 탭이 줄바꿈되며 탭처럼 얹히므로 숨긴다.
-   하위 탭은 줄바꿈시키지 않는다 — 두 단계가 위아래로 갈리면 층이 헛돈다. 대신 값을 줄인다.
-   들여쓰기(calc)는 그대로 두고 .tab 의 좌우 여백에 맞춰 26 → 14 → 12 로 따라 내린다.
-   ※ .subtabs 아래 여백을 줄이면 .subtab 의 margin-bottom 도 같이 줄여야 한다
+   좁은 화면에서는 외부 링크를 첫 줄로 올려 탭 다섯 개를 한 줄에 유지한다.
+   하위 탭은 줄바꿈시키지 않는다 — 두 단계가 위아래로 갈리면 층이 헛돈다. 대신 값을 줄인다. */
+@media(max-width:960px){
+  :root{--page-inset:20px; --nav-h:58px}
+  .tabrow{gap:14px} .tabs{gap:clamp(16px,2.4vw,24px)} .tab b{font-size:16px}
+  .tr-home::before{margin-right:7px}
+}
+@media(max-width:760px){
+  :root{--nav-h:82px}
+  .tabrow{display:grid; grid-template-columns:1fr auto; grid-template-rows:34px 1fr; row-gap:0}
+  .tabs{grid-column:1 / -1; grid-row:2; justify-content:space-between; gap:0}
+  .tr-home{grid-area:1/1} .tr-log{grid-area:1/2} .tr-home::before{content:none}
+  .tab b{font-size:clamp(13px,3.4vw,16px)} .tr-home, .tr-log{font-size:12px}
+  .subtabs{padding-left:0; gap:12px}
+}
+@media(max-width:460px){.tab b span{display:none}}
+/* ※ .subtabs 아래 여백을 줄이면 .subtab 의 margin-bottom 도 같이 줄여야 한다
      (= -(아래 여백 + 1)). 안 맞추면 파란 밑줄이 바닥선에서 떠오르거나 파고든다. */
 @media(max-width:680px){
-  .tab{padding:11px 14px 12px} .tab b{font-size:1.12rem} .tab span{font-size:.7rem}
-  .subtabs{gap:20px; min-height:54px; padding:11px 0 10px calc(var(--tabx,0px) + 14px)}
+  :root{--sub-h:56px}
+  .subtabs{min-height:54px; padding:11px 0 10px}
   .subnav{gap:22px}
   .subtab{font-size:1.02rem; gap:8px; padding-bottom:10px; margin-bottom:-11px} }
 @media(max-width:430px){
-  .subtabs{gap:16px; min-height:48px; padding:9px 0 9px calc(var(--tabx,0px) + 12px)}
+  :root{--sub-h:53px}
+  .subtabs{min-height:48px; padding:9px 0}
   .subnav{gap:18px}
   .subtab{font-size:.92rem; gap:7px; padding-bottom:9px; margin-bottom:-10px} }
 
 /* ── 1-2 병목 개선에서만 하위 탭 줄이 화면 위에 붙어 따라온다(2026-10-28) ──
    1-2 는 병목 지도 → 핵심 최적화 → 결과 판으로 길게 내려가서, 다른 하위 탭으로 가려면 맨 위까지 올라가야 했다.
-   1-1 은 거의 한 화면이라 붙이지 않는다. 상위 탭 줄까지 붙이면 1920 화면의 16% 를 늘 가려서 하위 줄만 붙인다.
+   1-1은 거의 한 화면이라 하위 줄을 붙이지 않는다. 1-2의 하위 줄은 고정된 상위 탭 바로 아래에 둔다.
    조건은 tabs.js 가 여닫는 #p-bneck[hidden] 하나로 건다 — 스크립트를 따로 두지 않는다.
    바탕: 뒤가 비치지 않게 --bg 를 깔고, .wrap 좌우 여백까지 덮도록 그림자로 화면 끝까지 늘린다
    (#p-optimization 띠와 같은 수법 — 그림자는 가로 스크롤을 만들지 않는다).
    ※ 핵심 최적화 왼쪽 목차(.op-index)를 이 줄(62px) 밑으로 내리던 규칙은 2026-10-30 에 뺐다 —
      목차가 오른쪽 설명 위로 가면서 화면에 따라붙지 않게 됐다.
    ※ scroll-padding — 딥링크·목차가 scrollIntoView 로 판을 화면 위에 세울 때 이 줄 밑으로 세운다. */
-.wrap:has(#p-bneck:not([hidden])) .subtabs{position:sticky; top:0; z-index:40; background:var(--bg);
+.wrap:has(#p-bneck:not([hidden])) .subtabs{position:sticky; top:var(--nav-h); z-index:40; background:var(--bg);
   box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax)}
-html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
+@media(max-width:1279px){html:has(#p-bneck:not([hidden])){scroll-padding-top:calc(var(--nav-h) + var(--sub-h))}}
 /* 맨 위로 — 붙어 있는 줄의 오른쪽 끝(1-2 에서는 구역 필터가 숨어 그 자리가 빈다).
    1-2 가 아니면 아예 안 그린다. 1-2 라도 줄이 제자리에 있을 때(맨 위)는 투명 + visibility 로 감춘다 —
    visibility 를 같이 걸어야 감춘 동안 Tab 키로도 안 잡힌다. .on 은 tabs.js 가 스크롤마다 건다. */
@@ -224,25 +243,24 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
 @media(max-width:680px){ .subdown{bottom:14px} .subdown svg{width:40px; height:40px} }
 
 /* ═══ 왼쪽 기둥 — 넓은 화면(1280 이상)의 메뉴 (2026-11-18) ═══
-   위 두 줄(.tabrow · .subtabs) + 소개 판 왼쪽 목록이 세 겹으로 쌓이고 왼쪽 끝이 셋으로 갈려(탭 · 하위 탭 · 본문)
-   메뉴가 본문의 머리로 안 읽혔다. 세 겹을 왼쪽 한 줄기로 모으고 본문을 화면 위끝부터 시작한다.
-   채우기 · 대신 누르기는 tabs.js 끝 IIFE. 원래 두 줄과 목록은 DOM 에 남아 숨기만 한다(기둥이 그 단추를 누른다).
-   1280 — 기둥(220) + 틈(40) 을 빼고도 본문이 980 이상 남는 폭. 그 밑(노트북 확대 · 태블릿)은 원래 두 줄이 낫다.
-   ※ 본문 폭 = 화면 − 300(.wrap 좌우 여백 40 + 기둥 220 + 틈 40). intro.css · mo.css 의 「1460」은 이 300 을 더한 값이다 —
-     기둥 폭이나 틈을 바꾸면 그 둘도 같이 고칠 것. */
+   처음에는 위 두 줄(.tabrow · .subtabs) + 소개 판 왼쪽 목록이 세 겹으로 쌓이고 왼쪽 끝이 셋으로 갈려
+   메뉴가 본문의 머리로 안 읽혔다. 세 겹을 왼쪽 한 줄기로 모으고 본문을 화면 위끝부터 시작했다.
+   12-15부터 상위 탭은 위에 유지하고 현재 프로젝트의 하위 탭과 목록만 왼쪽에 모은다.
+   채우기와 대신 누르기는 tabs.js가 맡는다. 좁은 화면에서는 원래의 하위 줄을 쓴다.
+   1280~1604px 본문 폭 = 화면 − 300(양옆 44씩 + 목차 188 + 틈 24). intro.css · mo.css의 1460 분기에서 본문 1160을 유지한다.
+   기둥 폭이나 틈을 바꾸면 그 둘도 같이 고칠 것. */
 .side{display:none}
 @media(min-width:1280px){
   /* 아래 여백 22 는 넓은 화면에서 뺀다(2026-11-20, 사용자 요청 「스크롤 안 내려도 한 화면에」) — 첫 화면 높이를 꼭 채우는 판(소개 그림 ·
      병목 지도)이 그 여백만큼 늘 스크롤을 만들었다(1920×940 에서 MMORPG · 슈팅 소개 22 · NOX 소개 6px). 기둥의 -22 도 같이 뺐다(아래 .side) */
-  .wrap{display:flex; align-items:flex-start; gap:40px; padding-bottom:0}
+  .wrap{display:flex; align-items:flex-start; gap:24px; padding-bottom:0}
   .main{flex:1 1 0; min-width:0}
-  .tabrow, #mosel, #mosub, #shsub, #subtabs .subnav{display:none}   /* #mosel = MO 서버 프로젝트 줄(12-03 · 셸) */
+  #mosel, #mosub, #shsub, #subtabs .subnav{display:none}   /* #mosel = MO 서버 프로젝트 줄(12-03 · 셸) */
   /* MMORPG 하위 줄은 통째로 숨기지 않는다 — 1-1 구역 필터 · 1-2 맨 위로 단추가 이 줄에 산다. 높이만 0 으로 */
   #subtabs{min-height:0; padding:0; border-bottom:0}
   /* 1-2 에서 화면 위에 붙던 하위 줄은 기둥이 대신한다(기둥도 화면에 붙어 따라온다) — 붙이기와 바탕 띠를 끈다.
      clip-path 를 끄는 것은 아래 맨 위로 단추의 fixed 가 잘리지 않게 하려는 것이기도 하다(셸 .subdown 주석) */
-  .wrap:has(#p-bneck:not([hidden])) .subtabs{position:relative; background:none; box-shadow:none; clip-path:none}
-  html:has(#p-bneck:not([hidden])){scroll-padding-top:0}
+  .wrap:has(#p-bneck:not([hidden])) .subtabs{position:relative; top:auto; background:none; box-shadow:none; clip-path:none}
   .wrap:has(#p-bneck:not([hidden])) .subtop{position:fixed; right:28px; bottom:28px; z-index:45}
   /* 아래로 단추(.subdown)는 끈다 — 기둥의 1-2 차례(tabs.js SECT)가 「아래에 판이 더 있다」와 「그리로 가기」를 같이 한다(2026-11-18).
      좁은 화면은 기둥이 없어 단추가 그대로 남는다 */
@@ -266,7 +284,7 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
      그림 중심이 화면 중심과 1px 안으로 맞고, 아래 .wrap 여백 22 를 더해도 쪽이 화면을 안 넘는다(1920·1536·1366 실측 · 11-20 부터 그 여백은 0).
      씬 viewBox 위아래 빈 띠(위 48 · 아래 29 — 폭 1082 의 .0444 · .0268)는 음수 margin 으로 잘라 낸다.
      안 자르면 빈 띠까지 든 상자가 가운데로 와서 그림이 위로 치우친다. --s 는 위 #scene 폭과 같은 식이다(% 가 둘 다 .stage 폭 기준). */
-  #p-build:not([hidden]){min-height:calc(100vh - 48px); display:flex; flex-direction:column; justify-content:center}
+  #p-build:not([hidden]){min-height:calc(100vh - var(--nav-h) - 48px); display:flex; flex-direction:column; justify-content:center}
   #p-build>.stage{width:100%; --s:min(100%, calc((100% - 356px) / .742))}
   #scene{margin-top:calc(-.0444 * var(--s)); margin-bottom:calc(-.0268 * var(--s))}
   /* 그림을 왼쪽으로 20px(2026-12-07) — 기둥 ↔ 그림 여백(57~69)과 그림 ↔ 카드 틈(20~27)이 짝이 안 맞아 오른쪽만 빽빽했다.
@@ -290,16 +308,11 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
      clip-path 가 쌓임 맥락을 만들어 DOM 상 뒤에 오는 그 띠가 붙어 따라오는 기둥을 덮었다(2026-11-18 렌더) */
   /* 경계선(2026-11-18) — 기둥 오른쪽에 화면 위아래 끝까지 닿는 선(#2e3a56)을 세워 메뉴와 본문을 가른다.
      바탕은 페이지 색 그대로 — 밝은 띠(#1a2234)를 깔아 봤다가 「원래 색에 선만」으로 뺐다. 떠 있는 카드 · 남색 띠는 시안에서 기각.
-     선이 위아래 끝에 닿고 기둥 상자가 화면 왼쪽 끝부터 서도록 .wrap 의 왼쪽 여백(20) · 위 여백(10)과
-     1900 넘는 화면에서 .wrap 이 가운데로 가며 생기는 바깥 여백(--sd-out)만큼 margin 을 음수로 당기고 같은 양을 padding 으로 돌려준다.
-     그래서 본문이 차지하는 자리(기둥 220)와 글자 자리는 그대로다. --sd-out 은 100vw(세로 스크롤 막대 포함)로 재서 막대 폭의 반만큼
-     크게 나오는데, 그만큼 상자가 화면 밖으로 더 나갈 뿐이라 둔다. 아래는 당기지 않는다 — 옛 -22 는 .wrap 아래 여백(22)을 덮던 값이고(짧은 판이
-     기둥 때문에 길어지지 않게), 그 여백을 2026-11-20 에 뺐다(위 .wrap). 남겨 두면 긴 판 끝에서 기둥이 쪽 아래로 22px 삐져나갈 수 있다 */
-  .side{--sd-out:max(0px, (100vw - 1900px) / 2);
-    display:flex; flex-direction:column; flex:0 0 calc(240px + var(--sd-out)); box-sizing:border-box; height:100vh;
-    margin:-10px 0 0 calc(-20px - var(--sd-out)); padding:40px 0 12px calc(34px + var(--sd-out));
-    border-right:1px solid #2e3a56;
-    position:sticky; top:0; z-index:50; overflow-y:auto; font-family:var(--sans)}
+     상단 메뉴 아래부터 선을 긋는다. 왼쪽 20px은 배경 그림과 초점 테두리용으로 두고 음수 여백으로 글자의 시작선을 맞춘다. */
+  .side:has(.sd-t.act){display:flex}
+  .side{flex-direction:column; flex:0 0 208px; height:calc(100dvh - var(--nav-h));
+    margin:-10px 0 0 -20px; padding:18px 0 12px 20px; border-right:1px solid #2e3a56;
+    position:sticky; top:var(--nav-h); z-index:50; overflow-y:auto; font-family:var(--sans)}
   /* :where 로 특이도를 0 으로 — .side button(0,1,1)이 .sd-s · .sd-l(0,1,0)의 글자 크기 · 굵기를 이겨서
      하위 탭 · 목록이 둘 다 16px 로 같았다(2026-11-18 계산값 실측 — 그 전에 넣은 1.08 · .86rem 은 한 번도 안 먹었다).
      여백을 여기서 0 으로 덮지 않는 것도 같은 까닭이었다 */
@@ -324,20 +337,18 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
      그림은 여덟 판 시안에서 사용자가 골랐다(tabs.js COVER). 띠 위 빈 자리는 그림이 가장 잘 보이는 곳이다(아래로 갈수록 흐려지므로).
      띠의 왼쪽 -10 · 오른쪽 안쪽 12 는 그림 상자가 글자보다 10px 밖에서 시작하고 글자가 상자 끝에 붙지 않게 — margin 음수 = padding 이라
      이름 자리는 그대로다. 띠 위 가로선은 뺀다(그림 상자 위끝이 경계를 대신한다) */
-  .sd-t{position:relative; display:flex; flex-direction:column; gap:3px; margin-right:24px; padding:10px 0; color:#4b576d; transition:color .15s}
+  /* 12-15 — 프로젝트 전환은 상단에서 하고, 목차에는 선택한 제목과 그 묶음만 표시한다. */
+  .sd-t, .sd-t:not(.act) + .sd-grp{display:none}
+  .sd-t.act{position:relative; display:flex; flex-direction:column; gap:3px; justify-content:flex-end; color:#fff;
+    min-height:72px; margin:0 20px 0 -10px; padding:10px 12px 9px 10px}
   /* 굵기는 켜짐과 상관없이 고정(2026-11-20) — 상위 800 · 하위 탭 700. 전에는 켜지면 굵어졌다(상위 700→800 · 하위 400→700).
      켜짐은 밝기(흰 글자) + 막대 · 점 · 알약(2026-11-23 부터 알약 하나)으로 이미 드러나서 굵기는 겹치는 신호였고, 누르는 순간 글자가 확 바뀌어 보였다.
      값은 시안 1안 — 지금 켜진 칸의 굵기를 처음부터 쓴다. 한 단계 위(둘 다 900)는 한글 획이 뭉쳐 기각 */
   /* 줄바꿈 금지 + 자간 −.03em(2026-12-01) — 첫 탭 이름을 「2D MMORPG」로 바꾸자 30px 에서 글자 폭이 글자 칸 182px(240 − 34 − 24)을
      넘어 「2D / MMORPG」 두 줄로 꺾였다. 줄바꿈만 막으면 글자 끝(229px)이 켜진 탭 바탕판 끝(225px)보다 5px 밖으로 나가서(1920×1080 실측),
      사용자가 맞춘 크기(30px) 대신 자간을 줄여 판 안에 넣는다 */
-  .sd-t b{font-size:1.9rem; font-weight:800; line-height:1.2; white-space:nowrap; letter-spacing:-.03em}
+  .sd-t b{font-size:1.5rem; font-weight:800; line-height:1.2; white-space:nowrap; letter-spacing:-.03em}
   .sd-t span{font-size:.9rem; font-weight:600; color:var(--mut)}
-  .sd-t:not(.act) span{display:none}
-  .sd-t ~ .sd-t{border-top:1px solid #1e283b; padding-top:16px}
-  .sd-t:hover{color:var(--ink)}
-  .sd-t.act{color:#fff}
-  .sd-t.act:has(+ .sd-grp){justify-content:flex-end; min-height:78px; margin:8px 24px 0 -10px; padding:10px 12px 9px 10px; border-top:0}
   /* 하위 — 글자만(2026-11-24 아이콘을 뺐다 · 아래). 그 전 차례:
      옛 점(켜지면 파란 점)은 사용자 「게임소개 옆에 왼쪽에 점있는거 이 디자인 별로같은데」로 뺐다 — 켜짐은 흰 글자가 이미 말했다.
      시안 다섯(선 칠하기 · 글자만 · 가지선 · 묶음 상자 · 아이콘) 중 사용자가 묶음 상자 + 아이콘을 골랐다(「묶음상자 +아이콘에 …」).
@@ -372,7 +383,7 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
   .sd-grp[hidden]{display:flex; height:0; margin-top:0; margin-bottom:0; opacity:0; visibility:hidden;
     transition:height .32s var(--sd-ease), margin .32s var(--sd-ease), opacity .2s, visibility 0s .32s}
   .sd-grp button:focus-visible{outline-offset:-2px; border-radius:9px}
-  .sd-s{position:relative; display:flex; align-items:center; margin:0 12px 0 6px; padding:7px 0 7px 10px; border-radius:9px; font-size:1.5rem; font-weight:700; color:var(--mut); transition:color .15s, background-color .15s}
+  .sd-s{position:relative; display:flex; align-items:center; margin:0 12px 0 6px; padding:7px 0 7px 10px; border-radius:9px; font-size:1.28rem; font-weight:700; color:var(--mut); transition:color .15s, background-color .15s}
   .sd-s:hover{color:var(--ink)}
   .sd-s.act{color:#fff}
   /* 소개 판 목록 — 셋째 겹이라 한 단 더 들이고 글자를 줄인다. 켜진 것은 파란 글자
@@ -389,7 +400,7 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
      원래 단추의 번호(<i>01</i>)는 기둥에서 끈다 — 목록은 차례가 아니고(사냥 · 파티 · 우편) 첫 칸 「개요」엔 번호가 없다 */
   .sd-list{display:flex; flex-direction:column; margin:0 0 4px}
   .sd-list[hidden]{display:none}   /* MO 서버 — 안 고른 프로젝트의 보기 줄(12-03 · tabs.js gated · 시안 그대로) */
-  .sd-l{position:relative; display:flex; align-items:baseline; margin:0 12px 0 24px; padding:5px 0 5px 10px; border-radius:9px; font-size:1.22rem; color:var(--mut); transition:color .15s, background-color .15s}
+  .sd-l{position:relative; display:flex; align-items:baseline; margin:0 12px 0 24px; padding:5px 0 5px 10px; border-radius:9px; font-size:1.08rem; color:var(--mut); transition:color .15s, background-color .15s}
   .sd-l i{display:none}
   .sd-l:hover{color:var(--ink)}
   .sd-l.act{color:var(--net)}
@@ -431,19 +442,14 @@ html:has(#p-bneck:not([hidden])){scroll-padding-top:62px}
   .side > .sd-t, .side > .sd-grp{z-index:1}
   .sd-t.act + .sd-grp:not([hidden]){margin-top:10px}
   .sd-t.act:has(+ .sd-grp), .sd-t.act + .sd-grp{--mut:#b4c2d8}
-  /* 기둥 맨 아래 포트폴리오 홈(12-07 · tabs.js 가 .tr-home 을 복제) — 위 탭들보다 한참 작고 어둡게: 내용 탭이 아니라 나가는 문이라서 */
-  .sd-home{margin:auto 24px 0 0; padding:14px 0 6px; border-top:1px solid #1e283b; font-size:.95rem; font-weight:600; color:#788aa6; text-decoration:none; transition:color .15s}
 }
-/* 낮은 창(노트북 1536×740 등) — 위 크기면 MMORPG 기둥이 854px 이라 860 미만에선 한 단계 작게(상위 25.6 · 하위 21 · 목록 17px)
-   + 칸 간격을 줄인다. 740 에서 맨 아래 칸 바닥 ≤ 728(2026-11-18 렌더). 그보다 낮으면 기둥 안에서 스크롤된다.
-   2026-11-23 안 고른 상위 탭의 설명 줄을 빼서 662(가로선 포함) — 여유가 66px 생겼지만 크기는 그대로 둔다 */
-@media (min-width:1280px) and (max-height:859px){
-  .side{padding-top:26px; padding-bottom:6px}
-  .sd-t{padding:8px 0} .sd-t ~ .sd-t{padding-top:10px}
-  .sd-t b{font-size:1.6rem} .sd-t span{font-size:.86rem}
+/* 낮은 창에서는 목차의 행 간격을 줄이고, 그래도 넘치면 기둥 안에서 스크롤한다. */
+@media (min-width:1280px) and (max-height:760px){
+  .side{padding-top:12px; padding-bottom:6px}
+  .sd-t.act{min-height:59px} .sd-t span{font-size:.86rem}
   .sd-grp{margin-bottom:10px}   /* 전 8 + padding 2 — 위 .sd-grp 주석 */
-  .sd-s{font-size:1.32rem}
-  .sd-l{padding-top:4px; padding-bottom:4px; font-size:1.08rem}
+  .sd-s{font-size:1.18rem; padding-block:6px}
+  .sd-l{font-size:1.02rem; padding-block:3px}
 }
 
 .panel{margin-top:8px}
@@ -1614,7 +1620,7 @@ body.pop-hold #scene .chips{opacity:0}
    좁아진 카드에서는 고리 옆 글 칸이 눌려 제목이 꺾였다 — 휴대폰 분기(bneck.css 560)와 같은 수법으로 고리만 이름 옆에 두고
    나머지는 카드 폭을 다 쓴다. 이전·다음 이름은 말줄임 대신 고르게 두 줄로 꺾는다(말줄임이면 「1. SendQ Lock-…」처럼 잘렸다). */
 @media (min-width:1280px){
-  #p-bneck:not([hidden]){ min-height:calc(100vh - 18px); display:flex; flex-direction:column; justify-content:center }
+  #p-bneck:not([hidden]){ min-height:calc(100vh - var(--nav-h) - 18px); display:flex; flex-direction:column; justify-content:center }
   #p-bneck>.bn-shift{ width:100% }
   .bn-stage{ grid-template-columns:minmax(0,1fr) clamp(460px,27vw,500px) }
   .bx-hero{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 22px; align-items:center }
@@ -1640,8 +1646,8 @@ body.pop-hold #scene .chips{opacity:0}
 #p-optimization{margin-top:120px;padding-bottom:44px;background:#121a2b;box-shadow:0 0 0 100vmax #121a2b;clip-path:inset(0 -100vmax);border-top:1px solid var(--line)}
 /* ※ 2026-11-20 1280 이상에서는 위 병목 지도 판이 첫 화면을 꼭 채운다(bneck-tail.css 끝 블록) — 120 틈을 남기면
      첫 화면 아래끝에 이 띠가 비친다. 틈을 0 으로 해 화면 바로 아래에서 시작하고, 기둥의 「핵심 최적화」로 건너오면
-     이 띠가 화면 한 장을 채우게 최소 높이를 100vh 로 둔다. */
-@media (min-width:1280px){#p-optimization{margin-top:0;min-height:100vh}}
+     이 띠가 상단 메뉴 아래 남은 화면을 채우도록 최소 높이를 정한다. */
+@media (min-width:1280px){#p-optimization{margin-top:0;min-height:calc(100vh - var(--nav-h))}}
 /* ※ 2026-11-20 1280 이상에서는 판 셋이 한 화면씩이다(common.css 같은 날 주석) — 이 판이 쪽 맨 위에 오면 .wrap 위 여백(10)만큼
      띠 위에 페이지 바탕 줄이 비치고 쪽이 화면보다 10px 길어진다. 그만큼 끌어올려 띠가 화면 위끝부터 깔리게 한다
      — 나뉘기 전 기둥으로 이 판까지 내려왔을 때와 같은 모습이다. */
@@ -2018,7 +2024,7 @@ body.pop-hold #scene .chips{opacity:0}
    판 위 제목 줄(.tech-heading)은 같은 날 걷었다 — 보기가 하나씩 서면 왼쪽 목록의 켜진 칸과 같은 말이다.
    :not([hidden]) — display 를 주면 hidden 속성(UA 의 display:none)을 이겨 숨은 판이 다시 선다 */
 @media(min-width:1280px){
-  #mo-build:not([hidden]),#mo-bneck:not([hidden]),#sh-build:not([hidden]){min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center}
+  #mo-build:not([hidden]),#mo-bneck:not([hidden]),#sh-build:not([hidden]){min-height:calc(100vh - var(--nav-h) - 80px);display:flex;flex-direction:column;justify-content:center}
 }
 .ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
 @media(min-width:1000px){
@@ -2030,7 +2036,7 @@ body.pop-hold #scene .chips{opacity:0}
    12-01 평면 구역도 · 흐름 핀(.zn-* · .gh · .lb.do/.pt · .fl-lit · .pin · .fl-leg)은 걷었다. 그림은 2D 전체 구조처럼 판 없이 바탕에 바로 앉는다 */
 #mo-build .ms{align-items:center}
 #mo-build .ms-fig{border:0;background:none;padding:0}
-.ms-iso{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);overflow:visible}
+.ms-iso{display:block;width:100%;height:auto;max-height:calc(100vh - var(--nav-h) - 150px);overflow:visible}
 .ms-iso .nd{cursor:default}
 /* 카드 줄을 고르면(.sel) 그 구역 번호(data-k)가 든 것만 남고 나머지는 죽인다.
    12-07 반투명(opacity .18 · 바닥 .3) → 2D 전체 구조와 같은 밝기 · 채도 죽이기(common.css --zdim · 사용자 「2D MMO에 누르면 밝기 조절되는 그것」).
@@ -2432,7 +2438,7 @@ body.pop-hold #scene .chips{opacity:0}
   :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-fine{margin-top:0!important}
 }
 @media(min-width:1280px){
-  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{--top:40px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{--top:calc(var(--nav-h) + 40px)}
 }
 /* 키 작은 창(1366×650 = 1366×768 노트북 · 1536×730 = 1536×864 노트북) — 카드가 창을 넘는다(3차 영상 단추 줄을 되살린 뒤 실측 카드 자연 높이 695 + 위 여백 40 = 735 → 창 높이 740 미만이면 넘침).
    간격만 줄인다 — 카드 안쪽 위아래 여백 30 · 26 → 16 · 14 · 묶음 사이 최소 틈 16 → 8 · 「한 일」 줄 위아래 안쪽 여백 7 → 3 · 영상 단추 위아래 안쪽 여백 10 → 7 · 숫자 칸 위아래 안쪽 여백 14 → 12 */
@@ -2627,17 +2633,13 @@ body.pop-hold #scene .chips{opacity:0}
    시안 = _lab_worktab_lanes5.html(작업용 · 커밋 안 됨) */
 /* overflow-x:clip — 오른쪽 갈래 카드는 들어오기 전 56px 오른쪽에 있다가 미끄러져 들어온다. 판이 화면 오른쪽 20px 앞에서 끝나 그 사이 가로 스크롤이 생겼다(1440 에서 36px).
    hidden 이 아니라 clip 인 까닭 = 스크롤 상자를 만들지 않아야 갈래 머리(sticky)가 창 기준으로 붙는다 */
-#p-work{--az:#46b1ff;--am:#f5b13d;padding-bottom:30vh;overflow-x:clip}
-/* 머리 = 제목(왼쪽) + DEV LOG 문(오른쪽 아래) · 밑에 구분선, 제목 밑만 짧게 파랑(12-08 사용자 — 「개발이력」 밑 한 줄 문구는 지웠다) */
-.wk-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
-.wk-out{flex:0 0 auto}
-.wk-hd h1{margin:0;font-size:34px;letter-spacing:-.02em}
+#p-work{--az:#46b1ff;--am:#f5b13d;margin-top:0;padding-top:clamp(10px,1.3vw,21px);padding-bottom:30vh;overflow-x:clip}
+/* 프로젝트 제목은 상단 탭과 겹쳐 화면에서만 숨긴다. DEV LOG는 셸 상단 링크로 옮겼다. */
+.wk-hd{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 /* 첫 화면 폭은 아래 이력 카드 끝에 맞춘다(work.js의 layout). */
-.wk-hero{display:flex;flex-direction:column}
-.wk-hero .wk-hd{position:relative;margin-bottom:clamp(14px,1.4vw,24px);padding-bottom:18px;border-bottom:1px solid var(--line)}
-.wk-hero .wk-hd::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:2px;background:var(--az)}
+.wk-hero{display:flex;flex-direction:column;margin-inline:auto}
 /* 홈의 영상 카드와 같은 순서로 양옆 미리보기 · 선택한 프로젝트 · 표시점을 둔다.
-   왼쪽 메뉴 폭이 바뀌므로 글자와 영상 크기는 프로젝트 영역의 너비를 따른다. */
+   글자와 영상 크기는 프로젝트 영역의 너비를 따른다. */
 .wk-pjs{width:100%;container-type:inline-size;touch-action:pan-y pinch-zoom;color:#eef3fc;word-break:keep-all}
 .wk-pjs [hidden]{display:none!important}
 .wk-pjs button{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
@@ -2665,7 +2667,7 @@ body.pop-hold #scene .chips{opacity:0}
  .wk-pjs .wk-go:hover{color:#b9e3ff;text-decoration:underline;text-underline-offset:5px}
 }
 .wk-feature{grid-column:2;position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;
-  height:clamp(337px,44cqw,min(583px,calc(100svh - 226px)));border-radius:20px;background:#0a1220;border:1px solid #30435e}
+  height:clamp(337px,44cqw,min(635px,calc(100svh - var(--nav-h) - 151px)));border-radius:20px;background:#0a1220;border:1px solid #30435e}
 .wk-vbox{position:absolute;inset:0 0 0 31%;overflow:hidden;z-index:-2}
 .wk-video{display:block;width:100%;height:100%;object-fit:cover}
 /* 영상에 새겨진 자막은 카드의 장면명과 겹치므로 화면 밖으로 뺀다. */
@@ -2714,7 +2716,7 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-dots button[aria-pressed="true"]::before{background:#53b9ff;width:29px}
 @media(max-width:760px){
  /* 날짜순 카드가 바깥으로 튀지 않게 하는 clip 영역에 양옆 미리보기까지 넣는다. */
- #p-work{margin-inline:-20px;padding-inline:20px}
+ #p-work{margin-inline:-20px;padding-inline:20px;padding-top:6px}
  .wk-carousel{display:flex;justify-content:center;position:relative;gap:14px}
  .wk-carousel .wk-peek{position:absolute;width:24px;left:-19px;height:84%;border-radius:0 8px 8px 0}
  .wk-carousel .wk-peek:last-child{left:auto;right:-19px;border-radius:8px 0 0 8px}
@@ -2750,11 +2752,10 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-down::after{content:"";display:block;width:11px;height:11px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
 .wk-down:hover::after{border-color:var(--net)}
 .wk-down:focus-visible{outline:2px solid var(--net);outline-offset:3px;border-radius:50%}
-@media(min-width:901px){.wk-hero .wk-hd{flex:none;padding-bottom:10px}}
 @media(max-width:900px){.wk-down{display:none}}
-.wk-sub{margin:20px 0 0;color:var(--mut);font-size:14px}
+.wk-sub{margin:10px 0 0;color:var(--mut);font-size:14px}
 /* 갈래 머리 — 스크롤해도 위에 붙는다 */
-.wk-lh{position:sticky;top:0;z-index:6;display:grid;margin:26px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
+.wk-lh{position:sticky;top:var(--nav-h);z-index:6;display:grid;margin:16px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
 .wk-lh .wk-group{display:flex;flex-direction:column;justify-content:center;padding:8px 0;border-bottom:1px solid #344761;color:var(--ink)}
 .wk-lh .wk-group b{font-size:17px;line-height:1.45}
 .wk-lh .wk-group span{font-size:12.5px;color:var(--mut);line-height:1.5}
@@ -2843,28 +2844,29 @@ body.pop-hold #scene .chips{opacity:0}
 </head>
 <body>
 
-<div class="wrap">
-
-
-<nav class="side" id="side" aria-label="섹션"></nav>
-
-
-<div class="main">
-
 <div class="tabrow">
     <nav class="tabs" role="tablist" aria-label="섹션">
       
       <button class="tab act" data-tab="work" role="tab" aria-controls="p-work" aria-selected="true"><b>프로젝트</b></button>
-      <button class="tab" data-tab="mmo" role="tab" aria-selected="false"><b>2D MMORPG</b><span>탑뷰 · 존 방식</span></button>
+      <button class="tab" data-tab="mmo" role="tab" aria-selected="false"><b>2D MMO<span>RPG</span></b><span>탑뷰 · 존 방식</span></button>
       
-      <button class="tab" data-tab="projecth" role="tab" aria-controls="p-projecth" aria-selected="false"><b>3D MMORPG</b><span>언리얼 · 스킬 액션</span></button>
+      <button class="tab" data-tab="projecth" role="tab" aria-controls="p-projecth" aria-selected="false"><b>3D MMO<span>RPG</span></b><span>언리얼 · 스킬 액션</span></button>
       
       <button class="tab" data-tab="mo" role="tab" aria-selected="false"><b>MO 서버</b><span>NOX · 슈팅</span></button>
       <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>인디게임</b><span>개발 중</span></button>
     </nav>
+    <a class="tr-log" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener">DEV LOG <em>↗</em></a>
     <a class="tr-home" href="https://cocoz93.github.io/portfolio/" target="_blank" rel="noopener">포트폴리오 홈 <em>↗</em></a>
     
   </div>
+
+<div class="wrap">
+
+
+<nav class="side" id="side" aria-label="프로젝트 목차"></nav>
+
+
+<div class="main">
 
   
   <div class="subtabs" id="subtabs">
@@ -3497,9 +3499,7 @@ body.pop-hold #scene .chips{opacity:0}
   <section class="panel" id="p-work" role="tabpanel" aria-label="프로젝트" hidden>
     
     <div class="wk-hero" id="wk-hero">
-    <header class="wk-hd"><h1>프로젝트</h1>
-    
-    <a class="stage-door wk-out" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><em>↗</em> 자세한 일지는 DEV LOG</a></header>
+    <h1 class="wk-hd">프로젝트</h1>
 
     <div class="wk-pjs" id="wk-pjs" role="group" aria-label="프로젝트" aria-roledescription="슬라이드">
       <div class="wk-carousel">
@@ -6067,23 +6067,20 @@ window.__flowReset=function(){
   const PANES={nox:{intro:["mo-intro"], tech:["mo-build"], bneck:["mo-bneck"]}, shooter:{intro:["sh-intro"], tech:["sh-build"]}};
   /* 하위 줄 글자를 활성 상위 탭에 물린다 — 왼쪽 끝(--tabx)이 그 탭과 같아야 소속이 보인다.
      줄 자체는 화면 폭을 다 쓴다(바닥선이 끝까지 가야 하므로) — 움직이는 건 안쪽 여백뿐이다.
-     offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭줄과의 상대 좌표로 잰다.
-     창이 좁아 탭줄이 두 줄로 접히면(활성 탭이 마지막 줄이 아니면) 그 좌표를 따라가는 게 뜻을
-     잃으므로 body.subdetach 로 들여쓰기를 포기한다. */
-  const tabrow=document.querySelector(".tabrow"), tabsNav=document.querySelector(".tabs");
-  const wrapEl=document.querySelector(".wrap");
+     offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭 목록과의 상대 좌표로 잰다.
+     중간 폭에서만 맞춘다. 더 좁으면 왼쪽 정렬, 더 넓으면 왼쪽 목차를 쓴다. */
+  const tabsNav=document.querySelector(".tabs"), wrapEl=document.querySelector(".wrap");
+  const indent=matchMedia("(min-width:761px) and (max-width:1279px)");
   function alignSub(){
-    const at=document.querySelector(".tab.act");
-    if(!at||!tabrow||!tabsNav||!wrapEl) return;
-    const ar=at.getBoundingClientRect();
-    const x=Math.round(ar.left-tabrow.getBoundingClientRect().left);
-    wrapEl.style.setProperty("--tabx", x+"px");
-    /* 들여쓴 하위 줄이 오른쪽 끝을 넘어도 포기한다(12-03) — 상위 탭이 다섯이 되며 884 폭에서 탭 줄이 한 줄에 들어오자
-       「개발 중」 밑으로 들여쓴 줄의 「Snow Derby」가 23px 잘렸다. 26 = 들여쓰기 옆 여백(common.css .subtabs padding-left 의 + 26 · 14 · 12 중 큰 값) */
+    if(!indent.matches) return;
+    const at=tabsNav.querySelector(".tab.act");
+    if(!at) return;
+    const x=at.getBoundingClientRect().left-tabsNav.getBoundingClientRect().left;
+    /* 들여쓴 하위 줄이 오른쪽 끝을 넘을 때는 왼쪽 정렬한다(12-03) — 884 폭에서 「Snow Derby」가 23px 잘렸다. */
     const over=[].some.call(document.querySelectorAll(".subtabs"), function(b){
-      const n=b.querySelector(".subnav"); return !!n && b.getClientRects().length>0 && x+26+n.scrollWidth > b.clientWidth; });
-    document.body.classList.toggle("subdetach",
-      Math.abs(ar.bottom-tabsNav.getBoundingClientRect().bottom) > 2 || over);
+      const n=b.querySelector(".subnav"); return !!n && n.offsetWidth>0 && x+n.scrollWidth>b.clientWidth;
+    });
+    wrapEl.style.setProperty("--tabx", (over ? 0 : x)+"px");
   }
   addEventListener("resize", alignSub);
   /* 폰트가 늦게 얹히면 탭 폭이 바뀌어 좌표가 어긋난다 — 딥링크(#dummy 등)로 둘째·셋째 탭이
@@ -6200,8 +6197,16 @@ window.__flowReset=function(){
     if(top==="mmo" && sub==="bneck" && window.__crenderPlay) window.__crenderPlay();
     syncHash();
   }
-  tabs.forEach(function(t){ t.addEventListener("click",function(){ top=t.getAttribute("data-tab"); paint(); }); });
-  subs.forEach(function(t){ t.addEventListener("click",function(){ top="mmo"; sub=t.getAttribute("data-sub"); paint(); }); });
+  /* 고정 탭은 개발 이력 아래에서도 누를 수 있다. 같은 탭을 다시 눌러도 첫 화면으로 돌아간다. */
+  tabs.forEach(function(t){ t.addEventListener("click",function(){
+    if(scrollY>0) scrollTo(0,0);
+    top=t.getAttribute("data-tab"); paint();
+  }); });
+  subs.forEach(function(t){ t.addEventListener("click",function(){
+    /* 병목 개선의 고정 하위 줄에서 나갈 때 다음 판도 처음부터 보인다. */
+    if(scrollY>0) scrollTo(0,0);
+    top="mmo"; sub=t.getAttribute("data-sub"); paint();
+  }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
   projs.forEach(function(b){ b.addEventListener("click",function(){ top="mo"; if(proj!==b.dataset.proj){ proj=b.dataset.proj; view="intro"; } paint(); }); });
   /* 보기 단추는 자기 판의 프로젝트를 같이 정한다 — 기둥은 프로젝트 단추를 먼저 누르지만(gate) 원래 줄 하나만 눌려도 맞게 */
@@ -6244,6 +6249,8 @@ window.__flowReset=function(){
   }
   readAddress();
   addEventListener("hashchange", function(){
+    /* 이력 카드에서 열면 이전 스크롤을 비운다. 최적화·실서버의 개별 위치는 readAddress가 정한다. */
+    if(scrollY>0) scrollTo(0,0);
     booted=false;
     readAddress();
     booted=true;
@@ -6253,10 +6260,10 @@ window.__flowReset=function(){
 })();
 
 /* 맨 위로(2026-10-28) — 1-2 에서 하위 탭 줄이 화면 위에 붙어 있을 때만 켜고, 파란 호로 내려온 정도를 보인다.
-   '붙어 있다' = 줄의 위끝이 화면 위끝(0)에 닿았고 페이지가 내려가 있다. 1-2 가 아니면 CSS 가 아예 안 그린다.
+   '붙어 있다' = 줄의 위끝이 상단 메뉴의 아래끝에 닿았고 페이지가 내려가 있다. 1-2 가 아니면 CSS 가 아예 안 그린다.
    탭을 바꾸면 스크롤 없이 페이지 길이가 바뀌므로 탭 클릭 뒤에도 한 번 다시 잰다. */
 (function(){
-  const btn=document.querySelector(".subtop"), bar=document.getElementById("subtabs");
+  const btn=document.querySelector(".subtop"), bar=document.getElementById("subtabs"), nav=document.querySelector(".tabrow");
   if(!btn||!bar) return;
   const arc=btn.querySelector(".subtop-arc"), C=106.8;   /* 둘레 = 2π×17 — mmo.src.html 의 dasharray 와 같은 값 */
   let queued=false;
@@ -6264,7 +6271,7 @@ window.__flowReset=function(){
     queued=false;
     const max=document.documentElement.scrollHeight-innerHeight;
     const p=max>0 ? Math.min(1, Math.max(0, scrollY/max)) : 0;
-    btn.classList.toggle("on", scrollY>0 && bar.getBoundingClientRect().top<=0.5);
+    btn.classList.toggle("on", scrollY>0 && bar.getBoundingClientRect().top<=nav.getBoundingClientRect().bottom+0.5);
     if(arc) arc.setAttribute("stroke-dashoffset", (C*(1-p)).toFixed(1));
   }
   function req(){ if(!queued){ queued=true; requestAnimationFrame(update); } }
@@ -6299,15 +6306,16 @@ window.__flowReset=function(){
   document.addEventListener("click", function(e){ if(e.target.closest(".tab,.subtab")) setTimeout(req, 0); });
   btn.addEventListener("click", function(){
     const smooth=matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    /* 62 = 위에 붙는 하위 탭 줄 높이(common.css scroll-padding-top) — 그 밑에 선 판은 이미 '도착한' 판이다 */
-    const next=stops.find(function(el){ return el.getBoundingClientRect().top>70; });
+    /* scrollIntoView가 상단 두 줄 아래에 맞춘 판은 이미 도착한 판이다. */
+    const edge=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    const next=stops.find(function(el){ return el.getBoundingClientRect().top>edge+1; });
     if(next) next.scrollIntoView({block:"start", behavior:smooth});
     else if(last) last.scrollIntoView({block:"end", behavior:smooth});
   });
   update();
 })();
 
-/* 왼쪽 기둥(2026-11-18) — 상위 탭 · 하위 탭 · 소개 판 목록을 한 줄기로 그린다(넓은 화면만, common.css .side).
+/* 왼쪽 기둥(2026-11-18) — 선택한 프로젝트의 제목 · 하위 탭 · 소개 판 목록을 한 줄기로 그린다(넓은 화면만, common.css .side).
    단추를 새로 정의하지 않는다: 원래 단추(.tab · .subtab · .gi-it)의 이름을 읽어 오고, 누르면 원래 단추를 대신 누른다.
    그래서 판 여닫기 · 주소 · 애니는 지금까지처럼 tabs.js · mo.js · intro.js 가 맡고, 좁은 화면의 원래 두 줄과 행동이 같다.
    켜짐 표시는 원래 단추의 .act 를 지켜보다(MutationObserver) 따라 칠한다 — 딥링크 · 다른 스크립트가 바꿔도 같이 바뀐다.
@@ -6338,7 +6346,7 @@ window.__flowReset=function(){
   function link(p, o, lift, gate){
     pairs.push([p,o,gate]);
     p.addEventListener("click", function(){
-      /* 켜진 상위 탭을 다시 누름 = 그 묶음 접기 · 펴기(위 머리 주석). 묶음이 없는 탭(3D MMORPG · 히스토리)은 지금처럼 원래 탭을 누른다 */
+      /* 켜진 상위 탭을 다시 누름 = 그 묶음 접기 · 펴기(위 머리 주석). 묶음이 없는 탭은 상단에만 있다 */
       if(o.classList.contains("act") && grps.some(function(x){ return x[2]===p; })){ folded=(folded===o) ? null : o; sync(); return; }
       const open = !!gate && !gate.classList.contains("act");   /* 목록 칸인데 그 하위 탭이 꺼져 있다 */
       if(open) gate.click();
@@ -6349,9 +6357,13 @@ window.__flowReset=function(){
   }
   document.querySelectorAll(".tabrow .tab").forEach(function(t){
     const k=t.getAttribute("data-tab");
-    const b=mk("button","sd-t"); b.appendChild(mk("b","",t.querySelector("b").innerHTML)); const sp=t.querySelector("span"); if(sp) b.appendChild(mk("span","",sp.innerHTML));   /* 부제가 없는 탭도 있다(개발이력 · 12-08 사용자 「아래 글자 빼줘」) */
-    side.appendChild(b); link(b,t,true);
     const bar=SUB[k] && document.getElementById(SUB[k]); if(!bar) return;
+    const b=mk("button","sd-t");
+    /* 상단은 휴대폰에서 RPG만 숨긴다. 목차는 전체 이름과 부제를 그대로 쓴다. */
+    b.appendChild(mk("b","")).textContent=t.querySelector("b").textContent;
+    const sp=t.querySelector(":scope > span");
+    if(sp) b.appendChild(mk("span","")).textContent=sp.textContent;
+    side.appendChild(b); link(b,t,true);
     const g=mk("div","sd-grp"); side.appendChild(g);
     const ind=mk("div","sd-ind"); ind.setAttribute("aria-hidden","true"); g.appendChild(ind);   /* 파란 바탕(아래 place) — 칸보다 먼저 넣어야 칸 글자 밑에 칠해진다 */
     grps.push([g,t,b,ind]);
@@ -6384,10 +6396,6 @@ window.__flowReset=function(){
       gi.querySelectorAll(".gi-it").forEach(function(it){ const lb=mk("button","sd-l",it.innerHTML); l.appendChild(lb); link(lb,it,false,s); });
     });
   });
-  /* 포트폴리오 홈(12-07) — 링크 모음을 빼며 옮겨 온 나가는 문. 셸 탭 줄 끝의 .tr-home 을 기둥 맨 아래에 한 벌 더 단다(주소를 두 곳에 적지 않는다).
-     맨 아래에 붙는 것은 common.css .sd-home 의 margin-top:auto — 기둥이 화면보다 길면 그냥 끝에 선다 */
-  const th=document.querySelector(".tr-home");
-  if(th){ const h=th.cloneNode(true); h.className="sd-home"; side.appendChild(h); }
   /* 켜진 프로젝트 덮기 그림(2026-11-24 · 모양 · 값 · 고른 경위는 common.css .sd-t · .sd-cover 주석) — 띠 위끝부터 묶음 끝 10px 아래까지
      그 프로젝트의 게임 화면 한 장을 깐다. 그림은 사용자가 시안 여덟 판에서 골랐다 — 상자(1920 창 191 × 380~549)에 맞춰 세로로 자르고 주인공은 오른쪽 위.
        mmo     = 마을 장터 · media/mmo-town.jpg 의 (620,0)–(840,632)
@@ -6426,6 +6434,7 @@ window.__flowReset=function(){
   function place(jump){
     if(!side.offsetWidth) return;
     grps.forEach(function(x){
+      if(!x[1].classList.contains("act")) return;
       const d=x[3], it=x[0].querySelector(PILL);
       d.classList.toggle("on", !!it); if(!it) return;
       const j=jump || !d.style.height;
@@ -8316,7 +8325,7 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
      판이 숨은 채 로드될 수 있으므로(주소가 다른 탭을 가리키면 · 12-07 부터 주소 없는 첫 화면은 히스토리) 자리 잡기는 판 폭이 생길 때 한다 — 아래 ResizeObserver.
      카드 = 그 덩어리가 끝난 날 높이 · 날짜는 각 리포 git 기록(2026-12-07) · 칩 = 그 덩어리에서 한 일 넷(17px — work.css 주석)
      [끝난 날, 프로젝트, 이름, 한 줄, 그림(null = 준비 중), 갈 곳(이 페이지 안 주소 · 빈 값 = 갈 곳 없음), 진행 중, 기간, [[날짜, 칩]]] */
-  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
+  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
   if(!board||!lh) return;
   const E=[
    ['2026.12.08','AI 파이프라인','쓰러짐 · 주문 · 공격 원화','캐릭터 3 · 동작 7벌 · 4방향 시트 28장','media/work-ai-motions.webp','',1,'12.06~12.08',[['12.06','도사 · 도깨비 쓰러짐 4방향'],['12.07','주문 색 번쩍임 → 원화 색에 맞춤'],['12.07','쓰러짐 끝 자세를 원화로 정해 생성'],['12.08','공격 원화 색을 기준 팔레트로 고정']]],
@@ -8385,8 +8394,8 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
    const one=innerWidth<=1100,DC=one?0:110,G=28,LW=one?W-30:Math.min(440,(W-DC-30-2*G)/3);
    const LX=k=>one?30:DC+30+k*(LW+G);
    if(!one)lh.style.gridTemplateColumns=`${DC+30-G}px repeat(3,${LW}px)`,lh.style.columnGap=G+'px';
-   /* 머리(제목 · DEV LOG 문)도 갈래 오른쪽 끝에 맞춘다 — 갈래 폭이 440 에서 멈추는 넓은 창(1920)에서 문만 판 끝(85px 더 오른쪽)에 떠 있었다 */
-   hd.style.maxWidth=pjs.style.maxWidth=hero.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) · 12-08 첫 화면 묶음(.wk-hero — 아래로 단추가 판 가운데에 서게) */
+   /* DEV LOG는 상단 메뉴로 옮겼다. 카드와 개발 이력의 오른쪽 끝은 계속 같은 폭으로 맞춘다. */
+   pjs.style.maxWidth=hero.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) · 12-08 첫 화면 묶음(.wk-hero — 아래로 단추가 판 가운데에 서게) */
    const PX=14,CAP=180,MIN=60,GAP=34,TOP=64;let prev=TOP,prevD=day(E[0][0]),last=[TOP,TOP,TOP],lastM='';const months=[];
    const pos=[];
    evs.forEach((el,i)=>{const d=E[i][0],p=E[i][1],L=LANE[p],m=d.slice(0,7);

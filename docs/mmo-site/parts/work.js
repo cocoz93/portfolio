@@ -3,7 +3,7 @@
      판이 숨은 채 로드될 수 있으므로(주소가 다른 탭을 가리키면 · 12-07 부터 주소 없는 첫 화면은 히스토리) 자리 잡기는 판 폭이 생길 때 한다 — 아래 ResizeObserver.
      카드 = 그 덩어리가 끝난 날 높이 · 날짜는 각 리포 git 기록(2026-12-07) · 칩 = 그 덩어리에서 한 일 넷(17px — work.css 주석)
      [끝난 날, 프로젝트, 이름, 한 줄, 그림(null = 준비 중), 갈 곳(이 페이지 안 주소 · 빈 값 = 갈 곳 없음), 진행 중, 기간, [[날짜, 칩]]] */
-  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), hd=document.querySelector("#p-work .wk-hd"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
+  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
   if(!board||!lh) return;
   const E=[
    ['2026.12.08','AI 파이프라인','쓰러짐 · 주문 · 공격 원화','캐릭터 3 · 동작 7벌 · 4방향 시트 28장','media/work-ai-motions.webp','',1,'12.06~12.08',[['12.06','도사 · 도깨비 쓰러짐 4방향'],['12.07','주문 색 번쩍임 → 원화 색에 맞춤'],['12.07','쓰러짐 끝 자세를 원화로 정해 생성'],['12.08','공격 원화 색을 기준 팔레트로 고정']]],
@@ -72,8 +72,8 @@
    const one=innerWidth<=1100,DC=one?0:110,G=28,LW=one?W-30:Math.min(440,(W-DC-30-2*G)/3);
    const LX=k=>one?30:DC+30+k*(LW+G);
    if(!one)lh.style.gridTemplateColumns=`${DC+30-G}px repeat(3,${LW}px)`,lh.style.columnGap=G+'px';
-   /* 머리(제목 · DEV LOG 문)도 갈래 오른쪽 끝에 맞춘다 — 갈래 폭이 440 에서 멈추는 넓은 창(1920)에서 문만 판 끝(85px 더 오른쪽)에 떠 있었다 */
-   hd.style.maxWidth=pjs.style.maxWidth=hero.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) · 12-08 첫 화면 묶음(.wk-hero — 아래로 단추가 판 가운데에 서게) */
+   /* DEV LOG는 상단 메뉴로 옮겼다. 카드와 개발 이력의 오른쪽 끝은 계속 같은 폭으로 맞춘다. */
+   pjs.style.maxWidth=hero.style.maxWidth=one?'':(DC+30+3*LW+2*G)+'px';   /* 프로젝트 카드도 같은 끝(12-07) · 12-08 첫 화면 묶음(.wk-hero — 아래로 단추가 판 가운데에 서게) */
    const PX=14,CAP=180,MIN=60,GAP=34,TOP=64;let prev=TOP,prevD=day(E[0][0]),last=[TOP,TOP,TOP],lastM='';const months=[];
    const pos=[];
    evs.forEach((el,i)=>{const d=E[i][0],p=E[i][1],L=LANE[p],m=d.slice(0,7);

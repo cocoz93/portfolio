@@ -47,7 +47,7 @@
    좁아진 카드에서는 고리 옆 글 칸이 눌려 제목이 꺾였다 — 휴대폰 분기(bneck.css 560)와 같은 수법으로 고리만 이름 옆에 두고
    나머지는 카드 폭을 다 쓴다. 이전·다음 이름은 말줄임 대신 고르게 두 줄로 꺾는다(말줄임이면 「1. SendQ Lock-…」처럼 잘렸다). */
 @media (min-width:1280px){
-  #p-bneck:not([hidden]){ min-height:calc(100vh - 18px); display:flex; flex-direction:column; justify-content:center }
+  #p-bneck:not([hidden]){ min-height:calc(100vh - var(--nav-h) - 18px); display:flex; flex-direction:column; justify-content:center }
   #p-bneck>.bn-shift{ width:100% }
   .bn-stage{ grid-template-columns:minmax(0,1fr) clamp(460px,27vw,500px) }
   .bx-hero{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 22px; align-items:center }

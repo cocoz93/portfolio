@@ -4,17 +4,13 @@
    시안 = _lab_worktab_lanes5.html(작업용 · 커밋 안 됨) */
 /* overflow-x:clip — 오른쪽 갈래 카드는 들어오기 전 56px 오른쪽에 있다가 미끄러져 들어온다. 판이 화면 오른쪽 20px 앞에서 끝나 그 사이 가로 스크롤이 생겼다(1440 에서 36px).
    hidden 이 아니라 clip 인 까닭 = 스크롤 상자를 만들지 않아야 갈래 머리(sticky)가 창 기준으로 붙는다 */
-#p-work{--az:#46b1ff;--am:#f5b13d;padding-bottom:30vh;overflow-x:clip}
-/* 머리 = 제목(왼쪽) + DEV LOG 문(오른쪽 아래) · 밑에 구분선, 제목 밑만 짧게 파랑(12-08 사용자 — 「개발이력」 밑 한 줄 문구는 지웠다) */
-.wk-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
-.wk-out{flex:0 0 auto}
-.wk-hd h1{margin:0;font-size:34px;letter-spacing:-.02em}
+#p-work{--az:#46b1ff;--am:#f5b13d;margin-top:0;padding-top:clamp(10px,1.3vw,21px);padding-bottom:30vh;overflow-x:clip}
+/* 프로젝트 제목은 상단 탭과 겹쳐 화면에서만 숨긴다. DEV LOG는 셸 상단 링크로 옮겼다. */
+.wk-hd{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 /* 첫 화면 폭은 아래 이력 카드 끝에 맞춘다(work.js의 layout). */
-.wk-hero{display:flex;flex-direction:column}
-.wk-hero .wk-hd{position:relative;margin-bottom:clamp(14px,1.4vw,24px);padding-bottom:18px;border-bottom:1px solid var(--line)}
-.wk-hero .wk-hd::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:2px;background:var(--az)}
+.wk-hero{display:flex;flex-direction:column;margin-inline:auto}
 /* 홈의 영상 카드와 같은 순서로 양옆 미리보기 · 선택한 프로젝트 · 표시점을 둔다.
-   왼쪽 메뉴 폭이 바뀌므로 글자와 영상 크기는 프로젝트 영역의 너비를 따른다. */
+   글자와 영상 크기는 프로젝트 영역의 너비를 따른다. */
 .wk-pjs{width:100%;container-type:inline-size;touch-action:pan-y pinch-zoom;color:#eef3fc;word-break:keep-all}
 .wk-pjs [hidden]{display:none!important}
 .wk-pjs button{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
@@ -42,7 +38,7 @@
  .wk-pjs .wk-go:hover{color:#b9e3ff;text-decoration:underline;text-underline-offset:5px}
 }
 .wk-feature{grid-column:2;position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;
-  height:clamp(337px,44cqw,min(583px,calc(100svh - 226px)));border-radius:20px;background:#0a1220;border:1px solid #30435e}
+  height:clamp(337px,44cqw,min(635px,calc(100svh - var(--nav-h) - 151px)));border-radius:20px;background:#0a1220;border:1px solid #30435e}
 .wk-vbox{position:absolute;inset:0 0 0 31%;overflow:hidden;z-index:-2}
 .wk-video{display:block;width:100%;height:100%;object-fit:cover}
 /* 영상에 새겨진 자막은 카드의 장면명과 겹치므로 화면 밖으로 뺀다. */
@@ -91,7 +87,7 @@
 .wk-dots button[aria-pressed="true"]::before{background:#53b9ff;width:29px}
 @media(max-width:760px){
  /* 날짜순 카드가 바깥으로 튀지 않게 하는 clip 영역에 양옆 미리보기까지 넣는다. */
- #p-work{margin-inline:-20px;padding-inline:20px}
+ #p-work{margin-inline:-20px;padding-inline:20px;padding-top:6px}
  .wk-carousel{display:flex;justify-content:center;position:relative;gap:14px}
  .wk-carousel .wk-peek{position:absolute;width:24px;left:-19px;height:84%;border-radius:0 8px 8px 0}
  .wk-carousel .wk-peek:last-child{left:auto;right:-19px;border-radius:8px 0 0 8px}
@@ -127,11 +123,10 @@
 .wk-down::after{content:"";display:block;width:11px;height:11px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
 .wk-down:hover::after{border-color:var(--net)}
 .wk-down:focus-visible{outline:2px solid var(--net);outline-offset:3px;border-radius:50%}
-@media(min-width:901px){.wk-hero .wk-hd{flex:none;padding-bottom:10px}}
 @media(max-width:900px){.wk-down{display:none}}
-.wk-sub{margin:20px 0 0;color:var(--mut);font-size:14px}
+.wk-sub{margin:10px 0 0;color:var(--mut);font-size:14px}
 /* 갈래 머리 — 스크롤해도 위에 붙는다 */
-.wk-lh{position:sticky;top:0;z-index:6;display:grid;margin:26px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
+.wk-lh{position:sticky;top:var(--nav-h);z-index:6;display:grid;margin:16px 0 0;padding:14px 0 12px;background:linear-gradient(var(--bg) 84%,rgba(13,18,32,0))}
 .wk-lh .wk-group{display:flex;flex-direction:column;justify-content:center;padding:8px 0;border-bottom:1px solid #344761;color:var(--ink)}
 .wk-lh .wk-group b{font-size:17px;line-height:1.45}
 .wk-lh .wk-group span{font-size:12.5px;color:var(--mut);line-height:1.5}

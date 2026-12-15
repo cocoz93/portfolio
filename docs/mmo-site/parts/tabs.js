@@ -34,23 +34,20 @@
   const PANES={nox:{intro:["mo-intro"], tech:["mo-build"], bneck:["mo-bneck"]}, shooter:{intro:["sh-intro"], tech:["sh-build"]}};
   /* 하위 줄 글자를 활성 상위 탭에 물린다 — 왼쪽 끝(--tabx)이 그 탭과 같아야 소속이 보인다.
      줄 자체는 화면 폭을 다 쓴다(바닥선이 끝까지 가야 하므로) — 움직이는 건 안쪽 여백뿐이다.
-     offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭줄과의 상대 좌표로 잰다.
-     창이 좁아 탭줄이 두 줄로 접히면(활성 탭이 마지막 줄이 아니면) 그 좌표를 따라가는 게 뜻을
-     잃으므로 body.subdetach 로 들여쓰기를 포기한다. */
-  const tabrow=document.querySelector(".tabrow"), tabsNav=document.querySelector(".tabs");
-  const wrapEl=document.querySelector(".wrap");
+     offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭 목록과의 상대 좌표로 잰다.
+     중간 폭에서만 맞춘다. 더 좁으면 왼쪽 정렬, 더 넓으면 왼쪽 목차를 쓴다. */
+  const tabsNav=document.querySelector(".tabs"), wrapEl=document.querySelector(".wrap");
+  const indent=matchMedia("(min-width:761px) and (max-width:1279px)");
   function alignSub(){
-    const at=document.querySelector(".tab.act");
-    if(!at||!tabrow||!tabsNav||!wrapEl) return;
-    const ar=at.getBoundingClientRect();
-    const x=Math.round(ar.left-tabrow.getBoundingClientRect().left);
-    wrapEl.style.setProperty("--tabx", x+"px");
-    /* 들여쓴 하위 줄이 오른쪽 끝을 넘어도 포기한다(12-03) — 상위 탭이 다섯이 되며 884 폭에서 탭 줄이 한 줄에 들어오자
-       「개발 중」 밑으로 들여쓴 줄의 「Snow Derby」가 23px 잘렸다. 26 = 들여쓰기 옆 여백(common.css .subtabs padding-left 의 + 26 · 14 · 12 중 큰 값) */
+    if(!indent.matches) return;
+    const at=tabsNav.querySelector(".tab.act");
+    if(!at) return;
+    const x=at.getBoundingClientRect().left-tabsNav.getBoundingClientRect().left;
+    /* 들여쓴 하위 줄이 오른쪽 끝을 넘을 때는 왼쪽 정렬한다(12-03) — 884 폭에서 「Snow Derby」가 23px 잘렸다. */
     const over=[].some.call(document.querySelectorAll(".subtabs"), function(b){
-      const n=b.querySelector(".subnav"); return !!n && b.getClientRects().length>0 && x+26+n.scrollWidth > b.clientWidth; });
-    document.body.classList.toggle("subdetach",
-      Math.abs(ar.bottom-tabsNav.getBoundingClientRect().bottom) > 2 || over);
+      const n=b.querySelector(".subnav"); return !!n && n.offsetWidth>0 && x+n.scrollWidth>b.clientWidth;
+    });
+    wrapEl.style.setProperty("--tabx", (over ? 0 : x)+"px");
   }
   addEventListener("resize", alignSub);
   /* 폰트가 늦게 얹히면 탭 폭이 바뀌어 좌표가 어긋난다 — 딥링크(#dummy 등)로 둘째·셋째 탭이
@@ -167,8 +164,16 @@
     if(top==="mmo" && sub==="bneck" && window.__crenderPlay) window.__crenderPlay();
     syncHash();
   }
-  tabs.forEach(function(t){ t.addEventListener("click",function(){ top=t.getAttribute("data-tab"); paint(); }); });
-  subs.forEach(function(t){ t.addEventListener("click",function(){ top="mmo"; sub=t.getAttribute("data-sub"); paint(); }); });
+  /* 고정 탭은 개발 이력 아래에서도 누를 수 있다. 같은 탭을 다시 눌러도 첫 화면으로 돌아간다. */
+  tabs.forEach(function(t){ t.addEventListener("click",function(){
+    if(scrollY>0) scrollTo(0,0);
+    top=t.getAttribute("data-tab"); paint();
+  }); });
+  subs.forEach(function(t){ t.addEventListener("click",function(){
+    /* 병목 개선의 고정 하위 줄에서 나갈 때 다음 판도 처음부터 보인다. */
+    if(scrollY>0) scrollTo(0,0);
+    top="mmo"; sub=t.getAttribute("data-sub"); paint();
+  }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
   projs.forEach(function(b){ b.addEventListener("click",function(){ top="mo"; if(proj!==b.dataset.proj){ proj=b.dataset.proj; view="intro"; } paint(); }); });
   /* 보기 단추는 자기 판의 프로젝트를 같이 정한다 — 기둥은 프로젝트 단추를 먼저 누르지만(gate) 원래 줄 하나만 눌려도 맞게 */
@@ -211,6 +216,8 @@
   }
   readAddress();
   addEventListener("hashchange", function(){
+    /* 이력 카드에서 열면 이전 스크롤을 비운다. 최적화·실서버의 개별 위치는 readAddress가 정한다. */
+    if(scrollY>0) scrollTo(0,0);
     booted=false;
     readAddress();
     booted=true;
@@ -220,10 +227,10 @@
 })();
 
 /* 맨 위로(2026-10-28) — 1-2 에서 하위 탭 줄이 화면 위에 붙어 있을 때만 켜고, 파란 호로 내려온 정도를 보인다.
-   '붙어 있다' = 줄의 위끝이 화면 위끝(0)에 닿았고 페이지가 내려가 있다. 1-2 가 아니면 CSS 가 아예 안 그린다.
+   '붙어 있다' = 줄의 위끝이 상단 메뉴의 아래끝에 닿았고 페이지가 내려가 있다. 1-2 가 아니면 CSS 가 아예 안 그린다.
    탭을 바꾸면 스크롤 없이 페이지 길이가 바뀌므로 탭 클릭 뒤에도 한 번 다시 잰다. */
 (function(){
-  const btn=document.querySelector(".subtop"), bar=document.getElementById("subtabs");
+  const btn=document.querySelector(".subtop"), bar=document.getElementById("subtabs"), nav=document.querySelector(".tabrow");
   if(!btn||!bar) return;
   const arc=btn.querySelector(".subtop-arc"), C=106.8;   /* 둘레 = 2π×17 — mmo.src.html 의 dasharray 와 같은 값 */
   let queued=false;
@@ -231,7 +238,7 @@
     queued=false;
     const max=document.documentElement.scrollHeight-innerHeight;
     const p=max>0 ? Math.min(1, Math.max(0, scrollY/max)) : 0;
-    btn.classList.toggle("on", scrollY>0 && bar.getBoundingClientRect().top<=0.5);
+    btn.classList.toggle("on", scrollY>0 && bar.getBoundingClientRect().top<=nav.getBoundingClientRect().bottom+0.5);
     if(arc) arc.setAttribute("stroke-dashoffset", (C*(1-p)).toFixed(1));
   }
   function req(){ if(!queued){ queued=true; requestAnimationFrame(update); } }
@@ -266,15 +273,16 @@
   document.addEventListener("click", function(e){ if(e.target.closest(".tab,.subtab")) setTimeout(req, 0); });
   btn.addEventListener("click", function(){
     const smooth=matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    /* 62 = 위에 붙는 하위 탭 줄 높이(common.css scroll-padding-top) — 그 밑에 선 판은 이미 '도착한' 판이다 */
-    const next=stops.find(function(el){ return el.getBoundingClientRect().top>70; });
+    /* scrollIntoView가 상단 두 줄 아래에 맞춘 판은 이미 도착한 판이다. */
+    const edge=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    const next=stops.find(function(el){ return el.getBoundingClientRect().top>edge+1; });
     if(next) next.scrollIntoView({block:"start", behavior:smooth});
     else if(last) last.scrollIntoView({block:"end", behavior:smooth});
   });
   update();
 })();
 
-/* 왼쪽 기둥(2026-11-18) — 상위 탭 · 하위 탭 · 소개 판 목록을 한 줄기로 그린다(넓은 화면만, common.css .side).
+/* 왼쪽 기둥(2026-11-18) — 선택한 프로젝트의 제목 · 하위 탭 · 소개 판 목록을 한 줄기로 그린다(넓은 화면만, common.css .side).
    단추를 새로 정의하지 않는다: 원래 단추(.tab · .subtab · .gi-it)의 이름을 읽어 오고, 누르면 원래 단추를 대신 누른다.
    그래서 판 여닫기 · 주소 · 애니는 지금까지처럼 tabs.js · mo.js · intro.js 가 맡고, 좁은 화면의 원래 두 줄과 행동이 같다.
    켜짐 표시는 원래 단추의 .act 를 지켜보다(MutationObserver) 따라 칠한다 — 딥링크 · 다른 스크립트가 바꿔도 같이 바뀐다.
@@ -305,7 +313,7 @@
   function link(p, o, lift, gate){
     pairs.push([p,o,gate]);
     p.addEventListener("click", function(){
-      /* 켜진 상위 탭을 다시 누름 = 그 묶음 접기 · 펴기(위 머리 주석). 묶음이 없는 탭(3D MMORPG · 히스토리)은 지금처럼 원래 탭을 누른다 */
+      /* 켜진 상위 탭을 다시 누름 = 그 묶음 접기 · 펴기(위 머리 주석). 묶음이 없는 탭은 상단에만 있다 */
       if(o.classList.contains("act") && grps.some(function(x){ return x[2]===p; })){ folded=(folded===o) ? null : o; sync(); return; }
       const open = !!gate && !gate.classList.contains("act");   /* 목록 칸인데 그 하위 탭이 꺼져 있다 */
       if(open) gate.click();
@@ -316,9 +324,13 @@
   }
   document.querySelectorAll(".tabrow .tab").forEach(function(t){
     const k=t.getAttribute("data-tab");
-    const b=mk("button","sd-t"); b.appendChild(mk("b","",t.querySelector("b").innerHTML)); const sp=t.querySelector("span"); if(sp) b.appendChild(mk("span","",sp.innerHTML));   /* 부제가 없는 탭도 있다(개발이력 · 12-08 사용자 「아래 글자 빼줘」) */
-    side.appendChild(b); link(b,t,true);
     const bar=SUB[k] && document.getElementById(SUB[k]); if(!bar) return;
+    const b=mk("button","sd-t");
+    /* 상단은 휴대폰에서 RPG만 숨긴다. 목차는 전체 이름과 부제를 그대로 쓴다. */
+    b.appendChild(mk("b","")).textContent=t.querySelector("b").textContent;
+    const sp=t.querySelector(":scope > span");
+    if(sp) b.appendChild(mk("span","")).textContent=sp.textContent;
+    side.appendChild(b); link(b,t,true);
     const g=mk("div","sd-grp"); side.appendChild(g);
     const ind=mk("div","sd-ind"); ind.setAttribute("aria-hidden","true"); g.appendChild(ind);   /* 파란 바탕(아래 place) — 칸보다 먼저 넣어야 칸 글자 밑에 칠해진다 */
     grps.push([g,t,b,ind]);
@@ -351,10 +363,6 @@
       gi.querySelectorAll(".gi-it").forEach(function(it){ const lb=mk("button","sd-l",it.innerHTML); l.appendChild(lb); link(lb,it,false,s); });
     });
   });
-  /* 포트폴리오 홈(12-07) — 링크 모음을 빼며 옮겨 온 나가는 문. 셸 탭 줄 끝의 .tr-home 을 기둥 맨 아래에 한 벌 더 단다(주소를 두 곳에 적지 않는다).
-     맨 아래에 붙는 것은 common.css .sd-home 의 margin-top:auto — 기둥이 화면보다 길면 그냥 끝에 선다 */
-  const th=document.querySelector(".tr-home");
-  if(th){ const h=th.cloneNode(true); h.className="sd-home"; side.appendChild(h); }
   /* 켜진 프로젝트 덮기 그림(2026-11-24 · 모양 · 값 · 고른 경위는 common.css .sd-t · .sd-cover 주석) — 띠 위끝부터 묶음 끝 10px 아래까지
      그 프로젝트의 게임 화면 한 장을 깐다. 그림은 사용자가 시안 여덟 판에서 골랐다 — 상자(1920 창 191 × 380~549)에 맞춰 세로로 자르고 주인공은 오른쪽 위.
        mmo     = 마을 장터 · media/mmo-town.jpg 의 (620,0)–(840,632)
@@ -393,6 +401,7 @@
   function place(jump){
     if(!side.offsetWidth) return;
     grps.forEach(function(x){
+      if(!x[1].classList.contains("act")) return;
       const d=x[3], it=x[0].querySelector(PILL);
       d.classList.toggle("on", !!it); if(!it) return;
       const j=jump || !d.style.height;

@@ -361,7 +361,7 @@
   :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .gi-fine{margin-top:0!important}
 }
 @media(min-width:1280px){
-  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{--top:40px}
+  :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .media-fixed{--top:calc(var(--nav-h) + 40px)}
 }
 /* 키 작은 창(1366×650 = 1366×768 노트북 · 1536×730 = 1536×864 노트북) — 카드가 창을 넘는다(3차 영상 단추 줄을 되살린 뒤 실측 카드 자연 높이 695 + 위 여백 40 = 735 → 창 높이 740 미만이면 넘침).
    간격만 줄인다 — 카드 안쪽 위아래 여백 30 · 26 → 16 · 14 · 묶음 사이 최소 틈 16 → 8 · 「한 일」 줄 위아래 안쪽 여백 7 → 3 · 영상 단추 위아래 안쪽 여백 10 → 7 · 숫자 칸 위아래 안쪽 여백 14 → 12 */

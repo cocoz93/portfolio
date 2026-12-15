@@ -224,7 +224,7 @@
    판 위 제목 줄(.tech-heading)은 같은 날 걷었다 — 보기가 하나씩 서면 왼쪽 목록의 켜진 칸과 같은 말이다.
    :not([hidden]) — display 를 주면 hidden 속성(UA 의 display:none)을 이겨 숨은 판이 다시 선다 */
 @media(min-width:1280px){
-  #mo-build:not([hidden]),#mo-bneck:not([hidden]),#sh-build:not([hidden]){min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center}
+  #mo-build:not([hidden]),#mo-bneck:not([hidden]),#sh-build:not([hidden]){min-height:calc(100vh - var(--nav-h) - 80px);display:flex;flex-direction:column;justify-content:center}
 }
 .ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
 @media(min-width:1000px){
@@ -236,7 +236,7 @@
    12-01 평면 구역도 · 흐름 핀(.zn-* · .gh · .lb.do/.pt · .fl-lit · .pin · .fl-leg)은 걷었다. 그림은 2D 전체 구조처럼 판 없이 바탕에 바로 앉는다 */
 #mo-build .ms{align-items:center}
 #mo-build .ms-fig{border:0;background:none;padding:0}
-.ms-iso{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);overflow:visible}
+.ms-iso{display:block;width:100%;height:auto;max-height:calc(100vh - var(--nav-h) - 150px);overflow:visible}
 .ms-iso .nd{cursor:default}
 /* 카드 줄을 고르면(.sel) 그 구역 번호(data-k)가 든 것만 남고 나머지는 죽인다.
    12-07 반투명(opacity .18 · 바닥 .3) → 2D 전체 구조와 같은 밝기 · 채도 죽이기(common.css --zdim · 사용자 「2D MMO에 누르면 밝기 조절되는 그것」).
