@@ -156,7 +156,7 @@ html{scroll-padding-top:var(--nav-h)}
    ※ 여기까지 오면서 기각된 모양들. 되돌리지 않기 위해 남긴다:
      · 아래로 열린 상자(좌·우·아래 테두리 + 위 탭 밑선을 두 토막으로): 탭 두 층만 도형을 갖게 돼
        '위는 선, 아래는 상자' 로 말이 갈렸다. 화면 전체로 보면 이 판 하나가 씬과 시선을 다툰다.
-     · 알약 + ㄴ자 레일(정거장 은유): 알약이 아래 구역 필터 줄(.zonebar)과 같은 급으로 보여
+     · 알약 + ㄴ자 레일(정거장 은유): 알약이 아래 구역 필터 줄과 같은 급으로 보여
        화면 위쪽이 '비슷한 버튼 줄 셋' 이 됐다. 하위 줄만 다듬어도 그 셋째 줄이 그대로 남는다.
      · 번호를 씌운 동그라미: 위와 같은 이유로 도형이 하나 더 늘어난다. 번호는 맨 숫자로 남긴다.
      · '열린 탭' 은유(회색 띠 + 활성만 --bg 로 뚫기): 띠가 화면 폭 끝까지 이어져
@@ -166,7 +166,7 @@ html{scroll-padding-top:var(--nav-h)}
    정렬은 baseline 이다 — 이름(sans)과 번호(mono)의 크기가 달라 center 로 두면 밑선이 어긋난다. */
 /* min-height 는 구역 필터가 없는 화면(1-2 · 클라이언트)에서 줄이 쪼그라들지 않게 못 박는 값이다.
    없으면 탭을 옮길 때마다 줄 높이가 오르내려 아래 그림까지 통째로 튄다. */
-.subtabs{position:relative;   /* 구역 필터가 이 줄 아래에 absolute 로 걸린다 */
+.subtabs{position:relative;   /* 좁은 화면의 하위 탭과 병목 화면의 맨 위로 단추 */
   display:flex; align-items:baseline; gap:30px;
   margin:0; width:100%; min-height:62px;
   padding:14px 0 13px var(--tabx,0px);
@@ -288,12 +288,12 @@ html{scroll-padding-top:var(--nav-h)}
 @media(prefers-reduced-motion:reduce){ .subdown.idle svg, .wk-down svg{animation:none} .subdown.idle::before, .wk-down::before{display:none} }
 @media(max-width:680px){ .subdown{bottom:14px} .subdown svg{width:40px; height:40px} }
 
-/* 넓은 화면의 고정 목차는 본문 왼쪽에 둔다. 본문에서는 기존 구역 필터와 판 전환만 유지한다. */
+/* 넓은 화면의 고정 목차는 본문 왼쪽에 둔다. 본문에서는 구역 선택은 본문의 카드가 맡는다. */
 @media(min-width:1280px){
   /* 소개 그림과 병목 지도가 첫 화면 높이를 채우므로 마지막 여백을 더하지 않는다. */
   .wrap{padding-bottom:0}
   #mosel, #mosub, #shsub, #aisub, #subtabs .subnav{display:none}
-  /* MMORPG 하위 줄은 통째로 숨기지 않는다 — 1-1 구역 필터 · 1-2 맨 위로 단추가 이 줄에 산다. 높이만 0 으로 */
+  /* MMORPG 하위 줄은 통째로 숨기지 않는다 — 1-2 맨 위로 단추가 이 줄에 산다. 높이만 0 으로 */
   #subtabs{min-height:0; padding:0; border-bottom:0}
   /* 1-2의 고정 하위 줄은 왼쪽 목차가 대신한다 — 붙이기와 바탕 띠를 끈다.
      clip-path 를 끄는 것은 아래 맨 위로 단추의 fixed 가 잘리지 않게 하려는 것이기도 하다(셸 .subdown 주석) */
@@ -336,9 +336,7 @@ html{scroll-padding-top:var(--nav-h)}
      「게임 루프」 이름표 자리(scene.js LABELS.game)나 줄 수를 바꾸면 .078 을 다시 잴 것.
      나가는 문이 카드 맨 끝에 붙으므로(scene.js closeCard 아래 IIFE) 높이 상한을 풀어 문이 카드 스크롤 안으로 숨지 않게 한다.
      문이 빠진 씬 왼쪽 아래 줄은 비므로 숨긴다. */
-  #card{top:0; margin-top:calc(.078 * var(--s) + 18px); max-height:none}
-  #card>.stage-door{align-self:flex-start; margin-top:22px}
-  #p-build .stage-ctl{display:none}
+  /* 2026-12-16 — 구조도의 폭과 여백은 유지하고 카드 위치만 아래 .card 에서 정한다. */
 
 }
 
@@ -583,7 +581,7 @@ html{scroll-padding-top:var(--nav-h)}
 
 /* 링크 모음(#p-misc · .lk-*)은 2026-12-07 뺐다 — 나가는 문은 히스토리 머리(DEV LOG) · 탭 줄 끝(포트폴리오 홈)으로 옮겼다(셸 탭 줄 주석) */
 
-/* 구역 개요 카드 — 상자가 없다 */
+/* 구역 개요 카드 — 이전 배치 기록 */
 /* 판을 깔지 않는 이유: 씬 쪽에서 이미 고른 구역만 남기고 나머지를 죽이므로(#scene[data-zone]),
    그 위에 다시 불투명한 카드를 얹으면 같은 말을 두 번 하면서 그림만 가린다.
    대신 왼쪽 세로선 하나만 두고 글을 바로 쓴다. 선 색(--ac)은 그 구역 색을 JS 가 넣는다.
@@ -593,19 +591,23 @@ html{scroll-padding-top:var(--nav-h)}
    위아래를 다 고정하면 짧은 노드(MySQL)에서 선만 한참 더 내려가 허공에 걸린다.
    빼는 값이 186 → 18 로 줄었다: 그 186 은 오른쪽 아래 범례 몫이었는데 범례가 왼쪽 위로 갔다.
    남은 18 은 열 바닥 여백(범례가 쓰던 bottom:18px 과 같은 값)이다. */
-.card{position:absolute; right:18px; top:13%; width:23%; min-width:318px; max-width:400px;
-  max-height:calc(87% - 18px); overflow-y:auto; z-index:8;
-  padding-left:16px; border-left:2px solid var(--ac,var(--net));
-  color:#dbe4f2; display:none; flex-direction:column}
-.card.on{display:flex}
+/* 네 구역을 한 열로 나열하고, 선택한 구역의 상세는 목록 아래에 표시한다.
+   설명 길이가 바뀌어도 제목과 목록은 같은 자리에 둔다. */
+.card{position:absolute; right:clamp(10px,1vw,18px); top:clamp(40px,10%,90px); z-index:8;
+  width:clamp(284px,19.8vw,312px); display:none; color:#e8f1fc;
+  --body-size:clamp(13px,.84vw,14px); --label:clamp(14px,.96vw,16px)}
+.card.on{display:block}
+@media(min-width:1280px){
+  /* 세로가 짧은 창은 네트워크 설명 세 줄이 들어갈 만큼 미리 올린다. */
+  .card{top:calc(50% - clamp(0px,380px - 50vh,64px)); margin-top:clamp(-160px,-9.6vw,-137px)} }
 /* 닫기 줄은 뺐다. 카드를 여는 구역 버튼이 곧 토글이라(같은 버튼을 다시 누르면 전체로 복귀) 같은 일을
-   두 곳에서 하고 있었고, '전체' 버튼도 늘 보인다. Esc 는 그대로 닫는다.
+   두 곳에서 하고 있었다. 이제 같은 항목이나 Esc 로 전체에 복귀한다.
    네트워크 구역이 세로가 모자라던 것도 이 35px 로 풀렸다(534 → 자리 518). */
 /* 카드 맨 위 라벨(.k)은 없앴다 — 그것을 쓰던 노드 상세가 사라졌고, 구역 개요에 붙던 '구역 개요' 는
    바로 밑 제목과 같은 말이었다. 병목 탭의 .bncard .k 는 다른 규칙(bneck.css)이라 무관하다. */
-.card h3{margin:7px 0 0; font-size:1.6rem; font-weight:800; letter-spacing:-.012em; line-height:1.16}
-.card h3 span{font-family:var(--mono); font-weight:700; font-size:.9rem; color:var(--ac,var(--net)); margin-left:9px}
-.card .cl{margin:12px 0 0; font-size:.9rem; color:#c8d4e6; line-height:1.72}
+.card h3{display:flex; align-items:center; gap:7px; min-height:27px; margin:0; padding-right:81px;
+  font-size:clamp(20px,1.4vw,23px); font-weight:780; letter-spacing:-.032em; line-height:1.22; color:#f1f6fe}
+.card .cl{margin:0 0 5px; font-size:var(--body-size); color:#b5c6de; line-height:1.5; text-wrap:pretty}
 .card .cl b{color:#fff; font-weight:800}
 .card .lb{margin:14px 0 3px; font-size:.68rem; font-weight:700; letter-spacing:.09em; color:var(--mut)}
 /* 설계 문서 한 줄 = 노션으로 나가는 링크. 이 페이지에서 유일하게 밖으로 나가는 곳이라
@@ -624,29 +626,44 @@ html{scroll-padding-top:var(--nav-h)}
 /* 문서 제목 밑 한 줄 — 한 페이지가 여러 주제를 담을 때 무엇이 들었는지 미리 보여 준다(DB 워커) */
 .card .dl .sd{display:block; margin-top:2px; font-size:.75rem; font-weight:600; color:#8fa0ba; line-height:1.45}
 .card .dnone{padding:6px 0 2px; font-size:.78rem; color:var(--dim)}
-/* 구역 개요의 노드 줄. 옛날엔 이게 버튼(상세로 가는 입구)이었지만 이제는 그 밑 문서 링크들을
-   묶는 머리글이다 — 눌리지 않으므로 hover 바탕도 주지 않는다. 눌리는 것은 .dl 뿐이어야
-   '어디를 눌러야 하는가' 가 하나로 읽힌다. */
-.card .zn-it{padding:7px 0 6px; border-bottom:1px solid rgba(255,255,255,.06)}
-/* 마지막 줄은 밑줄을 뗀다 — 이 선은 노드 사이를 나누는 것이지 카드를 닫는 선이 아니다.
-   꼬리('실험 N건')가 있을 땐 그 경계 노릇을 겸했지만, 꼬리를 걷어내자 허공에 뜬 마감선이 됐다. */
-.card .zn-it:last-child{border-bottom:0}
-.card .zn-it .t{display:flex; align-items:baseline; gap:8px; font-size:.92rem; font-weight:800; color:#e6edf8}
-.card .zn-it .t em{font-style:normal; font-family:var(--mono); font-size:.72rem; font-weight:700; color:var(--ac,var(--net))}
-.card .zn-it .d{display:block; margin:3px 0 5px; font-size:.79rem; font-weight:600; color:#93a3bd}
+/* 목록의 아이콘과 수치 색은 구조도의 구역과 같다. 강조 전후에 행 높이를 유지한다. */
+.zone-list{display:grid; grid-template-columns:minmax(0,1fr); margin-top:12px}
+.zone-list .zn-it{position:relative; width:100%; min-width:0; padding:clamp(9px,.65vw,11px) 0 clamp(9px,.65vw,11px) 31px;
+  appearance:none; cursor:pointer; font:inherit; color:inherit; text-align:left;
+  border:0; border-top:1px solid #283950; border-radius:0; background:none}
+.zone-list .list-symbol{position:absolute; left:0; top:50%; transform:translateY(-50%); width:19px; height:19px;
+  stroke:var(--ac); fill:none; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round}
+.zone-list .zn-it .t{display:flex; align-items:baseline; justify-content:space-between; gap:4px;
+  color:#e8f1fd; font-size:calc(var(--label) + 1px); font-weight:700; line-height:1.35; letter-spacing:-.02em}
+.zone-list .zn-it em{font:650 var(--label)/1.35 var(--sans); letter-spacing:-.016em; color:var(--ac)}
+.zone-list .zn-it .d{display:block; margin-top:3px; font-size:var(--body-size); font-weight:480; color:#adbed4;
+  line-height:1.4; letter-spacing:-.02em; text-wrap:pretty}
+@media(hover:hover){
+  .zone-list .zn-it:hover{background:linear-gradient(to right,transparent,color-mix(in srgb,var(--ac) 6%,transparent) 30%,transparent)}
+  .zone-list .zn-it:hover .t{color:var(--ac)} }
+.zone-list .zn-it:focus-visible{outline:2px solid var(--ac); outline-offset:2px}
+.zone-list .zn-it.act{border-top-color:color-mix(in srgb,var(--ac) 60%,transparent);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac) 11%,transparent) 32%,color-mix(in srgb,var(--ac) 6%,transparent))}
+.zone-list .zn-it.act .t{color:var(--ac)}
+.zone-list .zn-it.act .d{color:#d5e3f4}
+/* 구역을 바꿀 때도 버튼이나 제목이 밀리지 않도록 상세는 목록 아래에 붙인다. */
+.zone-detail{border-top:1px solid #283950; padding-top:11px; font-size:var(--body-size); color:#adbed4; letter-spacing:-.015em}
+.zone-detail .cl{padding-left:8px; border-left:2px solid var(--ac); color:#c9d8ed}
+.zone-detail dl{margin:0; line-height:1.35}
+.zone-detail dl>div{padding:5px 0; border-top:1px solid #25344b}
+.zone-detail dt{display:flex; justify-content:space-between; font-size:var(--label); font-weight:680; color:#e8f1fd}
+.zone-detail em{color:var(--ac); font-style:normal}
+.zone-detail dd{margin:1px 0 0; text-wrap:pretty}
 /* 창 폭 681~1279(태블릿 · 반쯤 줄인 창 · 큰 화면을 확대한 창)에서도 그림을 카드 자리만큼 줄인다(2026-12-09) — 식은 1280 이상 블록의 #scene 과 같다.
    이 구간엔 그 식이 없어 카드(최소 318px)가 「게임 루프」 이름표 위에 21~166px 올라탔다(700~1279 실측). 1280 이상은 손대지 않는다.
    그림이 줄면 판 높이도 줄어 카드(top 13% · 높이 상한 87%)의 끝 줄이 잘리므로 상한을 푼다 — 1280 이상 #card 와 같은 처리 */
 @media(min-width:681px) and (max-width:1279px){
-  #scene{width:min(100%, calc((100% - 356px) / .742))}
-  #card{max-height:none} }
+  #scene{width:min(100%, calc((100% - 356px) / .742))} }
 
 /* 좁은 화면에서는 오른쪽에 비워 둘 열이 없다 — 글이 그림 위에 바로 얹히면 읽히지 않으므로 판을 되돌린다.
    자리는 그림 아래 빈 자리다(2026-12-09) — 그 전엔 씬 아래쪽에 얹혀 고른 구역을 카드가 통째로 덮었고, 그림 아래는 비어 있었다(390×844 실측) */
 @media(max-width:680px){
-  .card{position:relative; width:auto; min-width:0; left:auto; right:auto; top:auto; bottom:auto; margin:16px 0 0; max-width:none; max-height:none;
-    padding:14px 15px; background:rgba(16,22,34,.95); border:1px solid var(--line);
-    border-left:2px solid var(--ac,var(--net)); border-radius:12px} }
+  .card{position:relative; right:auto; top:auto; width:100%; max-width:340px; margin:12px auto 0} }
 
 /* ═══ 등장 웨이브(factory-v3식 · 3.9배속): 좌하 클라 → 우상 MySQL 대각선 팝인. 칩 레이어는 제외 ═══ */
 #scene #lyr-plat>*, #scene #lyr-shad>*, #scene #lyr-lane>*, #scene #lyr-build>*, #scene #lyr-lbl>*{
@@ -670,15 +687,12 @@ body.pop-hold #scene .chips{opacity:0}
      씬 높이와 같게 맞춘다(−50 + 34 + 16 = 0). 버튼 높이를 바꾸면 −50 도 같이 고칠 것.
      기각한 자리: 씬 왼쪽 위(탭 두 줄 + 구역 필터와 합쳐 '메뉴가 많아 보인다' — 구역 필터를 거기서 치운
      이유와 같다, panel-build.html 머리 주석) · 오른쪽 요약판 위·아래·안 · 씬 위 빈 띠 자르기(여백이 사라진다). */
-.stage-ctl{position:sticky; bottom:16px; z-index:6; display:flex; width:max-content; gap:8px; align-items:center;
-  margin:-50px 0 16px 16px}
 /* 문은 옛 재생 버튼과 같은 틀(크기·모서리·바탕)에 테두리만 파랑이다 — 같은 줄의 조작 버튼과 갈라 '밖으로 나가는 것' 으로 읽혔다 */
-.stage-door{display:inline-flex; align-items:center; gap:7px; text-decoration:none;
-  font-family:var(--sans); font-size:.85rem; font-weight:600; line-height:1.32;
-  color:#dbe4f2; background:rgba(19,26,38,.55); border:1px solid rgba(70,177,255,.6);
-  border-radius:9px; padding:7px 14px; backdrop-filter:blur(4px); transition:border-color .15s, color .15s}
-.stage-door em{font-style:normal; font-weight:700; color:var(--net)}
-.stage-door:hover{border-color:var(--net); color:var(--ink)}
+/* 현재는 카드 제목 오른쪽에 고정해 구역을 바꿔도 같은 자리에서 연다. */
+.stage-door{position:absolute; top:0; right:0; display:inline-flex; flex-direction:row-reverse; align-items:center; gap:5px;
+  font:600 13px/1.5 var(--sans); color:#a7c3df; padding:3px 0 3px 5px; border-radius:4px; text-decoration:none}
+.stage-door em{font-style:normal; font-weight:700; font-size:15px; color:#76caff}
+.stage-door:hover{color:#fff; text-decoration:underline; text-underline-offset:4px}
 .stage-door:focus-visible{outline:2px solid var(--net); outline-offset:2px}
 
 /* 한때 노션으로 나가는 문이 씬 오른쪽 아래에 얹혀 있었다(테두리 있는 버튼 모양, .stage-more).
@@ -693,12 +707,7 @@ body.pop-hold #scene .chips{opacity:0}
 /* 좁은 화면에서는 카드가 오른쪽 열이 아니라 씬 아래 빈 자리로 내려간다(위 .card 의 max-width:680px 규칙 · 12-09 까지는 씬 아래쪽에 얹혔다).
    한때 이 자리에 씬 위 나가는 문이 같이 있어 카드와 재생 버튼을 그 줄만큼 올려 뒀는데,
    문이 소탭 줄로 올라가면서 그 보정도 걷어냈다. */
-@media(max-width:680px){
-  /* 버튼을 카드 다음 줄에 놓고, 그림 위로 끌어올리던 음수 여백을 없앤다. */
-  #p-build .stage-ctl{position:static; margin:14px 0 0}
-  #card .zn-it{padding-block:8px}
-  #card .zn-it .d{font-size:14px}
-  #card h3{margin-bottom:4px} }
+/* 휴대폰에서도 링크는 카드 제목 옆에 둔다. */
 
 /* ═══ 구역 강조 — 고른 구역만 남기고 나머지를 죽인다 ═══
    opacity 로는 못 죽인다: 등장 웨이브(scenePop)가 fill both 로 opacity:1 을 영구히 덮어쓴다.
@@ -725,61 +734,8 @@ body.pop-hold #scene .chips{opacity:0}
    도형·이름표의 data-node 는 남는다: 어느 조각이 어느 노드인지 표시해 두는 값이고,
    나중에 노드 단위 강조를 되살릴 때 다시 쓸 자리다. */
 
-/* 구역 필터 — 1-1 하위 탭 줄의 오른쪽 끝. 위 탭 줄이 오른쪽 끝에 스택 메타를 두는 것과 같은 자리다.
-   ※ 씬 왼쪽 위(.hud, position:absolute)에 띄워 두던 것을 여기로 올렸다. 그때는 탭 두 줄 바로 아래에
-     세 번째 가로 줄이 생겨 '비슷한 버튼 줄 셋' 으로 읽혔고, 씬 내용과는 280px 떨어져 붕 떠 있었다.
-   ※ 생김새도 알약(배경·테두리·radius:10)에서 탭과 같은 어휘로 갈아탔다 — 한 줄 안에 버튼 문법이
-     둘(밑줄 탭 + 알약)이면 조화가 아니라 동거다. 지금은 세 층이 모두 '글자 + 켜진 것만 밑줄' 이다.
-   ※ 알약을 버리며 잃은 켜짐/꺼짐 대비는 두 가지로 메웠다: 꺼진 글자를 --mut 에서 --dim 으로 한 단 더
-     누르고, 켜진 것에만 구역 색 밑줄 + 점 번짐을 준다. 예전 기록('밝기 한 단계 차이라 버튼으로
-     안 읽힌다')은 이 줄이 씬 위에 떠 있던 시절 얘기다 — 탭 줄에 앉은 지금은 바로 위 두 층이
-     같은 규칙(흰 글자 + 밑줄 = 켜짐)을 이미 가르쳐 준다. */
-/* ※ 탭 줄의 바닥선 '아래' 로 뺐다(2026-08-22). 한 번 빼 봤다가 되돌린 적이 있는데(2026-08-04)
-     그때 되돌린 까닭은 '어느 층에도 안 속한 상태' 였다 — 바닥선을 탭과 공유하지 못하는데
-     켜진 항목의 밑줄은 탭과 같은 어휘라, 탭 줄 밖에 있으면서 탭처럼 생긴 것이 됐다.
-     지금 다시 뺀 것은 같은 줄 오른쪽 끝을 나가는 문(#builddoor)이 쓰게 됐기 때문이다.
-     한 줄에 탭 둘 + 필터 다섯 + 문까지 서면 그 줄만 세 종류의 버튼을 갖는다.
-     (그 문은 2026-10-27 에 씬 왼쪽 아래로 내려갔다 — 줄 끝은 지금 비어 있다. 필터를 줄 안으로
-      되돌릴지는 따로 정할 일이라 여기서는 안 건드렸다.)
-
-     자리를 안 먹게 absolute 로 뺀다(right:0 · top:100%). relative 로 내리면 원래 자리를 그대로
-     차지해서 같은 줄의 문이 그만큼 왼쪽으로 밀린다 — 문과 필터가 세로로 나란히 서야 한다.
-     margin 으로 내리는 것은 특히 안 된다: 줄 높이를 62 → 96px 로 늘려 씬을 창 밖으로 민다.
-     z-index 가 없으면 DOM 상 나중인 씬 밑에 깔려 안 눌린다.
-     씬 상단과 25px 남짓 겹치지만 그림은 안 가린다 — 씬 그림 최상단은 폭 960~1920 에서
-     201.8~243.9px 이라 항상 이 줄 아래다(2026-08-04 실측). */
-.zonebar{display:flex; flex-wrap:wrap; align-items:baseline; gap:22px;
-  position:absolute; right:0; top:100%; margin-top:10px; z-index:2}
-.zonebar[hidden]{display:none}
-/* 글자는 sans — 버튼이 전부 한글이다. mono 에 한글을 넣으면 폰트 폴백으로 자간이 벌어진다(.bn-cap 과 같은 이유). */
-/* 씬에서 누를 수 있는 것이 이 줄뿐이다(도형 히트박스를 걷어냈다). 크기는 하위 탭(1.15rem)보다는
-   확실히 작게 둔다 — 그래야 '탭 한 층 더' 가 아니라 그 줄의 부가물로 읽힌다. */
-.zb{--zc:#93a5c2;   /* 켜졌을 때 밑줄·점이 쓰는 색. 버튼마다 자기 구역 색으로 덮어쓴다 */
-  display:flex; align-items:center; gap:7px; font-family:var(--sans); font-size:1.02rem; font-weight:600;
-  cursor:pointer; color:var(--dim); background:none; border:0; border-radius:0;
-  border-bottom:2px solid transparent; padding:0 1px 6px;
-  transition:color .15s, border-color .15s, opacity .15s}
-/* 점 색 = 구역 바닥판 테두리 색(ZPAL.edge)과 같은 값 — 버튼과 판이 같은 것을 가리킨다는 표시.
-   꺼져 있어도 색을 빼지 않는다(옛 grayscale(.75) 를 걷어냈다): 네 점이 전부 회색이면 파랑·주황·초록이
-   무슨 구역인지 알려 주는 대응표가 죽는다. 꺼짐은 색이 아니라 투명도로만 낸다.
-   한때 따로 있다가 '구역 버튼과 같은 말을 두 번 한다' 며 지웠던 범례가, 이 한 줄로 돌아온 셈이다. */
-.zb i{width:9px; height:9px; border-radius:50%; flex:0 0 auto; background:var(--zc);
-  opacity:.5; transition:opacity .15s, box-shadow .15s}
-.zb[data-z="outside"]{--zc:#93a5c2}  .zb[data-z="net"]{--zc:var(--net)}
-.zb[data-z="game"]   {--zc:var(--game)} .zb[data-z="store"]{--zc:var(--store)}
-.zb:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:4px}
-.zb:hover{color:var(--ink); border-bottom-color:rgba(160,180,215,.35)}
-.zb:hover i{opacity:.85}
-.zb.act{color:#fff; font-weight:700; border-bottom-color:var(--zc)}
-.zb.act i{opacity:1; box-shadow:0 0 6px -1px var(--zc)}
-.zb.all{--zc:#c3d3ec; margin-right:4px}   /* '전체'는 구역이 아니라 해제 — 네 구역과 살짝 떼어 둔다 */
-/* 좁은 화면 — 탭 줄과 한 줄에 같이 앉아 있어야 하므로 줄바꿈 전에 값부터 줄인다 */
-@media(max-width:900px){ .zonebar{gap:13px} .zb{font-size:.82rem; gap:5px; padding-bottom:5px}
-  .zb i{width:7px; height:7px} }
-/* 좁은 화면에서는 필터를 줄 밑에 띄우지 않고 줄 안으로 되돌려 접는다 — 폭이 좁으면 문과
-   필터가 세로로 겹치고, 씬도 같이 낮아져 걸칠 자리가 없다. 접힌 둘째 줄이 곧 제 자리다. */
-@media(max-width:760px){ .subtabs{flex-wrap:wrap; min-height:0}
-  .zonebar{position:static; gap:12px; width:100%; margin:9px 0 0} .zb{font-size:.78rem; gap:4px} }
+/* 2026-12-16 — 상단의 별도 구역 필터를 없애고 네 구역의 요약 목록에 통합했다. */
+@media(max-width:760px){ .subtabs{flex-wrap:wrap; min-height:0} }
 
 /* .soon(빈 자리 딱지 · 슈팅 서버 병목 개선)은 12-03 걷었다 — 그 판이 MO 서버 합치기로 빠져 쓰는 곳이 없다 */
 

@@ -684,40 +684,42 @@ const ND={
    노드 줄이 다시 하고 있었다 — 문단을 읽고 목록을 또 읽는 셈이라 카드가 길어 보였다.
    지운 뒷문장과 그 말을 이미 하고 있는 자리:
      클라 "부담이 어디서 갈리는지는 아래 세 구역이 정한다" → 구역 버튼 넷이 그대로 보여 준다
-     네트워크 "게임 스레드는 네트워크 일을 하지 않는다"    → 씬의 구역 분리 + 게임 카드의 '한 코어'
+     네트워크 "게임 스레드는 네트워크 일을 하지 않는다"    → 씬의 구역 분리 + 게임 설명의 '한 코어'
      DB   "dirty 만 골라 batch … swap 한 번으로 UPSERT"    → 노드 줄 'dirty 선별 · 주기 batch',
                                                             'MySQL — 주기적 스냅샷 UPSERT 로 영속화'
    숫자도 마찬가지다. 클라의 '5,000' 은 제목 옆(동시 5,000)과 노드(×5,000)가 이미 두 번 말한다. */
 const ZI={
   outside:{nm:"클라이언트",ac:"#93a5c2",sub:"동시 5,000",
+    sum:["인덱스 슬롯 세션","ABA 차단"],
+    icon:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3.5m-4 0h8"/>',
     lead:"서버 밖이다. 이동 · 채팅을 보내는 <b>부하 클라이언트</b>.",
     nodes:["client"]},
   net:{nm:"네트워크",ac:"var(--net)",sub:"스레드 8",
+    sum:["수신 4 · 송신 3","수락 1 분산"],
+    icon:'<rect x="9" y="2.5" width="6" height="5.5" rx="1.2"/><path d="M12 8v4H5.5v4M12 12h6.5v4"/><rect x="2.5" y="16" width="6" height="5.5" rx="1.2"/><rect x="15.5" y="16" width="6" height="5.5" rx="1.2"/>',
     lead:"수락 · 수신 · 송신을 <b>세 갈래 전담 스레드</b>로 나눈다.",
     nodes:["accept","iocp","send"]},
   game:{nm:"게임",ac:"var(--game)",sub:"스레드 1",
+    sum:["무락 SwapQ","25fps 틱 방어"],
+    icon:'<path d="m12 2.2 9 5v9.6l-9 5-9-5V7.2Z M3.3 7.4 12 12l8.7-4.6M12 12v9.5"/>',
     /* '한 코어' '25fps' '병목' 셋 다 안 적는다 — 강조된 씬의 게임 루프 이름표가 그대로
-       말하고 있다(scene.js NODES game). 카드에는 그 이름표가 못 하는 말만 남긴다: 다른 스레드에는 게임 로직이 없다는 것.
+       말하고 있다(scene.js NODES game). 상세에는 그 이름표가 못 하는 말만 남긴다: 다른 스레드에는 게임 로직이 없다는 것.
        ※ 2026-12-07 부터 1-1 이름표는 「게임 루프 (단일 코어) / ◆ BOTTLENECK」 두 줄이다 — 「25fps 틱 방어」 는
-         전체 카드(ZSUM.game)와 겹쳐 뺐다. 그래서 이 구역 카드를 연 동안에는 화면에 25fps 가 없다. */
+         목록의 게임 요약과 겹쳐 뺐다. 구역을 열어도 네 항목은 그대로 남긴다. */
     lead:"게임 로직 <b>전부</b>가 이 한 코어에서 돈다.",
     nodes:["loop"]},
   store:{nm:"데이터베이스",ac:"var(--store)",sub:"스레드 1",
+    sum:["dirty 선별","비동기 배치 UPSERT"],
+    icon:'<ellipse cx="12" cy="5.7" rx="8.3" ry="3.4"/><path d="M3.7 5.7v12.6a8.3 3.4 0 0 0 16.6 0V5.7M3.7 12a8.3 3.4 0 0 0 16.6 0"/>',
     lead:"저장이 게임 스레드를 <b>막지 않게</b> 한다.",
     nodes:["dbw","mysql"]}
 };
 const card=document.getElementById("card"), cbd=document.getElementById("cardbd");
-function closeCard(){ if(card) card.classList.remove("on"); }
 /* 나가는 문(.stage-door) 자리 — 1280 이상에서는 카드 맨 끝, 그 아래는 씬 왼쪽 아래 줄(panel-build.html .stage-ctl).
    (2026-11-20) 넓은 화면에서는 오른쪽 열 카드가 늘 떠 있어 설명을 다 읽은 자리가 곧 나가는 자리다.
    좁은 화면에서는 문을 원래 줄에 둔다. 680px 이하는 그 줄이 그림과 카드 아래로 내려간다.
-   카드 글은 #cardbd 만 갈아 끼우므로(innerHTML) 그 옆에 붙인 문은 살아남는다. */
-(function(){
-  const door=document.querySelector("#p-build .stage-door"); if(!door||!card) return;
-  const home=door.parentNode, wide=matchMedia("(min-width:1280px)");
-  function place(){ (wide.matches ? card : home).appendChild(door); }
-  wide.addEventListener("change",place); place();
-})();
+   카드 글은 #cardbd 만 갈아 끼우므로(innerHTML) 그 옆에 붙인 문은 살아남는다.
+   2026-12-16 — 모든 폭에서 제목과 나란히 둔다. panel-build.html 에서 한 번만 배치한다. */
 
 /* 구역 개요 — 구역 버튼이 여는 단 하나의 화면이다. 씬 강조는 구역 버튼(apply)이 이미 걸어 놨으므로
    여기서는 글만 채운다.
@@ -727,30 +729,28 @@ function closeCard(){ if(card) card.classList.remove("on"); }
    라벨(.k)도 안 붙인다 — '구역 개요' 는 바로 밑 제목('네트워크')과 '이 구역의 노드 3' 이 이미 하는 말이었다.
    ※ 그 뒤(2026-10-27) 문서 링크를 카드에서 다시 걷었다 — 링크가 구역마다 흩어져 있으면 나가는 곳이 아홉이
      된다. 노션으로 가는 길은 나가는 문(.stage-door) 하나이고, 카드는 노드 이름과 한 줄 요약만 든다.
-     (그 문은 2026-11-20 부터 1280 이상에서 이 카드 맨 끝에 붙는다 — 위 closeCard 아래 IIFE) */
-/* brief=true 는 진입 순회가 쓰는 미리보기다 — 제목과 한 줄까지만 짓고 멈춘다.
+     (그 문은 2026-11-20 부터 1280 이상에서 이 카드 맨 끝에 붙었고 지금은 항상 제목 옆에 있다.) */
+/* 이전 구역 선택 방식에서 brief=true 는 진입 순회가 쓰는 미리보기였다 — 제목과 한 줄까지만 짓고 멈춘다.
    순회 중에 카드를 통째로 띄우면 두 가지가 깨진다: 카드 높이가 구역마다 199~437px 이라
    2.5초 사이 240px 씩 늘었다 줄고(실측), 네트워크 칸에서는 문서 링크 다섯 개가 620ms 스쳐 간다.
    못 읽고 못 누르는 링크는 어포던스가 아니라 소음이다. 제목+한 줄이면 네 칸 높이가 같아져
    깜빡임이 없고, 알리려던 것('버튼을 누르면 오른쪽에 이 글이 뜬다')은 그대로 전해진다. */
-function openZone(z,brief){ const Z=ZI[z]; if(!Z||!card) return;
-  let h='<h3>'+Z.nm+'<span>'+Z.sub+'</span></h3>'+
-        '<p class="cl">'+Z.lead+'</p>';
+/* 진입 순회는 목록의 각 항목과 그림만 강조한다. 상세는 직접 선택했을 때만 보인다. */
+function zoneDetail(k){
+  const Z=ZI[k];
   /* '노드 N · 설계 문서 N' 라벨은 문서 링크와 함께 걷었다(2026-10-27) — 문서 수가 빠지면 '노드 3' 만 남는데,
      그건 바로 아래 노드 줄 셋이 하는 말이다.
      '버튼을 누르면 펼쳐진다' 같은 안내는 붙이지 않는다. 순회가 버튼을 대신 눌러 보이는 것과
      같은 말이라, 씬 위에 있던 안내 한 줄('구역을 고르면 …')을 지웠을 때와 같은 이유다. */
-  if(brief){ cbd.innerHTML=h;
-    card.style.setProperty("--ac", Z.ac); card.classList.add("on"); return; }
-  h+=Z.nodes.map(function(k){ const n=ND[k]; if(!n) return "";
-    let s='<div class="zn-it"><span class="t">'+n.nm+(n.x?'<em>'+n.x+'</em>':'')+'</span>'+
-          '<span class="d">'+n.sum+'</span>';
-    return s+'</div>'; }).join("");
+  const rows=Z.nodes.map(function(key){
+    const n=ND[key];
+    return '<div><dt>'+n.nm+(n.x?' <em>'+n.x+'</em>':'')+'</dt><dd>'+n.sum+'</dd></div>';
+  }).join("");
   /* 카드는 노드 줄에서 끝난다. 한때 맨 아래에 '이 구역에서 잰 실험 N건 → 1-2 병목 개선' 을 달았는데,
      누를 수 없는 글이면서 화살표로 이동을 흉내 냈다 — 실제 이동은 늘 보이는 1-2 탭이 맡는다. */
-  cbd.innerHTML=h;
-  card.style.setProperty("--ac", Z.ac);   /* 왼쪽 세로선 색 = 씬에서 살아남은 도형 색 */
-  card.classList.add("on"); }
+  return '<div id="zone-detail-'+k+'" class="zone-detail" role="region" aria-label="'+Z.nm+' 상세" hidden style="--ac:'+Z.ac+'">'+
+         '<p class="cl">'+Z.lead+'</p><dl>'+rows+'</dl></div>';
+}
 
 /* ═══ 전체(강조 해제) 화면 — 구역을 아직 안 골랐을 때 같은 자리에 뜬다 ═══
    카드 자리는 늘 비워 둔 열인데 채워지는 것은 구역을 누른 뒤라, 들어온 사람이 처음 보는 화면
@@ -760,30 +760,29 @@ function openZone(z,brief){ const Z=ZI[z]; if(!Z||!card) return;
    되어 눌러 볼 것이 사라진다. 설명을 지우고 나면 남는 것이 수치 넷인데, 그게 구역 버튼에는
    없는 값이다(버튼은 이름뿐) — 버튼을 세로로 다시 적은 것이 아니게 되는 지점이 여기다. */
 const ZORDER=["outside","net","game","store"];   /* 씬이 흐르는 순서 — 클라 → 네트워크 → 게임 → 저장 */
-const ZSUM={
-  outside:"인덱스 슬롯 세션 · ABA 차단",
-  net:"수신 4 · 송신 3 · 수락 1 분산",
-  game:"무락 SwapQ · 25fps 틱 방어",
-  store:"dirty 선별 · 비동기 배치 UPSERT"
-};
-function openAll(){ if(!card) return;
-  cbd.innerHTML='<h3>IOCP 서버</h3>'+
-    ZORDER.map(function(k){ const Z=ZI[k];
-      /* 줄마다 --ac 를 그 구역 색으로 — 수치 글자가 씬에서 그 구역이 쓰는 색과 같아진다 */
-      return '<div class="zn-it" style="--ac:'+Z.ac+'"><span class="t">'+Z.nm+
-             '<em>'+Z.sub+'</em></span>'+
-             '<span class="d">'+ZSUM[k]+'</span></div>'; }).join("");
-  /* 왼쪽 세로선만 중립색이다. 구역 색 중 하나를 쓰면 그 구역만 켜진 화면으로 읽힌다. */
-  card.style.setProperty("--ac","#8fa8cc");
-  card.classList.add("on"); }
-window.__openAll=openAll;   /* 구역 강조 IIFE(뒤, 다른 스코프)가 apply("") 에서 부른다 */
+/* 버튼과 설명을 한 번만 만든다. 전환할 때 버튼을 교체하면 초점과 클릭 대상이 사라진다. */
+function buildZoneList(){
+  const group=cbd.querySelector(".zone-list");
+  group.innerHTML=ZORDER.map(function(k){ const Z=ZI[k];
+    return '<button type="button" class="zn-it" data-z="'+k+'" style="--ac:'+Z.ac+'"'+
+           ' aria-expanded="false" aria-controls="zone-detail-'+k+'">'+
+           '<svg class="list-symbol" viewBox="0 0 24 24" aria-hidden="true">'+Z.icon+'</svg>'+
+           '<span class="t">'+Z.nm+'<em>'+Z.sub+'</em></span>'+
+           '<span class="d">'+Z.sum.join("<span> · </span>")+'</span></button>';
+  }).join("");
+  cbd.querySelector(".zone-details").innerHTML=ZORDER.map(zoneDetail).join("");
+  card.classList.add("on");
+  return Array.from(group.children,function(button){
+    return {button,detail:document.getElementById(button.getAttribute("aria-controls"))};
+  });
+}
 
 /* 닫기는 곧 강조 해제다. 옛날엔 '노드 상세 → 구역 개요 → 전체' 로 한 칸씩 물러났는데,
    중간 단계가 사라져 물러날 곳이 하나뿐이다. 카드 안의 닫기 줄도 없앴으므로 입구는 Esc 와
    구역 버튼(토글) 둘이다 — 그래서 키 리스너는 카드 유무와 무관하게 건다. */
 function backCard(){
-  if(svg && svg.getAttribute("data-zone") && window.resetZone){ window.resetZone(); return; }
-  closeCard(); }
+  /* 전체 상태에서는 요약과 문서 링크를 계속 보여 준다. */
+  if(svg && svg.getAttribute("data-zone") && window.resetZone) window.resetZone(); }
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") backCard(); });
 /* 도형 위 투명 히트박스(gHit)는 걷어냈다. 노드로 들어가는 입구는 구역 개요 하나뿐이다.
    NODES[].hit 는 남는다: 클릭 판정이 아니라 노드의 상자 크기라서, 중심점(center)·라벨 위치·
@@ -2314,9 +2313,9 @@ window.__flowReset=function(){
    무엇이 밝고 어두운지는 전부 CSS 가 요소의 data-z 를 보고 고른다. 그래서 칩처럼 달리는 도중
    구역이 바뀌는 요소도(수신 칩) data-z 만 갈아 끼우면 알아서 따라온다 — 여기서 다시 훑을 필요가 없다. */
 (function(){
-  const bar=document.querySelector(".zonebar"); if(!bar||!svg) return;
-  const btns=[].slice.call(bar.querySelectorAll(".zb"));
-  /* 680px 이하는 카드가 아래로 내려가므로 오른쪽 열을 빼고 그린다.
+  if(!card||!cbd||!svg) return;
+  const zones=buildZoneList();
+  /* 680px 이하는 목록이 아래로 내려가므로 오른쪽 열을 빼고 그린다.
      병목 전환도 이 viewBox의 폭을 읽어 같은 배율로 시작한다. */
   const compactScene=matchMedia("(max-width:680px)");
   const wideView=svg.getAttribute("viewBox");
@@ -2327,21 +2326,20 @@ window.__flowReset=function(){
   compactScene.addEventListener("change",fitScene);
   function apply(z){
     if(z) svg.setAttribute("data-zone",z); else svg.removeAttribute("data-zone");
-    btns.forEach(function(b){ const on=(b.getAttribute("data-z")||"")===z;
-      b.classList.toggle("act",on); b.setAttribute("aria-pressed",on?"true":"false"); });
-    /* 휴대폰의 자동 순회는 그림만 강조한다. 아래 요약을 그대로 두면
-       매 구역마다 버튼이 위아래로 움직이지 않는다. 직접 고른 구역은 개요를 연다. */
-    if(z && tourOn && compactScene.matches) return;
-    closeCard();   /* 열려 있던 상세 카드가 죽은 노드의 것일 수 있다 — 강조를 바꿀 때는 접는다 */
-    /* 넓은 화면에서는 순회 중에 짧은 미리보기를 보여 준다(openZone 주석).
-       전체는 화면 폭에 관계없이 같은 네 구역 요약을 쓴다. */
-    if(z) openZone(z,tourOn);
-    else if(window.__openAll) window.__openAll();
+    zones.forEach(function({button,detail}){
+      const active=button.dataset.z===z, expanded=active&&!tourOn;
+      button.classList.toggle("act",active);
+      button.setAttribute("aria-expanded",String(expanded));
+      detail.hidden=!expanded;
+    });
   }
-  btns.forEach(function(b){ b.addEventListener("click",function(){
-    const z=b.getAttribute("data-z")||"";
-    /* 같은 버튼을 다시 누르면 전체로 — 따로 '해제' 조작을 두지 않는다 */
-    apply(svg.getAttribute("data-zone")===z?"":z); }); });
+  zones.forEach(function({button}){
+    button.addEventListener("click",function(){
+      /* 순회 중 표시된 항목도 첫 클릭으로 연다. 같은 항목을 다시 누르면 전체로 돌아간다. */
+      if(tourArmed||tourOn) tourStop(false);
+      apply(button.getAttribute("aria-expanded")==="true"?"":button.dataset.z);
+    });
+  });
   /* 탭을 옮겼다 '전체 구조' 로 돌아오면 강조는 항상 전체로 되돌린다.
      구역 하나만 켜 둔 채 나갔다 오면 다시 왔을 때 '그림이 반쯤 꺼진 화면' 부터 보게 된다.
      탭 전환 코드는 뒤의 IIFE(다른 스코프)에 있어 여기서 창에 걸어 준다. */
@@ -2366,7 +2364,7 @@ window.__flowReset=function(){
      더 늘리지 않는 이유: 순회는 사용자가 아직 아무것도 안 한 시간이라, 길어질수록 '멈춘 페이지' 가 된다.
      620 → 500 (2026-10-27, 전체 2.5초 → 2.0초) — 들어왔다가 순회가 끝나기 전에 지나칠 것 같다는 판단.
      다 켜진 화면은 280ms 로, 380 시절(160ms)보다는 길게 남긴다. 시작 대기도 같이 줄였다(wave.js WAVE+400). */
-  const TOUR=["outside","net","game","store"], TOUR_HOLD=500;
+  const TOUR=ZORDER, TOUR_HOLD=500;
   const TOUR_EV=["pointerdown","keydown","wheel","touchstart"];
   const tourRM=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const pBuild=document.getElementById("p-build");
@@ -2378,7 +2376,7 @@ window.__flowReset=function(){
     const wasOn=tourOn;
     tourArmed=false; tourOn=false;
     /* 되돌리기는 '이미 구역을 걸어 놓은 경우' 에만 — 예약 단계에서 취소된 것뿐이라면 화면은 손댄 적이 없다.
-       여기서 무조건 apply("") 를 부르면 그 안의 closeCard() 가, 방금 사용자가 연 상세 카드를 닫아 버린다. */
+       여기서 무조건 apply("") 를 부르면 방금 사용자가 연 상세 설명까지 닫아 버린다. */
     if(restore&&wasOn) apply("");
   }
   /* 부르는 쪽은 뒤의 웨이브 IIFE — 웨이브를 시작하는 그 자리에서 '예약' 하고, delay 뒤에 순회가 돈다.
@@ -2425,12 +2423,7 @@ window.__flowReset=function(){
     }, delay);
   };
 
-  /* 첫 화면도 '전체' 다 — 여기서 한 번 불러 카드를 세운다.
-     웨이브가 도는 0.7초 동안 씬은 아직 서는 중이고 오른쪽 글은 이미 있는 셈인데, 그 편이 낫다:
-     이 카드를 띄우는 다른 길(순회의 마지막 apply(""))은 진입 4.4초 뒤라 그때까지 열이 비고,
-     동작 줄이기(prefers-reduced-motion)를 켠 사람에게는 웨이브도 순회도 안 돌아 영영 안 뜬다.
-     apply() 는 tourOn 을 보지만 z="" 에서는 단축 평가로 안 읽히므로 선언 전이어도 안전하다
-     — 그래도 값이 다 선 뒤에 부르는 편이 안전해서 이 IIFE 의 맨 끝에 둔다. */
+  /* 첫 화면과 동작 줄이기 환경에서도 네 구역을 모두 보여 준다. */
   apply("");
 })();
 })();

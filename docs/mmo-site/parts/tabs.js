@@ -23,10 +23,6 @@
   const cases=Array.from(document.querySelectorAll("#aisub [data-case]"));
   let aiCase="ai";
   const subbar=document.getElementById("subtabs");
-  /* 구역 필터는 이 줄의 오른쪽 끝에 살지만 1-1 화면 전용이다 —
-     1-2 나 다른 상위 탭에서는 눌러도 아무 일이 없는 버튼이 되므로 숨긴다.
-     줄 높이는 .subtabs 의 min-height 가 잡아 두어 숨겨도 화면이 튀지 않는다. */
-  const zonebar=document.getElementById("zonebar");
   let top="work", sub="intro";   /* 첫 화면 = 히스토리(12-07 · 그 전엔 MMORPG 소개 · 11-17 전엔 전체 구조). sub 는 MMORPG 를 열 때의 기본 하위 탭 */
   let proj="nox", view="intro";   /* MO 서버 안 — 위 머리 주석 */
   const projs=[].slice.call(document.querySelectorAll("#mosel [data-proj]"));
@@ -248,7 +244,6 @@
     subs.forEach(function(t){ var on=(t.getAttribute("data-sub")===sub);
       t.className = on ? "subtab act" : "subtab"; t.setAttribute("aria-selected", on?"true":"false"); });
     subbar.hidden  = (top!=="mmo");
-    if(zonebar) zonebar.hidden = !(top==="mmo" && sub==="build");
     /* 1-1 의 나가는 문은 2026-10-27 에 씬 왼쪽 아래(#p-build 안)로 내려가 판과 함께 숨는다 — 여기서 따로 끄지 않는다 */
     document.getElementById("p-build").hidden = !(top==="mmo" && sub==="build");
     document.getElementById("p-bneck").hidden = !(top==="mmo" && sub==="bneck");

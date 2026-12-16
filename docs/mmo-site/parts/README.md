@@ -92,7 +92,7 @@ bneck-tail.css 는 760px 이하 3열). 위로 올리면 좁은 화면에서 규�
    `tabs.js` 가 전부 하드코딩한다(`#chapters`는 `addGroup`에서 `#subtabs` `#mosel` `#aisub` `#devsub`의 단추로 구성한다).
    (`#builddoor` 는 2026-10-27 에 없앴다 — 1-1 의 나가는 문은 `#p-build` 안 `.stage-ctl` 로 내려가 판과 함께 숨는다.
    2026-11-20 '다시 재생' 을 빼서 wave.js 는 이 줄을 더는 안 만진다. 대신 1280 이상에서 `scene.js` 가 문(`#p-build .stage-door`)을
-   `#card` 맨 끝으로 옮긴다 — 그래서 문과 `#card`(그 안 `#cardbd` 만 갈아 끼운다)는 panel-build.html ↔ scene.js 의 계약이다.)
+   `#card` 맨 끝으로 옮긴다 — 2026-12-16부터는 모든 폭에서 `panel-build.html`이 `#card` 안에 링크를 두고, `scene.js`는 `#cardbd`에 네 구역의 목록과 상세 설명을 한 번 만든다. 이후 구역 선택은 그림 강조와 설명 표시만 바꾼다.)
    (2026-10-23 옛 상위 탭 '클라이언트'를 없앴다 — `#p-crender` 는 1-1 구조도 아래로 옮겼다가 10-27 에 1-2 맨 아래 결과 판으로 옮겼고,
    `#p-csafe`(2-2)·`#p-cload`(2-3)·`#subtabs2`·`client.js`·`safe-scene.js`·`mmo-safe-edit.html` 은 지웠다.)
 4. **마크업 계약** — 병목 탭은 셋이 물려 있다.
