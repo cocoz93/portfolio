@@ -100,11 +100,10 @@
   let lastW=0;new ResizeObserver(()=>{const w=board.clientWidth;if(w&&w!==lastW){lastW=w;layout();}}).observe(board);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 
-  /* 프로젝트는 직접 넘기고 화면에 보이는 영상 하나만 반복한다. 스크롤·탭 이동으로
-     멈춘 영상은 돌아오면 이어 재생하지만 직접 멈춘 경우에는 다음 카드에서도 기다린다. */
+  /* 평소엔 중앙 영상 하나, 넘기는 동안에만 두 영상을 이어서 재생한다.
+     스크롤·탭 이동으로 멈춘 영상은 돌아오면 이어 재생하지만 직접 멈춘 경우에는 다음 카드에서도 기다린다. */
   function initProjects(root){
-    const carousel=root.querySelector('.wk-carousel');
-    const feature=root.querySelector('.wk-feature'),video=root.querySelector('.wk-video');
+    const carousel=root.querySelector('.wk-carousel'),template=root.querySelector('.wk-feature');
     const pause=root.querySelector('.wk-pause'),stamp=root.querySelector('.wk-stamp'),bar=root.querySelector('.wk-progress i');
     const status=root.querySelector('.wk-status'),picker=root.querySelector('.wk-sw');
     const games=[...picker.querySelectorAll('button')],dots=[...root.querySelectorAll('.wk-dots button')];
@@ -117,17 +116,45 @@
       ai:[[0,'측정 · 수정 · 검증'],[3.9,'AI 도트 동작 생성']],
       burrow:[[0,'Burrow Bound']], snow:[[0,'Snow Derby']]
     };
+    // 양옆에 보일 위치를 원본 영상 폭에 대한 비율로 지정한다.
+    const focus={mmo:.51,'3d':.77,nox:.69,sh:.38,ai:.76,burrow:.73,snow:.47};
     const wrap=i=>(i+dots.length)%dots.length;
-    let current=0,copy,visible=false,stopped=reduce.matches,frame=0;
+    const duration=620/1.8;
+    let current=0,requested=0,indie=games[0].dataset.k;
+    let visible=false,stopped=reduce.matches,frame=0,leaving=null,queued=null;
+    let primed=false,rehearsal=null;
 
+    // 한 카드에 한 재생기를 둔다. 화면에 가까워지기 전에는 영상 주소를 지정하지 않는다.
+    copies.forEach(copy=>copy.remove());
+    template.remove();
+    template.querySelector('video').removeAttribute('poster');
+    function makeCard(copy){
+      const key=copy.dataset.k,el=template.cloneNode(true);
+      const box=el.querySelector('.wk-vbox'),video=box.querySelector('video'),face=el.querySelector('.wk-face');
+      const ratio=(key==='ai'?1.6:16/9)*(key==='3d'||key==='burrow'?1.12:1);
+      el.dataset.k=key;
+      box.style.setProperty('--ratio',ratio);
+      video.muted=true;
+      video.setAttribute('aria-label',copy.querySelector('.wk-kicker').textContent+' 무음 미리보기');
+      copy.hidden=false;
+      face.append(copy);
+      return {key,el,box,video,face,copy,ratio,cover:el.querySelector('.wk-cover')};
+    }
+    const cards=new Map(copies.map(copy=>{
+      const card=makeCard(copy);
+      carousel.insertBefore(card.el,picker);
+      return [card.key,card];
+    }));
+    const cardAt=i=>cards.get(wrap(i)===dots.length-1?indie:dots[wrap(i)].dataset.k);
+    let active=cardAt(0);
     function updateProgress(){
+      const {video,copy,key}=active;
       const time=video.currentTime;
-      const progress=video.duration ? time/video.duration : 0;
-      bar.style.transform='scaleX('+progress+')';
-      // ProjectH의 정지 그림은 첫 장면과 다른 스킬이다.
+      bar.style.transform='scaleX('+(video.duration?time/video.duration:0)+')';
       let name=copy.dataset.posterLabel;
-      if(!name||video.readyState>=2){
-        for(const [start,label] of scenes[copy.dataset.k]){
+      if(video.error)name='미리보기 이미지';
+      else if(!name||video.readyState>=2){
+        for(const [start,label] of scenes[key]){
           if(time<start)break;
           name=label;
         }
@@ -136,143 +163,264 @@
     }
     function tick(){
       updateProgress();
-      if(!video.paused)frame=requestAnimationFrame(tick);
+      if(!active.video.paused)frame=requestAnimationFrame(tick);
     }
     function reflect(){
       cancelAnimationFrame(frame);
+      const video=active.video;
+      pause.hidden=!!video.error;
       pause.classList.toggle('playing',!video.paused);
       pause.setAttribute('aria-label',video.paused?'영상 재생':'영상 일시정지');
-      if(!video.paused)tick();
+      tick();
+    }
+    function load(card){
+      const {video,copy,key}=card;
+      if(video.hasAttribute('src'))return;
+      video.poster=copy.dataset.poster;
+      video.preload='auto';
+      video.src=copy.dataset.video||'media/work-show-'+key+'.mp4';
     }
     function sync(){
-      if(!visible||document.hidden||stopped||video.error){
-        video.pause();
-        return;
-      }
-      if(!video.hasAttribute('src'))video.src=copy.dataset.video||'media/work-show-'+copy.dataset.k+'.mp4';
-      if(video.paused)video.play().catch(reflect);
-    }
-    video.addEventListener('playing',reflect);
-    video.addEventListener('pause',reflect);
-    video.addEventListener('seeked',updateProgress);
-    video.addEventListener('error',()=>{
-      if(!video.error)return;
-      cancelAnimationFrame(frame);
-      pause.hidden=true;
-      stamp.textContent='미리보기 이미지';
-    });
-    pause.addEventListener('click',()=>{stopped=!video.paused;sync();});
-    document.addEventListener('visibilitychange',sync);
-
-    // 넘기는 동안만 직전 화면을 한 장 남긴다. 재생기와 조작 단추는 복제하지 않는다.
-    function holdCard(step){
-      const old=feature.cloneNode(false),box=feature.querySelector('.wk-vbox').cloneNode(false);
-      old.classList.add('wk-leaving');
-      old.inert=true;
-      let still;
-      if(video.readyState>=2){
-        const canvas=document.createElement('canvas');
-        canvas.width=video.videoWidth;
-        canvas.height=video.videoHeight;
-        const ctx=canvas.getContext('2d');
-        if(ctx){
-          ctx.drawImage(video,0,0);
-          still=canvas;
+      const shown=visible&&!document.hidden;
+      if(shown)load(active);
+      for(const card of cards.values()){
+        const video=card.video;
+        if(!shown||stopped||video.error||(card!==active&&card!==leaving)){
+          if(!video.paused)video.pause();
+        }else if(video.paused){
+          video.play().catch(()=>{if(card===active)reflect();});
         }
       }
-      if(!still){
-        still=new Image();
-        still.src=video.poster;
+      if(shown){
+        load(cardAt(current-1));
+        load(cardAt(current+1));
+        prepareMotion();
+      }else clearRehearsal();
+      reflect();
+    }
+    for(const card of cards.values()){
+      const {video,copy}=card;
+      video.addEventListener('loadeddata',()=>{
+        // 첫 프레임이 있으면 옆 카드에도 그 장면을 그대로 보여 준다.
+        video.removeAttribute('poster');
+        if(card===active)updateProgress();
+        prepareMotion();
+      });
+      video.addEventListener('error',()=>{
+        video.poster=copy.dataset.poster;
+        if(card===active)reflect();
+      });
+      for(const event of ['playing','pause','seeked']){
+        video.addEventListener(event,()=>{if(card===active)reflect();});
       }
-      still.className='wk-video';
-      box.append(still);
-      // 선택했던 표지를 잠시 유지해 뒤쪽 카드가 펼쳐지면서 영상으로 이어지게 한다.
-      const side=sides[step>0?1:0],art=side.querySelector('img'),cover=art.cloneNode(false);
-      cover.className='wk-turn-cover';
-      cover.style.objectPosition=getComputedStyle(art).objectPosition;
-      cover.style[step>0?'right':'left']='0';
-      old.append(box,feature.querySelector('.wk-shade').cloneNode(false),copy.cloneNode(true));
-      feature.after(old);
-      feature.append(cover);
-      return {old,cover};
     }
+    pause.addEventListener('click',()=>{stopped=!active.video.paused;sync();});
+    document.addEventListener('visibilitychange',sync);
 
-    // 양옆 카드의 실제 폭과 높이로 시작 위치를 잡아 작은 화면에서도 같은 비율로 펼친다.
-    function turnCard({old,cover},step){
-      const edge=feature.offsetLeft,width=feature.offsetWidth,scale=sides[0].offsetHeight/feature.offsetHeight;
-      const shift=step*(edge+width*(1-scale)/2);
-      const cut=(100-100*edge/(width*scale))+'%';
-      const mask=step>0?'0 0 0 '+cut:'0 '+cut+' 0 0';
-      const motion={duration:530,easing:'cubic-bezier(.32,.07,.21,1)'};
-      const sideTransform=x=>'translateX('+x+'px) scale('+scale+')';
-      cover.style.width=sides[0].offsetWidth/scale+'px';
-      cover.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});
-      feature.animate([{transform:sideTransform(shift),clipPath:'inset('+mask+' round var(--tuck))'},
-        {transform:'none',clipPath:'inset(0 round var(--tuck))'}],motion);
-      const out=old.animate([{transform:'none',opacity:1},{opacity:1,offset:.45},{transform:sideTransform(-shift),opacity:0}],motion);
-      out.onfinish=out.oncancel=()=>{old.remove();cover.remove();};
-      old.querySelector('.wk-short').animate([{opacity:1},{opacity:0}],{duration:146,fill:'forwards'});
-      copy.animate([{opacity:0},{opacity:1}],{delay:260,duration:220,fill:'backwards'});
-      sides.forEach(side=>side.animate([{opacity:.2},{opacity:1}],{duration:360,easing:'ease-in'}));
+    // 폭을 100으로 두고 위치와 가림 영역을 구한다. 카드의 가로세로 비율은 항상 같다.
+    // 양옆의 13.5 중 안쪽 1.5는 중앙 카드 뒤로 들어간다.
+    const width=76,edge=(100-width)/2,peek=edge+1.5,travel=100-peek-edge;
+    function geometry(){
+      const {height,width}=carousel.getBoundingClientRect();
+      const mobileHeight=parseFloat(getComputedStyle(active.face).paddingTop);
+      return {aspect:width/height,frontHeight:mobileHeight?mobileHeight/height:1};
     }
+    function pose(card,side,f,{aspect,frontHeight}){
+      const scale=.84+.16*f,w=width*scale;
+      const x=side>0?100-peek-travel*f:peek+travel*f-w;
+      const margin=edge*f*f,cut=Math.max(0,side>0?x+w-100+margin:margin-x);
+      const trim=cut*100/w,mask=side>0?'0 '+trim+'% 0 0':'0 0 0 '+trim+'%';
+      const panel={transform:'translate3d('+x+'cqw,0,0) scale('+scale+')',
+        clipPath:'inset('+mask+' round var(--tuck))'};
 
-    // 표시점 여섯 개 중 인디만 같은 자리에서 두 설명·영상·상세 링크를 바꾼다.
-    function select(index,direction,game){
-      // 연속 입력 때는 마지막 선택만 남긴다. 멀리 떨어진 표시점과 인디 전환은 짧게 바꾼다.
-      carousel.getAnimations({subtree:true}).forEach(animation=>{if(!animation.transitionProperty)animation.cancel();});
-      carousel.querySelectorAll('.wk-leaving,.wk-turn-cover').forEach(el=>el.remove());
-      const nextIndex=wrap(index);
-      const step=nextIndex===wrap(current+1)?1:nextIndex===wrap(current-1)?-1:0;
-      const transition=step&&!reduce.matches&&feature.offsetWidth?holdCard(step):null;
-      current=nextIndex;
-      const dot=dots[current],key=game||dot.dataset.k;
-      const name=dot.getAttribute('aria-label');
-      copy=copies.find(item=>item.dataset.k===key);
-      feature.dataset.k=key;
-      copies.forEach(item=>item.hidden=item!==copy);
-      picker.hidden=!games.some(item=>item.dataset.k===key);
-      games.forEach(item=>item.setAttribute('aria-pressed',item.dataset.k===key));
-      dots.forEach(item=>item.setAttribute('aria-pressed',item===dot));
+      // 영상의 초점만 옆 장면에서 중앙으로 옮긴다. 모바일은 영상 아래에 설명을 둔다.
+      const mobile=frontHeight<1,ratio=card.ratio;
+      const view=width*aspect/100,strip=peek*aspect/100;
+      const area=mobile?view:view*.69;
+      const front=card.key==='ai'?Math.min(frontHeight,area/ratio):Math.max(frontHeight,area/ratio);
+      const back=Math.max(.84,strip/ratio);
+      const backX=Math.min(0,Math.max(strip-back*ratio,strip*.5-focus[card.key]*back*ratio));
+      const frontX=view-(area+front*ratio)/2;
+      const near=(side<0?cut:0)*aspect/100,far=(side>0?w-cut:w)*aspect/100;
+      const size=Math.max(back*(1-f)+front*f,mobile?(far-near)/ratio:0);
+      const offset=side<0?view*.84-strip:0;
+      const ideal=(backX+offset)*(1-f)+frontX*f;
+      const left=card.key==='ai'?ideal:Math.min(mobile?near:Infinity,Math.max(ideal,far-size*ratio));
+      const top=((.84-back)*(1-f)+(frontHeight-front)*f)/2;
+      const film={transform:'translate3d('+100*left/(scale*ratio)+'%,'+100*top/scale+'%,0) scale('+size/scale+')'};
+      return {panel,film,caption:{translate:-side*trim*width/100+'cqw 0'}};
+    }
+    function position(){
+      if(!carousel.offsetWidth)return;
+      const bounds=geometry();
+      for(const card of cards.values()){
+        const seat=card.el.dataset.seat;
+        if(seat==='off')continue;
+        const {panel,film}=pose(card,Number(seat)||1,seat==='0'?1:0,bounds);
+        card.el.style.transform=panel.transform;
+        card.el.style.clipPath=seat==='0'?'':panel.clipPath;
+        card.box.style.transform=film.transform;
+      }
+      return bounds;
+    }
+    function place(){
+      const prev=cardAt(current-1),next=cardAt(current+1);
+      for(const card of cards.values()){
+        card.el.dataset.seat=card===active?'0':card===prev?'-1':card===next?'1':'off';
+        card.el.inert=card!==active;
+      }
+      picker.hidden=!games.some(item=>item.dataset.k===active.key);
+      games.forEach(item=>item.setAttribute('aria-pressed',item.dataset.k===active.key));
+      dots.forEach((item,index)=>item.setAttribute('aria-pressed',index===current));
       sides.forEach(side=>{
-        const step=Number(side.dataset.step),next=dots[wrap(current+step)];
-        const label=next.getAttribute('aria-label');
-        side.dataset.k=next.dataset.k;
-        side.querySelector('img').src=next.dataset.art;
+        const step=Number(side.dataset.step),label=dots[wrap(current+step)].getAttribute('aria-label');
+        side.dataset.k=cardAt(current+step).key;
         side.querySelector('span').textContent=label;
         side.setAttribute('aria-label',(step<0?'이전':'다음')+' 프로젝트 · '+label);
         side.hidden=false;
       });
-      video.pause();
-      video.removeAttribute('src');
-      video.poster=copy.dataset.poster;
-      video.load();
-      video.setAttribute('aria-label',name+' 무음 미리보기');
-      pause.hidden=false;
-      reflect();
-      updateProgress();
-      if(direction){
-        status.textContent=copy.querySelector('.wk-kicker').textContent+' · '+copy.querySelector('h3').textContent;
-        if(transition)turnCard(transition,step);
-        else if(!reduce.matches){
-          feature.animate([{opacity:.25,transform:'translateX('+(direction*18)+'px)'},{opacity:1,transform:'translateX(0)'}],
-            {duration:220,easing:'ease-out'});
-        }
-      }
-      sync();
+      return position();
     }
-    function stepBy(step){select(current+step,step);}
+
+    function animate(list,el,frames,length=1,delay=0,easing='linear'){
+      const animation=el.animate(frames,{duration:duration*length,delay:duration*delay,easing,fill:'both'});
+      list.push(animation);
+      return animation;
+    }
+    function glide(list,card,side,inward,bounds){
+      const panel=[],film=[],caption=[];
+      for(let i=0;i<=48;i++){
+        const t=i/48,u=1-t,p=1-u*u*u*(1+3*t+2.2*t*t);
+        const f=(inward?p:1-p)-2.2*.54*4*p*(1-p)/travel;
+        const point=pose(card,side,f,bounds);
+        panel.push(point.panel);
+        film.push(point.film);
+        caption.push(point.caption);
+      }
+      card.el.dataset.flow=inward?'in':'out';
+      const fade=inward?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}];
+      animate(list,card.face,fade,.46,inward ? .27:.17,'ease-in-out');
+      animate(list,card.copy,fade,inward ? .4:.31,inward ? .49:.04,'ease-in-out');
+      animate(list,card.cover,[...fade].reverse(),inward ? .285:.22,inward ? .62:.105,'ease-in-out');
+      if(side<0)animate(list,card.copy,caption);
+      animate(list,card.box,film);
+      // 카드가 떨어져 있는 순간에만 앞뒤 순서를 바꾼다.
+      if(inward)animate(list,card.el,[{zIndex:2},{zIndex:2,offset:.42},{zIndex:4,offset:.421},{zIndex:4}]);
+      return animate(list,card.el,panel);
+    }
+
+    // 첫 화면과 양옆 영상이 준비되면 임시 카드로 전환의 주요 시점만 미리 그린다.
+    // 원본 영상과 선택은 건드리지 않고 조작이 시작되면 즉시 정리한다.
+    let painted=!window.PerformanceObserver?.supportedEntryTypes?.includes('paint');
+    function clearRehearsal(){
+      if(!rehearsal)return;
+      cancelAnimationFrame(rehearsal.frame);
+      rehearsal.list.forEach(a=>a.cancel());
+      rehearsal.layer.remove();
+      rehearsal=null;
+    }
+    function prepareMotion(){
+      if(primed||!painted||!visible||document.hidden||reduce.matches||!carousel.offsetWidth)return;
+      if([active,cardAt(current-1),cardAt(current+1)].some(card=>card.video.readyState<2))return;
+      primed=true;
+      const layer=document.createElement('div'),list=[],bounds=geometry();
+      layer.className='wk-rehearsal';
+      layer.inert=true;
+      rehearsal={layer,list,frame:0};
+      for(const inward of [false,true]){
+        const source=inward?cardAt(current+1):active;
+        const card=makeCard(source.copy.cloneNode(true));
+        const still=document.createElement('canvas');
+        still.className='wk-video';
+        still.width=source.video.videoWidth;
+        still.height=source.video.videoHeight;
+        still.getContext('2d')?.drawImage(source.video,0,0);
+        card.video.replaceWith(still);
+        card.el.dataset.seat=inward?'0':'-1';
+        layer.append(card.el);
+        glide(list,card,inward?1:-1,inward,bounds);
+      }
+      carousel.append(layer);
+      const samples=[.03,.22,.49,.72,.89,1];
+      function sample(){
+        if(!samples.length){clearRehearsal();return;}
+        const time=samples.shift()*duration;
+        list.forEach(a=>a.currentTime=time);
+        rehearsal.frame=requestAnimationFrame(sample);
+      }
+      sample();
+    }
+    if(!painted){
+      const observer=new PerformanceObserver(entries=>{
+        if(!entries.getEntriesByName('first-contentful-paint').length)return;
+        observer.disconnect();
+        painted=true;
+        prepareMotion();
+      });
+      observer.observe({type:'paint',buffered:true});
+    }
+
+    // 표시점 여섯 개 중 인디만 같은 자리에서 두 설명·영상·상세 링크를 바꾼다.
+    function select(index,game){
+      requested=wrap(index);
+      // 연속 입력 때는 이동 중인 카드를 끊지 않고 마지막 선택만 이어서 처리한다.
+      if(leaving){queued={index:requested,game};return;}
+      if(current===requested&&(!game||game===active.key))return;
+      primed=true;
+      clearRehearsal();
+      const step=requested===wrap(current+1)?1:requested===wrap(current-1)?-1:0;
+      const old=active,retiring=cardAt(current-step);
+      if(game)indie=game;
+      current=requested;
+      active=cardAt(current);
+      const bounds=place();
+      status.textContent=active.copy.querySelector('.wk-kicker').textContent+' · '+active.copy.querySelector('h3').textContent;
+      if(reduce.matches||!bounds){sync();return;}
+      leaving=old;
+      sync();
+      const list=[],fadeIn=[{opacity:0},{opacity:1}];
+      let last;
+      if(step){
+        const waiting=cardAt(current+step);
+        retiring.el.dataset.flow='back';
+        animate(list,retiring.el,[{opacity:1,zIndex:1},{opacity:0,zIndex:1}],.29,0,'ease-in');
+        animate(list,waiting.el,[{opacity:0,zIndex:1,translate:-step*6+'cqw 0'},
+          {opacity:1,zIndex:1,translate:'0 0'}],.43,.39,'ease-out');
+        sides.forEach(side=>{
+          animate(list,side,[{opacity:1},{opacity:0,offset:.11},{opacity:0,offset:.64},{opacity:1,offset:.91},{opacity:1}]);
+          animate(list,side.querySelector('span'),fadeIn,.27,.64);
+        });
+        glide(list,old,-step,false,bounds);
+        last=glide(list,active,step,true,bounds);
+      }else{
+        // 멀리 떨어진 표시점과 인디 전환은 짧게 바꾼다.
+        old.el.dataset.flow='out';
+        animate(list,old.face,[{opacity:1},{opacity:1}],.36);
+        animate(list,old.cover,[{opacity:0},{opacity:0}],.36);
+        last=animate(list,active.el,fadeIn,.36,0,'ease-out');
+      }
+      for(const control of [picker,pause.parentElement,bar.parentElement]){
+        if(!control.hidden)animate(list,control,fadeIn,step ? .16:.12,step ? .82:.24);
+      }
+      last.onfinish=()=>{
+        list.forEach(a=>a.cancel());
+        for(const card of [old,active,retiring])delete card.el.dataset.flow;
+        leaving=null;
+        const next=queued;
+        queued=null;
+        sync();
+        if(next)select(next.index,next.game);
+      };
+    }
+    function stepBy(step){select(requested+step);}
     sides.forEach(side=>side.addEventListener('click',()=>stepBy(Number(side.dataset.step))));
-    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
-      if(current!==i)select(i,i>current?1:-1);
-    }));
-    games.forEach(game=>game.addEventListener('click',()=>{
-      if(copy.dataset.k!==game.dataset.k)select(current,1,game.dataset.k);
-    }));
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>select(i)));
+    games.forEach(game=>game.addEventListener('click',()=>select(dots.length-1,game.dataset.k)));
     root.addEventListener('keydown',e=>{
       if(e.altKey||e.metaKey||e.ctrlKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
       e.preventDefault();
       stepBy(e.key==='ArrowLeft'?-1:1);
-      dots[current].focus({preventScroll:true});
+      dots[requested].focus({preventScroll:true});
     });
     // 위아래 스크롤은 브라우저에 맡기고, 가로로 넘긴 뒤 생기는 클릭만 막는다.
     let start,swiped=false;
@@ -294,14 +442,15 @@
       if(swiped&&e.detail){swiped=false;e.preventDefault();e.stopPropagation();}
     },true);
 
-    select(0,0);
+    place();
+    new ResizeObserver(position).observe(carousel);
     root.querySelector('.wk-under').hidden=false;
     root.querySelector('.wk-dots').hidden=false;
     // 다른 탭으로 가서 판이 숨겨지는 경우도 함께 처리한다.
     new IntersectionObserver(entries=>{
       visible=entries[entries.length-1].intersectionRatio>=.24;
       sync();
-    },{threshold:.24}).observe(video);
+    },{threshold:.24}).observe(carousel);
   }
   initProjects(pjs);
 

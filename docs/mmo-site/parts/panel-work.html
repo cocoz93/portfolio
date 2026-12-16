@@ -19,75 +19,78 @@
 <!-- 홈과 같은 방식으로 한 장씩 넘긴다. 아래 표시점 순서가 카드 순서이며 인디 두 편만 한 장에 둔다. -->
     <div class="wk-pjs" id="wk-pjs" role="group" aria-label="프로젝트" aria-roledescription="슬라이드">
       <div class="wk-carousel">
-        <button class="wk-peek" type="button" data-step="-1" hidden><img alt="" draggable="false"><span></span></button>
+        <button class="wk-peek" type="button" data-step="-1" hidden><span></span></button>
         <div class="wk-feature" data-k="mmo">
           <div class="wk-vbox">
             <video class="wk-video" muted playsinline loop preload="none" poster="media/mmo-town.jpg" aria-label="2D MMO 무음 미리보기"></video>
           </div>
-          <div class="wk-shade"></div>
+          <div class="wk-cover"></div>
+          <div class="wk-face">
+            <div class="wk-shade"></div>
 <!-- data-k는 work-show-{k}.mp4의 이름. 홈과 같은 영상을 쓰면 data-video로 경로를 지정한다. -->
-          <div class="wk-short" data-k="mmo" data-poster="media/mmo-town.jpg">
-            <div class="wk-kicker">2D 탑뷰 MMORPG</div>
-            <h3>한 맵에 <em>5,000명</em></h3>
-            <p>게임 스레드 1개 · 봇 부하 테스트</p>
-            <a class="wk-go" href="#intro">게임 소개 보기<span aria-hidden="true">↗</span></a>
+            <div class="wk-short" data-k="mmo" data-poster="media/mmo-town.jpg">
+              <div class="wk-kicker">2D 탑뷰 MMORPG</div>
+              <h3>한 맵에 <em>5,000명</em></h3>
+              <p>게임 스레드 1개 · 봇 부하 테스트</p>
+              <a class="wk-go" href="#intro">게임 소개 보기<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="wk-short" data-k="3d" data-poster="media/projecth/mage.webp" data-poster-label="마법사 · Black Hole" hidden>
+              <div class="wk-kicker">3D MMORPG · ProjectH</div>
+              <h3>직업 4종 <em>스킬 27개</em></h3>
+              <p>언리얼 엔진 5.8 · 시험의 탑</p>
+              <a class="wk-go" href="#projecth">소개 영상 보기<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="wk-short" data-k="nox" data-poster="media/mo-ov-s3.jpg" hidden>
+              <div class="wk-kicker">NOX 호환 서버</div>
+              <h3>동시에 <em>416방</em></h3>
+              <p>게임 스레드 1개 · 30분 부하 테스트</p>
+              <a class="wk-go" href="#mo">NOX 서버 보기<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="wk-short" data-k="sh" data-poster="media/sh-play.jpg" hidden>
+              <div class="wk-kicker">3인칭 슈팅 서버</div>
+              <h3>게임 루프 <em>60Hz</em></h3>
+              <p>언리얼 Lyra 클라이언트 연동</p>
+              <a class="wk-go" href="#shooter">슈팅 서버 보기<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="wk-short" data-k="ai" data-poster="../home/media/rnd-ai.jpg" data-video="../home/media/rnd-ai.mp4" hidden>
+              <div class="wk-kicker">AI 파이프라인</div>
+              <h3>처리 시간 <em>59% 단축</em></h3>
+              <p>NOX 서버 · 성능 실험 7회<br>원화 판정 27건 중 26건이 사람과 일치</p>
+              <a class="wk-go" href="#ai">AI 파이프라인 보기<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="wk-short" data-k="burrow" data-poster="media/burrowbound/ally.webp" hidden>
+              <div class="wk-kicker">인디게임 · Burrow Bound</div>
+              <h3>땅굴 탐험과 <em>협동 방어</em></h3>
+              <p>Godot · 멀티플레이 생존 게임</p>
+              <a class="wk-go" href="#burrowbound">게임 소개 보기<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="wk-short" data-k="snow" data-poster="media/snow-derby-scenes/lead.webp" hidden>
+              <div class="wk-kicker">인디게임 · Snow Derby</div>
+              <h3>6인 눈싸움 <em>레이스</em></h3>
+              <p>뒤처질수록 커지는 눈덩이</p>
+              <a class="wk-go" href="#snow-derby">게임 소개 보기<span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <div class="wk-short" data-k="3d" data-poster="media/projecth/mage.webp" data-poster-label="마법사 · Black Hole" hidden>
-            <div class="wk-kicker">3D MMORPG · ProjectH</div>
-            <h3>직업 4종 <em>스킬 27개</em></h3>
-            <p>언리얼 엔진 5.8 · 시험의 탑</p>
-            <a class="wk-go" href="#projecth">소개 영상 보기<span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="wk-short" data-k="nox" data-poster="media/mo-ov-s3.jpg" hidden>
-            <div class="wk-kicker">NOX 호환 서버</div>
-            <h3>동시에 <em>416방</em></h3>
-            <p>게임 스레드 1개 · 30분 부하 테스트</p>
-            <a class="wk-go" href="#mo">NOX 서버 보기<span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="wk-short" data-k="sh" data-poster="media/sh-play.jpg" hidden>
-            <div class="wk-kicker">3인칭 슈팅 서버</div>
-            <h3>게임 루프 <em>60Hz</em></h3>
-            <p>언리얼 Lyra 클라이언트 연동</p>
-            <a class="wk-go" href="#shooter">슈팅 서버 보기<span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="wk-short" data-k="ai" data-poster="../home/media/rnd-ai.jpg" data-video="../home/media/rnd-ai.mp4" hidden>
-            <div class="wk-kicker">AI 파이프라인</div>
-            <h3>처리 시간 <em>59% 단축</em></h3>
-            <p>NOX 서버 · 성능 실험 7회<br>원화 판정 27건 중 26건이 사람과 일치</p>
-            <a class="wk-go" href="#ai">AI 파이프라인 보기<span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="wk-short" data-k="burrow" data-poster="media/burrowbound/ally.webp" hidden>
-            <div class="wk-kicker">인디게임 · Burrow Bound</div>
-            <h3>땅굴 탐험과 <em>협동 방어</em></h3>
-            <p>Godot · 멀티플레이 생존 게임</p>
-            <a class="wk-go" href="#burrowbound">게임 소개 보기<span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="wk-short" data-k="snow" data-poster="media/snow-derby-scenes/lead.webp" hidden>
-            <div class="wk-kicker">인디게임 · Snow Derby</div>
-            <h3>6인 눈싸움 <em>레이스</em></h3>
-            <p>뒤처질수록 커지는 눈덩이</p>
-            <a class="wk-go" href="#snow-derby">게임 소개 보기<span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="wk-sw" role="group" aria-label="인디게임 선택" hidden>
-            <button type="button" data-k="burrow" aria-label="Burrow Bound"><img src="media/burrowbound/ally.webp" alt=""></button>
-            <button type="button" data-k="snow" aria-label="Snow Derby"><img src="media/snow-derby-scenes/lead.webp" alt=""></button>
-          </div>
-          <div class="wk-under" hidden>
-            <span class="wk-stamp"></span>
-            <button type="button" class="wk-pause" aria-label="영상 재생"><i aria-hidden="true"></i></button>
-          </div>
-          <div class="wk-progress" aria-hidden="true"><i></i></div>
         </div>
-        <button class="wk-peek" type="button" data-step="1" hidden><img alt="" draggable="false"><span></span></button>
+        <div class="wk-sw" role="group" aria-label="인디게임 선택" hidden>
+          <button type="button" data-k="burrow" aria-label="Burrow Bound"><img src="media/burrowbound/ally.webp" alt=""></button>
+          <button type="button" data-k="snow" aria-label="Snow Derby"><img src="media/snow-derby-scenes/lead.webp" alt=""></button>
+        </div>
+        <div class="wk-under" hidden>
+          <span class="wk-stamp"></span>
+          <button type="button" class="wk-pause" aria-label="영상 재생"><i aria-hidden="true"></i></button>
+        </div>
+        <div class="wk-progress" aria-hidden="true"><i></i></div>
+        <button class="wk-peek" type="button" data-step="1" hidden><span></span></button>
       </div>
       <div class="wk-status" role="status"></div>
       <div class="wk-dots" role="group" aria-label="프로젝트 선택" hidden>
-        <button type="button" data-k="mmo" data-art="media/mmo-album/07-wraith.webp" aria-label="2D MMO" title="2D MMO"></button>
-        <button type="button" data-k="3d" data-art="media/work-covers/sparrow.webp" aria-label="3D MMO" title="3D MMO"></button>
-        <button type="button" data-k="nox" data-art="media/side-mo.jpg" aria-label="NOX" title="NOX"></button>
-        <button type="button" data-k="sh" data-art="media/side-shooter.jpg" aria-label="슈터" title="슈터"></button>
-        <button type="button" data-k="ai" data-art="../home/media/rnd-sprites.jpg" aria-label="AI 자동화" title="AI 자동화"></button>
-        <button type="button" data-k="burrow" data-art="media/snow-derby-scenes/lead.webp" aria-label="인디게임" title="인디게임"></button>
+        <button type="button" data-k="mmo" aria-label="2D MMO" title="2D MMO"></button>
+        <button type="button" data-k="3d" aria-label="3D MMO" title="3D MMO"></button>
+        <button type="button" data-k="nox" aria-label="NOX" title="NOX"></button>
+        <button type="button" data-k="sh" aria-label="슈터" title="슈터"></button>
+        <button type="button" data-k="ai" aria-label="AI 자동화" title="AI 자동화"></button>
+        <button type="button" data-k="burrow" aria-label="인디게임" title="인디게임"></button>
       </div>
     </div>
 

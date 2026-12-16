@@ -16,7 +16,9 @@
 
 히스토리 갈래(2026-12-07 · 처음 이름 작업 현황 — `data-tab` · 주소 `#work` · 판 `#p-work` 는 그 이름 그대로)도 `work.js` 한 IIFE 안에서 끝난다 — 카드 표 `E` · 갈래 표 `LANE`(MMORPG · MO 서버 · AI 파이프라인과 인디게임 프로토타입 셋, ServerCore 는 앞 둘 경계 위). 같은 날 맨 위 탭 · 첫 화면으로 올렸다(`tabs.js` 기본값 `top="work"` · 첫 화면은 주소를 안 쓰고, MMORPG 소개는 `#intro` 를 쓴다). 판이 다른 탭 주소로 열리면 숨은 채 로드되므로 자리 잡기는 판 폭이 생길 때(ResizeObserver) 한다.
 
-첫 화면(`#wk-hero`)은 홈과 같은 방식으로 영상 카드를 한 장씩 넘긴다. 카드 순서와 양옆 그림은 `.wk-dots`의 단추, 설명과 상세 링크는 `.wk-short`에 있다. 양쪽을 `data-k`로 연결한다. NOX와 슈터는 각각 한 장씩 두고, 인디게임은 `.wk-sw`로 Burrow Bound와 Snow Derby를 전환한다. 선택한 카드가 보일 때 영상 하나를 무음으로 반복한다. 기본 경로는 `media/work-show-{k}.mp4`이고 AI 카드는 홈의 `../home/media/rnd-ai.mp4`를 쓴다. 영상이 바뀌면 `work.js`의 장면별 시작 시각과 이름도 함께 확인한다. 아래 꺾쇠(`.wk-down`)는 날짜순 개발 이력으로 이동한다.
+첫 화면(`#wk-hero`)에서 카드 순서는 `.wk-dots`의 단추, 설명과 상세 링크는 `.wk-short`에 있다. 양쪽을 `data-k`로 연결한다. NOX와 슈터는 각각 한 장씩 두고, 인디게임은 `.wk-sw`로 Burrow Bound와 Snow Derby를 전환한다. 아래 화살표(`.wk-down`)는 날짜순 개발 이력으로 이동한다.
+
+중앙과 양옆 영상은 카드가 화면에 들어올 때 준비한다. 옆 카드는 첫 장면이나 마지막으로 멈춘 장면을 표시한다. 넘기는 동안 두 영상을 함께 재생하고, 약 0.34초 뒤 중앙 영상만 무음으로 반복한다. 기본 경로는 `media/work-show-{k}.mp4`이고 AI 카드는 홈의 `../home/media/rnd-ai.mp4`를 쓴다. 영상을 교체할 때는 `work.js`의 장면별 이름과 시각(`scenes`), 양옆에 보이는 위치(`focus`), 화면 비율(`makeCard`)도 확인한다.
 
 카드 · 갈래 머리의 링크는 이 페이지 안 주소(`#bneck` 등)라 `tabs.js` 의 hashchange 가 그 탭을 연다. 클래스는 `.wk-*` 만 쓴다 — 사이트의 `.card`(1-1 구조도 카드 · position:absolute)와 이름이 겹치면 그 규칙이 묻어 온다. 카드 그림은 다른 탭의 `media/` 그림을 빌려 쓰고, 새 그림은 AI 파이프라인 카드 둘의 `media/work-ai-pipeline.webp` · `media/work-ai-motions.webp`(12-08)뿐이다. 시안은 `_lab_worktab_lanes5.html`(작업용). 같은 날 그 아래 상위 탭 「링크 모음」(`#p-misc` · `.lk-*` · `media/link-*.jpg`)을 뺐다 — DEV LOG와 포트폴리오 홈은 12-15부터 상단 메뉴 오른쪽에 한 번씩만 둔다. 옛 `#misc` 는 첫 화면으로 간다.
 
