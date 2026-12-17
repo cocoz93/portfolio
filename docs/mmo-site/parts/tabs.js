@@ -109,6 +109,7 @@
      2D의 병목 개선은 좁은 화면에서만 탭이다. PC에서는 그 안의 세 판이 각각 독립 항목이다.
      실제 탭 전환과 주소 처리는 원래 단추와 showBn이 맡는다. */
   const chapters=document.getElementById("chapters");
+  const chapterTitle=document.getElementById("chapter-title");
   const groups=[];
   const sections=[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"],["p-crender","실서버 화면"]];
   function addGroup(key, sources, project){
@@ -116,17 +117,17 @@
     group.className="chapter-list";
     group.dataset.project=key;
     group.hidden=true;
-    const title=document.createElement("h2");
     if(project){
-      const cover=document.createElement("button");
-      cover.type="button";
-      cover.textContent=project.textContent;
-      /* 표지는 첫 항목인 게임 소개를 연다. */
-      cover.setAttribute("aria-controls",sources[0].getAttribute("aria-controls"));
-      cover.addEventListener("click",()=>sources[0].click());
-      title.append(cover);
-    } else title.textContent=tabs.find(tab=>tab.dataset.tab===key).querySelector("b").textContent;
-    group.append(title);
+      const title=document.createElement("h3");
+      const link=document.createElement("button");
+      link.type="button";
+      link.textContent=project.textContent;
+      /* 프로젝트 제목은 첫 항목인 게임 소개를 연다. */
+      link.setAttribute("aria-controls",sources[0].getAttribute("aria-controls"));
+      link.addEventListener("click",()=>sources[0].click());
+      title.append(link);
+      group.append(title);
+    }
     const items=[];
     function add(source, label, panel){
       const button=document.createElement("button");
@@ -222,7 +223,9 @@
     const pb=document.getElementById("p-build"), sc=document.getElementById("scene");
     const fromRect=(booted && !pb.hidden && top==="mmo" && sub==="bneck" && bn==="p-bneck") ? sc.getBoundingClientRect() : null;
     tabs.forEach(function(t){ var on=(t.getAttribute("data-tab")===top);
-      t.className = on ? "tab act" : "tab"; t.setAttribute("aria-selected", on?"true":"false"); });
+      t.className = on ? "tab act" : "tab"; t.setAttribute("aria-selected", on?"true":"false");
+      if(on) chapterTitle.textContent=t.querySelector("b").textContent;
+    });
     subs.forEach(function(t){ var on=(t.getAttribute("data-sub")===sub);
       t.className = on ? "subtab act" : "subtab"; t.setAttribute("aria-selected", on?"true":"false"); });
     const is3d=sub==="projecth";

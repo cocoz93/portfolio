@@ -68,13 +68,15 @@
 
 <div class="wrap">
 <!-- 1280px 이상에서는 tabs.js가 기존 단추에서 왼쪽 목차를 구성한다. 좁은 화면은 각 판의 .subtabs를 쓴다. -->
-<nav id="chapters" aria-label="프로젝트 목차" hidden></nav>
+<nav id="chapters" aria-label="프로젝트 목차" hidden>
+  <h2 id="chapter-title"></h2>
+</nav>
 
 <!-- 판 여닫기는 각 판의 hidden으로 관리한다. -->
 <div class="main">
 
   <!-- 3D MMORPG(12-01) — 12-03 사용자 「2D MMO밑에 3D MMO있는게 낫지않을까」.
-       PC에서는 두 프로젝트의 표지와 목차를 함께 펼치고 좁은 화면에서는 이 줄로 전환한다. -->
+       PC에서는 두 프로젝트의 제목과 목차를 함께 펼치고 좁은 화면에서는 이 줄로 전환한다. -->
   <div class="subtabs" id="mmosel" hidden>
     <nav class="subnav" role="tablist" aria-label="MMORPG 프로젝트">
       <button class="subtab act" data-mmo="intro" role="tab" aria-selected="true" aria-controls="p-intro">2D MMO</button>
