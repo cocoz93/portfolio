@@ -1,8 +1,8 @@
 /* ═══ MO 서버(녹스) — 소개 / 전체 구조 / 병목 개선 ═══
    소개 판(목록 | 그림 | 카드)은 세 상위 탭이 같이 쓰는 intro.css 의 .gi-* 짜임이다(11-17 · 옛 .mi-* · .mc-* 는 그리로 옮겼다).
    하위 탭 줄(#mosub)은 MMO 쪽 .subtabs 짜임을 그대로 빌려 쓴다(왼쪽 끝 --tabx 도 .wrap 에서 물려받는다).
-   #p-mo 안에 있어서 상위 탭이 NOX 서버일 때만 판과 같이 보인다. 여닫기는 mo.js.
-   12-03 NOX · 슈팅을 상위 탭 「MO 서버」 하나로 합침 — #p-mo 는 MO 서버 · 프로젝트 NOX 일 때 보이고, 여닫기는 tabs.js(PANES) 로 옮겼다.
+   #mosub는 #p-mo 안에 있다. NOX 서버가 상위 탭이던 시기에는 mo.js가 판을 여닫았다.
+   12-03 NOX · 슈팅을 상위 탭 「MO 서버」 하나로 합침 — #p-mo 는 MO 서버 · 프로젝트 NOX 일 때 보이고, 여닫기는 tabs.js(paintMo) 로 옮겼다.
    소개 판은 mo-player.js 가 다시 세운다(intro.css 끝 「MO 서버 게임 소개 판」) — 아래 #mo-job-card · #mo-vs-card · .gi-card .mo-dt 규칙은
    그 카드가 DOM 에서 빠져 걸리지 않는다(옛 판 기록으로 남김 · 걷을지는 따로). */
 #p-mo{margin-top:0}
@@ -238,27 +238,17 @@
   .mb .mo-card dd,.mb .mo-card dd code{overflow-wrap:anywhere;white-space:normal}
 }
 /* ═══ 구조·개선(12-03 · 시안 mo-server/layout.css 에서 옮김 — 12-01 사용자 「B+ 지도 + MMO 병목식 핀 · 카드」) ═══
-   녹스는 12-07 부터 전체 구조 · 병목 개선이 따로 선 보기(tabs.js PANES · 그 전엔 한 화면에 위아래). 녹스 입체 그림 · 구조 카드 · 병목 카드 머리를 거는 건 mo-tech.js(흐름 핀은 12-07 에 걷었다).
+   녹스는 12-07 부터 전체 구조 · 병목 개선이 따로 선 보기(tabs.js paintMo · 그 전엔 한 화면에 위아래). 녹스 입체 그림 · 구조 카드 · 병목 카드 머리를 거는 건 mo-tech.js(흐름 핀은 12-07 에 걷었다).
    두 칸(그림 | 카드 · 막대 | 카드)은 1000 이상 — 위 「1280~1460 한 칸」보다 id 선택자라 이긴다(시안이 고른 짜임 · 1440×900 에서 병목 첫 줄까지 첫 화면에 든다).
    시안 주석의 「시안은 기둥이 240 이라」는 틀린 까닭이다 — 이 사이트도 본문이 화면 − 300 이라 같은 폭에서 같은 짜임이다(intro.css 끝 블록 주석) */
-/* 왼쪽 목차가 있는 PC에서는 게임별로 소개와 기술 설명을 이어 둔다.
-   소개 카드의 바로가기와 기존 공유 주소는 같은 본문 구간을 가리킨다. */
-.mo-jump,.mo-heading{display:none}
+/* PC에서 구조와 병목 개선은 한 번에 하나만 보인다. 위 여백은 .wrap 10px과 본문 30px의 합이다. */
 @media(min-width:1280px){
-  :is(#mo-intro,#sh-intro) .gi-links{align-items:center; flex-wrap:wrap; gap:8px 18px}
+  #mo-intro .gi-links{align-items:center; flex-wrap:wrap; gap:8px 18px}
   #mo-intro .gi-links .mo-dm{flex-basis:100%}
-  .mo-jump{display:inline-flex; align-items:center; gap:5px; min-height:36px;
-    font-size:.94rem; font-weight:650; text-decoration:none; color:var(--net)}
-  .mo-jump:hover{text-decoration:underline; text-underline-offset:4px}
-  .mo-jump:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:3px}
-  #mo-build:not([hidden]),#mo-bneck:not([hidden]),#sh-build:not([hidden]){
-    padding:36px 0; border-top:1px solid var(--line)}
-  /* 마지막 구간도 제목을 상단 메뉴 바로 아래에 맞출 수 있는 높이를 확보한다. */
-  #mo-build{min-height:60dvh}
-  #mo-bneck,#sh-build{min-height:calc(100dvh - var(--nav-h))}
-  :is(#mo-intro,#sh-intro){margin-bottom:40px}
-  .mo-heading{display:flex; align-items:center; gap:24px; margin:0 0 28px}
-  .mo-heading h2{font-size:1.55rem; font-weight:700; letter-spacing:-.035em; margin:0 auto 0 0}
+  :is(#mo-build,#mo-bneck,#sh-build):not([hidden]){
+    display:grid; align-content:center; grid-template-columns:minmax(0,1fr);
+    min-height:calc(100dvh - var(--nav-h) - 40px); padding-bottom:40px}
+  #sh-build .ms{grid-template-columns:minmax(0,1fr) clamp(285px,24vw,355px);align-items:center}
 }
 .ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
 @media(min-width:1000px){
@@ -315,4 +305,23 @@
   .bk-ring{width:77px;height:77px}
   .bk-hd{gap:10px}
   .bk-hd .t b{font-size:18px}
+}
+/* 낮은 PC 창에서는 글자 크기를 유지하고 소개와 병목 개선의 여백을 줄인다. */
+@media(min-width:1280px) and (max-height:890px){
+  #mo-intro .gi-links .mo-dm{flex-basis:auto}
+  #mo-intro .gi-card.gi-lead{padding-block:18px}
+}
+@media(min-width:1280px) and (max-height:760px){
+  #p-mo .mo-band,#p-shooter .gi-band{margin-top:10px}
+  :is(#mo-build,#mo-bneck,#sh-build):not([hidden]){min-height:calc(100dvh - var(--nav-h) - 20px);padding-bottom:20px}
+  #sh-intro .gi-lead{padding:16px 21px 14px}
+  #sh-intro .gi-h{margin:6px 0 4px!important}
+  #sh-intro .gi-num{margin-top:10px;padding:10px 0}
+  #sh-intro .video-groups,#sh-intro .gi-play,#sh-intro .gi-links{margin-top:10px}
+  #sh-intro .gi-fine{padding-top:8px}
+  #mo-bneck .mb-mile{margin-bottom:12px}
+  #mo-bneck .mb-r{padding-block:4px}
+  #mo-bneck .mo-card{padding:14px 18px}
+  #mo-bneck .bk-ring{width:90px;height:90px}
+  #mo-bneck .fl-nav{margin-top:12px}
 }

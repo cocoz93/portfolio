@@ -10,7 +10,7 @@
 | **서버** — 설계 탭 + 병목 탭 + 핵심 최적화(병목 탭 아래 판) | `common.css` `bneck.css` `bneck-tail.css` `optimization.css` `panel-build.html` `panel-bneck.html` `panel-optimization.html` `scene.js` `wave.js` `bneck.js` `optimization.js` |
 | **클라** — 1-2 맨 아래 결과 판 = 실행 화면 녹화(옛 클라이언트 2-1) | `client.css` `panel-client.html` `client-render.js` |
 | **공통** — 단독 작업만 | 셸 `mmo.src.html` · `tabs.js` · 상단 탭과 왼쪽 목차(`common.css` 의 1280 블록) |
-| **MO 서버** — 상위 탭 MO 서버(NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
+| **MO 서버** — 상위 탭 MO(NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
 | **소개 판** — MMORPG 첫 하위 탭(목록 · 그림 · 카드) + 슈팅 서버 판 마크업 + MO 게임 소개 판 짜임(`intro.css` 끝 블록) | `intro.css` `intro.js` `panel-intro.html` `panel-shooter.html` |
 | **개발이력** — 맨 위 상위 탭이자 주소 없는 첫 화면(12-07 히스토리 · 12-08 개발이력 · 처음 이름 작업 현황 · 위 = 좌우로 넘기는 프로젝트 영상 카드, 아래 = 날짜순 덩어리 카드) | `work.css` `panel-work.html` `work.js` |
 
@@ -25,7 +25,7 @@
 MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js` · `mo-player.js` · `mo-tech.js` 는 각자 IIFE 안에서 끝난다.
 2026-12-03 NOX 서버 · 슈팅 서버 두 상위 탭을 「MO 서버」 하나로 합치며 판 여닫기 · 주소를 `tabs.js` 로 모았다 —
 상태는 `top="mo"` + `proj`(nox · shooter) + `view`(intro · tech · bneck — bneck 은 녹스만), 프로젝트 줄은 셸의 `#mosel`(`data-proj`),
-판 안 보기 줄은 `#mosub` · `#shsub`(`data-view`), 보기 → 판 표는 `PANES` 다. 프로젝트를 바꾸면 보기는 「게임 소개」부터.
+판 안 보기 줄은 `#mosub` · `#shsub`(`data-view`)다. `moProjects`는 각 프로젝트의 `aria-controls`가 가리키는 판 안에서 보기 단추를 읽는다. 각 보기의 `aria-controls`는 해당 본문을 가리킨다.
 주소 = `#mo` · `#mo-tech` · `#mo-bneck`(병목 개선 · 12-07 부터 따로 선 보기 — 그 전엔 같은 화면을 거기까지 내렸다) · `#shooter` · `#shooter-tech`. 옛 `?mo=build#mo` · `?mo=bneck#mo` 는 첫 주소에서만 읽고 `?mo=` 를 지운다.
 `mo.js` 는 병목 차례(`B` 표)만, `mo-player.js` 는 두 게임 소개 판, `mo-tech.js` 는 녹스 전체 구조 입체 그림 · 구조 카드(구역 넷 `ZROWS`) · 병목 카드 머리 · 슈팅 구조도 상자 키보드를 맡는다.
 12-07 녹스 전체 구조를 평면 구역도 + 흐름 핀(1~5)에서 2D 전체 구조와 같은 그리기 방식의 입체 그림으로 바꿨다 — `panel-mo.html` 은 빈 `.ms-fig` · `#ms-card` 자리만 두고 `mo-tech.js` 가 다 그린다. 카드 줄을 고르면 그림의 같은 구역 번호(`data-k` 1 클라 · 2 로비 · 3 게임 · 4 DB)만 남고, 처음 보일 때 넷을 한 번씩 비춘다. 칩은 한 사람의 여정 한 바퀴(`LEGS`)를 되풀고, 판이 안 보이면 멈춘다. 옛 상자 고르기(`mo.js` `N` 표)는 같이 걷었다.
@@ -54,13 +54,15 @@ MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js`
 MMORPG 첫 화면이 소개가 되면서 `#p-build` 는 **숨은 채 로드된다** — `wave.js` 는 등장 지연을 로드 때가 아니라 처음 보일 때(`play`) 잰다.
 포폴 홈 정지 컷을 뽑는 `docs/home/sync-scene.ps1` 도 그래서 `#build` 로 연다.
 
-프로젝트 탭은 화면 상단에 고정한다. 1280px 이상에서는 현재 프로젝트의 표지, 이름, 한 단계 목차를 본문 왼쪽에 둔다. 프로젝트 첫 화면과 3D MMORPG에는 목차가 없다.
+상단 탭은 프로젝트 · MMORPG · MO · AI 파이프라인 · 인디게임 순서로 고정한다. 1280px 이상에서는 프로젝트 첫 화면을 제외하고 본문 왼쪽에 표지와 목차를 둔다.
+MMORPG는 2D MMO와 3D MMO 목차를 함께 펼친다. 각 표지를 누르면 해당 게임 소개로 이동한다. 좁은 화면에서는 `#mmosel`로 프로젝트를 고르고 2D에서만 `#subtabs`를 표시한다.
+두 프로젝트 모두 `top="mmo"`를 쓰며 3D 게임 소개는 `sub="projecth"`로 기존 `#projecth` 주소를 유지한다.
 스크롤 위치와 목차의 높이는 상단 탭 한 줄의 높이인 `--nav-h`를 기준으로 계산한다.
 `tabs.js`의 `addGroup`이 원래 단추를 읽어 목차를 구성하고 `syncChapters`가 선택 항목의 `aria-current`를 맞춘다.
 AI 파이프라인(`panel-ai.html` · `ai.css`)은 서버 성능 실험(`#ai`)과 도트 원화 제작(`#ai-art`)을 보여준다. 서버 실험 차트는 `mo.js`의 NOX 실험 기록을 그대로 쓴다.
 2D MMORPG의 병목 지도, 핵심 최적화, 실서버 화면은 `sections`에서 하나씩 만들고 `data-bn`으로 판을 바꾼다. 좁은 화면은 기존 병목 개선 탭에 세 판을 이어 둔다.
-MO 서버와 인디게임은 게임명만 표시한다. MO 서버의 소개, 전체 구조, 병목 개선은 PC에서 같은 본문에 이어지고 소개 카드에서 바로 갈 수 있다.
-MO 설명을 추가할 때는 `PANES`와 주소 처리, 본문 링크 및 좁은 화면의 보기 단추(`#mosub` · `#shsub`)를 함께 확인한다.
+MO는 NOX 서버(게임 소개 · 전체 구조 · 병목 개선)와 슈팅 서버(게임 소개 · 전체 구조)를 함께 펼친다. 표지는 각 목차의 첫 항목인 게임 소개를 연다. 인디게임은 게임명만 표시한다.
+MO는 화면 폭과 관계없이 `paintMo`가 서버와 보기에 맞는 본문 하나만 연다. 보기를 추가할 때는 `#mosub` · `#shsub`의 단추와 `moHash` · `readAddress`를 함께 확인한다.
 기둥 오른쪽 경계선은 상단 메뉴 아래부터 화면 아래끝까지 닿는다 — `.wrap` 여백만큼 margin 을 음수로 당기고 padding 으로 돌려줘서 본문 자리는 그대로다(`common.css` 기둥 블록).
 셸의 `.main` 은 넓은 화면에서 기둥 옆 칸이 되는 감싸개일 뿐 판을 숨기지 않는다.
 
@@ -88,8 +90,8 @@ bneck-tail.css 는 760px 이하 3열). 위로 올리면 좁은 화면에서 규�
    이름·인자를 바꾸려면 단독 작업으로.
    (`__bnPickLoc` 은 2026-08-04 에 없앴다 — 핀에서 클릭을 걷어내면서 부를 곳이 사라졌다.)
 3. **DOM id** — `#p-intro` `#p-build` `#p-bneck` `#p-optimization` `#p-crender` `#p-mo` `#p-shooter` `#p-ai` `#p-work` `#scene`
-   `#subtabs` `#mosel` `#mosub` `#shsub` `#chapters` · 판 안 `#mo-intro` `#mo-build` `#mo-bneck` `#sh-intro` `#sh-build`(`PANES`).
-   `tabs.js` 가 전부 하드코딩한다(`#chapters`는 `addGroup`에서 `#subtabs` `#mosel` `#aisub` `#devsub`의 단추로 구성한다).
+   `#mmosel` `#subtabs` `#mosel` `#mosub` `#shsub` `#chapters` · 판 안 `#mo-intro` `#mo-build` `#mo-bneck` `#sh-intro` `#sh-build`.
+   `tabs.js`의 `addGroup`이 기존 프로젝트와 보기 단추를 읽어 `#chapters`를 구성한다.
    (`#builddoor` 는 2026-10-27 에 없앴다 — 1-1 의 나가는 문은 `#p-build` 안 `.stage-ctl` 로 내려가 판과 함께 숨는다.
    2026-11-20 '다시 재생' 을 빼서 wave.js 는 이 줄을 더는 안 만진다. 대신 1280 이상에서 `scene.js` 가 문(`#p-build .stage-door`)을
    `#card` 맨 끝으로 옮긴다 — 2026-12-16부터는 모든 폭에서 `panel-build.html`이 `#card` 안에 링크를 두고, `scene.js`는 `#cardbd`에 네 구역의 목록과 상세 설명을 한 번 만든다. 이후 구역 선택은 그림 강조와 설명 표시만 바꾼다.)

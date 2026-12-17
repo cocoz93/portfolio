@@ -102,7 +102,7 @@ html{scroll-padding-top:var(--nav-h)}
   .tab.act{color:#a4dcff}
   .tabrow>a{font-size:clamp(13px,1.03vw,16px)}
 
-  /* 목차가 없는 프로젝트 목록과 3D 화면은 양쪽 여백을 그대로 쓴다. */
+  /* 목차가 없는 프로젝트 목록은 양쪽 여백을 그대로 쓴다. */
   .wrap:has(> #chapters:not([hidden])){display:flex; align-items:flex-start; gap:clamp(24px,2.35vw,42px); padding-left:0}
   .main{flex:1 1 0; min-width:0}
   /* 핵심 최적화의 전체 폭 배경보다 위, 상단 탭보다 아래에 놓는다. */
@@ -111,17 +111,24 @@ html{scroll-padding-top:var(--nav-h)}
     margin-top:-10px; background:#101a2a; border-right:1px solid #29364b}
   .chapter-list{--item-margin:clamp(6px,.45vw,8px); --item-padding:clamp(7px,.5vw,8px)}
   .chapter-list[data-project=mmo]{--cover:url("media/mmo-town.jpg")}
+  .chapter-list:has([aria-controls=p-projecth]){--cover:url("media/projecth/mage.webp")}
   .chapter-list[data-project=mo]{--cover:url("media/mo-ov-s3.jpg")}
   .chapter-list[data-project=ai]{--cover:url("../home/media/rnd-sprites.jpg")}
   .chapter-list[data-project=development]{--cover:url("media/burrowbound/ally.webp")}
-  .chapter-list:has([aria-controls=p-shooter][aria-current]){--cover:url("media/sh-play.jpg")}
+  .chapter-list:has([aria-controls=sh-intro]){--cover:url("media/sh-play.jpg")}
+  .chapter-list:has([aria-controls=sh-intro]) h2{background-position:center,32% center}
   .chapter-list:has([aria-controls=dev-snow-derby][aria-current]){--cover:url("media/snow-derby-scenes/lead.webp")}
   .chapter-list:not([hidden]){display:flex; flex-direction:column; padding-bottom:12px}
   .chapter-list h2{position:relative; height:clamp(116px,15.5vh,160px); margin:0; padding:0 0 14px calc(var(--item-margin) + var(--item-padding));
     display:flex; align-items:flex-end; font:780 clamp(21px,1.6vw,26px)/1.24 var(--sans); letter-spacing:-.04em;
     color:#fff; text-shadow:0 2px 12px #030e1b;
     background:linear-gradient(180deg,#101a2a17,#101a2a33 37%,#101a2aee 80%,#101a2a),var(--cover) center/cover}
-  .chapter-list h2::after{content:""; position:absolute; inset:auto 14px 5px; border-top:1px solid var(--tab-divider)}
+  .chapter-list h2::after{content:""; position:absolute; inset:auto 14px 5px; border-top:1px solid var(--tab-divider); pointer-events:none}
+  /* MMORPG와 MO 표지는 각 게임 소개로 바로 연결한다. */
+  .chapter-list h2 button{padding:0; border:0; background:none; cursor:pointer; font:inherit; letter-spacing:inherit; color:inherit; text-shadow:inherit}
+  .chapter-list h2 button::after{content:""; position:absolute; inset:0}
+  .chapter-list h2 button:hover{color:#a4dcff}
+  .chapter-list h2 button:focus-visible{outline:2px solid var(--net); outline-offset:3px}
   .chapter{margin:0 var(--item-margin); padding:11px var(--item-padding);
     border:0; border-radius:9px; background:none; cursor:pointer; text-align:left; color:#abbdd4;
     font:600 17px/21px var(--sans); letter-spacing:-.02em; white-space:nowrap}
@@ -217,12 +224,11 @@ html{scroll-padding-top:var(--nav-h)}
   .tab b{font-size:clamp(13px,3.4vw,16px)} .tr-home, .tr-log{font-size:12px}
   .subtabs{padding-left:0; gap:12px}
 }
-/* 좁은 화면에서는 프로젝트 목록을 홈 링크 옆줄에 두고 다섯 탭은 한 줄에 유지한다. */
+/* 좁은 화면에서는 프로젝트 목록을 홈 링크 옆줄에 두고 나머지 탭은 한 줄에 유지한다. */
 @media(max-width:520px){
   .tabrow{position:relative; padding-inline:clamp(10px,3.6vw,18px)}
   .tr-home{justify-self:end}
   .tab[data-tab=work]{position:absolute; top:0; left:clamp(10px,3.6vw,18px); height:34px}
-  .tab b span{display:none}
 }
 /* ※ .subtabs 아래 여백을 줄이면 .subtab 의 margin-bottom 도 같이 줄여야 한다
      (= -(아래 여백 + 1)). 안 맞추면 파란 밑줄이 바닥선에서 떠오르거나 파고든다. */
@@ -246,7 +252,7 @@ html{scroll-padding-top:var(--nav-h)}
    ※ 핵심 최적화 왼쪽 목차(.op-index)를 이 줄(62px) 밑으로 내리던 규칙은 2026-10-30 에 뺐다 —
      목차가 오른쪽 설명 위로 가면서 화면에 따라붙지 않게 됐다.
    ※ scroll-padding — 딥링크·목차가 scrollIntoView 로 판을 화면 위에 세울 때 이 줄 밑으로 세운다. */
-.wrap:has(#p-bneck:not([hidden])) .subtabs{position:sticky; top:var(--nav-h); z-index:40; background:var(--bg);
+.wrap:has(#p-bneck:not([hidden])) #subtabs{position:sticky; top:var(--nav-h); z-index:40; background:var(--bg);
   box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax)}
 @media(max-width:1279px){html:has(#p-bneck:not([hidden])){scroll-padding-top:calc(var(--nav-h) + var(--sub-h))}}
 /* 맨 위로 — 붙어 있는 줄의 오른쪽 끝(1-2 에서는 구역 필터가 숨어 그 자리가 빈다).
@@ -292,12 +298,12 @@ html{scroll-padding-top:var(--nav-h)}
 @media(min-width:1280px){
   /* 소개 그림과 병목 지도가 첫 화면 높이를 채우므로 마지막 여백을 더하지 않는다. */
   .wrap{padding-bottom:0}
-  #mosel, #mosub, #shsub, #aisub, #subtabs .subnav{display:none}
+  #mmosel, #mosel, #mosub, #shsub, #aisub, #subtabs .subnav{display:none}
   /* MMORPG 하위 줄은 통째로 숨기지 않는다 — 1-2 맨 위로 단추가 이 줄에 산다. 높이만 0 으로 */
   #subtabs{min-height:0; padding:0; border-bottom:0}
   /* 1-2의 고정 하위 줄은 왼쪽 목차가 대신한다 — 붙이기와 바탕 띠를 끈다.
      clip-path 를 끄는 것은 아래 맨 위로 단추의 fixed 가 잘리지 않게 하려는 것이기도 하다(셸 .subdown 주석) */
-  .wrap:has(#p-bneck:not([hidden])) .subtabs{position:relative; top:auto; background:none; box-shadow:none; clip-path:none}
+  .wrap:has(#p-bneck:not([hidden])) #subtabs{position:relative; top:auto; background:none; box-shadow:none; clip-path:none}
   .wrap:has(#p-bneck:not([hidden])) .subtop{position:fixed; right:28px; bottom:28px; z-index:45}
   /* 아래로 단추(.subdown)는 왼쪽 목차에 목적지가 없는 좁은 화면에서만 쓴다. */
   .wrap:has(#p-bneck:not([hidden])) .subdown{display:none}

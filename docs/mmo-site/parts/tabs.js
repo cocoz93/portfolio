@@ -1,5 +1,6 @@
 (function(){
-  /* 프로젝트 전환은 상단 탭이 맡는다. 넓은 화면에서는 목차를 왼쪽에 둔다. work·projecth에는 목차가 없다.
+  /* 상단 탭으로 분류를 고른다. 넓은 화면에서는 프로젝트 첫 화면(work)을 제외하고 목차를 왼쪽에 둔다.
+     MMORPG는 2D 세 보기와 3D 소개(projecth)가 기존 주소를 그대로 sub로 쓴다.
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
      12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · bneck · 판 안 #mosub · #shsub 의 data-view)
      두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 · bneck = 병목 개선(녹스만).
@@ -18,6 +19,9 @@
      그 순간 화면은 클라 탭이라 멀쩡해 보이지만, MMO 탭으로 돌아오면 1-1·1-2 어느 쪽도 아니어서
      두 패널이 다 숨은 빈 화면이 뜬다. */
   const subs=[].slice.call(document.querySelectorAll(".subtab[data-sub]"));
+  const mmoSel=document.getElementById("mmosel");
+  const mmo2d=mmoSel.querySelector('[data-mmo="intro"]');
+  const mmo3d=mmoSel.querySelector('[data-mmo="projecth"]');
   const games=Array.from(document.querySelectorAll("#devsub [data-game]"));
   let game="burrowbound";
   const cases=Array.from(document.querySelectorAll("#aisub [data-case]"));
@@ -25,14 +29,12 @@
   const subbar=document.getElementById("subtabs");
   let top="work", sub="intro";   /* 첫 화면 = 히스토리(12-07 · 그 전엔 MMORPG 소개 · 11-17 전엔 전체 구조). sub 는 MMORPG 를 열 때의 기본 하위 탭 */
   let proj="nox", view="intro";   /* MO 서버 안 — 위 머리 주석 */
-  const projs=[].slice.call(document.querySelectorAll("#mosel [data-proj]"));
-  const views=[].slice.call(document.querySelectorAll("#mosub [data-view], #shsub [data-view]"));
   const mosel=document.getElementById("mosel");
-  const pane=id=>document.getElementById(id);
-  const PANES={
-    nox:{intro:pane("mo-intro"), tech:pane("mo-build"), bneck:pane("mo-bneck")},
-    shooter:{intro:pane("sh-intro"), tech:pane("sh-build")}
-  };
+  /* 두 서버에 같은 이름의 보기가 있다. 프로젝트 단추가 가리키는 판 안에서만 찾는다. */
+  const moProjects=Array.from(mosel.querySelectorAll("[data-proj]"),button=>{
+    const panel=document.getElementById(button.getAttribute("aria-controls"));
+    return {button,panel,views:panel.querySelectorAll("[data-view]")};
+  });
   /* 하위 줄 글자를 활성 상위 탭에 물린다 — 왼쪽 끝(--tabx)이 그 탭과 같아야 소속이 보인다.
      줄 자체는 화면 폭을 다 쓴다(바닥선이 끝까지 가야 하므로) — 움직이는 건 안쪽 여백뿐이다.
      offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭 목록과의 상대 좌표로 잰다.
@@ -103,19 +105,27 @@
     if(id==="p-optimization") return window.__optimizationHash ? window.__optimizationHash() : "optimization";
     return "bneck";
   }
-  /* 넓은 화면 왼쪽에는 이동할 수 있는 목적지만 한 단계로 둔다.
+  /* 넓은 화면 왼쪽에는 MMORPG와 MO 각각 두 프로젝트를 함께 펼친다. 각 목차에는 목적지만 한 단계로 둔다.
      2D의 병목 개선은 좁은 화면에서만 탭이다. PC에서는 그 안의 세 판이 각각 독립 항목이다.
      실제 탭 전환과 주소 처리는 원래 단추와 showBn이 맡는다. */
   const chapters=document.getElementById("chapters");
-  const groups=new Map();
+  const groups=[];
   const sections=[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"],["p-crender","실서버 화면"]];
-  function addGroup(key, sources){
+  function addGroup(key, sources, project){
     const group=document.createElement("div");
     group.className="chapter-list";
     group.dataset.project=key;
     group.hidden=true;
     const title=document.createElement("h2");
-    title.textContent=tabs.find(tab=>tab.dataset.tab===key).querySelector("b").textContent;
+    if(project){
+      const cover=document.createElement("button");
+      cover.type="button";
+      cover.textContent=project.textContent;
+      /* 표지는 첫 항목인 게임 소개를 연다. */
+      cover.setAttribute("aria-controls",sources[0].getAttribute("aria-controls"));
+      cover.addEventListener("click",()=>sources[0].click());
+      title.append(cover);
+    } else title.textContent=tabs.find(tab=>tab.dataset.tab===key).querySelector("b").textContent;
     group.append(title);
     const items=[];
     function add(source, label, panel){
@@ -123,9 +133,9 @@
       button.type="button";
       button.className="chapter";
       button.textContent=label;
+      if(project) button.setAttribute("aria-label",project.textContent+" "+label);
       const target=panel || source.getAttribute("aria-controls");
       if(target) button.setAttribute("aria-controls",target);
-      else if(source.dataset.proj) button.setAttribute("aria-controls",source.dataset.proj==="shooter" ? "p-shooter" : "p-mo");
       button.addEventListener("click",function(){
         if(scrollY>0) scrollTo(0,0);
         if(!panel){ source.click(); return; }
@@ -137,81 +147,53 @@
     }
     sources.forEach(function(source){
       if(source.dataset.sub==="bneck") sections.forEach(([id,label])=>add(source,label,id));
-      else add(source,source.textContent);
+      else add(source,source.dataset.chapter || source.textContent);
     });
     chapters.append(group);
-    groups.set(key,{group,items});
+    groups.push({key,group,items});
   }
-  addGroup("mmo",subs);
-  addGroup("mo",projs);
+  addGroup("mmo",subs,mmo2d);
+  addGroup("mmo",[mmo3d],mmo3d);
+  for(const {button,views} of moProjects) addGroup("mo",views,button);
   addGroup("ai",cases);
   addGroup("development",games);
 
   /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */
   function syncChapters(){
-    const current=groups.get(top);
-    chapters.hidden=!current;
-    groups.forEach(function(entry){ entry.group.hidden=entry!==current; });
-    if(!current) return;
-    current.items.forEach(function({button,source,panel}){
-      const on=source.classList.contains("act") && (!panel || panel===wrapEl.dataset.bn);
-      if(on) button.setAttribute("aria-current","page");
-      else button.removeAttribute("aria-current");
-    });
+    chapters.hidden=!groups.some(entry=>entry.key===top);
+    for(const {key,group,items} of groups){
+      group.hidden=key!==top;
+      if(group.hidden) continue;
+      for(const {button,source,panel} of items){
+        const on=source.classList.contains("act") && (!panel || panel===wrapEl.dataset.bn);
+        if(on) button.setAttribute("aria-current","page");
+        else button.removeAttribute("aria-current");
+      }
+    }
   }
 
-  /* MO 서버는 PC에서 한 게임의 설명을 이어서 읽고, 좁은 화면에서는 기존 보기 하나만 연다.
-     view는 두 레이아웃에서 같은 주소와 방문 위치를 가리킨다. */
+  /* 왼쪽 목차와 좁은 화면의 하위 탭 모두 서버와 보기가 일치하는 본문 하나만 연다. */
   function paintMo(){
-    views.forEach(function(b){
-      const on=b.dataset.view===view;
-      b.classList.toggle("act",on);
-      b.setAttribute("aria-selected",String(on));
-    });
-    for(const [name,el] of Object.entries(PANES[proj])) el.hidden=!SPLIT.matches && name!==view;
+    mosel.hidden=top!=="mo";
+    for(const {button,panel,views} of moProjects){
+      const selected=button.dataset.proj===proj;
+      panel.hidden=mosel.hidden || !selected;
+      button.classList.toggle("act",selected);
+      button.setAttribute("aria-selected",String(selected));
+      for(const item of views){
+        const on=selected && item.dataset.view===view;
+        item.classList.toggle("act",on);
+        item.setAttribute("aria-selected",String(on));
+        document.getElementById(item.getAttribute("aria-controls")).hidden=!on;
+      }
+    }
   }
-  function positionMo(section=view,behavior="instant"){
-    if(top!=="mo") return;
-    if(SPLIT.matches && section!=="intro") PANES[proj][section].scrollIntoView({block:"start",behavior});
-    else scrollTo({top:0,behavior});
-  }
-  /* 본문 바로가기는 다른 프로젝트의 선택을 초기화하는 hashchange 없이 문서 안에서 이동한다.
-     새 탭 열기와 링크 복사는 기존 공유 주소를 그대로 사용한다. */
-  document.querySelectorAll(".mo-jump").forEach(function(link){
-    link.addEventListener("click",function(event){
-      if(event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const section=Object.keys(PANES[proj]).find(name=>link.hash==="#"+moHash(name));
-      if(!section) return;
-      event.preventDefault();
-      const target=PANES[proj][section];
-      target.tabIndex=-1;
-      target.focus({preventScroll:true});
-      positionMo(section,matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
-    });
-  });
   SPLIT.addEventListener("change",function(){
     if(top==="mmo" && sub==="bneck"){
       if(SPLIT.matches) scrollTo(0,0);
       else document.getElementById(wrapEl.dataset.bn).scrollIntoView({block:"start"});
-      return;
     }
-    if(top!=="mo") return;
-    paintMo();
-    alignTabs();
-    positionMo();
   });
-  /* 각 설명이 화면 중앙에 들어오면 공유 주소만 바꾼다. 스크롤 중 영상이나 도표를 다시 그리지 않는다. */
-  addEventListener("scroll",function(){
-    if(top!=="mo" || !SPLIT.matches) return;
-    let next="intro";
-    const panes=PANES[proj];
-    if(scrollY>0){
-      for(const name in panes){
-        if(panes[name].getBoundingClientRect().top<=innerHeight/2) next=name;
-      }
-    }
-    if(next!==view){ view=next; syncHash(); }
-  },{passive:true});
 
   function showBn(id){
     const was=wrapEl.dataset.bn;
@@ -243,7 +225,14 @@
       t.className = on ? "tab act" : "tab"; t.setAttribute("aria-selected", on?"true":"false"); });
     subs.forEach(function(t){ var on=(t.getAttribute("data-sub")===sub);
       t.className = on ? "subtab act" : "subtab"; t.setAttribute("aria-selected", on?"true":"false"); });
-    subbar.hidden  = (top!=="mmo");
+    const is3d=sub==="projecth";
+    mmoSel.hidden = top!=="mmo";
+    subbar.hidden = top!=="mmo" || is3d;
+    for(const button of [mmo2d,mmo3d]){
+      const on=button===(is3d ? mmo3d : mmo2d);
+      button.classList.toggle("act",on);
+      button.setAttribute("aria-selected",String(on));
+    }
     /* 1-1 의 나가는 문은 2026-10-27 에 씬 왼쪽 아래(#p-build 안)로 내려가 판과 함께 숨는다 — 여기서 따로 끄지 않는다 */
     document.getElementById("p-build").hidden = !(top==="mmo" && sub==="build");
     document.getElementById("p-bneck").hidden = !(top==="mmo" && sub==="bneck");
@@ -251,12 +240,8 @@
     document.getElementById("p-crender").hidden = !(top==="mmo" && sub==="bneck");   /* 1-2 맨 아래 */
     if(top==="mmo" && sub==="bneck") wrapEl.dataset.bn=bn;
     document.getElementById("p-intro").hidden = !(top==="mmo" && sub==="intro");
-    document.getElementById("p-mo").hidden    = !(top==="mo" && proj==="nox");
-    document.getElementById("p-shooter").hidden = !(top==="mo" && proj==="shooter");
-    if(mosel) mosel.hidden = (top!=="mo");
-    projs.forEach(function(b){ const on=(b.dataset.proj===proj); b.classList.toggle("act",on); b.setAttribute("aria-selected",on?"true":"false"); });
-    if(top==="mo") paintMo();
-    document.getElementById("p-projecth").hidden = (top!=="projecth");
+    paintMo();
+    document.getElementById("p-projecth").hidden = !(top==="mmo" && is3d);
     document.getElementById("p-ai").hidden = (top!=="ai");
     selectPage(cases,"case",aiCase);
     document.getElementById("p-development").hidden = (top!=="development");
@@ -298,31 +283,33 @@
   tabs.forEach(function(t){ t.addEventListener("click",function(){
     if(scrollY>0) scrollTo(0,0);
     top=t.getAttribute("data-tab");
-    if(top==="mo" && SPLIT.matches) view="intro";
     paint(top==="mmo" && sub==="bneck" ? wrapEl.dataset.bn : undefined);
   }); });
-  subs.forEach(function(t){ t.addEventListener("click",function(){
+  [...subs,mmo2d,mmo3d].forEach(function(t){ t.addEventListener("click",function(){
     /* 병목 개선의 고정 하위 줄에서 나갈 때 다음 판도 처음부터 보인다. */
     if(scrollY>0) scrollTo(0,0);
-    top="mmo"; sub=t.getAttribute("data-sub"); paint();
+    top="mmo"; sub=t.dataset.sub || t.dataset.mmo; paint();
   }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
   cases.forEach(button=>button.addEventListener("click",()=>{top="ai"; aiCase=button.dataset.case; paint();}));
-  projs.forEach(function(b){ b.addEventListener("click",function(){
-    top="mo";
-    if(SPLIT.matches || proj!==b.dataset.proj) view="intro";
-    proj=b.dataset.proj;
-    paint();
-  }); });
-  /* 좁은 화면의 게임별 보기 단추 */
-  views.forEach(function(b){ b.addEventListener("click",function(){ top="mo"; proj=b.closest("#shsub") ? "shooter" : "nox"; view=b.dataset.view; paint(); }); });
+  for(const {button,views} of moProjects){
+    /* 좁은 화면에서 서버를 바꾸면 게임 소개부터, 같은 서버를 누르면 현재 보기를 유지한다. */
+    button.addEventListener("click",function(){
+      if(proj!==button.dataset.proj) views[0].click();
+    });
+    for(const item of views) item.addEventListener("click",function(){
+      if(scrollY>0) scrollTo(0,0);
+      top="mo"; proj=button.dataset.proj; view=item.dataset.view;
+      paint();
+    });
+  }
   /* 해시 딥링크 — #bneck 은 하위 탭이라 상위까지 같이 열어 준다 */
   function readAddress(){
     if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
     top="work"; sub="intro"; proj="nox"; view="intro";   /* 주소 없음 = 히스토리(12-07) */
     let toOpt=false, toRender=false;
-    if(h0==="intro"||h0==="build"||h0==="bneck"){ top="mmo"; sub=h0; }
+    if(h0==="intro"||h0==="build"||h0==="bneck"||h0==="projecth"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
     else if(h0==="content"){ top="mmo"; sub="intro"; }
     /* 옛 1-3 주소(#optimization · #optimization-<그림>)는 1-2 를 열고 핵심 최적화 판까지 내려 준다 */
@@ -339,17 +326,12 @@
       view=(h0==="mo-bneck"||(h0==="mo"&&q==="bneck")) ? "bneck" : (h0==="mo-tech"||q==="build") ? "tech" : "intro";
     }
     else if(h0==="shooter"||h0==="shooter-tech"){ top="mo"; proj="shooter"; view=(h0==="shooter-tech") ? "tech" : "intro"; }
-    else if(h0==="projecth"||h0==="work"){ top=h0; }   /* 옛 #misc(링크 모음 · 12-07 뺌)는 표에 없어 첫 화면으로 간다 */
+    /* #work와 옛 #misc(링크 모음 · 12-07 뺌)는 기본값인 첫 화면으로 간다. */
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
        전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
     else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="bneck"; toRender=true; }
     const target=toRender ? "p-crender" : toOpt ? "p-optimization" : undefined;
     paint(target);
-    if(top==="mo" && SPLIT.matches && view!=="intro"){
-      /* 첫 로드 때는 mo-player.js가 소개 영상을 다시 배치한 뒤에 좌표가 정해진다. */
-      if(document.readyState==="complete") positionMo();
-      else addEventListener("load",()=>positionMo(),{once:true});
-    }
     /* 좁은 화면은 2D의 세 판을 이어 붙이므로 글꼴과 그림이 올라온 뒤 해당 위치로 이동한다. */
     if(target && !SPLIT.matches){
       const scrollToTarget=()=>document.getElementById(target).scrollIntoView({block:"start"});

@@ -16,9 +16,9 @@
   <section class="panel" id="p-mo" role="tabpanel" hidden>
     <div class="subtabs" id="mosub">
       <nav class="subnav" role="tablist" aria-label="NOX 서버 하위 섹션">
-        <button class="subtab act" data-view="intro" role="tab" aria-selected="true">게임 소개</button>
-        <button class="subtab" data-view="tech" role="tab" aria-selected="false">전체 구조</button>
-        <button class="subtab" data-view="bneck" role="tab" aria-selected="false">병목 개선</button>
+        <button class="subtab act" data-view="intro" role="tab" aria-controls="mo-intro" aria-selected="true">게임 소개</button>
+        <button class="subtab" data-view="tech" role="tab" aria-controls="mo-build" aria-selected="false">전체 구조</button>
+        <button class="subtab" data-view="bneck" role="tab" aria-controls="mo-bneck" aria-selected="false">병목 개선</button>
       </nav>
     </div>
 
@@ -102,7 +102,7 @@
               <div><b>416<i>방</i></b><span>동시 방 · 스레드 1개</span></div>
               <div><b>−59<i>%</i></b><span>처리 시간 · 7차례 개선</span></div>
             </div>
-            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/Nox_MatchServer" target="_blank" rel="noopener">GitHub ↗</a><a class="mo-jump" href="#mo-tech">전체 구조 ↓</a><a class="mo-jump" href="#mo-bneck">병목 개선 ↓</a><span class="mo-dm">다른 플레이어 · 로비 방 = 촬영용 더미</span></div>
+            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/Nox_MatchServer" target="_blank" rel="noopener">GitHub ↗</a><span class="mo-dm">다른 플레이어 · 로비 방 = 촬영용 더미</span></div>
             <p class="gi-fine">「Nox」 EA 상표 · Westwood Studios(2000) 저작권 · EA와 무관한 비공식 학습 프로젝트(배포 · 운영 안 함) · 서버 코드는 <span style="white-space:nowrap">opennox(GPL-3.0)</span> 참고</p>
           </article>
           <!-- 01 직업 소개 — 글 없는 카드(11-26 부터 카드 칸째 감춤 · mo.css). 세부 차례 = 개요 카드 직업 줄 차례 · 아이콘은 직접 그린 24칸 선 그림(방패 · 번개 · 발자국) -->
@@ -182,9 +182,8 @@
 
     <!-- 전체 구조 — 입체 그림 + 구역 넷 구조 카드(mo-tech.js 가 그림 · 카드를 다 그린다 — 여기는 빈 자리만).
          12-07 평면 구역도 + 흐름 핀(12-01)을 걷고 2D 전체 구조와 같은 그리기 방식으로 바꿨다(시안 _lab_noxiso.mjs).
-         PC에서는 소개 아래에 이어지고 좁은 화면에서는 보기 단추로 연다. -->
+         PC에서는 왼쪽 목차로, 좁은 화면에서는 보기 단추로 연다. -->
     <section class="mo-pane" id="mo-build" hidden aria-label="전체 구조">
-      <header class="mo-heading"><h2>전체 구조</h2><a class="mo-jump" href="#mo">게임 소개 ↑</a><a class="mo-jump" href="#mo-bneck">병목 개선 ↓</a></header>
       <div class="ms">
         <div class="ms-fig"></div>
         <div class="ms-zc" id="ms-card"></div>
@@ -195,7 +194,6 @@
          동시 방 줄 끝 416(11-29 밤 더함) — 320+ 는 부하 도구 상한(더미 3,200명)에서 멈춘 값, 416 은 11-18 도구를 늘려 다시 잰 한계(게임 스레드 1개 · 30분 통과 · 커밋 b1c66d8).
          7차 막대의 「320방+」 는 그 차수 뒤 닿은 값이라 그대로 둔다 -->
     <section class="mo-pane" id="mo-bneck" hidden aria-label="병목 개선">
-      <header class="mo-heading"><h2>병목 개선</h2><a class="mo-jump" href="#mo-tech">전체 구조 ↑</a><a class="mo-jump" href="#mo">게임 소개 ↑</a></header>
       <div class="mb-mile"><span class="mo-k">동시 방</span>
         <b>192</b><span class="ar">→</span><b>224</b><span class="ar">→</span><b>240</b><span class="ar">→</span><b>272</b><span class="ar">→</span><b>320+</b><span class="ar">→</span><b class="end">416</b>
         <span>· 320+ 는 부하 도구 상한 · 416 은 도구를 늘려 다시 잰 한계</span></div>
