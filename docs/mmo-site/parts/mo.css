@@ -175,67 +175,14 @@
 /* 방 칸 — .ms-fig .nd rect(위)와 특이도가 같으면 칸이 상자 색(회색)으로 눌린다. rect.room 으로 올리고 :hover 규칙보다 뒤에 둔다 */
 .ms-fig .nd rect.room{fill:#1d3550;stroke:var(--net);stroke-width:1}
 
-/* ── 병목 개선: 차수 막대 | 카드 — 막대 길이 = 틱 합 ÷ 처음 값 ── */
-.mb-mile{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;font-size:1rem;color:var(--mut)}
-.mb-mile b{font-size:1.5rem;color:var(--ink);font-weight:800;letter-spacing:-.02em}
-.mb-mile b.end{color:var(--game)}
-.mb-mile .ar{color:var(--dim)}
-.mb{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:22px;align-items:start}
-.mb-rows{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px 10px}
-.mb-cap{display:flex;justify-content:space-between;gap:12px;margin:0 2px 10px;font-size:.84rem;color:var(--dim)}
-@media (min-width:761px){
-  .mb-cap{color:#9facc4}
-  .mb-cap span:last-child{color:#d5e6fc;font-weight:650}
-}
-.mb-r{font:inherit;width:100%;cursor:pointer;display:grid;grid-template-columns:230px minmax(0,1fr) 120px;align-items:center;gap:14px;padding:9px 8px;border:1px solid transparent;border-radius:10px;background:none;color:var(--mut);text-align:left}
-.mb-r:hover{background:rgba(255,255,255,.03)}
-.mb-r.base{cursor:default}
-.mb-r.act{border-color:var(--net);background:rgba(108,199,255,.07);color:#fff}
-.mb-r .nm{font-size:.98rem;font-weight:700}
-.mb-r .nm i{font-style:normal;font-family:var(--mono);font-size:.74rem;color:var(--mut);margin-right:8px}
-.mb-r .tr{height:14px;border-radius:4px;background:rgba(255,255,255,.05);position:relative}
-.mb-r .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#2b86e0,var(--net))}
-.mb-r.base .tr b{background:#3a4766}
-/* 6차 막대도 다른 차수와 같은 파랑이다(2026-12-09) — 주황이 이 그림에서 「→ 224방」 표시와 겹쳐 두 뜻이 됐고, 사이트에선 강한 강조라
-   6차가 가장 중요한 줄처럼 보였다. 판정을 게임 바쁨으로 했다는 건 오른쪽 「게임 바쁨 −17.4%」 글자가 맡는다 */
-.mb-r .v{font-family:var(--mono);font-size:.92rem;color:var(--ink);text-align:right}
-.mb-r .v small{display:block;font-size:.74rem;color:var(--mut)}
-/* 차수(1차 …)와 변화율(−4.0% …)은 --mut(2026-12-09) — --dim 은 바탕 대비 3.28:1 로 작은 글자 기준 4.5:1 에 못 미쳤고, 변화율은 이 그림의 결론 숫자다 */
-.mb-r .rm{position:absolute;top:-20px;font-family:var(--mono);font-size:.72rem;color:var(--game);white-space:nowrap}
-.mb .mo-card dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:10px 14px;font-size:.93rem}
-.mb .mo-card dt{color:var(--dim);font-weight:600}
-.mb .mo-card dd{margin:0;color:#c3cde0}
-.mb .mo-card dd b{color:#fff}
 
 /* ── 넓은 화면에 왼쪽 기둥이 서면 본문이 300 줄어든다 — 1460 이하에서 접는다(근거는 intro.css 같은 자리) ── */
 @media (min-width:1280px) and (max-width:1460px){
-  .ms,.mb{grid-template-columns:minmax(0,1fr)}
+  .ms{grid-template-columns:minmax(0,1fr)}
 }
 /* ── 좁은 화면 — 두 칸을 한 줄로 내린다 ── */
 @media (max-width:1200px){
-  .ms,.mb{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:760px){
-  .mb-r{grid-template-columns:120px minmax(0,1fr) 84px;gap:10px}
-  .mb-cap{flex-direction:column}
-}
-/* 휴대폰에서는 이름과 값 아래 한 줄 전체를 막대에 쓴다. */
-@media (max-width:520px){
-  .mb-rows{padding:14px 8px 10px;min-width:0}
-  .mb-cap{color:#a8b9d3;gap:4px;margin:0 6px 10px}
-  .mb-cap span:last-child{color:#e1ebff;font-weight:650}
-  .mb-r{grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:8px 6px}
-  .mb-r .nm{grid-area:1/1;font-size:14px;word-break:keep-all;line-height:1.42}
-  .mb-r .nm i{margin-right:6px}
-  .mb-r .rm{display:none}
-  .mb-r .nm[data-room]::after{content:attr(data-room);display:inline-block;margin-left:5px;font-size:11px;color:var(--game)}
-  .mb-r .v{grid-area:1/2;font-size:14px;line-height:1.35}
-  .mb-r .v small{font-size:11px}
-  .mb-r .tr{grid-area:2/1/3/3;height:8px}
-  .mb .mo-card dl{grid-template-columns:minmax(0,1fr);gap:3px}
-  .mb .mo-card dt{font-size:13px;color:#97a9c4;margin-top:8px}
-  .mb .mo-card dd{font-size:14px}
-  .mb .mo-card dd,.mb .mo-card dd code{overflow-wrap:anywhere;white-space:normal}
+  .ms{grid-template-columns:minmax(0,1fr)}
 }
 /* ═══ 구조·개선(12-03 · 시안 mo-server/layout.css 에서 옮김 — 12-01 사용자 「B+ 지도 + MMO 병목식 핀 · 카드」) ═══
    녹스는 12-07 부터 전체 구조 · 병목 개선이 따로 선 보기(tabs.js paintMo · 그 전엔 한 화면에 위아래). 녹스 입체 그림 · 구조 카드 · 병목 카드 머리를 거는 건 mo-tech.js(흐름 핀은 12-07 에 걷었다).
@@ -263,8 +210,6 @@
 .ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
 @media(min-width:1000px){
   #mo-build .ms{grid-template-columns:minmax(0,1fr) clamp(280px,24vw,340px)}
-  #mo-bneck .mb{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,380px)}
-  #mo-bneck .mb-r{padding:5px 8px}
 }
 /* 녹스 전체 구조 — 입체 그림 + 구역 넷 구조 카드(12-07 · mo-tech.js 가 그린다 · 시안 _lab_noxiso.mjs 에서 옮김).
    12-01 평면 구역도 · 흐름 핀(.zn-* · .gh · .lb.do/.pt · .fl-lit · .pin · .fl-leg)은 걷었다. 그림은 2D 전체 구조처럼 판 없이 바탕에 바로 앉는다 */
@@ -293,29 +238,6 @@
 .ms-zr:hover,.ms-zr.on{background:rgba(255,255,255,.05)}
 .ms-zr.on .t{color:#fff}
 /* 카드 아래 이전 · 다음(병목 차수 · 12-07 까지는 구조 흐름 핀도 같이 썼다) — MMORPG 병목 지도 카드 꼴 */
-.fl-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.fl-nav.one{grid-template-columns:1fr}
-.fl-nav button{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px;font-size:.84rem;font-weight:700;color:var(--ink)}
-.fl-nav button:last-child:not(:first-child){text-align:right}
-.fl-nav button:hover{border-color:var(--net)}
-.fl-nav small{display:block;color:var(--dim);font-weight:600;font-size:.74rem;margin-bottom:3px}
-/* 병목 카드 머리 — 둥근 눈금(그 차수 변화율) · 큰 틱 합 */
-.bk-hd{display:flex;align-items:center;gap:16px;margin-bottom:12px}
-.bk-ring{width:104px;height:104px;flex:none}
-.bk-ring line{stroke-width:3.2;stroke-linecap:round}
-.bk-ring text{font-family:var(--sans);font-weight:800;font-size:17px;text-anchor:middle}
-.bk-hd .t small{display:block;font-family:var(--mono);font-size:.76rem;color:var(--net);margin-bottom:4px}
-.bk-hd .t b{font-size:1.35rem;color:#fff;font-weight:800;letter-spacing:-.02em;line-height:1.3}
-.bk-big{font-size:.9rem;color:var(--mut);margin:0 0 14px}
-.bk-big s{color:var(--dim)}
-.bk-big b{font-size:2rem;color:#fff;font-weight:800;margin:0 4px}
-@media (max-width:520px){
-  .bk-big{font-size:13px;margin-bottom:4px}
-  .bk-big b{font-size:25px}
-  .bk-ring{width:77px;height:77px}
-  .bk-hd{gap:10px}
-  .bk-hd .t b{font-size:18px}
-}
 /* 낮은 PC 창에서는 글자 크기를 유지하고 소개와 병목 개선의 여백을 줄인다. */
 @media(min-width:1280px) and (max-height:890px){
   #mo-intro .gi-links .mo-dm{flex-basis:auto}
@@ -329,9 +251,103 @@
   #sh-intro .gi-num{margin-top:10px;padding:10px 0}
   #sh-intro .video-groups,#sh-intro .gi-play,#sh-intro .gi-links{margin-top:10px}
   #sh-intro .gi-fine{padding-top:8px}
-  #mo-bneck .mb-mile{margin-bottom:12px}
-  #mo-bneck .mb-r{padding-block:4px}
   #mo-bneck .mo-card{padding:14px 18px}
-  #mo-bneck .bk-ring{width:90px;height:90px}
-  #mo-bneck .fl-nav{margin-top:12px}
 }
+
+/* ── NOX 병목 개선 — 왼쪽 입체 그림(mo.js) · 오른쪽 카드(MMORPG 병목 지도의 .bx-* 를 같이 쓴다) ── */
+.mbk{display:grid;grid-template-columns:minmax(0,1fr) clamp(420px,27vw,500px);gap:clamp(18px,2vw,40px);align-items:center;width:100%;max-width:1640px;margin-inline:auto}
+.mbk-fig{position:relative;min-width:0}
+.mbk-board{container-type:inline-size;position:relative;width:100%;max-width:calc((100vh - var(--nav-h) - 150px)*var(--ar,1.5));aspect-ratio:var(--ar,1.5);margin:0 auto}
+.mbk-board>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.mbk-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-bottom:4px}
+.mbk-top b{font:800 clamp(17px,1.2vw,22px)/1.3 var(--sans);letter-spacing:-.03em;color:#f2f7ff}
+.mbk-top ul{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+.mbk-top li{display:flex;align-items:center;gap:7px;font:600 clamp(13px,.82vw,15px)/1 var(--sans);letter-spacing:-.02em;color:#a9b8cd}
+.mbk-top li::before{content:"";width:12px;height:12px;border-radius:2px;background:#63afe6}
+.mbk-top .k2::before{background:#ff9c4a88;box-shadow:inset 0 0 0 1.5px #ffb877}
+.mbk-top .k3::before{background:none;box-shadow:none;border:1.5px dashed #7f93b4;box-sizing:border-box}
+.mbk-cap{white-space:normal;word-break:keep-all;margin:8px 0 0;font:540 clamp(13px,.8vw,15px)/1.4 var(--sans);letter-spacing:-.02em;color:#8f9fb6}
+.mbk .fw{font-family:var(--sans);font-weight:850;letter-spacing:.02em;fill:#2f5f88}
+.mbk .wire{stroke:#6cc7ff;stroke-width:1.4;opacity:.28}
+.mbk .pu{stroke:#bfe8ff;stroke-width:2.6;opacity:.75;animation:mbkPu var(--t) linear var(--d) infinite}
+.mbk .wire.hit{stroke:#ffb877;opacity:.8}
+.mbk .pu.hit{stroke:#ffe0bf;opacity:1}
+@keyframes mbkPu{from{stroke-dashoffset:0}to{stroke-dashoffset:-60}}
+/* 방 — 빈 자리 / 버티는 방 / 이번에 늘어난 방 */
+.mbk .rm0{fill:#0d1a2b;stroke:#2c4462;stroke-width:.8;transition:fill .3s var(--w,0ms),stroke .3s var(--w,0ms)}
+.mbk .rm0.on{fill:#2f74ab;stroke:#4d9bd6}
+.mbk .rm0.new{fill:#b5e6ff;stroke:#e4f6ff}
+.mbk-lab{position:absolute;transform:translate(-50%,-100%);text-align:center;white-space:nowrap;pointer-events:none;font:700 clamp(13.5px,.9vw,17px)/1.25 var(--sans);letter-spacing:-.03em;color:#9fb0c8;text-shadow:0 1px 2px #0b1120,0 0 8px #0b1120}
+.mbk-lab b{display:block;font-weight:800;font-size:1.12em;color:#cfe0f5;font-variant-numeric:tabular-nums}
+.mbk-lab.hit{color:#fff}
+.mbk-lab.hit b{font-size:1.3em;color:#ffc48e}
+.mbk-lab.hit s{color:#8f9fb6;text-decoration-thickness:1px;font-weight:700}
+.mbk-rooms{position:absolute;right:0;bottom:0;text-align:right;pointer-events:none}
+.mbk-rooms span{display:block;font:700 clamp(14px,.95vw,18px)/1.3 var(--sans);letter-spacing:-.03em;color:#a9b8cd}
+.mbk-rooms strong{display:block;font:850 clamp(44px,4.3vw,78px)/1 var(--sans);letter-spacing:-.05em;color:#fff}
+.mbk-rooms strong i{font-style:normal;font-size:.46em;color:#8fd4ff;margin-right:.35em;letter-spacing:-.02em}
+.mbk-rooms small{display:block;margin-top:5px;font:560 clamp(13px,.8vw,15px)/1.35 var(--sans);letter-spacing:-.02em;color:#8f9fb6}
+/* 그림 ⇄ 표 — 왼쪽만 바뀌고 카드는 같이 쓴다. 표는 그림과 같은 높이라 바꿔도 카드가 안 움직인다 */
+.mbk-sw{display:flex;margin-left:auto;gap:4px;padding:4px;border:1px solid #35465e;border-radius:10px;background:#0c1220}
+.mbk-sw button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 13px;border-radius:6px;font:700 clamp(13px,.82vw,15px)/1 var(--sans);letter-spacing:-.02em;color:#9fb0c8;white-space:nowrap}
+.mbk-sw button:hover{color:#fff}
+.mbk-sw button[aria-pressed=true]{background:#203952;color:#a4dcff}
+.mbk-sw button:focus-visible{outline:2px solid #80d2ff;outline-offset:1px}
+
+#mo-bneck .mbk-rows{box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;width:100%;max-width:calc((100vh - var(--nav-h) - 150px)*var(--ar,1.5));aspect-ratio:var(--ar,1.5);margin:0 auto;padding:16px}
+/* 표로 보기 — 한 줄에 이름 · 막대 · 합계. 파랑 = 남은 시간, 주황 = 그 차수에 줄인 시간(그림 보기와 같은 색 뜻) */
+.mbk-r{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;flex:1 1 0;display:grid;grid-template-columns:clamp(138px,24%,230px) minmax(0,1fr) 2.6em;gap:12px;align-items:center;padding:0 12px;border-radius:9px;font-variant-numeric:tabular-nums}
+.mbk-r .n{font:700 clamp(14px,1vw,18px)/1.3 var(--sans);letter-spacing:-.035em;color:#cfddf0;word-break:keep-all}
+.mbk-r .n i{display:inline-block;width:1em;margin-right:.5em;font-style:normal;font-weight:600;font-size:max(12px,.88em);color:#8296b3}
+.mbk-r .tr{display:flex;align-items:center;gap:2px;height:46%;max-height:30px}
+.mbk-r .tr b,.mbk-r .tr u{height:100%;border-radius:4px}
+.mbk-r .tr b{background:#2f6da3}.mbk-r.first .tr b{background:#46597a}.mbk-r.last .tr b{background:#6cc7ff}.mbk-r .tr u{background:#ff9c4a}
+.mbk-r small{padding-left:8px;font:750 clamp(13px,.95vw,17px)/1 var(--sans);letter-spacing:-.02em;color:#ffc48e;white-space:nowrap}
+.mbk-r .v{text-align:right;font:800 clamp(17px,1.35vw,25px)/1 var(--sans);letter-spacing:-.04em;color:#dfeaf8}.mbk-r.last .v{color:#fff}
+.mbk-r:hover{background:rgba(255,255,255,.03)}.mbk-r:focus-visible{outline:2px solid #80d2ff}
+.mbk-r.act{background:#17314a}.mbk-r.act .n{color:#fff}.mbk-r.act .n i{color:#8fd4ff}.mbk-r.act .tr b{background:#4b9fe0}
+#mo-bneck .mbk.tab .mbk-top{margin-bottom:12px}
+#mo-bneck .mbk:not(.tab) :is(.mbk-rows,.v-tab),#mo-bneck .mbk.tab :is(.mbk-board,.mbk-top ul,.v-fig){display:none}
+/* 그림이 좁으면 「전체」에서는 다섯 이름표가 다 길어져 부딪힌다 — 처음 값을 빼고 남은 값만 */
+@container (max-width:700px){.mbk-lab.all s{display:none}}
+/* 카드 — 이전 · 다음 이름이 두 줄이어도 카드 높이가 그대로이게 단추 높이를 잡아 둔다 */
+.mbk-card .bx-pg button{min-height:90px}
+.mbk-card{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;min-height:clamp(520px,66vh,620px);padding:22px 24px 18px;border:1px solid #1e2739;border-radius:14px;font-family:var(--sans);color:#dbe4f2}
+.mbk-card .bx-hero{gap:22px}
+.mbk-card .bx-rw svg{width:132px;height:132px}
+.mbk-card .bx-st{color:#8fd4ff}
+.mbk-card .bx-tx>*{margin:0;padding:0;min-height:0}
+.mbk-card .bx-st{line-height:1.3;margin-bottom:4px}
+.mbk-card .bx-nm{font-size:clamp(1.5rem,1.65vw,2rem);word-break:keep-all}
+.mbk-card .bx-ba b,.mbk-rooms strong{font-variant-numeric:normal}
+.mbk-card .bx-ba b{font-size:clamp(2.3rem,2.7vw,3.1rem)}
+.mbk-card .bx-m{font-size:clamp(1rem,.95vw,1.1rem);color:#c3cfe2;word-break:keep-all;text-wrap:pretty}
+.mbk-card .bx-sub{font-size:.95rem;color:#ffb877;word-break:keep-all}
+.mbk-why{margin-top:12px}
+.mbk-why summary{cursor:pointer;width:max-content;font-size:.92rem;font-weight:700;color:#8fd4ff;list-style:none}
+.mbk-why summary::-webkit-details-marker{display:none}
+.mbk-why summary::after{content:" ＋"}
+.mbk-why[open] summary::after{content:" －"}
+.mbk-why dl{display:grid;grid-template-columns:74px minmax(0,1fr);gap:7px 12px;margin:10px 0 0;font-size:.9rem;line-height:1.5}
+.mbk-why dt{color:#8296b3;font-weight:600}
+.mbk-why dd{margin:0;min-width:0;color:#c3cde0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.mbk-card .bx-foot{margin-top:16px}
+.mbk-card .bx-strip,.mbk-card .bx-nums{grid-template-columns:1.5fr repeat(7,1fr)}
+.mbk-card .bx-nums button{font-family:var(--sans)}
+.mbk-card .bx-tag b{font:700 1em var(--sans)}
+.mbk-card .bx-strip i.on{background:#46b1ff}
+.mbk-card .bx-strip i.all{background:linear-gradient(to top,#3a4d6b 40.7%,transparent 40.7%);box-shadow:inset 0 0 0 1.5px #3d4b64}
+.mbk-card .bx-strip i.all.on{background:linear-gradient(to top,#46b1ff 40.7%,#ff9c4a33 40.7%);box-shadow:inset 0 0 0 1.5px #ffb877}
+.mbk-card .bx-strip{margin-top:34px}
+.mbk-card .bx-tag{font-size:.8rem;left:var(--x,0);transform:translateX(var(--tx,-50%))}
+@media (max-width:1400px) and (min-width:1021px){.mbk-card{padding:18px 18px 14px}.mbk-card .bx-rw svg{width:104px;height:104px}.mbk-card .bx-hero{gap:16px}.mbk-card .bx-pg .w{padding:11px 10px}.mbk-card .bx-pg svg{width:38px;padding:0 10px}}
+@media (max-width:1020px){.mbk{grid-template-columns:minmax(0,1fr)}.mbk-board{max-width:760px}.mbk-card{min-height:0}}
+@media (max-width:560px){
+  .mbk-card{padding:16px}.mbk-card .bx-nums button{font-size:.8rem}
+  .mbk-card .bx-rw svg{width:84px;height:84px}
+  .mbk-why,.mbk-card .bx-sub{grid-column:1/-1}
+  .mbk-top{margin-bottom:34px}.mbk.tab .mbk-top{margin-bottom:10px}.mbk-sw{margin-left:0}#mo-bneck .mbk-rows{aspect-ratio:auto;padding:8px 4px}.mbk-r{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 14px;gap:7px 8px;padding:10px 8px}.mbk-r .v{grid-area:1/2}.mbk-r .tr{grid-area:2/1/3/3;height:14px}.mbk.tab .mbk-cap{margin-top:10px}.mbk-lab{font-size:12px;letter-spacing:-.05em}.mbk-lab.hit b{font-size:1.15em}.mbk-lab.hit s{display:none}
+  .mbk-rooms strong{font-size:36px}.mbk-rooms{bottom:-34px}.mbk-cap{margin-top:38px}
+}
+@media (prefers-reduced-motion:reduce){.mbk .pu{animation:none}.mbk .rm0{transition:none}}
+.mbk-why code{font:600 .92em var(--mono);color:#dbe9fb;white-space:normal;overflow-wrap:anywhere}

@@ -190,14 +190,16 @@
          동시 방 줄 끝 416(11-29 밤 더함) — 320+ 는 부하 도구 상한(더미 3,200명)에서 멈춘 값, 416 은 11-18 도구를 늘려 다시 잰 한계(게임 스레드 1개 · 30분 통과 · 커밋 b1c66d8).
          7차 막대의 「320방+」 는 그 차수 뒤 닿은 값이라 그대로 둔다 -->
     <section class="mo-pane" id="mo-bneck" hidden aria-label="병목 개선">
-      <div class="mb-mile"><span class="mo-k">NOX 동시 방</span>
-        <b>192</b><span class="ar">→</span><b>224</b><span class="ar">→</span><b>240</b><span class="ar">→</span><b>272</b><span class="ar">→</span><b>320+</b><span class="ar">→</span><b class="end">416</b>
-        <span>· 320+ 는 부하 도구 상한 · 416 은 도구를 늘려 다시 잰 한계</span></div>
-      <div class="mb">
-        <div class="mb-rows" id="mb-rows">
-          <div class="mb-cap"><span>64방 · 5분 · 세 판 중앙값 — 틱 합(ms/초) · 짧을수록 좋음</span><span>누적 288.4 → 117.5 (−59%)</span></div>
+      <div class="mbk">
+        <div class="mbk-fig">
+          <div class="mbk-top"><b>NOX 게임 스레드 1개</b>
+            <ul><li class="k1">지금 쓰는 시간</li><li class="k2">줄인 시간</li><li class="k3">처음</li></ul>
+            <div class="mbk-sw" role="group" aria-label="보기 방식"><button type="button" data-view="fig" aria-pressed="true">그림으로 보기</button><button type="button" data-view="tab" aria-pressed="false">표로 보기</button></div></div>
+          <div class="mbk-board"></div>
+          <div class="mbk-rows"></div>
+          <p class="mbk-cap"><span class="v-fig">블록 높이 = 1초 동안 쓴 시간(ms) · 64방에서 잰 값 · 방 하나 = 10명</span><span class="v-tab">막대 = 1초에 쓰는 틱 시간(ms) · 주황 = 줄인 시간 · 64방에서 잰 값(반올림)</span></p>
         </div>
-        <div class="mo-card" id="mb-card"></div>
+        <div class="mbk-card" id="mbk-card"></div>
       </div>
     </section>
 

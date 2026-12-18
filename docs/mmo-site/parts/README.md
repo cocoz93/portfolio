@@ -10,7 +10,7 @@
 | **서버** — 설계 탭 + 병목 탭 + 핵심 최적화(병목 탭 아래 판) + 무점검 업데이트 | `common.css` `bneck.css` `bneck-tail.css` `optimization.css` `panel-build.html` `panel-bneck.html` `panel-optimization.html` `scene.js` `wave.js` `bneck.js` `optimization.js` `panel-rollout.html` `rollout.js` `rollout.css` |
 | **클라** — 2D MMO 「실서버 화면」 = 실행 화면 녹화(옛 클라이언트 2-1 · 12-18 까지 1-2 맨 아래) | `client.css` `panel-client.html` `client-render.js` |
 | **공통** — 단독 작업만 | 셸 `mmo.src.html` · `tabs.js` · 상단 탭과 왼쪽 목차(`common.css` 의 1280 블록) |
-| **MO 서버** — 상위 탭 MO(NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
+| **MO 서버** — 상위 탭 「MO 게임」(12-18 전 이름 「MO」 · NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
 | **소개 판** — MMORPG 첫 하위 탭(목록 · 그림 · 카드) + 슈팅 서버 판 마크업 + MO 게임 소개 판 짜임(`intro.css` 끝 블록) | `intro.css` `intro.js` `panel-intro.html` `panel-shooter.html` |
 | **개발이력** — 맨 위 상위 탭이자 주소 없는 첫 화면(12-07 히스토리 · 12-08 개발이력 · 처음 이름 작업 현황 · 위 = 좌우로 넘기는 프로젝트 영상 카드, 아래 = 날짜순 덩어리 카드) | `work.css` `panel-work.html` `work.js` |
 
@@ -27,7 +27,7 @@ MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js`
 상태는 `top="mo"` + `moPage`(`mo` · `shooter` · `mo-tech` · `shooter-tech` · `mo-bneck` — 보기 이름이 곧 주소). 묶음 줄은 셸의 `#mosel`(NOX · 슈팅 · 서버 · `data-mo`),
 서버 묶음의 보기 줄은 셸의 `#mosub`(전체 구조 · 병목 개선)다. 전체 구조 안의 NOX · 슈팅 전환은 두 판에 같은 단추(`.sv-sw`)를 둔다(12-18 — 그 전엔 게임마다 판 안 줄 `#mosub` · `#shsub` 에 전체 구조 · 병목 개선이 있었다). 판 이름은 `tabs.js` 의 `moPages` 표.
 주소 = `#mo` · `#mo-tech` · `#mo-bneck`(병목 개선 · 12-07 부터 따로 선 보기 — 그 전엔 같은 화면을 거기까지 내렸다) · `#shooter` · `#shooter-tech`. 옛 `?mo=build#mo` · `?mo=bneck#mo` 는 첫 주소에서만 읽고 `?mo=` 를 지운다.
-`mo.js` 는 병목 차례(`B` 표)만, `mo-player.js` 는 두 게임 소개 판, `mo-tech.js` 는 녹스 전체 구조 입체 그림 · 구조 카드(구역 넷 `ZROWS`) · 병목 카드 머리 · 슈팅 구조도 상자 키보드를 맡는다.
+`mo.js` 는 녹스 병목 개선 판 전부(12-18 — 측정 값 `D` · 구간 블록과 방 416칸 입체 그림 · 「그림으로 보기 · 표로 보기」 · 오른쪽 카드. 카드 짜임은 병목 지도의 `.bx-*` 를 빌려 쓰고 나머지는 `.mbk-*`), `mo-player.js` 는 두 게임 소개 판, `mo-tech.js` 는 녹스 전체 구조 입체 그림 · 구조 카드(구역 넷 `ZROWS`) · 슈팅 구조도 상자 키보드를 맡는다.
 12-07 녹스 전체 구조를 평면 구역도 + 흐름 핀(1~5)에서 2D 전체 구조와 같은 그리기 방식의 입체 그림으로 바꿨다 — `panel-mo.html` 은 빈 `.ms-fig` · `#ms-card` 자리만 두고 `mo-tech.js` 가 다 그린다. 카드 줄을 고르면 그림의 같은 구역 번호(`data-k` 1 클라 · 2 로비 · 3 게임 · 4 DB)만 남고, 처음 보일 때 넷을 한 번씩 비춘다. 칩은 한 사람의 여정 한 바퀴(`LEGS`)를 되풀고, 판이 안 보이면 멈춘다. 옛 상자 고르기(`mo.js` `N` 표)는 같이 걷었다.
 슈팅 서버 병목 판(준비 중 `.soon`)은 그날 뺐다.
 클래스 접두어는 `.mo-*` `.ms-*`(구조 · 12-07 입체 그림 `.ms-iso` · 구조 카드 `.ms-zc` `.ms-zr`) `.mb-*`(병목) `.fl-*` `.bk-*`(병목 카드 머리 · `.fl-nav` 만 남음 — 흐름 핀은 12-07 에 걷었다) · id 는 `#mosel` `#mosub` `#mo-*` `#sh-*` `#ms-*` `#mb-*`.

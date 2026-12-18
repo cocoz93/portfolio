@@ -1,5 +1,4 @@
-/* MO 서버 녹스 「전체 구조」 · 「병목 개선」 — 녹스 전체 구조 입체 그림 + 구조 카드 · 병목 카드 꾸밈 · 슈팅 구조도 상자 키보드.
-   mo.js 다음에 실린다(셸 차례). 병목 차수 카드(step)는 mo.js 가 쓰고, 여기는 그 뒤에 머리를 붙인다 — 같은 단추에 mo.js 가 먼저 건 클릭이 먼저 돈다.
+/* MO 서버 녹스 「전체 구조」 — 녹스 전체 구조 입체 그림 + 구조 카드 · 슈팅 구조도 상자 키보드. 병목 개선은 mo.js 가 다 그린다(12-18).
 
    전체 구조(2026-12-07) — 12-01 평면 구역도 + 흐름 핀(1~5)을 걷고, 2D 전체 구조(scene.js)와 같은 그리기 방식의 입체 그림으로 바꿨다
    (사용자 「거의 상응하는 퀄리티였으면」 · 시안 _lab_noxiso.mjs 에서 옮김). 오른쪽 카드도 「한 일」 다섯 줄 → 2D 카드 틀의 구역 넷
@@ -267,46 +266,6 @@
     if (!toured) { toured = true; startTour(); }
     if (!raf) { pN = performance.now(); raf = requestAnimationFrame(loop); }
   }).observe(svg);
-})();
-
-/* 병목 카드 — mo.js 가 쓴 차수 카드 머리를 MMO 병목 지도 카드 꼴로(둥근 눈금 · 큰 틱 합 · 이전/다음).
-   값은 그 차수 줄(.mb-r)에서 읽는다 — 수치 표(B)는 mo.js 안에만 둔다(두 벌로 두지 않으려고) */
-(() => {
-  const rows = document.getElementById('mb-rows'), mbc = document.getElementById('mb-card');
-  if (!rows || !mbc) return;
-  const all = [...rows.querySelectorAll('.mb-r')];
-  function ring(pct, color) {
-    const n = 48, lit = Math.round(Math.min(1, Math.abs(parseFloat(pct.replace('−', '-'))) / 100) * n);
-    let t = '';
-    for (let i = 0; i < n; i++) {
-      const a = i / n * 2 * Math.PI - Math.PI / 2;
-      t += `<line x1="${(56 + Math.cos(a) * 40).toFixed(1)}" y1="${(56 + Math.sin(a) * 40).toFixed(1)}" x2="${(56 + Math.cos(a) * 52).toFixed(1)}" y2="${(56 + Math.sin(a) * 52).toFixed(1)}" style="stroke:${i < lit ? color : '#26324a'}"/>`;
-    }
-    return `<svg class="bk-ring" viewBox="0 0 112 112" aria-hidden="true">${t}<text x="56" y="63" style="fill:${color}">${pct}</text></svg>`;
-  }
-  function deco() {
-    const act = rows.querySelector('.mb-r.act');
-    if (!act || mbc.querySelector('.bk-hd')) return;
-    const i = +act.dataset.i;
-    const val = r => r.querySelector('.v').firstChild.textContent;
-    const chg = act.querySelector('.v small').textContent;
-    const m = chg.match(/[−-]?\d+(?:\.\d+)?%/);
-    const pct = m ? m[0] : '', tag = chg.replace(pct, '').trim();
-    const rm = act.querySelector('.rm');
-    const name = act.querySelector('.nm').lastChild.textContent, kick = act.querySelector('.nm i').textContent;
-    const color = act.classList.contains('up') ? 'var(--game)' : 'var(--net)';
-    mbc.querySelectorAll(':scope > .mo-k, :scope > h3').forEach(el => el.remove());
-    mbc.querySelectorAll('dt').forEach(dt => { if (dt.textContent === '틱 합') { dt.nextElementSibling.remove(); dt.remove(); } });
-    mbc.insertAdjacentHTML('afterbegin', `<div class="bk-hd">${ring(pct, color)}<div class="t"><small>${kick}${rm ? ' · ' + rm.textContent.replace('→ ', '') : ''}${tag ? ' · ' + tag : ''}</small><b>${name}</b></div></div>`
-      + `<div class="bk-big">틱 합 <s>${val(all[i - 1])}</s> → <b>${val(act)}</b>ms/초</div>`);
-    const nb = (j, dir) => j >= 1 && j < all.length
-      ? `<button type="button" data-j="${j}"><small>${dir}</small>${all[j].querySelector('.nm i').textContent} ${all[j].querySelector('.nm').lastChild.textContent}</button>`
-      : '<span></span>';
-    mbc.insertAdjacentHTML('beforeend', `<nav class="fl-nav">${nb(i - 1, '‹ 이전')}${nb(i + 1, '다음 ›')}</nav>`);
-    mbc.querySelectorAll('.fl-nav [data-j]').forEach(b => b.addEventListener('click', () => all[+b.dataset.j].click()));
-  }
-  all.forEach(b => b.addEventListener('click', deco));
-  deco();
 })();
 
 /* 구조도 상자 키보드 고르기(시안 menu.js) — 슈팅 그림의 .nd 를 단추로 세운다. 클릭은 intro.js .ms[data-pick] 이 받는다.
