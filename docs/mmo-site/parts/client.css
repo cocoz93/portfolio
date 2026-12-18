@@ -38,14 +38,14 @@
    위 판과 같은 띠를 깔았을 때는 2·3번 판만 같은 색이라 어색했고, 경계도 판 사이 틈으로만 갈렸다.
    이제 띠가 끝나는 자리가 경계라 판 위 간격은 없애고 그만큼을 제목 위 여백으로 준다. */
 #p-crender{margin:0; max-width:none; padding-bottom:44px}
-#p-crender .cr-title{margin:0 0 22px; padding-top:120px}
+#p-crender .cr-title{margin:0 0 22px; padding-top:30px}   /* 12-18 병목 개선 아래에서 떼어 2D MMO 의 한 보기로 세웠다 — 위 판과 가르던 120 은 필요 없다 */
 #p-crender .cr-title::before{content:""; display:block; width:44px; height:4px; border-radius:2px; background:var(--net); margin-bottom:18px}
 /* 두 번째 범위 = 왼쪽 기둥(common.css · 1280 이상)이 본문을 260px 줄여서, 같은 본문 폭이 옛 화면 폭 + 260 에 온다 (아래 1200 분기 · optimization.css .op-sec 도 같다) */
-@media (max-width:1200px), (min-width:1280px) and (max-width:1460px){ #p-crender .cr-title{margin:0 0 14px; padding-top:60px} }
+@media (max-width:1200px), (min-width:1280px) and (max-width:1460px){ #p-crender .cr-title{margin:0 0 14px} }
 /* ※ 2026-10-31 88% → 위 두 판과 같은 1640(common.css --band-max). 세 판의 시작선·끝선을 맞춘다.
      하한 1400 은 그대로 지켜진다. 1920 창에서 액자는 1637 → 1640 으로 거의 같고 높이 852px. */
 #p-crender>.cr-title, #p-crender .cr-frame, #p-crender .cr-footclip{max-width:var(--band-max); margin-inline:auto}
-/* ※ 2026-11-20 1280 이상에서는 1-2 판 셋이 한 화면씩이다(common.css 같은 날 주석) — 이 판도 스크롤 없이 한 화면에 들게 한다.
+/* ※ 2026-11-20 1280 이상에서는 판이 한 화면씩이다(common.css 같은 날 주석) — 이 판도 스크롤 없이 한 화면에 들게 한다.
      나뉘기 전 높이는 1920×940 에서 1,119px. 제목 위 여백 120 은 위 핵심 최적화 띠와 가르던 틈이라 이 판 혼자일 때는 필요 없어
      30 으로(제목 막대가 화면 위끝에서 40), 판 아래 44 → 16.
      그래도 남는 만큼은 액자를 줄인다 — 영상은 종횡비가 고정이라 액자 높이가 폭을 따른다(실측 액자 높이 = 폭 × .45 + 114,
@@ -53,9 +53,8 @@
      화면 높이를 안 넘는 폭 = (100vh − 177 − 114) ÷ .45 — 1920×940 에서 1,442px(콘솔 글씨도 1할 작아진다).
      하한 1400 은 위 10-29 주석의 그 값(그 밑은 머리줄 「문자로 그린다」가 접힌다) — 그보다 낮은 화면(노트북 730)은 줄이지 않고 스크롤을 둔다. */
 @media (min-width:1280px){
-  .wrap[data-bn="p-crender"] #p-crender{padding-bottom:16px}
-  .wrap[data-bn="p-crender"] #p-crender .cr-title{padding-top:30px}
-  .wrap[data-bn="p-crender"] #p-crender>.cr-title, .wrap[data-bn="p-crender"] #p-crender .cr-frame, .wrap[data-bn="p-crender"] #p-crender .cr-footclip{
+  #p-crender{padding-bottom:16px}
+  #p-crender>.cr-title, #p-crender .cr-frame, #p-crender .cr-footclip{
     max-width:min(var(--band-max), max(1400px, calc((100vh - 291px) / .45)))}
 }
 

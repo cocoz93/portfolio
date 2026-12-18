@@ -114,14 +114,11 @@ html{scroll-padding-top:var(--nav-h)}
     --chapter-inset:clamp(18px,1.52vw,26px);
     flex:0 0 clamp(148px,11vw,184px); height:calc(100dvh - var(--nav-h)); overflow-y:auto;
     margin-top:-10px; background:#0c1220; border-right:1px solid #35465e}
-  #chapter-title{display:flex; align-items:center; gap:10px; margin:clamp(20px,3vh,32px) var(--chapter-inset) 0;
-    color:#8bceff; font:730 clamp(14px,1vw,16px)/20px var(--sans); letter-spacing:.015em; white-space:nowrap}
-  #chapter-title::after{content:""; flex:1; border-top:1px solid #395875}
-  .chapter-list:not([hidden]){display:flex; flex-direction:column; padding-top:14px}
+  .chapter-list:not([hidden]){display:flex; flex-direction:column; padding-top:clamp(20px,3vh,32px)}
   .chapter-list:not([hidden]) + .chapter-list:not([hidden]){margin-top:clamp(14px,2.5vh,24px); padding-top:0}
   .chapter-list:not([hidden]) + .chapter-list:not([hidden])::before{content:""; margin:0 var(--chapter-inset) 14px;
     border-top:1px solid var(--tab-divider)}
-  /* MMORPG와 MO의 프로젝트 제목은 각 게임 소개로 바로 연결한다. */
+  /* MMORPG와 MO의 묶음 제목은 그 묶음의 첫 보기로 바로 연결한다. */
   .chapter-list h3{margin:0 0 5px; font:780 clamp(21px,1.6vw,26px)/1.3 var(--sans); letter-spacing:-.025em}
   .chapter-list h3 button,.chapter{display:block; padding:8px 8px 8px var(--chapter-inset);
     border:0; background:none; cursor:pointer; text-align:left; white-space:nowrap}
@@ -173,7 +170,7 @@ html{scroll-padding-top:var(--nav-h)}
   margin:0; width:100%; min-height:62px;
   padding:14px 0 13px var(--tabx,0px);
   border-bottom:1px solid var(--line)}
-.subtabs[hidden]{display:none}
+.subtabs[hidden], .subtab[hidden]{display:none}
 /* 탭 목록은 한 겹 안에 모은다 — 줄의 오른쪽 끝은 그 줄의 부가물(1-1 은 구역 필터,
    클라이언트는 노션으로 나가는 문) 자리로 비워 둔다. */
 /* 34px — 밑줄을 걷으면서(2026-10-23) 항목 경계를 간격 하나로 내므로 옛 30 보다 한 뼘 넓힌다 */
@@ -239,7 +236,7 @@ html{scroll-padding-top:var(--nav-h)}
   .subtab{font-size:.92rem; gap:7px; padding-bottom:9px; margin-bottom:-10px} }
 
 /* ── 1-2 병목 개선에서만 하위 탭 줄이 화면 위에 붙어 따라온다(2026-10-28) ──
-   1-2 는 병목 지도 → 핵심 최적화 → 결과 판으로 길게 내려가서, 다른 하위 탭으로 가려면 맨 위까지 올라가야 했다.
+   1-2 는 병목 지도 → 핵심 최적화로 길게 내려가서, 다른 하위 탭으로 가려면 맨 위까지 올라가야 했다.
    1-1은 거의 한 화면이라 하위 줄을 붙이지 않는다. 1-2의 하위 줄은 고정된 상위 탭 바로 아래에 둔다.
    조건은 tabs.js 가 여닫는 #p-bneck[hidden] 하나로 건다 — 스크립트를 따로 두지 않는다.
    바탕: 뒤가 비치지 않게 --bg 를 깔고, .wrap 좌우 여백까지 덮도록 그림자로 화면 끝까지 늘린다
@@ -263,7 +260,7 @@ html{scroll-padding-top:var(--nav-h)}
 .subtop:hover .subtop-bg{stroke:#3c4a63}
 .subtop:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:50%}
 @media(max-width:680px){ .subtop svg{width:34px; height:34px} }
-/* 아래로 — 맨 위로와 짝. 화면 아래 가운데에 떠서 맨 밑 결과 판이 끝까지 보일 때까지 남는다(.on 은 tabs.js).
+/* 아래로 — 맨 위로와 짝. 화면 아래 가운데에 떠서 맨 밑 핵심 최적화 판이 끝까지 보일 때까지 남는다(.on 은 tabs.js).
    살짝 내려앉는 움직임은 맨 위에 있을 때만(.idle) — 읽는 동안 계속 움직이면 거슬린다.
    가운데 맞춤을 transform 이 아니라 left/right:0 + margin:auto 로 하는 까닭 — transform 은 움직임이 쓴다.
    ※ 2026-11-11 「화살표가 너무 작다」 → 48 → 56px + 퍼지는 고리(시안 넷 중 C — 크게만 · 이름 단 단추와 견줘 골랐다).
@@ -302,13 +299,12 @@ html{scroll-padding-top:var(--nav-h)}
   .wrap:has(#p-bneck:not([hidden])) .subtop{position:fixed; right:28px; bottom:28px; z-index:45}
   /* 아래로 단추(.subdown)는 왼쪽 목차에 목적지가 없는 좁은 화면에서만 쓴다. */
   .wrap:has(#p-bneck:not([hidden])) .subdown{display:none}
-  /* 1-2 판 셋을 한 화면씩(2026-11-20, 사용자 요청 「스크롤 안 내려도 한 화면에」) — 고른 판(.wrap 의 data-bn · tabs.js showBn)만 남긴다.
+  /* 1-2 판 둘을 한 화면씩(2026-11-20, 사용자 요청 「스크롤 안 내려도 한 화면에」) — 고른 판(.wrap 의 data-bn · tabs.js showBn)만 남긴다.
      hidden 이 아니라 여기서 끄는 까닭은 tabs.js 같은 날 주석. 나뉘기 전 쪽 길이는 1920×940 에서 3,021px(화면 3.2장)였다.
      .wrap 아래 여백(22)은 위 .wrap 에서 모든 판에 걸쳐 뺐다 — 병목 지도 판이 첫 화면 높이(100vh − 18)를 꼭 채워서 그 여백만큼 늘 스크롤이 생겼다.
-     판마다 맞춘 값은 각 판의 css(bneck-tail · optimization · client)에 있다 */
-  .wrap[data-bn="p-bneck"] :is(#p-optimization, #p-crender),
-  .wrap[data-bn="p-optimization"] :is(#p-bneck, #p-crender),
-  .wrap[data-bn="p-crender"] :is(#p-bneck, #p-optimization){display:none}
+     판마다 맞춘 값은 각 판의 css(bneck-tail · optimization)에 있다 */
+  .wrap[data-bn="p-bneck"] #p-optimization,
+  .wrap[data-bn="p-optimization"] #p-bneck{display:none}
   /* 1-1 구조도 — 기둥이 본문을 300px 줄여서, 카드(.card 최소 318px + 오른쪽 18px)가 「게임 루프 (단일 코어)」
      라벨에 올라탔다(1280~1600 폭에서 1~83px, 2026-11-18 실측. 기둥 전엔 1350 아래에서만 겹쳤다).
      그 구간에서만 그림을 줄여 라벨 오른쪽 끝을 카드 왼쪽 20px 앞에 세운다 —

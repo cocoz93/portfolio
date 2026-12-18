@@ -1,15 +1,15 @@
 (function(){
   /* 상단 탭으로 분류를 고른다. 넓은 화면에서는 프로젝트 첫 화면(work)을 제외하고 목차를 왼쪽에 둔다.
-     MMORPG는 2D 세 보기와 3D 소개(projecth)가 기존 주소를 그대로 sub로 쓴다.
+     MMORPG는 2D MMO(intro · crender) · 3D MMO(projecth) · 서버(build · bneck) 세 묶음이고 기존 주소를 그대로 sub로 쓴다(12-18 · mmoGroups).
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
      12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · bneck · 판 안 #mosub · #shsub 의 data-view)
      두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 · bneck = 병목 개선(녹스만).
      (12-07 녹스 tech 를 둘로 나눴다 — 사용자 「한번에 한페이지만 노출되게끔」. 그 전엔 tech 한 화면에 전체 구조 위 · 병목 개선 아래였다)
-     1-2(bneck)는 판 셋이 같이 열린다 — 병목 지도(p-bneck) · 핵심 최적화(p-optimization) · 결과(p-crender).
+     1-2(bneck)는 판 둘이 같이 열린다 — 병목 지도(p-bneck) · 핵심 최적화(p-optimization). 결과(p-crender)는 12-18 에 2D MMO 로 떼어 냈다.
      (넓은 화면은 2026-11-20 부터 그중 하나만 보인다 — 아래 showBn)
      (옛 하위 optimization(1-3 핵심 최적화)은 2026-10-27 에 1-2 아래로 내렸다.)
      한때 상위 탭 'dummy'(클라이언트)와 그 아래 2-1~2-3 하위 줄이 따로 있었다. 지금은 2-1 실행 화면
-     녹화(p-crender)만 남아 1-2 맨 아래 결과 판이 됐다(10-23~27 에는 1-1 구조도 아래에 붙어 있었다).
+     녹화(p-crender)만 남았다(10-23~27 1-1 구조도 아래 → 12-18 까지 1-2 맨 아래 → 2D MMO 「실서버 화면」 보기).
      패널은 전부 그대로 형제로 두고 보이기만 두 값의 조합으로 정한다 —
      패널을 그룹 div 로 감싸면 p-build.hidden 이 false 인 채 부모만 숨어서
      칩 애니(pBuild.hidden 검사)가 안 보이는 화면에서 계속 돈다. */
@@ -20,8 +20,8 @@
      두 패널이 다 숨은 빈 화면이 뜬다. */
   const subs=[].slice.call(document.querySelectorAll(".subtab[data-sub]"));
   const mmoSel=document.getElementById("mmosel");
-  const mmo2d=mmoSel.querySelector('[data-mmo="intro"]');
-  const mmo3d=mmoSel.querySelector('[data-mmo="projecth"]');
+  /* 묶음 단추와 그 안의 보기. 3D MMO는 하위 보기 없이 단추가 곧 보기다. */
+  const mmoGroups=Array.from(mmoSel.querySelectorAll("[data-mmo]"),button=>({button,views:subs.filter(view=>view.dataset.in===button.dataset.mmo)}));
   const games=Array.from(document.querySelectorAll("#devsub [data-game]"));
   let game="burrowbound";
   const cases=Array.from(document.querySelectorAll("#aisub [data-case]"));
@@ -94,24 +94,22 @@
     const search=q.toString() ? "?"+q : "";
     history.replaceState(null, "", location.pathname+search+(h ? "#"+h : ""));
   }
-  /* 1-2 판 셋을 한 화면씩(2026-11-20) — 넓은 화면(1280 이상)에서는 병목 지도 · 핵심 최적화 · 실서버 화면 중
+  /* 1-2 판 둘을 한 화면씩(2026-11-20) — 넓은 화면(1280 이상)에서는 병목 지도 · 핵심 최적화 중
      하나만 보인다. PC 목차와 개별 링크는 해당 판을 바로 연다.
-     세 판의 hidden 은 그대로 두고(1-2 면 셋 다 열림) .wrap 의 data-bn 하나로 CSS 가 나머지를 끈다(common.css 같은 날 주석) —
-     hidden 을 만지면 예열(scene.js prewarm) · 녹화 재생(client-render.js) · 핵심 최적화 그림 장전(optimization.js)이
+     두 판의 hidden 은 그대로 두고(1-2 면 둘 다 열림) .wrap 의 data-bn 하나로 CSS 가 나머지를 끈다(common.css 같은 날 주석) —
+     hidden 을 만지면 예열(scene.js prewarm) · 핵심 최적화 그림 장전(optimization.js)이
      「판이 열렸다」로 읽는 값이 같이 흔들린다. 좁은 화면은 그 CSS 가 안 걸려 예전처럼 이어 붙은 채 스크롤한다 —
      그래서 좁은 화면이면 false 를 돌려주고, 부른 쪽이 예전처럼 그 판까지 내려 준다. */
   function bnHash(id){
-    if(id==="p-crender") return "crender";
     if(id==="p-optimization") return window.__optimizationHash ? window.__optimizationHash() : "optimization";
     return "bneck";
   }
-  /* 넓은 화면 왼쪽에는 MMORPG와 MO 각각 두 프로젝트를 함께 펼친다. 각 목차에는 목적지만 한 단계로 둔다.
-     2D의 병목 개선은 좁은 화면에서만 탭이다. PC에서는 그 안의 세 판이 각각 독립 항목이다.
+  /* 넓은 화면 왼쪽에는 고른 상단 탭의 묶음을 함께 펼친다. 각 목차에는 목적지만 한 단계로 둔다.
+     병목 개선은 좁은 화면에서만 탭이다. PC에서는 그 안의 두 판이 각각 독립 항목이다.
      실제 탭 전환과 주소 처리는 원래 단추와 showBn이 맡는다. */
   const chapters=document.getElementById("chapters");
-  const chapterTitle=document.getElementById("chapter-title");
   const groups=[];
-  const sections=[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"],["p-crender","실서버 화면"]];
+  const sections=[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"]];
   function addGroup(key, sources, project){
     const group=document.createElement("div");
     group.className="chapter-list";
@@ -122,7 +120,7 @@
       const link=document.createElement("button");
       link.type="button";
       link.textContent=project.textContent;
-      /* 프로젝트 제목은 첫 항목인 게임 소개를 연다. */
+      /* 묶음 제목은 그 묶음의 첫 항목을 연다. */
       link.setAttribute("aria-controls",sources[0].getAttribute("aria-controls"));
       link.addEventListener("click",()=>sources[0].click());
       title.append(link);
@@ -153,8 +151,7 @@
     chapters.append(group);
     groups.push({key,group,items});
   }
-  addGroup("mmo",subs,mmo2d);
-  addGroup("mmo",[mmo3d],mmo3d);
+  for(const {button,views} of mmoGroups) addGroup("mmo",views.length ? views : [button],button);
   for(const {button,views} of moProjects) addGroup("mo",views,button);
   addGroup("ai",cases);
   addGroup("development",games);
@@ -224,27 +221,26 @@
     const fromRect=(booted && !pb.hidden && top==="mmo" && sub==="bneck" && bn==="p-bneck") ? sc.getBoundingClientRect() : null;
     tabs.forEach(function(t){ var on=(t.getAttribute("data-tab")===top);
       t.className = on ? "tab act" : "tab"; t.setAttribute("aria-selected", on?"true":"false");
-      if(on) chapterTitle.textContent=t.querySelector("b").textContent;
     });
     subs.forEach(function(t){ var on=(t.getAttribute("data-sub")===sub);
       t.className = on ? "subtab act" : "subtab"; t.setAttribute("aria-selected", on?"true":"false"); });
-    const is3d=sub==="projecth";
     mmoSel.hidden = top!=="mmo";
-    subbar.hidden = top!=="mmo" || is3d;
-    for(const button of [mmo2d,mmo3d]){
-      const on=button===(is3d ? mmo3d : mmo2d);
+    for(const {button,views} of mmoGroups){
+      const on=button.dataset.mmo===sub || views.some(view=>view.dataset.sub===sub);
       button.classList.toggle("act",on);
       button.setAttribute("aria-selected",String(on));
+      for(const view of views) view.hidden=!on;
+      if(on) subbar.hidden = top!=="mmo" || !views.length;
     }
     /* 1-1 의 나가는 문은 2026-10-27 에 씬 왼쪽 아래(#p-build 안)로 내려가 판과 함께 숨는다 — 여기서 따로 끄지 않는다 */
     document.getElementById("p-build").hidden = !(top==="mmo" && sub==="build");
     document.getElementById("p-bneck").hidden = !(top==="mmo" && sub==="bneck");
     document.getElementById("p-optimization").hidden = !(top==="mmo" && sub==="bneck");   /* 1-2 아래 */
-    document.getElementById("p-crender").hidden = !(top==="mmo" && sub==="bneck");   /* 1-2 맨 아래 */
+    document.getElementById("p-crender").hidden = !(top==="mmo" && sub==="crender");
     if(top==="mmo" && sub==="bneck") wrapEl.dataset.bn=bn;
     document.getElementById("p-intro").hidden = !(top==="mmo" && sub==="intro");
     paintMo();
-    document.getElementById("p-projecth").hidden = !(top==="mmo" && is3d);
+    document.getElementById("p-projecth").hidden = !(top==="mmo" && sub==="projecth");
     document.getElementById("p-ai").hidden = (top!=="ai");
     selectPage(cases,"case",aiCase);
     document.getElementById("p-development").hidden = (top!=="development");
@@ -269,9 +265,9 @@
        설계 씬이 있던 자리를 넘겨줘야 그 자리에 그대로 겹친 채 시작한다(위에서 숨기기 전에 재 뒀다) */
     if(top==="mmo" && sub==="bneck" && window.playBneckIntro) window.playBneckIntro(fromRect);
     /* 두 실행 녹화는 숨은 동안 멈춰 있다(화면에 없는 그림을 디코딩할 이유가 없다).
-       1-2 로 들어올 때 장전해 두면, 맨 아래 결과 판까지 내려와 화면에 걸리는 순간
+       실서버 화면으로 들어올 때 장전해 두면, 판이 화면에 걸리는 순간
        client-render.js 가 재생과 진입 애니를 건다. */
-    if(top==="mmo" && sub==="bneck" && window.__crenderPlay) window.__crenderPlay();
+    if(top==="mmo" && sub==="crender" && window.__crenderPlay) window.__crenderPlay();
     syncHash();
   }
   function selectPage(buttons,key,value){
@@ -288,7 +284,7 @@
     top=t.getAttribute("data-tab");
     paint(top==="mmo" && sub==="bneck" ? wrapEl.dataset.bn : undefined);
   }); });
-  [...subs,mmo2d,mmo3d].forEach(function(t){ t.addEventListener("click",function(){
+  [...subs,...mmoGroups.map(group=>group.button)].forEach(function(t){ t.addEventListener("click",function(){
     /* 병목 개선의 고정 하위 줄에서 나갈 때 다음 판도 처음부터 보인다. */
     if(scrollY>0) scrollTo(0,0);
     top="mmo"; sub=t.dataset.sub || t.dataset.mmo; paint();
@@ -311,7 +307,7 @@
     if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
     top="work"; sub="intro"; proj="nox"; view="intro";   /* 주소 없음 = 히스토리(12-07) */
-    let toOpt=false, toRender=false;
+    let toOpt=false;
     if(h0==="intro"||h0==="build"||h0==="bneck"||h0==="projecth"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
     else if(h0==="content"){ top="mmo"; sub="intro"; }
@@ -331,11 +327,11 @@
     else if(h0==="shooter"||h0==="shooter-tech"){ top="mo"; proj="shooter"; view=(h0==="shooter-tech") ? "tech" : "intro"; }
     /* #work와 옛 #misc(링크 모음 · 12-07 뺌)는 기본값인 첫 화면으로 간다. */
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
-       전부 1-2 로 열고 맨 아래 결과 판(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
-    else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="bneck"; toRender=true; }
-    const target=toRender ? "p-crender" : toOpt ? "p-optimization" : undefined;
+       전부 2D MMO 의 실서버 화면(실행 화면 녹화)으로 연다. #csafe·#cload·#cenv 는 뺀 자리였다 */
+    else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="crender"; }
+    const target=toOpt ? "p-optimization" : undefined;
     paint(target);
-    /* 좁은 화면은 2D의 세 판을 이어 붙이므로 글꼴과 그림이 올라온 뒤 해당 위치로 이동한다. */
+    /* 좁은 화면은 병목 개선의 두 판을 이어 붙이므로 글꼴과 그림이 올라온 뒤 해당 위치로 이동한다. */
     if(target && !SPLIT.matches){
       const scrollToTarget=()=>document.getElementById(target).scrollIntoView({block:"start"});
       if(document.readyState==="complete") scrollToTarget();
@@ -344,7 +340,7 @@
   }
   readAddress();
   addEventListener("hashchange", function(){
-    /* 이력 카드에서 열면 이전 스크롤을 비운다. 최적화·실서버의 개별 위치는 readAddress가 정한다. */
+    /* 이력 카드에서 열면 이전 스크롤을 비운다. 핵심 최적화의 위치는 readAddress가 정한다. */
     if(scrollY>0) scrollTo(0,0);
     booted=false;
     readAddress();
@@ -379,14 +375,13 @@
   update();
 })();
 
-/* 아래로(2026-10-28) — 맨 밑 결과 판(#p-crender)의 아래끝이 화면 안에 들어오기 전까지 켜 둔다.
-   누르면 아직 위끝이 화면 위쪽에 안 닿은 다음 판으로 — 핵심 최적화 → 결과 판. 둘 다 지났으면 결과 판 끝으로.
-   1-2 가 아니면 CSS 가 안 그리지만 잴 대상(#p-crender)이 숨어 있으면 높이가 0 이라 끄는 쪽으로 떨어진다. */
+/* 아래로(2026-10-28) — 맨 밑 핵심 최적화 판(#p-optimization)의 아래끝이 화면 안에 들어오기 전까지 켜 둔다.
+   누르면 아직 위끝이 화면 위쪽에 안 닿은 다음 판(핵심 최적화)으로. 이미 지났으면 그 판 끝으로.
+   1-2 가 아니면 CSS 가 안 그리지만 잴 대상(#p-optimization)이 숨어 있으면 높이가 0 이라 끄는 쪽으로 떨어진다. */
 (function(){
   const btn=document.querySelector(".subdown");
   if(!btn) return;
-  const last=document.getElementById("p-crender");
-  const stops=["p-optimization","p-crender"].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  const last=document.getElementById("p-optimization");
   let queued=false;
   function update(){
     queued=false;
@@ -403,9 +398,7 @@
     const smooth=matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     /* scrollIntoView가 상단 두 줄 아래에 맞춘 판은 이미 도착한 판이다. */
     const edge=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-    const next=stops.find(function(el){ return el.getBoundingClientRect().top>edge+1; });
-    if(next) next.scrollIntoView({block:"start", behavior:smooth});
-    else if(last) last.scrollIntoView({block:"end", behavior:smooth});
+    last.scrollIntoView({block:last.getBoundingClientRect().top>edge+1 ? "start" : "end", behavior:smooth});
   });
   update();
 })();
@@ -415,7 +408,7 @@
    시안 넷(A 페이드 · B 떠오르기 · C 방향 밀기 · D 겹쳐 바꾸기)을 실제 판에 얹어 비교하고 A 를 골랐다(사용자 선택).
    D 는 섞이는 중간에 구조도와 게임 화면 글자가 겹쳐 보였고, A 가 이 페이지의 차분한 톤에 가장 가깝다.
    - 병목 개선으로 들어갈 때는 걸지 않는다 — 구조도가 병목 지도로 펴지는 장면(playBneckIntro)이 이미 전환이다.
-     그래서 TGT 에 #p-bneck 줄기(#p-optimization · #p-crender)가 없다. 새 판을 더하면 여기도 넣을 것.
+     그래서 TGT 에 #p-bneck 줄기(#p-optimization)가 없다. 새 판을 더하면 여기도 넣을 것.
    - 새로 보이게 된 것 중 가장 바깥 것 하나만 — 상위 탭을 바꾸면 판(#p-mo) · 그 안 하위 판(#mo-intro) · 카드(.gi-card)가
      한꺼번에 보이게 되는데, 다 흐리게 하면 투명도가 곱해져 끝이 늦게 밝아진다.
    - 재는 때를 rAF 로 미룬다 — 원래 단추의 처리(판 여닫기)가 끝난 뒤, 새 판이 처음 그려지기 전에 걸어야 번쩍임이 없다.
@@ -423,7 +416,7 @@
    - 움직임 줄이기 설정이면 아무것도 안 한다. */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)");
-  const TGT="#p-intro,#p-build,#p-mo,#p-shooter,#p-projecth,#p-ai,.ai-case,#p-development,#p-work,.mo-pane,.sh-pane,.gi-card";
+  const TGT="#p-intro,#p-crender,#p-build,#p-mo,#p-shooter,#p-projecth,#p-ai,.ai-case,#p-development,#p-work,.mo-pane,.sh-pane,.gi-card";
   function vis(){ return [].slice.call(document.querySelectorAll(TGT)).filter(function(e){ return e.getClientRects().length>0; }); }
   let before=null;
   function run(){
