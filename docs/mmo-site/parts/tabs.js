@@ -148,7 +148,9 @@
   }
   for(const {button,views} of mmoGroups) addGroup("mmo",views.length ? views : [button],button);
   for(const button of moTops) addGroup("mo",button.dataset.mo==="mo-tech" ? moSubs : [button],button);
-  addGroup("ai",cases);
+  /* AI 는 첫 단추(MMO 성능 공정)만 서버 성능, 나머지는 게임별 제작 묶음. 다른 게임이 들어오면 「MO 게임 제작」처럼 묶음을 하나 더 만든다 */
+  addGroup("ai",cases.slice(0,1),{textContent:"서버 성능"});
+  addGroup("ai",cases.slice(1),{textContent:"MMORPG 제작"});
   addGroup("development",games);
 
   /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */

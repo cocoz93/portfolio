@@ -1,107 +1,107 @@
 /* MMO 성능 공정과 존 서버 무점검 업데이트가 그림과 단계 카드의 기본 스타일을 공유한다. */
-:is(#p-ai,#p-rollout) :is(#ai-mmo-case,#ru-case){--acc:#6cc7ff}
-:is(#p-ai,#p-rollout) :is(#ai-mmo-case,#ru-case) header{margin-bottom:clamp(6px,.8vw,14px)}
-:is(#ai-mmo-case,#ru-case) .amc-grid{display:grid; grid-template-columns:minmax(0,1fr) clamp(340px,23vw,440px); gap:clamp(20px,2.2vw,42px); align-items:center}
+:is(#p-ai,#p-rollout) :is(.ai-case,.ru-case){--acc:#6cc7ff}
+:is(#p-ai,#p-rollout) :is(.ai-case,.ru-case) header{margin-bottom:clamp(6px,.8vw,14px)}
+:is(#p-ai,#p-rollout) .amc-grid{display:grid; grid-template-columns:minmax(0,1fr) clamp(340px,23vw,440px); gap:clamp(20px,2.2vw,42px); align-items:center}
 /* 1.8167 = 그림 가로세로 비(ai-mmo.js viewBox) · 170 = 제목 + 여백. 한 화면에 들어오게 높이로 폭을 묶는다 */
-:is(#ai-mmo-case,#ru-case) .amc-board{position:relative; width:100%; max-width:calc((100vh - var(--nav-h) - 170px)*1.8167); aspect-ratio:1.8167; margin:0 auto}
-:is(#ai-mmo-case,#ru-case) .amc-svg{position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible}
+:is(#p-ai,#p-rollout) .amc-board{position:relative; width:100%; max-width:calc((100vh - var(--nav-h) - 170px)*1.8167); aspect-ratio:1.8167; margin:0 auto}
+:is(#p-ai,#p-rollout) .amc-svg{position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible}
 
 /* 구역 색 — 꺼짐 / 켜짐. ci · ck = 코드 글자 · 예약어 */
-:is(#ai-mmo-case,#ru-case) .st{--t:#33415e; --l:#151e30; --r:#202c45; --s1:#0a101b; --s2:#131c2d; --g:#7688aa; --gf:#111a2a; --pt:#101827; --pl:#080c15; --pr:#0b111c; --pe:#2b3a56; --pg:#18223a; --fw:#25324b; --ci:#4d5d7b; --ck:#6a7c9d}
-:is(#ai-mmo-case,#ru-case) .st.act{--t:#63afe6; --l:#1b4870; --r:#2b6597; --s1:#0f2c47; --s2:#163d62; --g:#d8f1ff; --gf:#0a1b2d; --pt:#10253d; --pl:#0a1728; --pr:#0d1f35; --pe:#6cc7ff; --pg:#1b3a5b; --fw:#3f7fae; --ci:#a9d8ff; --ck:#ffc98a}
-:is(#ai-mmo-case,#ru-case) .st *{transition:fill .25s,stroke .25s}
-:is(#ai-mmo-case,#ru-case) .st .glow{opacity:0}
-:is(#ai-mmo-case,#ru-case) .st.act .glow{opacity:.2}
-:is(#ai-mmo-case,#ru-case) .fw{font-family:var(--sans); font-weight:850; letter-spacing:.02em; fill:var(--fw)}
-:is(#ai-mmo-case,#ru-case) .cd{font-family:var(--mono); font-weight:600; font-variant-ligatures:none; white-space:pre}
-:is(#ai-mmo-case,#ru-case) .sh{opacity:0; transition:opacity .25s}
-:is(#ai-mmo-case,#ru-case) .sh.vis{opacity:1}
+:is(#p-ai,#p-rollout) .st{--t:#33415e; --l:#151e30; --r:#202c45; --s1:#0a101b; --s2:#131c2d; --g:#7688aa; --gf:#111a2a; --pt:#101827; --pl:#080c15; --pr:#0b111c; --pe:#2b3a56; --pg:#18223a; --fw:#25324b; --ci:#4d5d7b; --ck:#6a7c9d}
+:is(#p-ai,#p-rollout) .st.act{--t:#63afe6; --l:#1b4870; --r:#2b6597; --s1:#0f2c47; --s2:#163d62; --g:#d8f1ff; --gf:#0a1b2d; --pt:#10253d; --pl:#0a1728; --pr:#0d1f35; --pe:#6cc7ff; --pg:#1b3a5b; --fw:#3f7fae; --ci:#a9d8ff; --ck:#ffc98a}
+:is(#p-ai,#p-rollout) .st *{transition:fill .25s,stroke .25s}
+:is(#p-ai,#p-rollout) .st .glow{opacity:0}
+:is(#p-ai,#p-rollout) .st.act .glow{opacity:.2}
+:is(#p-ai,#p-rollout) .fw{font-family:var(--sans); font-weight:850; letter-spacing:.02em; fill:var(--fw)}
+:is(#p-ai,#p-rollout) .cd{font-family:var(--mono); font-weight:600; font-variant-ligatures:none; white-space:pre}
+:is(#p-ai,#p-rollout) .sh{opacity:0; transition:opacity .25s}
+:is(#p-ai,#p-rollout) .sh.vis{opacity:1}
 
 /* 소스 파일 — 고칠 한 장만 제자리에서 솟는다 */
-:is(#ai-mmo-case,#ru-case) .fl .blue{transition:opacity .2s}
-:is(#ai-mmo-case,#ru-case) .fl .mint{opacity:0; transform:translateY(34px); transition:opacity .2s,transform .25s}
-:is(#ai-mmo-case,#ru-case) .fl.up .blue{opacity:0}
-:is(#ai-mmo-case,#ru-case) .fl.up .mint{opacity:1; transform:none}
+:is(#p-ai,#p-rollout) .fl .blue{transition:opacity .2s}
+:is(#p-ai,#p-rollout) .fl .mint{opacity:0; transform:translateY(34px); transition:opacity .2s,transform .25s}
+:is(#p-ai,#p-rollout) .fl.up .blue{opacity:0}
+:is(#p-ai,#p-rollout) .fl.up .mint{opacity:1; transform:none}
 
 /* 회로 — 켜진 단계의 길에만 빛이 흐르고, 코드 쪽은 솟은 파일의 길만 민트로 켜진다 */
-:is(#ai-mmo-case,#ru-case) .wire{stroke:var(--pe); stroke-width:1.5; opacity:.5}
-:is(#ai-mmo-case,#ru-case) .pulse{opacity:0; stroke:#8fd4ff}
-:is(#ai-mmo-case,#ru-case) .st.act .pulse{opacity:1}
-:is(#ai-mmo-case,#ru-case) .pulse .p0{stroke-width:1.8; opacity:.75}
-:is(#ai-mmo-case,#ru-case) .pulse .p1{stroke-width:2.4; opacity:.35}
-:is(#ai-mmo-case,#ru-case) .pulse .p2{stroke-width:3; opacity:.7}
-:is(#ai-mmo-case,#ru-case) .pulse .p3{stroke-width:4.6; stroke:#f2fbff}
-:is(#ai-mmo-case,#ru-case) .st.act .pulse polyline[stroke-dasharray]{animation:amcPulse var(--t0) linear var(--d0) infinite}
-:is(#ai-mmo-case,#ru-case) .st.act .pulse.back polyline{animation-direction:reverse}
-:is(#ai-mmo-case,#ru-case) .st.act .pulse.file{opacity:0; stroke:#74e4bf}
-:is(#ai-mmo-case,#ru-case) .st.act .pulse.file.up{opacity:1}
-:is(#ai-mmo-case,#ru-case) .pulse.file .p3{stroke:#e2fff4}
+:is(#p-ai,#p-rollout) .wire{stroke:var(--pe); stroke-width:1.5; opacity:.5}
+:is(#p-ai,#p-rollout) .pulse{opacity:0; stroke:#8fd4ff}
+:is(#p-ai,#p-rollout) .st.act .pulse{opacity:1}
+:is(#p-ai,#p-rollout) .pulse .p0{stroke-width:1.8; opacity:.75}
+:is(#p-ai,#p-rollout) .pulse .p1{stroke-width:2.4; opacity:.35}
+:is(#p-ai,#p-rollout) .pulse .p2{stroke-width:3; opacity:.7}
+:is(#p-ai,#p-rollout) .pulse .p3{stroke-width:4.6; stroke:#f2fbff}
+:is(#p-ai,#p-rollout) .st.act .pulse polyline[stroke-dasharray]{animation:amcPulse var(--t0) linear var(--d0) infinite}
+:is(#p-ai,#p-rollout) .st.act .pulse.back polyline{animation-direction:reverse}
+:is(#p-ai,#p-rollout) .st.act .pulse.file{opacity:0; stroke:#74e4bf}
+:is(#p-ai,#p-rollout) .st.act .pulse.file.up{opacity:1}
+:is(#p-ai,#p-rollout) .pulse.file .p3{stroke:#e2fff4}
 @keyframes amcPulse{from{stroke-dashoffset:var(--o)} to{stroke-dashoffset:calc(var(--o) + var(--gap))}}
 @media(prefers-reduced-motion:reduce){
-  :is(#ai-mmo-case,#ru-case) .st.act .pulse polyline[stroke-dasharray]{animation:none}
-  :is(#ai-mmo-case,#ru-case) .fl .mint{transition:none}
+  :is(#p-ai,#p-rollout) .st.act .pulse polyline[stroke-dasharray]{animation:none}
+  :is(#p-ai,#p-rollout) .fl .mint{transition:none}
 }
 
-:is(#ai-mmo-case,#ru-case) .amc-lab{position:absolute; transform:translate(-50%,-100%); white-space:nowrap; pointer-events:none; font:800 clamp(16px,1.14vw,22px)/1.25 var(--sans); letter-spacing:-.03em; color:#8c9cb6; transition:color .25s; text-shadow:0 1px 2px #0b1120,0 0 8px #0b1120,0 0 3px #0b1120}
-:is(#ai-mmo-case,#ru-case) .amc-lab.act{color:#fff}
-:is(#ai-mmo-case,#ru-case) .amc-lab.side{transform:translate(-100%,-50%)}
-:is(#ai-mmo-case,#ru-case) .amc-tag{position:absolute; transform:translate(0,-50%); white-space:nowrap; pointer-events:none; font:780 clamp(13px,.84vw,16px)/1 var(--sans); letter-spacing:-.02em; padding:7px 10px; border-radius:5px; background:#ff9c4a; color:#241000; opacity:0; transition:opacity .25s}
-:is(#ai-mmo-case,#ru-case) .amc-tag.fix{background:#74e4bf; color:#04241a}
-:is(#ai-mmo-case,#ru-case) .amc-tag.vis{opacity:1}
+:is(#p-ai,#p-rollout) .amc-lab{position:absolute; transform:translate(-50%,-100%); white-space:nowrap; pointer-events:none; font:800 clamp(16px,1.14vw,22px)/1.25 var(--sans); letter-spacing:-.03em; color:#8c9cb6; transition:color .25s; text-shadow:0 1px 2px #0b1120,0 0 8px #0b1120,0 0 3px #0b1120}
+:is(#p-ai,#p-rollout) .amc-lab.act{color:#fff}
+:is(#p-ai,#p-rollout) .amc-lab.side{transform:translate(-100%,-50%)}
+:is(#p-ai,#p-rollout) .amc-tag{position:absolute; transform:translate(0,-50%); white-space:nowrap; pointer-events:none; font:780 clamp(13px,.84vw,16px)/1 var(--sans); letter-spacing:-.02em; padding:7px 10px; border-radius:5px; background:#ff9c4a; color:#241000; opacity:0; transition:opacity .25s}
+:is(#p-ai,#p-rollout) .amc-tag.fix{background:#74e4bf; color:#04241a}
+:is(#p-ai,#p-rollout) .amc-tag.vis{opacity:1}
 
 /* 단계 막대 · 이전 · 다음(개선에서는 「반복」) */
-:is(#ai-mmo-case,#ru-case) .amc-head{display:flex; justify-content:space-between; align-items:center}
-:is(#ai-mmo-case,#ru-case) .amc-bars{display:flex; gap:7px}
-:is(#ai-mmo-case,#ru-case) .amc-bars button{all:unset; cursor:pointer; width:34px; height:5px; border-radius:3px; border-block:12px solid transparent; background:#3a4d6b content-box}
-:is(#ai-mmo-case,#ru-case) .amc-bars button[aria-pressed=true]{width:52px; background-color:var(--acc)}
-:is(#ai-mmo-case,#ru-case) .amc-pg{display:flex; gap:8px}
-:is(#ai-mmo-case,#ru-case) .amc-pg button{all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border:1px solid #4b87b8; border-radius:50%; background:#1c3d5e; color:#f2fbff}
-:is(#ai-mmo-case,#ru-case) .amc-pg button:not(:disabled):hover{background:#28567f; border-color:#80d2ff; color:#fff}
-:is(#ai-mmo-case,#ru-case) .amc-pg button:disabled{cursor:default; opacity:.35}
-:is(#ai-mmo-case,#ru-case) .amc-bars button:focus-visible,:is(#ai-mmo-case,#ru-case) .amc-pg button:focus-visible{outline:2px solid #80d2ff; outline-offset:2px}
-:is(#ai-mmo-case,#ru-case) .amc-pg svg{width:20px; height:20px; flex:none}
+:is(#p-ai,#p-rollout) .amc-head{display:flex; justify-content:space-between; align-items:center}
+:is(#p-ai,#p-rollout) .amc-bars{display:flex; gap:7px}
+:is(#p-ai,#p-rollout) .amc-bars button{all:unset; cursor:pointer; width:34px; height:5px; border-radius:3px; border-block:12px solid transparent; background:#3a4d6b content-box}
+:is(#p-ai,#p-rollout) .amc-bars button[aria-pressed=true]{width:52px; background-color:var(--acc)}
+:is(#p-ai,#p-rollout) .amc-pg{display:flex; gap:8px}
+:is(#p-ai,#p-rollout) .amc-pg button{all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border:1px solid #4b87b8; border-radius:50%; background:#1c3d5e; color:#f2fbff}
+:is(#p-ai,#p-rollout) .amc-pg button:not(:disabled):hover{background:#28567f; border-color:#80d2ff; color:#fff}
+:is(#p-ai,#p-rollout) .amc-pg button:disabled{cursor:default; opacity:.35}
+:is(#p-ai,#p-rollout) .amc-bars button:focus-visible,:is(#p-ai,#p-rollout) .amc-pg button:focus-visible{outline:2px solid #80d2ff; outline-offset:2px}
+:is(#p-ai,#p-rollout) .amc-pg svg{width:20px; height:20px; flex:none}
 /* 단추 이름은 화면 낭독기용 — 「반복」만 눈에 보인다 */
-:is(#ai-mmo-case,#ru-case) .amc-pg .k,:is(#ai-mmo-case,#ru-case) .amc-pg .t{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
-:is(#ai-mmo-case,#ru-case) .amc-pg .re{display:none}
-:is(#ai-mmo-case,#ru-case) .amc-pg .loop{width:auto; gap:7px; padding:0 16px 0 18px; border-radius:23px}
-:is(#ai-mmo-case,#ru-case) .amc-pg .loop .k{position:static; width:auto; height:auto; overflow:visible; clip-path:none; font:650 15px/1 var(--sans); letter-spacing:-.02em}
-:is(#ai-mmo-case,#ru-case) .amc-pg .loop .re{display:block}
-:is(#ai-mmo-case,#ru-case) .amc-pg .loop .ar{display:none}
+:is(#p-ai,#p-rollout) .amc-pg .k,:is(#p-ai,#p-rollout) .amc-pg .t{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+:is(#p-ai,#p-rollout) .amc-pg .re{display:none}
+:is(#p-ai,#p-rollout) .amc-pg .loop{width:auto; gap:7px; padding:0 16px 0 18px; border-radius:23px}
+:is(#p-ai,#p-rollout) .amc-pg .loop .k{position:static; width:auto; height:auto; overflow:visible; clip-path:none; font:650 15px/1 var(--sans); letter-spacing:-.02em}
+:is(#p-ai,#p-rollout) .amc-pg .loop .re{display:block}
+:is(#p-ai,#p-rollout) .amc-pg .loop .ar{display:none}
 
 /* 세 단계 글을 한 칸에 겹쳐 가장 긴 글에 높이를 맞춘다 — 넘길 때 아래 실측 회차가 안 움직인다 */
-:is(#ai-mmo-case,#ru-case) .amc-body{display:grid; min-height:clamp(188px,11vw,211px)}
-:is(#ai-mmo-case,#ru-case) .amc-step{grid-area:1/1; visibility:hidden}
-:is(#ai-mmo-case,#ru-case) .amc-step.on{visibility:visible}
-:is(#ai-mmo-case,#ru-case) .amc-step h2{margin:clamp(12px,1vw,20px) 0 clamp(8px,.6vw,12px); font:800 clamp(30px,2.3vw,42px)/1.25 var(--sans); letter-spacing:-.045em; color:#f2f7ff}
-:is(#ai-mmo-case,#ru-case) .amc-step ul{list-style:none; margin:0; padding:0}
-:is(#ai-mmo-case,#ru-case) .amc-step li{position:relative; padding:12px 0 0 18px; font:540 clamp(16px,.96vw,18.5px)/1.5 var(--sans); color:#cfddf3; letter-spacing:-.03em; word-break:keep-all; text-wrap:pretty; text-align:left}
-:is(#ai-mmo-case,#ru-case) .amc-step li::before{content:""; position:absolute; left:0; top:calc(12px + .62em); width:7px; height:7px; border-radius:50%; background:var(--acc)}
-:is(#ai-mmo-case,#ru-case) .up{width:.86em; height:.86em; vertical-align:-.08em; color:var(--acc)}
+:is(#p-ai,#p-rollout) .amc-body{display:grid; min-height:clamp(188px,11vw,211px)}
+:is(#p-ai,#p-rollout) .amc-step{grid-area:1/1; visibility:hidden}
+:is(#p-ai,#p-rollout) .amc-step.on{visibility:visible}
+:is(#p-ai,#p-rollout) .amc-step h2{margin:clamp(12px,1vw,20px) 0 clamp(8px,.6vw,12px); font:800 clamp(30px,2.3vw,42px)/1.25 var(--sans); letter-spacing:-.045em; color:#f2f7ff}
+:is(#p-ai,#p-rollout) .amc-step ul{list-style:none; margin:0; padding:0}
+:is(#p-ai,#p-rollout) .amc-step li{position:relative; padding:12px 0 0 18px; font:540 clamp(16px,.96vw,18.5px)/1.5 var(--sans); color:#cfddf3; letter-spacing:-.03em; word-break:keep-all; text-wrap:pretty; text-align:left}
+:is(#p-ai,#p-rollout) .amc-step li::before{content:""; position:absolute; left:0; top:calc(12px + .62em); width:7px; height:7px; border-radius:50%; background:var(--acc)}
+:is(#p-ai,#p-rollout) .up{width:.86em; height:.86em; vertical-align:-.08em; color:var(--acc)}
 
 /* 실측 회차 — 이름 아래 작은 글씨가 잰 조건 */
-:is(#ai-mmo-case,#ru-case) .amc-res{margin-top:clamp(12px,1vw,19px); padding-top:clamp(14px,1.05vw,20px); border-top:1px solid #29364b}
-:is(#ai-mmo-case,#ru-case) .amc-res h3{margin:0 0 clamp(4px,.4vw,8px); font:700 clamp(14px,.85vw,16px)/1.2 var(--sans); letter-spacing:-.02em; color:#f1f6fe}
-:is(#ai-mmo-case,#ru-case) .amc-res a,:is(#ai-mmo-case,#ru-case) .amc-res p{display:flex; justify-content:space-between; align-items:center; margin:0; padding:clamp(6px,.5vw,10px) 0; font:560 clamp(14px,.85vw,16px)/1.2 var(--sans); letter-spacing:-.02em; color:#9dafc6; text-decoration:none; white-space:nowrap}
-:is(#ai-mmo-case,#ru-case) .amc-res a+a,:is(#ai-mmo-case,#ru-case) .amc-res p{border-top:1px solid #1e2a3e}
-:is(#ai-mmo-case,#ru-case) .amc-res .nm{display:block; font-weight:620; color:#cfddf3}
-:is(#ai-mmo-case,#ru-case) .amc-res small{display:block; margin-top:5px; font-size:clamp(12.5px,.74vw,14px); font-weight:540; color:#8296b3}
-:is(#ai-mmo-case,#ru-case) .amc-res b{font-weight:820; font-size:clamp(21px,1.4vw,27px); letter-spacing:-.04em; color:#80d2ff}
-:is(#ai-mmo-case,#ru-case) .amc-res b i{margin-right:7px; font-style:normal; font-size:clamp(12.5px,.74vw,14px); font-weight:600; letter-spacing:-.02em; color:#93a5c0}
-:is(#ai-mmo-case,#ru-case) .amc-res p b{font-weight:620; font-size:1em; letter-spacing:inherit; color:#7f90ab}
-:is(#ai-mmo-case,#ru-case) .amc-res svg{width:.72em; height:.72em; margin-left:.35em; color:#6f819d}
-:is(#ai-mmo-case,#ru-case) .amc-res a:hover svg{color:#80d2ff}
+:is(#p-ai,#p-rollout) .amc-res{margin-top:clamp(12px,1vw,19px); padding-top:clamp(14px,1.05vw,20px); border-top:1px solid #29364b}
+:is(#p-ai,#p-rollout) .amc-res h3{margin:0 0 clamp(4px,.4vw,8px); font:700 clamp(14px,.85vw,16px)/1.2 var(--sans); letter-spacing:-.02em; color:#f1f6fe}
+:is(#p-ai,#p-rollout) .amc-res a,:is(#p-ai,#p-rollout) .amc-res p{display:flex; justify-content:space-between; align-items:center; margin:0; padding:clamp(6px,.5vw,10px) 0; font:560 clamp(14px,.85vw,16px)/1.2 var(--sans); letter-spacing:-.02em; color:#9dafc6; text-decoration:none; white-space:nowrap}
+:is(#p-ai,#p-rollout) .amc-res a+a,:is(#p-ai,#p-rollout) .amc-res p{border-top:1px solid #1e2a3e}
+:is(#p-ai,#p-rollout) .amc-res .nm{display:block; font-weight:620; color:#cfddf3}
+:is(#p-ai,#p-rollout) .amc-res small{display:block; margin-top:5px; font-size:clamp(12.5px,.74vw,14px); font-weight:540; color:#8296b3}
+:is(#p-ai,#p-rollout) .amc-res b{font-weight:820; font-size:clamp(21px,1.4vw,27px); letter-spacing:-.04em; color:#80d2ff}
+:is(#p-ai,#p-rollout) .amc-res b i{margin-right:7px; font-style:normal; font-size:clamp(12.5px,.74vw,14px); font-weight:600; letter-spacing:-.02em; color:#93a5c0}
+:is(#p-ai,#p-rollout) .amc-res p b{font-weight:620; font-size:1em; letter-spacing:inherit; color:#7f90ab}
+:is(#p-ai,#p-rollout) .amc-res svg{width:.72em; height:.72em; margin-left:.35em; color:#6f819d}
+:is(#p-ai,#p-rollout) .amc-res a:hover svg{color:#80d2ff}
 
 /* 좁은 화면 — 그림 아래 글 */
 @media(max-width:1020px){
-  :is(#ai-mmo-case,#ru-case) .amc-grid{grid-template-columns:minmax(0,1fr); gap:14px}
-  :is(#ai-mmo-case,#ru-case) .amc-board{max-width:760px}
-  :is(#ai-mmo-case,#ru-case) .amc-body{margin-bottom:20px}
+  :is(#p-ai,#p-rollout) .amc-grid{grid-template-columns:minmax(0,1fr); gap:14px}
+  :is(#p-ai,#p-rollout) .amc-board{max-width:760px}
+  :is(#p-ai,#p-rollout) .amc-body{margin-bottom:20px}
 }
 @media(max-width:700px){
-  :is(#p-ai,#p-rollout) :is(#ai-mmo-case,#ru-case) header{margin-bottom:14px}
-  :is(#ai-mmo-case,#ru-case) .amc-lab{font-size:clamp(12.5px,3.6vw,16px)}
-  :is(#ai-mmo-case,#ru-case) .amc-lab.in-l{transform:translate(-30%,-100%)}
-  :is(#ai-mmo-case,#ru-case) .amc-tag{font-size:12px; padding:5px 7px}
-  :is(#ai-mmo-case,#ru-case) .amc-body{min-height:176px; margin-bottom:0}
-  :is(#ai-mmo-case,#ru-case) .amc-step h2{font-size:27px}
+  :is(#p-ai,#p-rollout) :is(.ai-case,.ru-case) header{margin-bottom:14px}
+  :is(#p-ai,#p-rollout) .amc-lab{font-size:clamp(12.5px,3.6vw,16px)}
+  :is(#p-ai,#p-rollout) .amc-lab.in-l{transform:translate(-30%,-100%)}
+  :is(#p-ai,#p-rollout) .amc-tag{font-size:12px; padding:5px 7px}
+  :is(#p-ai,#p-rollout) .amc-body{min-height:176px; margin-bottom:0}
+  :is(#p-ai,#p-rollout) .amc-step h2{font-size:27px}
 }

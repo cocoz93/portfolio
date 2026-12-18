@@ -2,7 +2,11 @@
   <div class="subtabs" id="aisub">
     <nav class="subnav" aria-label="AI 파이프라인 사례">
       <button class="subtab act" type="button" data-case="ai" aria-controls="ai-mmo-case" aria-current="page">MMO 성능 공정</button>
-      <button class="subtab" type="button" data-case="ai-art" aria-controls="ai-artwork">도트 원화 제작</button>
+      <button class="subtab" type="button" data-case="ai-content" aria-controls="ac-case">구현과 검증</button>
+      <button class="subtab" type="button" data-case="ai-item" aria-controls="it-case">아이템</button>
+      <button class="subtab" type="button" data-case="ai-art" aria-controls="ai-artwork">스프라이트</button>
+      <button class="subtab" type="button" data-case="ai-map" aria-controls="mp-case">맵</button>
+      <button class="subtab" type="button" data-case="ai-skill" aria-controls="sk-case">스킬</button>
     </nav>
   </div>
   <section id="ai-mmo-case" class="ai-case">
@@ -54,19 +58,4 @@
       </aside>
     </div>
   </section>
-  <section id="ai-artwork" class="ai-case" hidden>
-    <header><h1>도트 원화 제작과 검수</h1></header>
-    <div class="ai-layout">
-      <div class="ai-images">
-        <img loading="lazy" decoding="async" src="media/work-ai-motions.webp" alt="도트 캐릭터 동작 시트">
-        <img loading="lazy" decoding="async" src="media/work-ai-pipeline.webp" alt="캐릭터의 방향별 도트 동작 시트">
-      </div>
-      <aside>
-        <small>원화 자동 판정</small>
-        <h2>사람과 일치한 판정<br><em>27건 중 26건</em></h2>
-        <dl><dt>캐릭터</dt><dd>3종</dd><dt>동작</dt><dd>7벌</dd><dt>4방향 시트</dt><dd>28장</dd></dl>
-        <p class="ai-note">원화의 색을 기준으로 고정하고 쓰러짐, 주문, 공격 동작을 만들었습니다.</p>
-      </aside>
-    </div>
-  </section>
-</section>
+  <!-- 여기서 닫지 않는다 — 나머지 다섯 칸과 닫는 태그는 이어 붙는 ai-content.html 에 있다 -->

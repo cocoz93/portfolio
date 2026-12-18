@@ -130,6 +130,8 @@ html{scroll-padding-top:var(--nav-h)}
   .chapter:hover{color:white}
   .chapter[aria-current]{color:#a4dcff; font-weight:730; text-decoration:underline solid #65c1ff 3px;
     text-underline-offset:8px; text-decoration-skip-ink:none}
+  /* 「MMORPG 제작」이 1280 · 1440 폭에서도 한 줄에 들어가는 크기 */
+  .chapter-list[data-project=ai] h3{font-size:clamp(17.5px,1.37vw,23px); letter-spacing:-.045em}
   .chapter-list[data-project=ai] .chapter{letter-spacing:-.045em; word-spacing:-.075em}
   /* Burrow Bound가 한 줄에 들어가도록 목차 폭이 168~174px일 때 글자를 맞춘다. */
   .chapter-list[data-project=development] .chapter{font-size:clamp(16px,2vw - 12px,17px); letter-spacing:-.045em}

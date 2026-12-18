@@ -3,33 +3,12 @@
 :is(#p-ai,#p-rollout) header{display:flex; gap:24px; justify-content:space-between; align-items:flex-end; margin-bottom:clamp(19px,1.65vw,30px)}
 :is(#p-ai,#p-rollout) header h1{font:760 clamp(25px,2.2vw,36px)/1.24 var(--sans); letter-spacing:-.04em; color:#f1f5ff; margin:0}
 :is(#p-ai,#p-rollout) header h1::before{content:''; display:block; width:44px; height:4px; border-radius:3px; background:#72c9ff; margin-bottom:16px}
-.ai-layout{display:grid; grid-template-columns:minmax(0,2.18fr) minmax(292px,1fr); gap:clamp(28px,3vw,60px); align-items:start}
-.ai-layout aside{padding-top:13px; letter-spacing:-.02em}
-.ai-layout aside small{font-size:16px; color:#a7bad3; font-weight:580}
-.ai-layout aside h2{color:#f2f7ff; font-size:clamp(29px,2.25vw,41px); letter-spacing:-.045em; line-height:1.32; margin:17px 0 9px}
-.ai-layout aside em{font-weight:820; color:#80d2ff; font-style:normal; font-size:1.3em}
-.ai-layout p{color:#cfddf3; font-weight:550; font-size:20px; margin:0}
-.ai-layout dl{border-block:1px solid #29364b; margin:24px 0 20px; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; row-gap:9px; font-size:16px}
-.ai-layout dt{color:#9dafc6}
-.ai-layout dd{margin:0; text-align:right; font-weight:620}
-.ai-layout .ai-note{font-size:16px; font-weight:450; line-height:1.72; color:#a6b8d2; word-break:keep-all}
-.ai-images img{width:100%; display:block; border-radius:12px; margin-bottom:20px}
 @media(max-height:770px){
   .ai-case,.ru-case{padding-top:15px}
   :is(#p-ai,#p-rollout) header{margin-bottom:16px}
-}
-@media(max-width:1020px){
-  .ai-layout{grid-template-columns:minmax(0,1fr); gap:18px}
-  .ai-layout aside{padding:0}
-  .ai-layout aside h2{margin-top:6px}
-  .ai-layout aside h2 br{display:none}
-  .ai-layout aside em{margin-left:.3em}
 }
 @media(max-width:700px){
   :is(#p-ai,#p-rollout) header{align-items:flex-start; flex-direction:column; gap:8px}
   :is(#p-ai,#p-rollout) header h1{font-size:clamp(21px,5.4vw,27px)}
   :is(#p-ai,#p-rollout) header h1::before{display:none}
-  .ai-layout aside h2{font-size:21px}
-  .ai-layout aside em{font-size:1.12em}
-  .ai-layout p{font-size:17px}
 }
