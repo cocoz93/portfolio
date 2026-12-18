@@ -1,0 +1,53 @@
+<section class="panel" id="p-rollout" role="tabpanel" aria-label="무점검 업데이트" hidden>
+  <section id="ru-case" class="ru-case">
+    <header><h1>존 서버 무점검 업데이트</h1></header>
+    <div class="amc-grid">
+      <div class="amc-board" aria-hidden="true"></div>
+      <aside class="amc-card">
+        <div class="amc-head">
+          <div class="amc-bars">
+            <button type="button" data-go="1" aria-label="1단계 신규 접속 전환"></button>
+            <button type="button" data-go="2" aria-label="2단계 기존 유저 이전"></button>
+            <button type="button" data-go="3" aria-label="3단계 구버전 종료"></button>
+          </div>
+          <div class="amc-pg">
+            <button type="button" class="p"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="k"></span> <span class="t"></span></button>
+            <button type="button" class="n"><span class="k"></span> <span class="t"></span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="re" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75M13.4 1.9v2.9h-2.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="amc-body" aria-live="polite" aria-atomic="true">
+          <div class="amc-step on">
+            <h2>신규 접속 전환</h2>
+            <ul>
+              <li>캐릭터 서버가 신버전 존 주소와 입장권 전달</li>
+              <li>클라이언트가 신버전 존에 직접 접속</li>
+              <li>기존 유저는 구버전 존에서 계속 플레이</li>
+            </ul>
+          </div>
+          <div class="amc-step">
+            <h2>기존 유저 이전</h2>
+            <ul>
+              <li>구버전 존이 전사의 상태를 공용 DB에 저장</li>
+              <li>클라이언트가 신버전 존에 자동 재접속</li>
+              <li>신버전 존이 전사의 저장 권한 인수</li>
+            </ul>
+          </div>
+          <div class="amc-step">
+            <h2>구버전 종료</h2>
+            <ul>
+              <li>남은 접속과 미사용 입장권이 없는지 확인</li>
+              <li>저장과 이전이 모두 끝나면 구버전 존 종료</li>
+              <li>전사와 도사는 신버전 존에서 계속 플레이</li>
+            </ul>
+          </div>
+        </div>
+        <section class="amc-res">
+          <h3>128명 전체 이전 시간<span>단일 PC 전투 시험</span></h3>
+          <div class="ru-bench"><span>한 명씩 이전</span><b>약 46초</b></div>
+          <div class="ru-bench fast"><span>부하에 맞춰 이전</span><b>약 10초</b></div>
+          <a href="https://app.notion.com/p/43616a0b9f59805bb3cfda26ac6db422" rel="noreferrer noopener" target="_blank">설계와 검증 기록 <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+        </section>
+      </aside>
+    </div>
+  </section>
+</section>

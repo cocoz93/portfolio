@@ -7,7 +7,7 @@
 
 | 갈래 | 조각 |
 |---|---|
-| **서버** — 설계 탭 + 병목 탭 + 핵심 최적화(병목 탭 아래 판) | `common.css` `bneck.css` `bneck-tail.css` `optimization.css` `panel-build.html` `panel-bneck.html` `panel-optimization.html` `scene.js` `wave.js` `bneck.js` `optimization.js` |
+| **서버** — 설계 탭 + 병목 탭 + 핵심 최적화(병목 탭 아래 판) + 무점검 업데이트 | `common.css` `bneck.css` `bneck-tail.css` `optimization.css` `panel-build.html` `panel-bneck.html` `panel-optimization.html` `scene.js` `wave.js` `bneck.js` `optimization.js` `panel-rollout.html` `rollout.js` `rollout.css` |
 | **클라** — 2D MMO 「실서버 화면」 = 실행 화면 녹화(옛 클라이언트 2-1 · 12-18 까지 1-2 맨 아래) | `client.css` `panel-client.html` `client-render.js` |
 | **공통** — 단독 작업만 | 셸 `mmo.src.html` · `tabs.js` · 상단 탭과 왼쪽 목차(`common.css` 의 1280 블록) |
 | **MO 서버** — 상위 탭 MO(NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
@@ -55,11 +55,13 @@ MMORPG 첫 화면이 소개가 되면서 `#p-build` 는 **숨은 채 로드된�
 포폴 홈 정지 컷을 뽑는 `docs/home/sync-scene.ps1` 도 그래서 `#build` 로 연다.
 
 상단 탭은 프로젝트 · MMORPG · MO · AI 파이프라인 · 인디게임 순서로 고정한다. 1280px 이상에서는 프로젝트 첫 화면을 제외하고 왼쪽에 목차를 둔다(목차 맨 위의 상단 탭 이름은 상단 파란 밑줄과 같은 말이라 12-18 에 뺐다). 상단 탭과 왼쪽 목차에서 선택한 항목에는 파란 밑줄을 긋는다.
-MMORPG는 2D MMO(게임 소개 · 실서버 화면) · 3D MMO(게임 소개) · 서버(전체 구조 · 병목 지도 · 핵심 최적화) 세 묶음을 함께 펼친다(12-18 — 게임마다 같은 구조 · 병목을 또 싣지 않으려고 서버를 뗐다. 수치는 아직 2D MMO 에서만 잰 값이라 이름을 「공통」으로 하지 않았다). 묶음 제목을 누르면 첫 보기로 이동한다. 좁은 화면에서는 `#mmosel`로 묶음을 고르고, `#subtabs`에는 그 묶음의 단추(`data-in` = 묶음의 `data-mmo`)만 보인다.
+MMORPG는 2D MMO(게임 소개 · 실서버 화면) · 3D MMO(게임 소개) · 서버(전체 구조 · 병목 지도 · 핵심 최적화 · 무점검 업데이트) 세 묶음을 함께 펼친다(12-18 — 게임마다 같은 구조 · 병목을 또 싣지 않으려고 서버를 뗐다. 수치는 아직 2D MMO 에서만 잰 값이라 이름을 「공통」으로 하지 않았다). 묶음 제목을 누르면 첫 보기로 이동한다. 좁은 화면에서는 `#mmosel`로 묶음을 고르고, `#subtabs`에는 그 묶음의 단추(`data-in` = 묶음의 `data-mmo`)만 보인다.
 세 묶음 모두 `top="mmo"`를 쓰며 3D 게임 소개는 `sub="projecth"`로 기존 `#projecth` 주소를 유지한다.
 스크롤 위치와 목차의 높이는 상단 탭 한 줄의 높이인 `--nav-h`를 기준으로 계산한다.
 `tabs.js`의 `addGroup`이 원래 단추를 읽어 목차를 구성하고 `syncChapters`가 선택 항목의 `aria-current`를 맞춘다.
 AI 파이프라인(`panel-ai.html` · `ai.css`)은 MMO 성능 공정(`#ai`)과 도트 원화 제작(`#ai-art`)을 보여준다. NOX 회차별 기록은 MO 서버의 병목 개선(`#mo-bneck`)에만 둔다.
+무점검 업데이트(`#rollout`)는 `panel-rollout.html`, `rollout.css`, `rollout.js`에서 관리한다. 두 그림의 투영과 회로는 `circuit-board.js`가 그린다. 128명 시험 수치는 MMO_Zone의 `Tools/Rollout/LIVE_PLAN.md`에 기록된 단일 PC 결과다.
+
 MMO 성능 공정의 입체 그림과 단계 넘기기는 `ai-mmo.js`, 색과 짜임은 `ai-mmo.css`(접두어 `.amc-*`)가 맡는다. 단계 글과 실측 회차는 `panel-ai.html`의 `.amc-step` · `.amc-res`에 있다. `data-on`은 켜지는 단계, `data-show`는 그 단계에만 보이는 것이다. 개선에 들어올 때마다 다음 소스 파일이 솟고, 개선 다음은 실측으로 돌아간다. 그림 비율(1.8167)은 `ai-mmo.css`에도 적혀 있어 구역 크기를 바꾸면 함께 고친다.
 서버의 병목 지도와 핵심 최적화는 `sections`에서 하나씩 만들고 `data-bn`으로 판을 바꾼다. 좁은 화면은 병목 개선 탭에 두 판을 이어 둔다. 실서버 화면은 `sub="crender"`(주소 `#crender`)인 따로 선 보기다.
 MO는 NOX(게임 소개) · 슈팅(게임 소개) · 서버(전체 구조 · 병목 개선) 세 묶음을 함께 펼친다(12-18 · MMORPG 와 같은 짜임). 묶음 제목을 누르면 첫 보기가 열린다. 인디게임은 게임명만 표시한다.

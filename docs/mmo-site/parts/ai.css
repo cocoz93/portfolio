@@ -1,8 +1,8 @@
-#p-ai{margin-top:0}
-.ai-case{padding-top:clamp(18px,2.1vw,38px)}
-#p-ai header{display:flex; gap:24px; justify-content:space-between; align-items:flex-end; margin-bottom:clamp(19px,1.65vw,30px)}
-#p-ai header h1{font:760 clamp(25px,2.2vw,36px)/1.24 var(--sans); letter-spacing:-.04em; color:#f1f5ff; margin:0}
-#p-ai header h1::before{content:''; display:block; width:44px; height:4px; border-radius:3px; background:#72c9ff; margin-bottom:16px}
+:is(#p-ai,#p-rollout){margin-top:0}
+.ai-case,.ru-case{padding-top:clamp(18px,2.1vw,38px)}
+:is(#p-ai,#p-rollout) header{display:flex; gap:24px; justify-content:space-between; align-items:flex-end; margin-bottom:clamp(19px,1.65vw,30px)}
+:is(#p-ai,#p-rollout) header h1{font:760 clamp(25px,2.2vw,36px)/1.24 var(--sans); letter-spacing:-.04em; color:#f1f5ff; margin:0}
+:is(#p-ai,#p-rollout) header h1::before{content:''; display:block; width:44px; height:4px; border-radius:3px; background:#72c9ff; margin-bottom:16px}
 .ai-layout{display:grid; grid-template-columns:minmax(0,2.18fr) minmax(292px,1fr); gap:clamp(28px,3vw,60px); align-items:start}
 .ai-layout aside{padding-top:13px; letter-spacing:-.02em}
 .ai-layout aside small{font-size:16px; color:#a7bad3; font-weight:580}
@@ -15,8 +15,8 @@
 .ai-layout .ai-note{font-size:16px; font-weight:450; line-height:1.72; color:#a6b8d2; word-break:keep-all}
 .ai-images img{width:100%; display:block; border-radius:12px; margin-bottom:20px}
 @media(max-height:770px){
-  .ai-case{padding-top:15px}
-  #p-ai header{margin-bottom:16px}
+  .ai-case,.ru-case{padding-top:15px}
+  :is(#p-ai,#p-rollout) header{margin-bottom:16px}
 }
 @media(max-width:1020px){
   .ai-layout{grid-template-columns:minmax(0,1fr); gap:18px}
@@ -26,9 +26,9 @@
   .ai-layout aside em{margin-left:.3em}
 }
 @media(max-width:700px){
-  #p-ai header{align-items:flex-start; flex-direction:column; gap:8px}
-  #p-ai header h1{font-size:clamp(21px,5.4vw,27px)}
-  #p-ai header h1::before{display:none}
+  :is(#p-ai,#p-rollout) header{align-items:flex-start; flex-direction:column; gap:8px}
+  :is(#p-ai,#p-rollout) header h1{font-size:clamp(21px,5.4vw,27px)}
+  :is(#p-ai,#p-rollout) header h1::before{display:none}
   .ai-layout aside h2{font-size:21px}
   .ai-layout aside em{font-size:1.12em}
   .ai-layout p{font-size:17px}

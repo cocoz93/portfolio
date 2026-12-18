@@ -1,6 +1,6 @@
 (function(){
   /* 상단 탭으로 분류를 고른다. 넓은 화면에서는 프로젝트 첫 화면(work)을 제외하고 목차를 왼쪽에 둔다.
-     MMORPG는 2D MMO(intro · crender) · 3D MMO(projecth) · 서버(build · bneck) 세 묶음이고 기존 주소를 그대로 sub로 쓴다(12-18 · mmoGroups).
+     MMORPG는 2D MMO(intro · crender) · 3D MMO(projecth) · 서버(build · bneck · rollout) 세 묶음이고 기존 주소를 그대로 sub로 쓴다(12-18 · mmoGroups).
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
      MO 도 같은 짜임이다(12-18) — NOX(mo) · 슈팅(shooter) · 서버(mo-tech · shooter-tech 전체 구조 · mo-bneck 병목 개선). 보기 이름이 곧 주소라 값 하나(moPage)로 든다.
      (12-03 ~ 12-18 은 프로젝트 · 보기 두 값이었고 전체 구조 · 병목 개선이 게임마다 있었다.
@@ -233,6 +233,7 @@
       if(on) subbar.hidden = top!=="mmo" || !views.length;
     }
     /* 1-1 의 나가는 문은 2026-10-27 에 씬 왼쪽 아래(#p-build 안)로 내려가 판과 함께 숨는다 — 여기서 따로 끄지 않는다 */
+    document.getElementById("p-rollout").hidden = !(top==="mmo" && sub==="rollout");
     document.getElementById("p-build").hidden = !(top==="mmo" && sub==="build");
     document.getElementById("p-bneck").hidden = !(top==="mmo" && sub==="bneck");
     document.getElementById("p-optimization").hidden = !(top==="mmo" && sub==="bneck");   /* 1-2 아래 */
@@ -303,7 +304,7 @@
     const h0=(location.hash||"").replace("#","");
     top="work"; sub="intro"; moPage="mo";   /* 주소 없음 = 히스토리(12-07) */
     let toOpt=false;
-    if(h0==="intro"||h0==="build"||h0==="bneck"||h0==="projecth"){ top="mmo"; sub=h0; }
+    if(h0==="intro"||h0==="build"||h0==="bneck"||h0==="rollout"||h0==="projecth"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
     else if(h0==="content"){ top="mmo"; sub="intro"; }
     /* 옛 1-3 주소(#optimization · #optimization-<그림>)는 1-2 를 열고 핵심 최적화 판까지 내려 준다 */
@@ -411,7 +412,7 @@
    - 움직임 줄이기 설정이면 아무것도 안 한다. */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)");
-  const TGT="#p-intro,#p-crender,#p-build,#p-mo,#p-shooter,#p-projecth,#p-ai,.ai-case,#p-development,#p-work,.mo-pane,.sh-pane,.gi-card";
+  const TGT="#p-intro,#p-crender,#p-build,#p-rollout,#p-mo,#p-shooter,#p-projecth,#p-ai,.ai-case,#p-development,#p-work,.mo-pane,.sh-pane,.gi-card";
   function vis(){ return [].slice.call(document.querySelectorAll(TGT)).filter(function(e){ return e.getClientRects().length>0; }); }
   let before=null;
   function run(){

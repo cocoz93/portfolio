@@ -1,0 +1,68 @@
+#p-rollout #ru-case .amc-board{aspect-ratio:var(--aspect,1.82);max-width:calc((100vh - var(--nav-h) - 170px) * var(--aspect,1.82));container:ru-art / inline-size}
+#ru-case .storage.act{--t:#68dfb5;--l:#185545;--r:#2e876a;--pt:#0f292b;--pe:#62d3ad;--pg:#18403c;--fw:#297060;--s1:#113a33;--s2:#14503e;--g:#d8fff1}
+#ru-case .storage.act .glow{fill:#39ce99;opacity:.15}
+#ru-case .storage.act .pulse{stroke:#70eaba}
+#ru-case .join.act .pulse{stroke:#98dfff}
+#ru-case .to-game .pulse .p0{opacity:.5}
+#ru-case .ru-actor{pointer-events:none}
+#ru-case .direct-note{background:#83d4ff;color:#081b30;letter-spacing:-.025em}
+#ru-case .direct-mark{opacity:.96}
+#ru-case .to-game .pulse .p1{stroke:#72c7ff}
+#ru-case .to-game .pulse .p2{stroke:#a6e7ff}
+@container ru-art (max-width:640px){#ru-case .amc-tag.direct-note{font-size:clamp(10px,2.4cqw,12px);padding:.42em .56em}}
+@container ru-art (max-width:415px){#ru-case .amc-tag.direct-note{display:none}}
+#ru-case .ru-warrior{opacity:.87}
+#ru-case .ru-client{transform:translate(-116%,-50%)}
+#ru-case:not([data-stage="1"]) .ru-healer{transform:translate(28px,-3px)}
+#ru-case .ru-arrived{opacity:0}
+#ru-case .ru-lease{opacity:0}
+#ru-case[data-stage="2"] .ru-lease{opacity:1}
+#ru-case:not([data-stage="1"]) .ru-warrior{opacity:0}
+#ru-case:not([data-stage="1"]) .ru-arrived{opacity:1}
+#ru-case[data-stage="3"] .ru-v1:after{content:' 종료'}
+#ru-case .amc-res h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:710}
+#ru-case .amc-res h3 span{font-size:clamp(12px,.76vw,15px);color:#93a5c0;font-weight:525}
+#ru-case .ru-bench{display:flex;justify-content:space-between;align-items:center;padding:clamp(6px,.5vw,10px) 0;letter-spacing:-.02em;line-height:1.2}
+#ru-case .ru-bench+.ru-bench{border-top:1px solid #1e2a3e}
+#ru-case .ru-bench span{color:#c2d1e9;font-size:clamp(14px,.85vw,16px);font-weight:560}
+#ru-case .ru-bench:not(.fast) b{color:#a0b3cd;font-weight:620}
+#ru-case .amc-res a{justify-content:flex-start;border-top:1px solid #1e2a3e;padding-top:clamp(10px,.8vw,16px);color:var(--acc);font-size:clamp(13px,.85vw,16px);font-weight:620}
+#ru-case .amc-res a svg{color:inherit}
+#ru-case .amc-res a:hover{color:#dbf3ff}
+#ru-case .amc-lab{font-size:clamp(12px,2.08cqw,22px)}
+#ru-case .amc-step li{word-break:keep-all}
+@media(max-width:1020px){
+ #p-rollout #ru-case .amc-board{max-width:760px}
+ #ru-case .amc-body{margin-bottom:0}
+}
+
+@media(max-width:370px){
+ #ru-case .amc-step li{font-size:14px;padding-left:14px}
+ #ru-case .amc-bars{gap:5px}
+ #ru-case .amc-bars button{width:23px}
+ #ru-case .amc-bars button[aria-pressed=true]{width:37px}
+}
+@container ru-art (max-width:520px){
+ #ru-case .amc-lab{font-size:clamp(11px,3vw,13px)}
+ #ru-case .ru-char{transform:translate(-48%,-100%)}
+ #ru-case .ru-client{transform:translate(-96%,45%)}
+ #ru-case[data-stage="3"] .ru-v1:after{content:''}
+}
+@media(prefers-reduced-motion:reduce){
+ #ru-case *{transition:none!important}
+}
+
+/* 같은 게임 존 계열에서 명도만 구분한다. 접속 회로는 네트워크 색을 유지한다. */
+#ru-case .nextzone.act{--t:#f3b875;--l:#87522a;--r:#bb773a;--s1:#603619;--s2:#874916;--g:#fff5de;--pt:#2b2017;--pl:#160f0c;--pr:#1d140e;--pe:#e8a962;--pg:#473221;--fw:#b87940}
+#ru-case .nextzone.act .glow{fill:#ff983d;opacity:.11}
+#ru-case[data-stage="1"] .oldzone{--t:#a76c3d;--l:#563623;--r:#754828;--s1:#3e261a;--s2:#57321c;--g:#ffca8c;--pt:#1f1916;--pl:#110e0d;--pr:#18110e;--pe:#855a36;--pg:#34251d;--fw:#7b5232}
+#ru-case[data-stage="1"] .ru-v1{color:#d2b396}
+#ru-case[data-stage="2"] .oldzone.act{--t:#c38349;--l:#6b4121;--r:#93592c;--s1:#492816;--s2:#643617;--g:#ffe4b5;--pt:#251d17;--pl:#140f0d;--pr:#1a110c;--pe:#cb894a;--pg:#402c1e;--fw:#966136}
+#ru-case[data-stage="2"] .oldzone.act .glow{fill:#ec8737;opacity:.11}
+#ru-case[data-stage="3"] .oldzone{--t:#373940;--l:#1e2026;--r:#282a31;--s1:#111319;--s2:#15171d;--g:#15171d;--pt:#14151a;--pl:#0b0d12;--pr:#101116;--pe:#33353e;--pg:#1c1e24;--fw:#43454f;opacity:1}
+#ru-case[data-stage="3"] .ru-v1{color:#a5a7af}
+
+#ru-case[data-stage="3"] .oldzone circle{fill:#101117}
+#ru-case[data-stage="3"] .join{opacity:.09}
+#ru-case .ru-power{opacity:0;transition:opacity .2s}
+#ru-case[data-stage="3"] .ru-power{opacity:1;transition-delay:.08s}
