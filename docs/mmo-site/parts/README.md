@@ -24,13 +24,13 @@
 
 MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js` · `mo-player.js` · `mo-tech.js` 는 각자 IIFE 안에서 끝난다.
 2026-12-03 NOX 서버 · 슈팅 서버 두 상위 탭을 「MO 서버」 하나로 합치며 판 여닫기 · 주소를 `tabs.js` 로 모았다 —
-상태는 `top="mo"` + `proj`(nox · shooter) + `view`(intro · tech · bneck — bneck 은 녹스만), 프로젝트 줄은 셸의 `#mosel`(`data-proj`),
-판 안 보기 줄은 `#mosub` · `#shsub`(`data-view`)다. `moProjects`는 각 프로젝트의 `aria-controls`가 가리키는 판 안에서 보기 단추를 읽는다. 각 보기의 `aria-controls`는 해당 본문을 가리킨다.
+상태는 `top="mo"` + `moPage`(`mo` · `shooter` · `mo-tech` · `shooter-tech` · `mo-bneck` — 보기 이름이 곧 주소). 묶음 줄은 셸의 `#mosel`(NOX · 슈팅 · 서버 · `data-mo`),
+서버 묶음의 보기 줄은 셸의 `#mosub`(전체 구조 · 병목 개선)다. 전체 구조 안의 NOX · 슈팅 전환은 두 판에 같은 단추(`.sv-sw`)를 둔다(12-18 — 그 전엔 게임마다 판 안 줄 `#mosub` · `#shsub` 에 전체 구조 · 병목 개선이 있었다). 판 이름은 `tabs.js` 의 `moPages` 표.
 주소 = `#mo` · `#mo-tech` · `#mo-bneck`(병목 개선 · 12-07 부터 따로 선 보기 — 그 전엔 같은 화면을 거기까지 내렸다) · `#shooter` · `#shooter-tech`. 옛 `?mo=build#mo` · `?mo=bneck#mo` 는 첫 주소에서만 읽고 `?mo=` 를 지운다.
 `mo.js` 는 병목 차례(`B` 표)만, `mo-player.js` 는 두 게임 소개 판, `mo-tech.js` 는 녹스 전체 구조 입체 그림 · 구조 카드(구역 넷 `ZROWS`) · 병목 카드 머리 · 슈팅 구조도 상자 키보드를 맡는다.
 12-07 녹스 전체 구조를 평면 구역도 + 흐름 핀(1~5)에서 2D 전체 구조와 같은 그리기 방식의 입체 그림으로 바꿨다 — `panel-mo.html` 은 빈 `.ms-fig` · `#ms-card` 자리만 두고 `mo-tech.js` 가 다 그린다. 카드 줄을 고르면 그림의 같은 구역 번호(`data-k` 1 클라 · 2 로비 · 3 게임 · 4 DB)만 남고, 처음 보일 때 넷을 한 번씩 비춘다. 칩은 한 사람의 여정 한 바퀴(`LEGS`)를 되풀고, 판이 안 보이면 멈춘다. 옛 상자 고르기(`mo.js` `N` 표)는 같이 걷었다.
 슈팅 서버 병목 판(준비 중 `.soon`)은 그날 뺐다.
-클래스 접두어는 `.mo-*` `.ms-*`(구조 · 12-07 입체 그림 `.ms-iso` · 구조 카드 `.ms-zc` `.ms-zr`) `.mb-*`(병목) `.fl-*` `.bk-*`(병목 카드 머리 · `.fl-nav` 만 남음 — 흐름 핀은 12-07 에 걷었다) · id 는 `#mosel` `#mosub` `#shsub` `#mo-*` `#sh-*` `#ms-*` `#mb-*`.
+클래스 접두어는 `.mo-*` `.ms-*`(구조 · 12-07 입체 그림 `.ms-iso` · 구조 카드 `.ms-zc` `.ms-zr`) `.mb-*`(병목) `.fl-*` `.bk-*`(병목 카드 머리 · `.fl-nav` 만 남음 — 흐름 핀은 12-07 에 걷었다) · id 는 `#mosel` `#mosub` `#mo-*` `#sh-*` `#ms-*` `#mb-*`.
 소개 판은 아래 소개 갈래의 `.gi-*` 를 쓴다(옛 `.mi-*`(소개) · `.mc-*`(컨텐츠)는 11-17 에 그리로 합쳤다).
 그림은 `media/mo-*.jpg` 외부 파일이다(시험 캡처에서 창 테두리를 잘라 낸 1280×960).
 
@@ -62,8 +62,8 @@ MMORPG는 2D MMO(게임 소개 · 실서버 화면) · 3D MMO(게임 소개) · 
 AI 파이프라인(`panel-ai.html` · `ai.css`)은 MMO 성능 공정(`#ai`)과 도트 원화 제작(`#ai-art`)을 보여준다. NOX 회차별 기록은 MO 서버의 병목 개선(`#mo-bneck`)에만 둔다.
 MMO 성능 공정의 입체 그림과 단계 넘기기는 `ai-mmo.js`, 색과 짜임은 `ai-mmo.css`(접두어 `.amc-*`)가 맡는다. 단계 글과 실측 회차는 `panel-ai.html`의 `.amc-step` · `.amc-res`에 있다. `data-on`은 켜지는 단계, `data-show`는 그 단계에만 보이는 것이다. 개선에 들어올 때마다 다음 소스 파일이 솟고, 개선 다음은 실측으로 돌아간다. 그림 비율(1.8167)은 `ai-mmo.css`에도 적혀 있어 구역 크기를 바꾸면 함께 고친다.
 서버의 병목 지도와 핵심 최적화는 `sections`에서 하나씩 만들고 `data-bn`으로 판을 바꾼다. 좁은 화면은 병목 개선 탭에 두 판을 이어 둔다. 실서버 화면은 `sub="crender"`(주소 `#crender`)인 따로 선 보기다.
-MO는 NOX 서버(게임 소개 · 전체 구조 · 병목 개선)와 슈팅 서버(게임 소개 · 전체 구조)를 함께 펼친다. 서버 제목을 누르면 각 서버의 게임 소개가 열린다. 인디게임은 게임명만 표시한다.
-MO는 화면 폭과 관계없이 `paintMo`가 서버와 보기에 맞는 본문 하나만 연다. 보기를 추가할 때는 `#mosub` · `#shsub`의 단추와 `moHash` · `readAddress`를 함께 확인한다.
+MO는 NOX(게임 소개) · 슈팅(게임 소개) · 서버(전체 구조 · 병목 개선) 세 묶음을 함께 펼친다(12-18 · MMORPG 와 같은 짜임). 묶음 제목을 누르면 첫 보기가 열린다. 인디게임은 게임명만 표시한다.
+MO는 화면 폭과 관계없이 `paintMo`가 `moPage`에 맞는 본문 하나만 연다. 보기를 추가할 때는 `#mosub`의 단추와 `moPages` 표를 함께 고친다(주소는 표에서 저절로 열린다).
 기둥 오른쪽 경계선은 상단 메뉴 아래부터 화면 아래끝까지 닿는다 — `.wrap` 여백만큼 margin 을 음수로 당기고 padding 으로 돌려줘서 본문 자리는 그대로다(`common.css` 기둥 블록).
 셸의 `.main` 은 넓은 화면에서 기둥 옆 칸이 되는 감싸개일 뿐 판을 숨기지 않는다.
 
@@ -91,7 +91,7 @@ bneck-tail.css 는 760px 이하 3열). 위로 올리면 좁은 화면에서 규�
    이름·인자를 바꾸려면 단독 작업으로.
    (`__bnPickLoc` 은 2026-08-04 에 없앴다 — 핀에서 클릭을 걷어내면서 부를 곳이 사라졌다.)
 3. **DOM id** — `#p-intro` `#p-build` `#p-bneck` `#p-optimization` `#p-crender` `#p-mo` `#p-shooter` `#p-ai` `#p-work` `#scene`
-   `#mmosel` `#subtabs` `#mosel` `#mosub` `#shsub` `#chapters` · 판 안 `#mo-intro` `#mo-build` `#mo-bneck` `#sh-intro` `#sh-build`.
+   `#mmosel` `#subtabs` `#mosel` `#mosub` `#chapters` · 판 안 `#mo-intro` `#mo-build` `#mo-bneck` `#sh-intro` `#sh-build`.
    `tabs.js`의 `addGroup`이 기존 프로젝트와 보기 단추를 읽어 `#chapters`를 구성한다.
    (`#builddoor` 는 2026-10-27 에 없앴다 — 1-1 의 나가는 문은 `#p-build` 안 `.stage-ctl` 로 내려가 판과 함께 숨는다.
    2026-11-20 '다시 재생' 을 빼서 wave.js 는 이 줄을 더는 안 만진다. 대신 1280 이상에서 `scene.js` 가 문(`#p-build .stage-door`)을

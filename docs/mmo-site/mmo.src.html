@@ -52,7 +52,7 @@
       </button>
       <button class="tab" data-tab="mmo" role="tab" aria-selected="false"><b>MMORPG</b></button>
       <!-- MO 서버(12-03) — 옛 상위 탭 「NOX 서버」 · 「슈팅 서버」를 하나로 묶었다(11-30 사용자 「Nox랑 Lyra는 서로묶을예정」 · 시안 mo-server/ 를 옮김).
-           두 프로젝트는 아래 프로젝트 줄(#mosel), 각 판의 보기(녹스 게임 소개 · 전체 구조 · 병목 개선 / 슈팅 게임 소개 · 전체 구조 · 12-07)는 판 안 줄(#mosub · #shsub) — 상태 · 주소는 tabs.js.
+           묶음 셋(NOX · 슈팅 · 서버)은 아래 묶음 줄(#mosel), 서버의 보기(전체 구조 · 병목 개선)는 그 아래 줄(#mosub) — 상태 · 주소는 tabs.js.
            data-tab 이 mo 인 까닭: 옛 주소 #mo 와 왼쪽 목차(tabs.js addGroup)의 열쇠를 그대로 쓰려고 -->
       <button class="tab" data-tab="mo" role="tab" aria-selected="false"><b>MO</b><span>NOX · 슈팅</span></button>
       <button class="tab" data-tab="ai" role="tab" aria-controls="p-ai" aria-selected="false"><b>AI 파이프라인</b></button>
@@ -121,12 +121,20 @@
     <circle cx="20" cy="20" r="17" class="subdown-bg"/>
     <path d="M20 13v13M14.5 20.5 20 26l5.5-5.5" class="subtop-ar"/></svg></button>
 
-  <!-- MO 서버 프로젝트 줄(12-03) — 상위 탭이 MO일 때 둘째 줄. 고르기 · 판 여닫기 · 주소는 tabs.js(proj),
-       넓은 화면(1280 이상)에선 숨고 왼쪽 목차가 이 단추를 대신 누른다(common.css · tabs.js addGroup). 판 밖에 두는 까닭 — 두 판(#p-mo · #p-shooter)이 같이 쓴다 -->
+  <!-- MO 묶음 줄(12-03 · 12-18 MMORPG 와 같은 NOX · 슈팅 · 서버 셋) — 상위 탭이 MO일 때 둘째 줄. 고르기 · 판 여닫기 · 주소는 tabs.js(moPage),
+       넓은 화면(1280 이상)에선 숨고 왼쪽 목차가 이 단추를 대신 누른다(common.css · tabs.js addGroup). 판 밖에 두는 까닭 — 두 판(#p-mo · #p-shooter)이 같이 쓴다.
+       data-mo = 여는 보기의 이름이자 주소. 서버(12-18) — 전체 구조 · 병목 개선을 게임마다 두지 않고 따로 세웠다. 전체 구조 안의 NOX · 슈팅은 판 안 단추(.sv-sw)가 바꾼다 -->
   <div class="subtabs" id="mosel" hidden>
-    <nav class="subnav" role="tablist" aria-label="MO 서버 프로젝트">
-      <button class="subtab act" data-proj="nox" role="tab" aria-controls="p-mo" aria-selected="true">NOX 서버</button>
-      <button class="subtab" data-proj="shooter" role="tab" aria-controls="p-shooter" aria-selected="false">슈팅 서버</button>
+    <nav class="subnav" role="tablist" aria-label="MO 프로젝트">
+      <button class="subtab act" data-mo="mo" data-chapter="게임 소개" role="tab" aria-controls="mo-intro" aria-selected="true">NOX</button>
+      <button class="subtab" data-mo="shooter" data-chapter="게임 소개" role="tab" aria-controls="sh-intro" aria-selected="false">슈팅</button>
+      <button class="subtab" data-mo="mo-tech" role="tab" aria-controls="mo-build" aria-selected="false">서버</button>
+    </nav>
+  </div>
+  <div class="subtabs" id="mosub" hidden>
+    <nav class="subnav" role="tablist" aria-label="MO 서버 하위 섹션">
+      <button class="subtab" data-mo="mo-tech" role="tab" aria-controls="mo-build" aria-selected="false">전체 구조</button>
+      <button class="subtab" data-mo="mo-bneck" role="tab" aria-controls="mo-bneck" aria-selected="false">병목 개선</button>
     </nav>
   </div>
 

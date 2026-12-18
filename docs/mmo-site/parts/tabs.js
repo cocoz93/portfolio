@@ -2,9 +2,9 @@
   /* 상단 탭으로 분류를 고른다. 넓은 화면에서는 프로젝트 첫 화면(work)을 제외하고 목차를 왼쪽에 둔다.
      MMORPG는 2D MMO(intro · crender) · 3D MMO(projecth) · 서버(build · bneck) 세 묶음이고 기존 주소를 그대로 sub로 쓴다(12-18 · mmoGroups).
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
-     12-03 MO 서버 — 상위 mo 하나 아래 프로젝트(proj = nox · shooter · 셸 #mosel) 와 보기(view = intro · tech · bneck · 판 안 #mosub · #shsub 의 data-view)
-     두 값을 여기서 든다. 프로젝트를 바꾸면 보기는 게임 소개부터. tech = 전체 구조 · bneck = 병목 개선(녹스만).
-     (12-07 녹스 tech 를 둘로 나눴다 — 사용자 「한번에 한페이지만 노출되게끔」. 그 전엔 tech 한 화면에 전체 구조 위 · 병목 개선 아래였다)
+     MO 도 같은 짜임이다(12-18) — NOX(mo) · 슈팅(shooter) · 서버(mo-tech · shooter-tech 전체 구조 · mo-bneck 병목 개선). 보기 이름이 곧 주소라 값 하나(moPage)로 든다.
+     (12-03 ~ 12-18 은 프로젝트 · 보기 두 값이었고 전체 구조 · 병목 개선이 게임마다 있었다.
+     12-07 녹스 구조 · 개선을 둘로 나눴다 — 사용자 「한번에 한페이지만 노출되게끔」)
      1-2(bneck)는 판 둘이 같이 열린다 — 병목 지도(p-bneck) · 핵심 최적화(p-optimization). 결과(p-crender)는 12-18 에 2D MMO 로 떼어 냈다.
      (넓은 화면은 2026-11-20 부터 그중 하나만 보인다 — 아래 showBn)
      (옛 하위 optimization(1-3 핵심 최적화)은 2026-10-27 에 1-2 아래로 내렸다.)
@@ -28,13 +28,11 @@
   let aiCase="ai";
   const subbar=document.getElementById("subtabs");
   let top="work", sub="intro";   /* 첫 화면 = 히스토리(12-07 · 그 전엔 MMORPG 소개 · 11-17 전엔 전체 구조). sub 는 MMORPG 를 열 때의 기본 하위 탭 */
-  let proj="nox", view="intro";   /* MO 서버 안 — 위 머리 주석 */
-  const mosel=document.getElementById("mosel");
-  /* 두 서버에 같은 이름의 보기가 있다. 프로젝트 단추가 가리키는 판 안에서만 찾는다. */
-  const moProjects=Array.from(mosel.querySelectorAll("[data-proj]"),button=>{
-    const panel=document.getElementById(button.getAttribute("aria-controls"));
-    return {button,panel,views:panel.querySelectorAll("[data-view]")};
-  });
+  let moPage="mo";   /* MO 에서 연 보기 — 위 머리 주석 */
+  const moPages={"mo":"mo-intro", "mo-tech":"mo-build", "mo-bneck":"mo-bneck", "shooter":"sh-intro", "shooter-tech":"sh-build"};
+  const mosel=document.getElementById("mosel"), mosub=document.getElementById("mosub");
+  const moTops=Array.from(mosel.querySelectorAll("[data-mo]")), moSubs=Array.from(mosub.querySelectorAll("[data-mo]"));
+  const moSwitch=Array.from(document.querySelectorAll(".sv-sw [data-mo]"));
   /* 하위 줄 글자를 활성 상위 탭에 물린다 — 왼쪽 끝(--tabx)이 그 탭과 같아야 소속이 보인다.
      줄 자체는 화면 폭을 다 쓴다(바닥선이 끝까지 가야 하므로) — 움직이는 건 안쪽 여백뿐이다.
      offsetLeft 는 offsetParent 에 따라 기준이 흔들려서 탭 목록과의 상대 좌표로 잰다.
@@ -78,16 +76,13 @@
      첫 paint() 에서는 부르지 않는다(booted) — 들고 들어온 주소를 그 자리에서 지우면
      노션 등에 걸어 둔 #bneck 딥링크가 통째로 무의미해진다. */
   let booted=false;
-  function moHash(section){
-    return (proj==="shooter" ? "shooter" : "mo")+(section==="intro" ? "" : "-"+section);
-  }
   function syncHash(){
     if(!booted) return;
     const h = (top==="work")  ? ""
             : (top==="mmo")   ? (sub==="bneck" && SPLIT.matches ? bnHash(wrapEl.dataset.bn) : sub)
             : top==="development" ? game
             : top==="ai" ? aiCase
-            : top==="mo" ? moHash(view)
+            : top==="mo" ? moPage
             : top;
     /* 옛 주소 ?mo=build 는 들어올 때 한 번만 읽는다 — 남겨 두면 탭을 옮긴 뒤 새로고침했을 때 그 보기로 되돌아간다 */
     const q=new URLSearchParams(location.search); q.delete("mo");
@@ -152,7 +147,7 @@
     groups.push({key,group,items});
   }
   for(const {button,views} of mmoGroups) addGroup("mmo",views.length ? views : [button],button);
-  for(const {button,views} of moProjects) addGroup("mo",views,button);
+  for(const button of moTops) addGroup("mo",button.dataset.mo==="mo-tech" ? moSubs : [button],button);
   addGroup("ai",cases);
   addGroup("development",games);
 
@@ -170,21 +165,26 @@
     }
   }
 
-  /* 왼쪽 목차와 좁은 화면의 하위 탭 모두 서버와 보기가 일치하는 본문 하나만 연다. */
+  /* 왼쪽 목차와 좁은 화면의 하위 탭 모두 moPage 에 맞는 본문 하나만 연다. */
   function paintMo(){
+    const shooter=moPage.startsWith("shooter");
+    /* 서버 묶음이면 전체 구조의 이름(mo-tech)으로 모은다 — 슈팅 구조도도 목차에서는 같은 「전체 구조」다 */
+    const entry=moPage==="shooter-tech" ? "mo-tech" : moPage;
+    const server=moSubs.some(item=>item.dataset.mo===entry);
     mosel.hidden=top!=="mo";
-    for(const {button,panel,views} of moProjects){
-      const selected=button.dataset.proj===proj;
-      panel.hidden=mosel.hidden || !selected;
-      button.classList.toggle("act",selected);
-      button.setAttribute("aria-selected",String(selected));
-      for(const item of views){
-        const on=selected && item.dataset.view===view;
+    mosub.hidden=mosel.hidden || !server;
+    document.getElementById("p-mo").hidden=mosel.hidden || shooter;
+    document.getElementById("p-shooter").hidden=mosel.hidden || !shooter;
+    for(const [page,id] of Object.entries(moPages)) document.getElementById(id).hidden=page!==moPage;
+    const mark=(items,value)=>{
+      for(const item of items){
+        const on=item.dataset.mo===value;
         item.classList.toggle("act",on);
         item.setAttribute("aria-selected",String(on));
-        document.getElementById(item.getAttribute("aria-controls")).hidden=!on;
       }
-    }
+    };
+    mark(moTops,server ? "mo-tech" : moPage);
+    mark(moSubs,entry);
   }
   SPLIT.addEventListener("change",function(){
     if(top==="mmo" && sub==="bneck"){
@@ -291,22 +291,17 @@
   }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
   cases.forEach(button=>button.addEventListener("click",()=>{top="ai"; aiCase=button.dataset.case; paint();}));
-  for(const {button,views} of moProjects){
-    /* 좁은 화면에서 서버를 바꾸면 게임 소개부터, 같은 서버를 누르면 현재 보기를 유지한다. */
-    button.addEventListener("click",function(){
-      if(proj!==button.dataset.proj) views[0].click();
-    });
-    for(const item of views) item.addEventListener("click",function(){
-      if(scrollY>0) scrollTo(0,0);
-      top="mo"; proj=button.dataset.proj; view=item.dataset.view;
-      paint();
-    });
-  }
+  /* 묶음 · 보기 · 전체 구조 안의 NOX · 슈팅 단추 모두 제 data-mo 를 연다. */
+  for(const button of [...moTops,...moSubs,...moSwitch]) button.addEventListener("click",function(){
+    if(scrollY>0) scrollTo(0,0);
+    top="mo"; moPage=button.dataset.mo;
+    paint();
+  });
   /* 해시 딥링크 — #bneck 은 하위 탭이라 상위까지 같이 열어 준다 */
   function readAddress(){
     if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
-    top="work"; sub="intro"; proj="nox"; view="intro";   /* 주소 없음 = 히스토리(12-07) */
+    top="work"; sub="intro"; moPage="mo";   /* 주소 없음 = 히스토리(12-07) */
     let toOpt=false;
     if(h0==="intro"||h0==="build"||h0==="bneck"||h0==="projecth"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
@@ -319,12 +314,12 @@
     }
     /* MO 서버(12-03) — 옛 주소 #mo(녹스 소개) · #shooter(슈팅 소개) · ?mo=build#mo · ?mo=bneck#mo(옛 하위 탭 · mo.js 가 읽던 것)는 그대로 열고,
        새 주소 #mo-tech(전체 구조) · #mo-bneck(병목 개선 · 12-07 부터 따로 선 보기 — 그 전엔 같은 화면을 거기까지 내렸다) · #shooter-tech */
-    else if(h0==="mo"||h0==="mo-tech"||h0==="mo-bneck"){
-      top="mo"; proj="nox";
+    else if(Object.hasOwn(moPages,h0)){
+      top="mo"; moPage=h0;
       const q=new URLSearchParams(location.search).get("mo");
-      view=(h0==="mo-bneck"||(h0==="mo"&&q==="bneck")) ? "bneck" : (h0==="mo-tech"||q==="build") ? "tech" : "intro";
+      if(h0==="mo" && q==="bneck") moPage="mo-bneck";
+      else if(h0==="mo" && q==="build") moPage="mo-tech";
     }
-    else if(h0==="shooter"||h0==="shooter-tech"){ top="mo"; proj="shooter"; view=(h0==="shooter-tech") ? "tech" : "intro"; }
     /* #work와 옛 #misc(링크 모음 · 12-07 뺌)는 기본값인 첫 화면으로 간다. */
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
        전부 2D MMO 의 실서버 화면(실행 화면 녹화)으로 연다. #csafe·#cload·#cenv 는 뺀 자리였다 */
@@ -403,7 +398,7 @@
   update();
 })();
 
-/* 탭 전환 페이드(2026-11-20) — 원래 단추(.tabrow .tab · .subtab · .gi-it)를 누르면 새로 보이게 된 판이
+/* 탭 전환 페이드(2026-11-20) — 원래 단추(.tabrow .tab · .subtab · .sv-sw 단추 · .gi-it)를 누르면 새로 보이게 된 판이
    0.24초 동안 흐릿하게 나타난다. 왼쪽 목차는 원래 단추를 대신 누르므로 저절로 같이 걸린다.
    시안 넷(A 페이드 · B 떠오르기 · C 방향 밀기 · D 겹쳐 바꾸기)을 실제 판에 얹어 비교하고 A 를 골랐다(사용자 선택).
    D 는 섞이는 중간에 구조도와 게임 화면 글자가 겹쳐 보였고, A 가 이 페이지의 차분한 톤에 가장 가깝다.
@@ -437,7 +432,7 @@
     });
   }
   document.addEventListener("click", function(e){
-    const b=e.target.closest && e.target.closest(".tabrow .tab,.subtab,.gi-it");
+    const b=e.target.closest && e.target.closest(".tabrow .tab,.subtab,.sv-sw button,.gi-it");
     if(!b || b.classList.contains("act") || RM.matches) return;
     if(b.dataset.sub==="bneck") return;
     if(b.classList.contains("gi-it")) ghost(b);

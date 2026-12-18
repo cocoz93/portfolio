@@ -105,7 +105,7 @@ document.querySelectorAll(".gi:not([data-photo-album]):not([data-player])").forE
   }
 });
 
-/* 하위 탭 줄(nav[data-panes] · 슈팅 서버용)은 12-03 걷었다 — MO 서버 두 판의 하위 줄(data-view)은 tabs.js 가 연다 */
+/* 하위 탭 줄(nav[data-panes] · 슈팅 서버용)은 12-03 걷었다 — MO 판 여닫기는 tabs.js(moPage)가 한다 */
 
 /* 구조 상자 고르기 — 자기 스크립트가 없는 판(슈팅 서버 전체 구조)용. 짜임은 녹스 판의 .ms(mo.css)를 빌린다.
    .ms[data-pick] 안 상자 .nd[data-n="k"] 를 누르면 같은 data-n 의 카드(.mo-card)만 보인다. 처음엔 마크업의 .nd.act */

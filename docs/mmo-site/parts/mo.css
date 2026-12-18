@@ -1,7 +1,7 @@
 /* ═══ MO 서버(녹스) — 소개 / 전체 구조 / 병목 개선 ═══
    소개 판(목록 | 그림 | 카드)은 세 상위 탭이 같이 쓰는 intro.css 의 .gi-* 짜임이다(11-17 · 옛 .mi-* · .mc-* 는 그리로 옮겼다).
-   하위 탭 줄(#mosub)은 MMO 쪽 .subtabs 짜임을 그대로 빌려 쓴다(왼쪽 끝 --tabx 도 .wrap 에서 물려받는다).
-   #mosub는 #p-mo 안에 있다. NOX 서버가 상위 탭이던 시기에는 mo.js가 판을 여닫았다.
+   하위 탭 줄(#mosub · 12-18 부터 셸)은 MMO 쪽 .subtabs 짜임을 그대로 빌려 쓴다(왼쪽 끝 --tabx 도 .wrap 에서 물려받는다).
+   NOX 서버가 상위 탭이던 시기에는 mo.js가 판을 여닫았다.
    12-03 NOX · 슈팅을 상위 탭 「MO 서버」 하나로 합침 — #p-mo 는 MO 서버 · 프로젝트 NOX 일 때 보이고, 여닫기는 tabs.js(paintMo) 로 옮겼다.
    소개 판은 mo-player.js 가 다시 세운다(intro.css 끝 「MO 서버 게임 소개 판」) — 아래 #mo-job-card · #mo-vs-card · .gi-card .mo-dt 규칙은
    그 카드가 DOM 에서 빠져 걸리지 않는다(옛 판 기록으로 남김 · 걷을지는 따로). */
@@ -249,6 +249,16 @@
     display:grid; align-content:center; grid-template-columns:minmax(0,1fr);
     min-height:calc(100dvh - var(--nav-h) - 40px); padding-bottom:40px}
   #sh-build .ms{grid-template-columns:minmax(0,1fr) clamp(285px,24vw,355px);align-items:center}
+}
+/* 전체 구조의 NOX · 슈팅 전환(12-18) — 두 판이 같은 자리에 같은 단추를 둔다(넓은 화면은 판 왼쪽 위에 고정 — 그림 높이가 달라도 단추가 안 움직이게). 고르기는 tabs.js */
+.sv-sw{display:inline-flex;gap:4px;margin-bottom:18px;padding:4px;border:1px solid #35465e;border-radius:10px;background:#0c1220}
+.sv-sw button{min-width:76px;padding:9px 16px;border:0;border-radius:7px;background:none;color:#a7b6cb;font:700 15px/1.2 var(--sans);cursor:pointer}
+.sv-sw button:hover{color:#fff}
+.sv-sw button[aria-pressed=true]{background:#203952;color:#a4dcff}
+.sv-sw button:focus-visible{outline:2px solid var(--net);outline-offset:1px}
+@media(min-width:1280px){
+  #mo-build,#sh-build{position:relative}
+  .sv-sw{position:absolute;top:8px;left:0;z-index:2;margin:0}
 }
 .ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
 @media(min-width:1000px){

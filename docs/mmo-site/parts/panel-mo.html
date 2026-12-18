@@ -1,6 +1,6 @@
   <!-- ═══ NOX 서버(녹스) — 2000년 정품 클라를 붙이는 서버 · 상위 탭 「MO 서버」의 첫 프로젝트 ═══
-       12-03 MO 서버로 합침(시안 mo-server/ 를 옮김) — 하위 줄은 셋(게임 소개 · 전체 구조 · 병목 개선 — 12-07 「한 번에 한 페이지」로 나눔, 그 전엔 둘째 「구조·개선」 한 화면에 위아래).
-       버튼 data-view 와 판 여닫기 · 주소(#mo · #mo-tech · #mo-bneck)는 tabs.js. 게임 소개 판 짜임(카드 안 영상 단추 · 아이콘 줄 · 장면 띠 — 12-05 부터 녹스는 영상 목록 칸 · 장면 띠 · 영상 위 딱지)은 mo-player.js 가
+       12-18 하위 줄을 셸로 옮김(#mosub · 전체 구조 · 병목 개선은 왼쪽 목차 「서버」 묶음). 12-03 MO 서버로 합침(시안 mo-server/ 를 옮김) — 그때 하위 줄은 셋(게임 소개 · 전체 구조 · 병목 개선 — 12-07 「한 번에 한 페이지」로 나눔, 그 전엔 둘째 「구조·개선」 한 화면에 위아래).
+       버튼 data-mo 와 판 여닫기 · 주소(#mo · #mo-tech · #mo-bneck)는 tabs.js. 게임 소개 판 짜임(카드 안 영상 단추 · 아이콘 줄 · 장면 띠 — 12-05 부터 녹스는 영상 목록 칸 · 장면 띠 · 영상 위 딱지)은 mo-player.js 가
        아래 마크업(목록 · 세부 카드)을 읽어 다시 세운다 — 그래서 아래 옛 주석의 「목록 · intro.js · 액자 왼쪽 둥근 판」은 표를 읽는 법으로만 맞다.
        전체 구조 입체 그림 · 구조 카드 · 병목 카드 머리는 mo-tech.js.
        (옛 하위 탭 셋 = 소개 · 전체 구조 · 병목 개선 · 버튼 data-mo · 여닫기 mo.js — 12-03 까지)
@@ -14,14 +14,6 @@
        파일 이름이 같아 마크업은 그대로다. 일반 대전 · 랭크 매칭 영상은 그대로 둔다(랭크 매칭은 사용자 결정).
        11-29 밤 직업 영상 셋 7판 — 앞 로고(1.3초)를 뺐다(사용자 「앞에 녹스 보여주는거 굳이 없어도되지않을까?」 · 로고는 개요 영상 앞에만) · 늘어지는 데 자름(소환술사 늑대 부르기 고리 4.5초 · 매혹 뒤 골렘이 선 2초 · 위저드 번개 전 1.2초 · 전사 끝 뼛조각 0.9초) · 포스터 = 영상 첫 장면. -->
   <section class="panel" id="p-mo" role="tabpanel" hidden>
-    <div class="subtabs" id="mosub">
-      <nav class="subnav" role="tablist" aria-label="NOX 서버 하위 섹션">
-        <button class="subtab act" data-view="intro" role="tab" aria-controls="mo-intro" aria-selected="true">게임 소개</button>
-        <button class="subtab" data-view="tech" role="tab" aria-controls="mo-build" aria-selected="false">전체 구조</button>
-        <button class="subtab" data-view="bneck" role="tab" aria-controls="mo-bneck" aria-selected="false">병목 개선</button>
-      </nav>
-    </div>
-
     <div class="mo-band">
 
     <!-- 소개 — 게임 소개 + 컨텐츠(11-17 · 옛 하위 탭 「컨텐츠」를 합쳤다). 짜임은 intro.css, 고르기는 intro.js.
@@ -184,6 +176,10 @@
          12-07 평면 구역도 + 흐름 핀(12-01)을 걷고 2D 전체 구조와 같은 그리기 방식으로 바꿨다(시안 _lab_noxiso.mjs).
          PC에서는 왼쪽 목차로, 좁은 화면에서는 보기 단추로 연다. -->
     <section class="mo-pane" id="mo-build" hidden aria-label="전체 구조">
+      <div class="sv-sw" role="group" aria-label="서버 선택">
+        <button type="button" data-mo="mo-tech" aria-pressed="true">NOX</button>
+        <button type="button" data-mo="shooter-tech" aria-pressed="false">슈팅</button>
+      </div>
       <div class="ms">
         <div class="ms-fig"></div>
         <div class="ms-zc" id="ms-card"></div>
@@ -194,7 +190,7 @@
          동시 방 줄 끝 416(11-29 밤 더함) — 320+ 는 부하 도구 상한(더미 3,200명)에서 멈춘 값, 416 은 11-18 도구를 늘려 다시 잰 한계(게임 스레드 1개 · 30분 통과 · 커밋 b1c66d8).
          7차 막대의 「320방+」 는 그 차수 뒤 닿은 값이라 그대로 둔다 -->
     <section class="mo-pane" id="mo-bneck" hidden aria-label="병목 개선">
-      <div class="mb-mile"><span class="mo-k">동시 방</span>
+      <div class="mb-mile"><span class="mo-k">NOX 동시 방</span>
         <b>192</b><span class="ar">→</span><b>224</b><span class="ar">→</span><b>240</b><span class="ar">→</span><b>272</b><span class="ar">→</span><b>320+</b><span class="ar">→</span><b class="end">416</b>
         <span>· 320+ 는 부하 도구 상한 · 416 은 도구를 늘려 다시 잰 한계</span></div>
       <div class="mb">

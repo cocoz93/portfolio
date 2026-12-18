@@ -290,7 +290,7 @@ html{scroll-padding-top:var(--nav-h)}
 @media(min-width:1280px){
   /* 소개 그림과 병목 지도가 첫 화면 높이를 채우므로 마지막 여백을 더하지 않는다. */
   .wrap{padding-bottom:0}
-  #mmosel, #mosel, #mosub, #shsub, #aisub, #subtabs .subnav{display:none}
+  #mmosel, #mosel, #mosub, #aisub, #subtabs .subnav{display:none}
   /* MMORPG 하위 줄은 통째로 숨기지 않는다 — 1-2 맨 위로 단추가 이 줄에 산다. 높이만 0 으로 */
   #subtabs{min-height:0; padding:0; border-bottom:0}
   /* 1-2의 고정 하위 줄은 왼쪽 목차가 대신한다 — 붙이기와 바탕 띠를 끈다.

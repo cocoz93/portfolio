@@ -1,5 +1,5 @@
   <!-- 상위 탭 슈팅 서버 — MyGit/MO_Shooter(공개 리포) · 클라는 언리얼 Lyra + 다리 플러그인 MOBridge.
-       12-03 상위 탭 「MO 서버」의 둘째 프로젝트가 됐다(시안 mo-server/ 를 옮김) — 하위 줄은 둘(게임 소개 · 전체 구조 — 12-07 녹스와 이름을 맞춰 「구조·개선」에서 바꿈), 버튼 data-view 와 판 여닫기 · 주소(#shooter · #shooter-tech)는 tabs.js.
+       12-03 상위 탭 「MO 서버」의 둘째 프로젝트가 됐다(시안 mo-server/ 를 옮김) — 하위 줄은 둘(게임 소개 · 전체 구조 — 12-07 녹스와 이름을 맞춰 「구조·개선」에서 바꿈), 판 여닫기 · 주소(#shooter · #shooter-tech)는 tabs.js. 12-18 전체 구조는 「서버」 묶음으로 옮겼다(하위 줄은 셸 #mosub · 녹스 구조도와는 .sv-sw 로 오간다).
        게임 소개 판 짜임(카드 안 「개요 영상 · 이동 영상 · 전투 영상」 단추 · 영상 아래 아이콘 줄)은 mo-player.js 가 아래 목록 · 세부 카드를 읽어 다시 세운다(카드 글은 그대로).
        병목 개선 판(준비 중 딱지)은 걷었다 — 시안처럼 측정이 생기면 녹스처럼 보기 「병목 개선」을 더한다. 아래 옛 줄의 「하위 탭 셋 · data-panes · 액자 왼쪽 둥근 판」은 12-03 까지의 짜임이다.
        상위 탭 이름 = MMORPG · NOX 서버 · 슈팅 서버(11-17 사용자 결정). 「SHOOTER 서버」·리포 이름(밑줄)은 길고 들쭉날쭉해 뺐다(렌더 비교).
@@ -47,13 +47,6 @@
        11-23 세부 글을 빼서 위 수치 중 수류탄 · 대시 · 점프대 · 근접 · 조준 줄은 지금 화면에 없다 — 글을 되살릴 때의 출처로 둔다(옛 글은 커밋 8abdbc9).
        구조도의 .ms · .nd · .mo-card 짜임은 녹스 판(mo.css)을 빌려 쓴다. -->
   <section class="panel" id="p-shooter" role="tabpanel" hidden>
-    <div class="subtabs" id="shsub">
-      <nav class="subnav" role="tablist" aria-label="슈팅 서버 하위 섹션">
-        <button class="subtab act" data-view="intro" role="tab" aria-controls="sh-intro" aria-selected="true">게임 소개</button>
-        <button class="subtab" data-view="tech" role="tab" aria-controls="sh-build" aria-selected="false">전체 구조</button>
-      </nav>
-    </div>
-
     <div class="gi-band">
 
     <!-- 소개 — 짜임은 intro.css, 고르기는 intro.js. 버튼 n번째 = 카드 n번째 -->
@@ -103,6 +96,10 @@
     <!-- 전체 구조 — 상자를 누르면 같은 data-n 의 카드만 보인다(intro.js .ms[data-pick]). 선은 직교만.
          Shared 선 셋 = 서버 · 다리 · 봇이 같은 파일을 빌드한다(다리는 MOBShared*.cpp 로 감싸 빌드) -->
     <section class="sh-pane" id="sh-build" hidden aria-label="전체 구조">
+      <div class="sv-sw" role="group" aria-label="서버 선택">
+        <button type="button" data-mo="mo-tech" aria-pressed="false">NOX</button>
+        <button type="button" data-mo="shooter-tech" aria-pressed="true">슈팅</button>
+      </div>
       <div class="ms" data-pick>
         <div class="ms-fig">
           <svg viewBox="0 0 1180 590" role="img" aria-label="슈팅 서버 전체 구조">
