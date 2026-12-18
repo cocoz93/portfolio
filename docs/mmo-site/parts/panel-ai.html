@@ -1,30 +1,56 @@
 <section class="panel" id="p-ai" role="tabpanel" aria-label="AI 파이프라인" hidden>
   <div class="subtabs" id="aisub">
     <nav class="subnav" aria-label="AI 파이프라인 사례">
-      <button class="subtab act" type="button" data-case="ai" aria-controls="ai-server" aria-current="page">서버 성능 실험</button>
+      <button class="subtab act" type="button" data-case="ai" aria-controls="ai-mmo-case" aria-current="page">MMO 성능 공정</button>
       <button class="subtab" type="button" data-case="ai-art" aria-controls="ai-artwork">도트 원화 제작</button>
     </nav>
   </div>
-  <section id="ai-server" class="ai-case">
-    <header><h1>NOX 서버 성능 실험 자동화</h1><a href="#mo-bneck">회차별 개선 기록 보기 ↗</a></header>
-    <div class="ai-layout">
-      <article>
-        <div class="ai-flow">
-          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>부하 측정</div>
-          <div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M7 11l2-2 2 2 2-3"/></svg>병목 분석</div>
-          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>코드 수정</div>
-          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5M8 11l4 4 9-10"/></svg>재측정 · 검증</div>
+  <section id="ai-mmo-case" class="ai-case">
+    <header><h1>서버 성능 분석, 최적화 자동화</h1></header>
+    <div class="amc-grid">
+      <div class="amc-board" aria-hidden="true"></div>
+      <aside class="amc-card">
+        <div class="amc-head">
+          <div class="amc-bars">
+            <button type="button" data-go="1" aria-label="1단계 신뢰성 확보"></button>
+            <button type="button" data-go="2" aria-label="2단계 실측"></button>
+            <button type="button" data-go="3" aria-label="3단계 개선"></button>
+          </div>
+          <div class="amc-pg">
+            <button type="button" class="p"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="k"></span> <span class="t"></span></button>
+            <button type="button" class="n"><span class="k"></span> <span class="t"></span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="re" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75M13.4 1.9v2.9h-2.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
         </div>
-        <div class="ai-chart-caption"><b>초당 틱 처리 시간 합계</b><span>ms/초</span></div>
-        <svg class="ai-chart" viewBox="0 0 760 226" aria-hidden="true"></svg>
-        <ol class="ai-rows" aria-label="회차별 초당 틱 처리 시간, 밀리초"></ol>
-      </article>
-      <aside>
-        <small>NOX 서버 · 실험 <span id="ai-count"></span>회</small>
-        <h2>틱 처리 시간<br><em><span id="ai-reduction"></span>% 단축</em></h2>
-        <p><span id="ai-range"></span> ms/초</p>
-        <dl><dt>동시 실행</dt><dd>64방</dd><dt>측정 시간</dt><dd>5분</dd><dt>비교 기준</dt><dd>3회 중앙값</dd></dl>
-        <p class="ai-note">6차에서는 틱 처리 시간이 늘었습니다. 틱 밖에서 처리한 작업의 개선 효과는 별도 지표로 확인했습니다.</p>
+        <div class="amc-body" aria-live="polite">
+          <div class="amc-step on">
+            <h2>신뢰성 확보</h2>
+            <ul>
+              <li>측정 전 환경 노이즈 차단</li>
+              <li>파이프라인 자가검증</li>
+              <li>최근 실측으로 같은 환경인지 검증</li>
+            </ul>
+          </div>
+          <div class="amc-step">
+            <h2>실측</h2>
+            <ul>
+              <li>한계치까지 동접 <svg class="up" viewBox="0 0 16 16" role="img" aria-label="올리기"><path d="M8 14V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li>부하 지점 식별, 수치 기록</li>
+            </ul>
+          </div>
+          <div class="amc-step">
+            <h2>개선</h2>
+            <ul>
+              <li>AI가 부하 지점 코드 개선</li>
+              <li>민감 로직(동시성 등)에 대해 편법 성능 확보 방지</li>
+            </ul>
+          </div>
+        </div>
+        <section class="amc-res">
+          <h3>실측 회차</h3>
+          <a href="#mo-bneck" aria-label="NOX 7회차 기록 — 64방, 게임 스레드 1개에서 틱 처리 시간 59% 단축"><span><span class="nm">NOX · 7회차<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>64방 · 게임 스레드 1개</small></span><b><i>틱 처리 시간</i>59% 단축</b></a>
+          <a href="#bneck" aria-label="2D MMO 이전 기록 — 한 맵, 게임 스레드 1개에서 동접 200에서 5,000"><span><span class="nm">2D MMO · 이전 기록<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>한 맵 · 게임 스레드 1개</small></span><b><i>동접</i>200 → 5,000</b></a>
+          <p><span>Lyra</span><b>예정</b></p>
+        </section>
       </aside>
     </div>
   </section>

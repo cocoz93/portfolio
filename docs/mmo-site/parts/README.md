@@ -59,7 +59,8 @@ MMORPG는 2D MMO와 3D MMO 목차를 함께 펼친다. 각 프로젝트 제목�
 두 프로젝트 모두 `top="mmo"`를 쓰며 3D 게임 소개는 `sub="projecth"`로 기존 `#projecth` 주소를 유지한다.
 스크롤 위치와 목차의 높이는 상단 탭 한 줄의 높이인 `--nav-h`를 기준으로 계산한다.
 `tabs.js`의 `addGroup`이 원래 단추를 읽어 목차를 구성하고 `syncChapters`가 선택 항목의 `aria-current`를 맞춘다.
-AI 파이프라인(`panel-ai.html` · `ai.css`)은 서버 성능 실험(`#ai`)과 도트 원화 제작(`#ai-art`)을 보여준다. 서버 실험 차트는 `mo.js`의 NOX 실험 기록을 그대로 쓴다.
+AI 파이프라인(`panel-ai.html` · `ai.css`)은 MMO 성능 공정(`#ai`)과 도트 원화 제작(`#ai-art`)을 보여준다. NOX 회차별 기록은 MO 서버의 병목 개선(`#mo-bneck`)에만 둔다.
+MMO 성능 공정의 입체 그림과 단계 넘기기는 `ai-mmo.js`, 색과 짜임은 `ai-mmo.css`(접두어 `.amc-*`)가 맡는다. 단계 글과 실측 회차는 `panel-ai.html`의 `.amc-step` · `.amc-res`에 있다. `data-on`은 켜지는 단계, `data-show`는 그 단계에만 보이는 것이다. 개선에 들어올 때마다 다음 소스 파일이 솟고, 개선 다음은 실측으로 돌아간다. 그림 비율(1.8167)은 `ai-mmo.css`에도 적혀 있어 구역 크기를 바꾸면 함께 고친다.
 2D MMORPG의 병목 지도, 핵심 최적화, 실서버 화면은 `sections`에서 하나씩 만들고 `data-bn`으로 판을 바꾼다. 좁은 화면은 기존 병목 개선 탭에 세 판을 이어 둔다.
 MO는 NOX 서버(게임 소개 · 전체 구조 · 병목 개선)와 슈팅 서버(게임 소개 · 전체 구조)를 함께 펼친다. 서버 제목을 누르면 각 서버의 게임 소개가 열린다. 인디게임은 게임명만 표시한다.
 MO는 화면 폭과 관계없이 `paintMo`가 서버와 보기에 맞는 본문 하나만 연다. 보기를 추가할 때는 `#mosub` · `#shsub`의 단추와 `moHash` · `readAddress`를 함께 확인한다.

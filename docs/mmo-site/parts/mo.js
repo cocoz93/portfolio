@@ -19,33 +19,6 @@ const B=[
  ['7차','목록 재사용',117.5,'−13.5%','320방+','사람마다 · 틱마다 새로 잡던 목록 할당 — 할당 · 풀기 8.8%','목록을 버리지 않고 비워서 다시 쓴다','틀린 판 5개 걸림 · 패킷 대조 폭 안 · 손실 0','4ec1f6b']
 ];
 const rows=document.getElementById('mb-rows'),mbc=document.getElementById('mb-card');
-/* AI 파이프라인의 요약과 MO 서버의 실험별 상세는 같은 기록을 쓴다.
-   틱 밖의 지표로 채택한 실험도 그래프에서는 측정한 틱 합 그대로 표시한다. */
-function drawExperiments(records){
-  const start=records[0][2], last=records[records.length-1][2];
-  const peak=Math.max(...records.map(row=>row[2]));
-  document.getElementById('ai-count').textContent=records.length-1;
-  document.getElementById('ai-reduction').textContent=Math.round((1-last/start)*100);
-  document.getElementById('ai-range').textContent=start.toFixed(1)+' → '+last.toFixed(1);
-  const points=records.map(([label,,value],i)=>({
-    label,value:value.toFixed(1), higher:i>0 && value>records[i-1][2],
-    x:39+682*i/(records.length-1), y:193-150*value/peak
-  }));
-  const line=points.map(({x,y})=>x+' '+y).join(' L');
-  document.querySelector('#ai-server .ai-chart').innerHTML=
-    '<defs><linearGradient id="ai-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#48bcff" stop-opacity=".23"/><stop offset="1" stop-color="#48bcff" stop-opacity=".015"/></linearGradient></defs>'+
-    [37,89,141,193].map(y=>`<path stroke="#233349" stroke-dasharray="4 5" d="M17 ${y}h730"/>`).join('')+
-    `<path d="M${line}V193H39Z" fill="url(#ai-fill)"/><path d="M${line}" stroke="#71c8ff" stroke-width="3.5" fill="none"/>`+
-    points.map(({x,y,higher,label,value})=>`<g transform="translate(${x} 0)" text-anchor="middle">
-      <circle cy="${y}" r="6" stroke="#0e1929" stroke-width="3" fill="${higher?'#ffc982':'#8edbff'}"/>
-      <text y="${y-17}" fill="${higher?'#ffd49c':'#e0efff'}" font-size="17" font-weight="650">${value}</text>
-      <text y="218" font-size="15" fill="#a4b6ce">${label}</text></g>`).join('');
-  /* 작은 화면과 화면 낭독기에는 같은 값을 행별로 보여 준다. */
-  document.querySelector('#ai-server .ai-rows').innerHTML=points.map(({label,value,higher})=>
-    `<li>${label}<i aria-hidden="true" style="width:${100*value/peak}%;background:var(--${higher?'game':'net'})"></i><b>${value}</b></li>`
-  ).join('');
-}
-drawExperiments(B);
 B.forEach((r,i)=>{
   const w=(r[2]/B[0][2]*100).toFixed(1);
   const b=document.createElement('button');
