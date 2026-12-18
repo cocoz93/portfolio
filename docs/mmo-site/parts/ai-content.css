@@ -203,6 +203,8 @@
 :where(#p-ai) .mpc button:hover span{border-color:#6cc7ff}
 :where(#p-ai) .mpc button:hover img{transform:scale(1.05)}
 :where(#p-ai) .mpc button:focus-visible{outline:2px solid #80d2ff;outline-offset:3px}
+:where(#p-ai) .mpcr{margin:26px 0 0;font:500 13px/1.6 var(--sans);color:#8296b3}
+:where(#p-ai) .mpcr a{color:inherit;text-decoration-color:rgba(160,175,200,.4)}
 :where(#p-ai) .wmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,.9vw,18px)}
 :where(#p-ai) .wmp figure{margin:0}
 :where(#p-ai) .wmp img{width:100%;height:auto;aspect-ratio:1036/691;display:block;border:1px solid #26354d;border-radius:10px;box-sizing:border-box}
