@@ -20,7 +20,7 @@
 
 중앙과 양옆 영상은 카드가 화면에 들어올 때 준비한다. 옆 카드는 첫 장면이나 마지막으로 멈춘 장면을 표시한다. 넘기는 동안 두 영상을 함께 재생하고, 약 0.34초 뒤 중앙 영상만 무음으로 반복한다. 기본 경로는 `media/work-show-{k}.mp4`이고 AI 카드는 홈의 `../home/media/rnd-ai.mp4`를 쓴다. 영상을 교체할 때는 `work.js`의 장면별 이름과 시각(`scenes`), 양옆에 보이는 위치(`focus`), 화면 비율(`makeCard`)도 확인한다.
 
-카드 · 갈래 머리의 링크는 이 페이지 안 주소(`#bneck` 등)라 `tabs.js` 의 hashchange 가 그 탭을 연다. 클래스는 `.wk-*` 만 쓴다 — 사이트의 `.card`(1-1 구조도 카드 · position:absolute)와 이름이 겹치면 그 규칙이 묻어 온다. 카드 그림은 다른 탭의 `media/` 그림을 빌려 쓰고, 새 그림은 AI 파이프라인 카드 둘의 `media/work-ai-pipeline.webp` · `media/work-ai-motions.webp`(12-08)뿐이다. 시안은 `_lab_worktab_lanes5.html`(작업용). 같은 날 그 아래 상위 탭 「링크 모음」(`#p-misc` · `.lk-*` · `media/link-*.jpg`)을 뺐다 — DEV LOG와 포트폴리오 홈은 12-15부터 상단 메뉴 오른쪽에 한 번씩만 둔다. 옛 `#misc` 는 첫 화면으로 간다.
+카드 · 갈래 머리의 링크는 이 페이지 안 주소(`#bneck` 등)라 `tabs.js` 의 hashchange 가 그 탭을 연다. 클래스는 `.wk-*` 만 쓴다 — 사이트의 `.card`(1-1 구조도 카드 · position:absolute)와 이름이 겹치면 그 규칙이 묻어 온다. 카드 그림은 다른 탭의 `media/` 그림을 빌려 쓰고, 새 그림은 AI 파이프라인 카드 둘의 `media/work-ai-pipeline.webp` · `media/work-ai-motions.webp`(12-08)와 당시 게임 화면 `media/hist-*.jpg` 12장(12-20)이다. 보여 줄 화면이 없는 일은 `work.js` 의 `FIG`(큰 숫자 + 도형)로 그리고, 카드 표의 그림 칸에 그 이름을 적는다. 카드에는 날짜를 적지 않는다(12-20 — 표의 날짜는 자리 잡기에만 쓴다). 시안은 `_lab_worktab_lanes5.html`(작업용). 같은 날 그 아래 상위 탭 「링크 모음」(`#p-misc` · `.lk-*` · `media/link-*.jpg`)을 뺐다 — DEV LOG와 포트폴리오 홈은 12-15부터 상단 메뉴 오른쪽에 한 번씩만 둔다. 옛 `#misc` 는 첫 화면으로 간다.
 
 MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js` · `mo-player.js` · `mo-tech.js` 는 각자 IIFE 안에서 끝난다.
 2026-12-03 NOX 서버 · 슈팅 서버 두 상위 탭을 「MO 서버」 하나로 합치며 판 여닫기 · 주소를 `tabs.js` 로 모았다 —
