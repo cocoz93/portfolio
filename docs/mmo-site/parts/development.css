@@ -23,6 +23,8 @@
 .bb-btn svg[hidden]{display:none}
 .bb-slider{min-width:44px;flex:1;accent-color:#eab47c;cursor:pointer;height:15px}
 .bb-time{font:500 12px var(--mono);white-space:nowrap;min-width:7.2ch}
+#devsub .subnav{flex-wrap:wrap;row-gap:14px}
+#chapters .chapter[aria-controls="dev-over-the-fence"]{white-space:normal;word-break:keep-all;text-wrap:balance;line-height:1.55;text-underline-offset:5px}
 @media(min-width:1280px){#devsub{display:none}}
 @media(max-width:1279px){.bb-theatre{max-width:1040px}}
 @media(max-width:650px){.bb-theatre{margin:16px 0}
@@ -31,11 +33,11 @@
 .bb-byline{font-size:.64rem}
 .bb-controls{gap:5px;padding:0 5px}}
 /* 12-07 Snow Derby 도 Burrow Bound · 3D MMORPG(projecth.css)와 같은 양식 — 크기 규칙 · 장면 카드(.bb-chapters)를 같이 쓴다(panel-development.html 주석) */
-#dev-burrowbound,#dev-snow-derby{max-width:1450px;margin:clamp(22px,3vw,48px) auto 24px}
+#p-development > .bb-theatre{max-width:1450px;margin:clamp(22px,3vw,48px) auto 24px}
 /* 넓은 화면에선 판을 왼쪽에 붙인다(2026-12-09 · 3D MMORPG #ph-reel 도 같이) — 가운데 두면 1920 에서 제목 왼쪽 끝이 365px 로, 개발이력 · 게임 소개 290 과 달라 탭을 바꿀 때마다 튀었다 */
-@media(min-width:1280px){#dev-burrowbound,#dev-snow-derby{margin-left:0}}
-#dev-burrowbound h1,#dev-snow-derby h1{font-size:clamp(35px,3.05vw,54px);font-weight:820;letter-spacing:-.065em}
-#dev-burrowbound .bb-intro,#dev-snow-derby .bb-intro{font-size:clamp(18px,1.53vw,26px);font-weight:650;letter-spacing:-.034em;margin:10px 0 24px;color:#dae2ec}
+@media(min-width:1280px){#p-development > .bb-theatre{margin-left:0}}
+#p-development > .bb-theatre h1{font-size:clamp(35px,3.05vw,54px);font-weight:820;letter-spacing:-.065em}
+#p-development > .bb-theatre .bb-intro{font-size:clamp(18px,1.53vw,26px);font-weight:650;letter-spacing:-.034em;margin:10px 0 24px;color:#dae2ec}
 .bb-screening{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,21vw,330px);gap:clamp(16px,1.55vw,26px);align-items:start}
 .bb-film-column{min-width:0}
 .bb-film-column .bb-player{box-shadow:0 12px 30px #070a113b;border-color:#424650}
@@ -54,11 +56,13 @@
 .bb-card-copy strong{display:block;color:#e9edf3;font-weight:750;letter-spacing:-.05em;line-height:1.28;font-size:clamp(15px,1.2vw,19px)}
 .bb-chapters [aria-current=true] strong{color:#f6c58d}
 .bb-card-copy small{display:block;color:#9caac0;line-height:1.35;font-size:13px;letter-spacing:-.03em;margin-top:5px}
+#dev-over-the-fence .bb-card-copy{word-break:keep-all;text-wrap:balance}
 @media(max-width:1199px){.bb-screening{grid-template-columns:minmax(0,1fr) clamp(228px,26vw,280px)}}
 @media(max-width:780px){
-  #dev-burrowbound,#dev-snow-derby{margin:18px auto}
-  #dev-burrowbound h1,#dev-snow-derby h1{font-size:34px}
-  #dev-burrowbound .bb-intro,#dev-snow-derby .bb-intro{font-size:clamp(14px,3.8vw,19px);line-height:1.4;margin:8px 0 17px}
+  #p-development > .bb-theatre{margin:18px auto}
+  #p-development > .bb-theatre h1{font-size:34px}
+  #p-development #dev-over-the-fence h1{font-size:min(9.6vw,34px)}
+  #p-development > .bb-theatre .bb-intro{font-size:clamp(14px,3.8vw,19px);line-height:1.4;margin:8px 0 17px}
   .bb-screening{display:block}
   .bb-chapters{margin-top:22px;gap:3px}
   .bb-chapters h2{font-size:14px;margin:0 0 4px;padding-bottom:9px}
@@ -68,8 +72,8 @@
 /* 키 작은 창(1366×650 = 1366×768 노트북 · 1536×730 = 1536×864 노트북) — 두 판 다 문서가 창보다 40 · 48 길었다(Burrow Bound 는 12-07 전부터 690 > 650 · 778 > 730 · Snow Derby 는 이 양식으로 옮기며 같아짐).
    영상 크기는 그대로 두고 위아래 여백만 줄인다 — 판 위 41 → 16 · 소개 줄 아래 24 → 14 · 판 아래 24 → 8 */
 @media(min-width:781px) and (max-height:760px){
-  #dev-burrowbound,#dev-snow-derby{margin-top:16px;margin-bottom:8px}
-  #dev-burrowbound .bb-intro,#dev-snow-derby .bb-intro{margin-bottom:14px}
+  #p-development > .bb-theatre{margin-top:16px;margin-bottom:8px}
+  #p-development > .bb-theatre .bb-intro{margin-bottom:14px}
 }
 /* 영상 아래 장면 설명 한 줄 — 지금 장면의 data-note 로 바뀐다(development.js). 글꼴은 Burrow Bound 「처음 소개 영상 보기」 · 3D MMORPG 제작 표기 줄과 같게 */
 .derby-note{margin:12px 0 0;min-height:1.5em;color:#a5b5c9;font-size:14px;font-weight:600;line-height:1.5;word-break:keep-all}
