@@ -140,7 +140,7 @@
     const sides=root.querySelectorAll('.wk-peek'),copies=[...root.querySelectorAll('.wk-short')];
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     const scenes={
-      mmo:[[0,'게임 플레이']],
+      mmo:[[0,'필드 보스'],[6.6,'초가마을'],[10.1,'세 직업 사냥'],[14.7,'거래'],[17.1,'장비 착용'],[18.8,'1:1 결투'],[20.9,'들판'],[22.2,'광산'],[23.5,'바닷속 마을'],[24.8,'폐허'],[26.1,'한 맵에 400명 (시험 캐릭터)']],
       '3d':[[0,'마법사 · Star Fall'],[1.33,'마법사 · Void Ray'],[3.67,'마법사 · Black Hole'],[7.17,'검사 · 빙검 횡단']],
       nox:[[0,'NOX']], sh:[[0,'슈팅 플레이']],
       ai:[[0,'측정 · 수정 · 검증'],[3.9,'AI 도트 동작 생성']],
