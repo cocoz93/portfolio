@@ -6,7 +6,7 @@
   const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
   if(!board||!lh) return;
   const E=[
-   ['2026.12.19','고슴도치의 울타리 너머','울타리 너머 여행','작은 고슴도치의 여행 이야기','media/over-the-fence/poster.webp','#over-the-fence',0,[['12.19','울타리 밖 여행 영상']]],
+   ['2026.12.19','도치의 울타리','첫 여행','작은 고슴도치의 여행 이야기','media/over-the-fence/poster.webp?v=e2da945a50','#over-the-fence',0,[['12.19','울타리 밖 여행 영상']]],
    ['2026.12.18','2D MMORPG','무점검 업데이트','접속을 끊지 않고 존 서버 교체','rollout','#rollout',0,[['12.15','캐릭터를 새 존 서버로 이전'],['12.15','이전 중 장애 · 복구 시험'],['12.18','버프 · 재사용 시간 그대로 유지'],['12.18','DB 연결이 끊겨도 저장 재시도']]],
    ['2026.12.18','2D MMORPG','창고 · 강화 · 결투 · 장비','귓속말 · 친구 목록까지 새 컨텐츠 추가','media/ai-content/8-2-start.webp','#intro',0,[['12.11','귓속말 · 창고 20칸'],['12.16','장비 강화 · 친구 목록'],['12.17','1:1 결투'],['12.18','장비 칸 다섯 · 장비창']]],
    ['2026.12.17','AI 파이프라인','MMO 제작 공정','설계 · 구현 · 시험을 단계마다 승인','media/ai-content/3-map35-end.webp','#ai-content',0,[['12.10','봇 테스트를 명령 하나로 실행'],['12.14','거짓 통과 차단'],['12.15','단계별 사람 · 자동 승인'],['12.17','세 판 반복으로 흔들림 검사']]],
@@ -53,7 +53,7 @@
    ['2026.05.01','2D MMORPG','서버 골격','IOCP 서버와 게임 서버를 나눈 골격','media/client-console.jpg','#build',0,[['12.25','IOCP 서버와 게임 서버를 나눔'],['12.27','세션과 플레이어를 분리'],['05.01','에코 더미로 송수신 검증']]],
   ];
 
-  const LANE={'2D MMORPG':0,'3D MMORPG':0,'NOX 서버':1,'슈팅 서버':1,'Burrow Bound':2,'Snow Derby':2,'고슴도치의 울타리 너머':2,'AI 파이프라인':2,'ServerCore':'core'};
+  const LANE={'2D MMORPG':0,'3D MMORPG':0,'NOX 서버':1,'슈팅 서버':1,'Burrow Bound':2,'Snow Derby':2,'도치의 울타리':2,'AI 파이프라인':2,'ServerCore':'core'};
   const CORE='<svg width="56" height="40" viewBox="0 0 150 92" aria-hidden="true"><g fill="none" stroke="#46b1ff" stroke-width="5"><path d="M75 8 128 34 75 60 22 34Z" fill="#183457"/><path d="M22 34v20l53 26 53-26V34"/></g></svg>';
   const PH='<svg width="64" height="44" viewBox="0 0 150 100" aria-hidden="true"><g fill="none" stroke="#3d5a85" stroke-width="4"><path d="M75 6 128 32 75 58 22 32Z" fill="#14233a"/><path d="M22 32v14l53 26 53-26V32M22 58v14l53 26 53-26V58"/></g></svg>';
   /* 화면이 없는 일은 큰 숫자 하나와 간단한 그림으로 — [숫자, 설명, 그림(400×225 가운데 x 222~380 · y 52~188)] */
