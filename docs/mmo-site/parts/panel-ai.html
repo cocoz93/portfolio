@@ -1,7 +1,8 @@
 <section class="panel" id="p-ai" role="tabpanel" aria-label="AI 파이프라인" hidden>
   <div class="subtabs" id="aisub">
     <nav class="subnav" aria-label="AI 파이프라인 사례">
-      <button class="subtab act" type="button" data-case="ai" aria-controls="ai-mmo-case" aria-current="page">MMO 성능 공정</button>
+      <button class="subtab act" type="button" data-case="ai-overview" aria-controls="ov-case" aria-current="page">개요</button>
+      <button class="subtab" type="button" data-case="ai" aria-controls="ai-mmo-case">MMO 성능 공정</button>
       <button class="subtab" type="button" data-case="ai-content" aria-controls="ac-case">구현과 검증</button>
       <button class="subtab" type="button" data-case="ai-item" aria-controls="it-case">아이템</button>
       <button class="subtab" type="button" data-case="ai-art" aria-controls="ai-artwork">스프라이트</button>
@@ -9,6 +10,12 @@
       <button class="subtab" type="button" data-case="ai-skill" aria-controls="sk-case">스킬</button>
     </nav>
   </div>
+  <section id="ov-case" class="ai-case" hidden><header><h1>게임 제작 AI 파이프라인</h1></header><div class="aiov"><div class="aiov-l"><section class="aiov-c"><div class="aiov-b">
+<ol class="aiov-st" style="--k:1"><li>신뢰성 확보</li><li>실측</li><li>개선</li><div class="aiov-lp"><span>반복</span></div></ol>
+<div class="aiov-r"><h2><button type="button" data-to="ai"><i>1</i><span>로직 성능 자가개선</span></button></h2><div class="aiov-v"><strong>59%</strong><div><p>틱 처리 시간 단축</p><small>NOX · 7회차</small></div></div></div></div></section><section class="aiov-c"><div class="aiov-b">
+<ol class="aiov-st" style="--k:0"><li>AI 구현 · 수정</li><li>기계 판정</li><li>검수</li><div class="aiov-lp"><span>불합격이면<br>다시</span></div></ol>
+<div class="aiov-r"><h2><button type="button" data-to="ai-content"><i>2</i><span>컨텐츠 구현 / 디버그 재현 및 수정</span></button></h2><div class="aiov-v"><strong>0줄</strong><div><p>사람이 고친 코드</p><small>컨텐츠 8건</small></div></div></div></div></section></div>
+<div class="aiov-h"><b><i>3</i><span>파이프라인 <br>한계 점검</span></b><div><em>준비 중</em><p>신규 모델이 나올 때마다 1·2에서 AI가 맡는 공정을 더 늘릴 수 있는지 점검</p></div></div></div></section>
   <section id="ai-mmo-case" class="ai-case">
     <header><h1>서버 성능 분석, 최적화 자동화</h1></header>
     <div class="amc-grid">

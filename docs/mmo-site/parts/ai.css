@@ -12,3 +12,29 @@
   :is(#p-ai,#p-rollout) header h1{font-size:clamp(21px,5.4vw,27px)}
   :is(#p-ai,#p-rollout) header h1::before{display:none}
 }
+
+/* AI 탭 「개요」(12-21) — 1 로직 성능 자가개선 · 2 컨텐츠 구현 / 디버그 재현 및 수정 두 카드를 3 파이프라인 한계 점검 점선 테두리가 감싼다.
+   카드 안은 왼쪽 세로 단계 · 오른쪽 큰 제목. 3 제목은 1 제목과 같은 높이(--ct). 맨 위 「개요」 목차 줄(data-solo)은 묶음 제목처럼 크게. 시안 _lab_ai_ov18.html */
+@media(min-width:1280px){.chapter-list[data-solo] .chapter{font:780 clamp(21px,1.6vw,26px)/1.3 var(--sans);letter-spacing:-.025em;color:#eef4fd}.chapter-list[data-solo] .chapter[aria-current]{color:#a4dcff}}
+#ov-case .aiov{--w:clamp(150px,11.5vw,200px);--h:clamp(36px,5.2vh,50px);--g:clamp(18px,3vh,30px);--cp:clamp(24px,2.4vw,40px);--cg:clamp(110px,9vw,170px);--fp:clamp(16px,1.6vw,26px);--tf:clamp(23px,1.95vw,34px);--ct:clamp(16px,2.8vh,30px);display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,19vw,300px);column-gap:clamp(22px,2.4vw,40px);align-items:start;max-width:1320px;font-family:var(--sans);border:1.5px dashed #4f6383;border-radius:16px;padding:var(--fp)}
+#ov-case .aiov-h{padding-top:calc(var(--ct) + 1px)}#ov-case .aiov-h b{display:flex;white-space:nowrap;font:800 var(--tf)/1.22 var(--sans);letter-spacing:-.045em;color:#eef4fd}#ov-case .aiov-h b i{flex:none;width:1.05em;margin:0}#ov-case .aiov-h div{margin:14px 0 0 calc(var(--tf)*1.05)}#ov-case .aiov-h em{display:inline-block;padding:5px 8px;border-radius:5px;background:#33415e;color:#dbe6f7;font:700 12.5px/1 var(--sans);font-style:normal}#ov-case .aiov-h p{margin:12px 0 0;font:500 clamp(14px,1vw,16.5px)/1.45 var(--sans);letter-spacing:-.025em;color:#a9b8cc;word-break:keep-all}
+#ov-case .aiov-l{display:grid;gap:clamp(14px,2.2vh,22px)}
+#ov-case .aiov-c{background:#0b111d;border:1px solid #3f4d6b;border-radius:12px;padding:var(--ct) var(--cp);box-shadow:0 20px 42px -24px #000}
+#ov-case .aiov-c h2{margin:0;font:800 var(--tf)/1.22 var(--sans);letter-spacing:-.045em}#ov-case .aiov-c h2 i{display:inline-block;width:1.05em;margin:0}#ov-case .aiov-c h2 button{all:unset;cursor:pointer;color:#eef4fd;display:flex}#ov-case .aiov-c h2 button:hover span{text-decoration:underline;text-underline-offset:6px}#ov-case .aiov i{font-style:normal;color:#6cc7ff;margin-right:.45em}
+#ov-case .aiov-b{display:grid;grid-template-columns:var(--w) 1fr;column-gap:var(--cg);align-items:start}
+#ov-case .aiov-st{position:relative;list-style:none;margin:0;padding:0;display:grid;row-gap:var(--g)}
+#ov-case .aiov-st li{position:relative;height:var(--h);box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #34495f;border-radius:9px;background:#0f1a2b;font:700 clamp(15px,1.1vw,18px)/1 var(--sans);letter-spacing:-.03em;color:#d8e2ef;white-space:nowrap}
+#ov-case .aiov-st li+li::before{content:"";position:absolute;left:50%;top:calc(-1*var(--g) + 4px);height:calc(var(--g) - 10px);border-left:1.6px solid #4aa8f0}
+#ov-case .aiov-st li+li::after{content:"";position:absolute;left:calc(50% - 5px);top:-7px;border:5px solid transparent;border-top:7px solid #4aa8f0;border-bottom:0}
+#ov-case .aiov-lp{position:absolute;left:calc(100% + 1px);width:22px;top:calc(var(--k)*(var(--h) + var(--g)) + var(--h)/2);height:calc((2 - var(--k))*(var(--h) + var(--g)));border:1.6px dashed #f5b13d;border-left:0;border-radius:0 9px 9px 0}
+#ov-case .aiov-lp::before{content:"";position:absolute;left:-1px;top:-6px;border:5.5px solid transparent;border-right:8px solid #f5b13d;border-left:0}
+#ov-case .aiov-lp span{position:absolute;left:32px;top:50%;transform:translateY(-50%);line-height:1.35!important;font:700 clamp(13px,.92vw,15px)/1 var(--sans);letter-spacing:-.025em;color:#f5b13d;white-space:nowrap}
+#ov-case .aiov-r{white-space:nowrap}#ov-case .aiov-v{display:flex;align-items:center;gap:12px;margin:clamp(12px,2vh,18px) 0 0 1.05em;margin-left:clamp(24px,2.05vw,36px)}#ov-case .aiov-r strong{font:800 clamp(30px,2.4vw,42px)/1 var(--sans);letter-spacing:-.045em;color:#6cc7ff}#ov-case .aiov-r p{margin:0;font:700 clamp(15.5px,1.15vw,19px)/1.3 var(--sans);letter-spacing:-.03em;color:#e3ebf6}#ov-case .aiov-r small{display:block;margin-top:4px;font:500 clamp(13px,.92vw,15px)/1.4 var(--sans);color:#8ea0b8}
+
+
+
+
+
+#ov-case button:focus-visible{outline:2px solid #80d2ff;outline-offset:3px}
+@media(max-width:600px){#ov-case .aiov{--w:128px}#ov-case .aiov-r,#ov-case .aiov-r p{white-space:normal}#ov-case .aiov-h{order:-1;padding:0 0 18px calc(var(--cp) + 1px)}#ov-case .aiov-h b br{display:none}#ov-case .aiov-h div{margin-left:0}#ov-case .aiov-b{grid-template-columns:1fr;row-gap:24px}#ov-case .aiov-r{order:-1}#ov-case .aiov-st{margin-right:96px}}
+@media(max-width:860px){#ov-case .aiov{grid-template-columns:1fr;gap:0}}

@@ -25,7 +25,7 @@
   const games=Array.from(document.querySelectorAll("#devsub [data-game]"));
   let game="burrowbound";
   const cases=Array.from(document.querySelectorAll("#aisub [data-case]"));
-  let aiCase="ai";
+  let aiCase="ai-overview";
   const subbar=document.getElementById("subtabs");
   let top="work", sub="intro";   /* 첫 화면 = 히스토리(12-07 · 그 전엔 MMORPG 소개 · 11-17 전엔 전체 구조). sub 는 MMORPG 를 열 때의 기본 하위 탭 */
   let moPage="mo";   /* MO 에서 연 보기 — 위 머리 주석 */
@@ -149,8 +149,9 @@
   for(const {button,views} of mmoGroups) addGroup("mmo",views.length ? views : [button],button);
   for(const button of moTops) addGroup("mo",button.dataset.mo==="mo-tech" ? moSubs : [button],button);
   /* AI 는 첫 단추(MMO 성능 공정)만 서버 성능, 나머지는 게임별 제작 묶음. 다른 게임이 들어오면 「MO 게임 제작」처럼 묶음을 하나 더 만든다 */
-  addGroup("ai",cases.slice(0,1),{textContent:"서버 성능"});
-  addGroup("ai",cases.slice(1),{textContent:"MMORPG 제작"});
+  addGroup("ai",cases.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — 묶음 제목 없이 맨 위(크기는 ai.css) */
+  addGroup("ai",cases.slice(1,2),{textContent:"서버 성능"});
+  addGroup("ai",cases.slice(2),{textContent:"MMORPG 제작"});
   addGroup("development",games);
 
   /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */
@@ -294,6 +295,8 @@
   }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
   cases.forEach(button=>button.addEventListener("click",()=>{top="ai"; aiCase=button.dataset.case; paint();}));
+  /* 개요 카드 제목을 누르면 그 칸으로 — data-to = 하위 탭 data-case */
+  document.querySelectorAll("#ov-case [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="ai"; aiCase=b.dataset.to; paint();}));
   /* 묶음 · 보기 · 전체 구조 안의 NOX · 슈팅 단추 모두 제 data-mo 를 연다. */
   for(const button of [...moTops,...moSubs,...moSwitch]) button.addEventListener("click",function(){
     if(scrollY>0) scrollTo(0,0);
