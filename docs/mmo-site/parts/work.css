@@ -63,7 +63,7 @@
   transform-origin:0 0;mask-image:linear-gradient(90deg,transparent,#000 17%)}
 .wk-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* 영상에 새겨진 자막은 카드의 장면명과 겹치므로 화면 밖으로 뺀다. */
-.wk-feature:is([data-k="3d"],[data-k="burrow"]) .wk-video{height:112%;object-position:center top}
+.wk-feature[data-k="burrow"] .wk-video{height:112%;object-position:center top}
 .wk-face{position:relative;display:flex;align-items:center;height:100%}
 .wk-feature[inert] .wk-face{opacity:0}
 .wk-shade{position:absolute;inset:0;pointer-events:none;
@@ -78,6 +78,13 @@
 .wk-go{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:clamp(17px,2.6cqw,36px);
   font-size:clamp(15px,1.62cqw,19px);font-weight:700;color:#7acbff;letter-spacing:-.025em;line-height:1.35;min-height:45px;text-shadow:none;text-decoration:none}
 .wk-go span{font-size:18px}
+/* 3D 영상에서 왼쪽으로 구르는 궁수까지 보이도록 제목 뒤 그늘을 좁힌다. */
+@media(min-width:961px){
+ .wk-feature[data-k="3d"] .wk-shade{background:linear-gradient(90deg,#0a1220 19%,#0a1220ee 26%,#0a122098 33%,#0a12201a 42%,#0a122008 58%),linear-gradient(0deg,#04081299,transparent 18%)}
+}
+@media(min-width:761px) and (max-width:960px){
+ .wk-feature[data-k="3d"] .wk-shade{background:linear-gradient(90deg,#0a1220 22%,#0a1220ef 28%,#0a122077 37%,#0a122008 46%),linear-gradient(0deg,#04081299,transparent 18%)}
+}
 @media(min-width:761px){
  .wk-feature[data-k="ai"] .wk-video{object-fit:contain}
  .wk-feature[data-k="ai"] .wk-shade{background:linear-gradient(90deg,#0a1220 31%,#0a1220cc 34%,transparent 46%),linear-gradient(0deg,#030914ba,transparent 22%)}

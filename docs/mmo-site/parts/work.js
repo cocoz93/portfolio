@@ -141,13 +141,13 @@
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     const scenes={
       mmo:[[0,'필드 보스'],[6.6,'초가마을'],[10.1,'세 직업 사냥'],[14.7,'거래'],[17.1,'장비 착용'],[18.8,'1:1 결투'],[20.9,'들판'],[22.2,'광산'],[23.5,'바닷속 마을'],[24.8,'폐허'],[26.1,'한 맵에 400명 (시험 캐릭터)']],
-      '3d':[[0,'마법사 · Star Fall'],[1.33,'마법사 · Void Ray'],[3.67,'마법사 · Black Hole'],[7.17,'검사 · 빙검 횡단']],
+      '3d':[[0,'성기사 · 도약'],[1.55,'성기사 · 끌어당기기'],[2.3,'성기사 · 회전 베기'],[4,'궁수 · 화살비'],[5.9,'궁수 · 구르기'],[6.77,'궁수 · 집중 사격'],[8.45,'궁수 · 부채꼴 연사'],[10.4,'마법사 · 블랙홀'],[14,'검사 · 광역 빙결']],
       nox:[[0,'NOX']], sh:[[0,'슈팅 플레이']],
       ai:[[0,'측정 · 수정 · 검증'],[3.9,'AI 도트 동작 생성']],
       burrow:[[0,'Burrow Bound']], snow:[[0,'Snow Derby']]
     };
     // 양옆에 보일 위치를 원본 영상 폭에 대한 비율로 지정한다.
-    const focus={mmo:.51,'3d':.77,nox:.69,sh:.38,ai:.76,burrow:.73,snow:.47};
+    const focus={mmo:.51,'3d':.52,nox:.69,sh:.38,ai:.76,burrow:.73,snow:.47};
     const wrap=i=>(i+dots.length)%dots.length;
     const duration=620/1.8;
     let current=0,requested=0,indie=games[0].dataset.k;
@@ -161,7 +161,7 @@
     function makeCard(copy){
       const key=copy.dataset.k,el=template.cloneNode(true);
       const box=el.querySelector('.wk-vbox'),video=box.querySelector('video'),face=el.querySelector('.wk-face');
-      const ratio=(key==='ai'?1.6:16/9)*(key==='3d'||key==='burrow'?1.12:1);
+      const ratio=key==='3d'?2:(key==='ai'?1.6:16/9)*(key==='burrow'?1.12:1);
       el.dataset.k=key;
       box.style.setProperty('--ratio',ratio);
       video.muted=true;
