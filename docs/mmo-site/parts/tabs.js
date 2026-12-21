@@ -23,7 +23,7 @@
   /* 묶음 단추와 그 안의 보기. 3D MMO는 하위 보기 없이 단추가 곧 보기다. */
   const mmoGroups=Array.from(mmoSel.querySelectorAll("[data-mmo]"),button=>({button,views:subs.filter(view=>view.dataset.in===button.dataset.mmo)}));
   const games=Array.from(document.querySelectorAll("#devsub [data-game]"));
-  let game="burrowbound";
+  let game="development";   /* 인디게임 첫 화면 = 개요(12-21) */
   const cases=Array.from(document.querySelectorAll("#aisub [data-case]"));
   let aiCase="ai-overview";
   const subbar=document.getElementById("subtabs");
@@ -152,7 +152,8 @@
   addGroup("ai",cases.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — 묶음 제목 없이 맨 위(크기는 ai.css) */
   addGroup("ai",cases.slice(1,2),{textContent:"서버 성능"});
   addGroup("ai",cases.slice(2),{textContent:"MMORPG 제작"});
-  addGroup("development",games);
+  addGroup("development",games.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — AI 탭과 같게 */
+  addGroup("development",games.slice(1));
 
   /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */
   function syncChapters(){
@@ -294,6 +295,8 @@
     top="mmo"; sub=t.dataset.sub || t.dataset.mmo; paint();
   }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
+  /* 개요 그림을 누르면 그 게임으로 — data-to = 하위 탭 data-game */
+  document.querySelectorAll("#dev-overview [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="development"; game=b.dataset.to; paint();}));
   cases.forEach(button=>button.addEventListener("click",()=>{top="ai"; aiCase=button.dataset.case; paint();}));
   /* 개요 카드 제목을 누르면 그 칸으로 — data-to = 하위 탭 data-case */
   document.querySelectorAll("#ov-case [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="ai"; aiCase=b.dataset.to; paint();}));
@@ -315,8 +318,8 @@
     /* 옛 1-3 주소(#optimization · #optimization-<그림>)는 1-2 를 열고 핵심 최적화 판까지 내려 준다 */
     else if(h0==="optimization"||h0.indexOf("optimization-")===0){ top="mmo"; sub="bneck"; toOpt=true; }
     else if(cases.some(button=>button.dataset.case===h0)){top="ai"; aiCase=h0;}
-    else if(h0==="development" || games.some(button=>button.dataset.game===h0)){
-      top="development"; game=h0==="development" ? "burrowbound" : h0;
+    else if(games.some(button=>button.dataset.game===h0)){
+      top="development"; game=h0;
     }
     /* MO 서버(12-03) — 옛 주소 #mo(녹스 소개) · #shooter(슈팅 소개) · ?mo=build#mo · ?mo=bneck#mo(옛 하위 탭 · mo.js 가 읽던 것)는 그대로 열고,
        새 주소 #mo-tech(전체 구조) · #mo-bneck(병목 개선 · 12-07 부터 따로 선 보기 — 그 전엔 같은 화면을 거기까지 내렸다) · #shooter-tech */

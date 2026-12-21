@@ -1,7 +1,18 @@
 <section class="panel" id="p-development" role="tabpanel" aria-label="인디게임" hidden>
-<div class="subtabs" id="devsub"><nav class="subnav" aria-label="개발 중인 인디게임"><button class="subtab act" type="button" lang="en" data-game="burrowbound" aria-controls="dev-burrowbound" aria-current="page">Burrow Bound</button><button class="subtab" type="button" lang="en" data-game="snow-derby" aria-controls="dev-snow-derby">Snow Derby</button><button class="subtab" type="button" data-game="over-the-fence" aria-controls="dev-over-the-fence">도치의 울타리</button><button class="subtab" type="button" data-game="wintergame" aria-controls="dev-wintergame">겨울나기</button><button class="subtab" type="button" data-game="zoo-break" aria-controls="dev-zoo-break">동물원 대탈출</button></nav></div>
-<article id="dev-burrowbound" class="bb-theatre" data-duration="42.64" aria-label="Burrow Bound 게임플레이">
-<header><div class="bb-titleline"><h1 lang="en">Burrow Bound</h1><span class="bb-byline" lang="ko">버러우 바운드</span><span class="bb-status">개발 중</span></div>
+<div class="subtabs" id="devsub"><nav class="subnav" aria-label="인디게임"><button class="subtab act" type="button" data-game="development" aria-controls="dev-overview" aria-current="page">개요</button><button class="subtab" type="button" lang="en" data-game="burrowbound" aria-controls="dev-burrowbound">Burrow Bound</button><button class="subtab" type="button" lang="en" data-game="snow-derby" aria-controls="dev-snow-derby">Snow Derby</button><button class="subtab" type="button" data-game="over-the-fence" aria-controls="dev-over-the-fence">도치의 울타리</button><button class="subtab" type="button" data-game="wintergame" aria-controls="dev-wintergame">겨울나기</button><button class="subtab" type="button" data-game="zoo-break" aria-controls="dev-zoo-break">동물원 대탈출</button></nav></div>
+<!-- 개요(12-21) — 게임만 나열하면 마무리를 못 짓는 것처럼 보여 용도(그림체 시험 · 기획 아이디어)를 먼저 말한다. 제목은 게임 이름이 아니라 그림체. 같은 까닭으로 게임마다 붙어 있던 「개발 중」도 뺐다 -->
+<section id="dev-overview" aria-label="인디게임 개요">
+<header><h1>인디게임</h1><p>그림체가 어디까지 되는지 시험하고, 기획 아이디어를 플레이되는 형태로 남기는 곳</p></header>
+<div class="ig">
+  <button type="button" class="ig-c" data-to="burrowbound"><img src="media/indie-overview/burrowbound.webp" alt="" width="600" height="800"><b>도트</b><small>Burrow Bound</small><span>벌레가 불빛을 따라오는 땅굴 생존</span></button>
+  <button type="button" class="ig-c" data-to="snow-derby"><img src="media/indie-overview/snow-derby.webp" alt="" width="600" height="800"><b>고해상도 도트</b><small>Snow Derby</small><span>꼴찌가 선두를 눈사람으로 만드는 레이스</span></button>
+  <button type="button" class="ig-c" data-to="over-the-fence"><img src="media/indie-overview/over-the-fence.webp" alt="" width="600" height="800"><b>색연필 그림책</b><small>도치의 울타리</small><span>짐을 싸 주면 혼자 다녀오는 고슴도치 여행</span></button>
+  <button type="button" class="ig-c" data-to="wintergame"><img src="media/indie-overview/wintergame.webp" alt="" width="600" height="800"><b>먹선과 불빛</b><small>겨울나기</small><span>붙으면 따뜻하고 혼자면 어는 협동 생존</span></button>
+  <button type="button" class="ig-c" data-to="zoo-break"><img src="media/indie-overview/zoo-break.webp" alt="" width="600" height="800"><b>3D 야간 조명</b><small>동물원 대탈출</small><span>동물을 풀어 경비를 따돌리는 탈출극</span></button>
+</div>
+</section>
+<article id="dev-burrowbound" class="bb-theatre" data-duration="42.64" hidden aria-label="Burrow Bound 게임플레이">
+<header><div class="bb-titleline"><h1 lang="en">Burrow Bound</h1><span class="bb-byline" lang="ko">버러우 바운드</span></div>
 <p class="bb-intro">곤충과 벌레, 배신이 난무하는 땅굴속에서 살아남기</p></header>
 <div class="bb-screening">
   <div class="bb-film-column">
@@ -33,7 +44,7 @@
      옛 판은 영상 오른쪽 200px 칸에 그림만 든 장면 칸 다섯(글자는 그림 위) · 한글 이름 줄 없음이라 탭을 옮기면 제목 높이 · 영상 크기 · 목록 모양이 같이 바뀌었다.
      장면 설명(data-note)은 영상 아래 한 줄(.derby-note)에서 지금 장면에 맞춰 바뀐다(development.js) — 이 영상엔 자막이 없어 Burrow Bound 의 박힌 자막 몫. 카드엔 장면 이름만 -->
 <article id="dev-snow-derby" class="bb-theatre" data-duration="16" hidden aria-label="Snow Derby 게임플레이">
-<header><div class="bb-titleline"><h1 lang="en">Snow Derby</h1><span class="bb-byline" lang="ko">스노우 더비</span><span class="bb-status">개발 중</span></div>
+<header><div class="bb-titleline"><h1 lang="en">Snow Derby</h1><span class="bb-byline" lang="ko">스노우 더비</span></div>
 <p class="bb-intro">꼴찌가 옆 레일의 선두를 눈사람으로 만드는 6인 눈싸움 레이스</p></header>
 <div class="bb-screening">
   <div class="bb-film-column">
@@ -66,7 +77,7 @@
 </div>
 </article>
 <article id="dev-over-the-fence" class="bb-theatre" data-duration="35" hidden aria-label="도치의 울타리 게임 소개">
-<header><div class="bb-titleline"><h1>도치의 울타리</h1><span class="bb-status">개발 중</span></div>
+<header><div class="bb-titleline"><h1>도치의 울타리</h1></div>
 <p class="bb-intro">처음엔 대문까지만 가려고 했다. 그다음엔 골목 끝까지.</p></header>
 <div class="bb-screening">
   <div class="bb-film-column">
@@ -94,7 +105,7 @@
 </div>
 </article>
 <article id="dev-wintergame" class="bb-theatre" data-duration="33.98" hidden aria-label="겨울나기 게임플레이">
-<header><div class="bb-titleline"><h1>겨울나기</h1><span class="bb-status">개발 중</span></div>
+<header><div class="bb-titleline"><h1>겨울나기</h1></div>
 <p class="bb-intro">혼자면 얼고 붙으면 따뜻한, 작은 동물 넷의 겨울 일곱 밤</p></header>
 <div class="bb-screening">
   <div class="bb-film-column">
@@ -127,7 +138,7 @@
 </div>
 </article>
 <article id="dev-zoo-break" class="bb-theatre" data-duration="20" hidden aria-label="동물원 대탈출 게임플레이">
-<header><div class="bb-titleline"><h1>동물원 대탈출</h1><span class="bb-status">개발 중</span></div>
+<header><div class="bb-titleline"><h1>동물원 대탈출</h1></div>
 <p class="bb-intro">친구들을 풀어 주며 경비를 따돌리는 너구리의 야간 탈출극</p></header>
 <div class="bb-screening">
   <div class="bb-film-column">
