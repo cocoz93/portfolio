@@ -157,6 +157,7 @@
     q('.bx-ba s').textContent = f(x); q('.bx-ba b').textContent = f(y);
     q('.bx-sub').textContent = all ? '' : d.note || ''; q('.bx-sub').hidden = all || !d.note;
     q('.bx-m').textContent = all ? '한 번에 한 곳만 고치고 다시 쟀다. 패킷 대조를 통과한 것만 남겼다' : d.fix;
+    if(all){ const w=document.createElement('div'); w.className='mbk-who'; w.textContent='목표·규칙 승인 본인 · 병목 찾기·수정 AI · 채택은 측정 기준 통과분만'; q('.bx-m').append(w); }
     const why = q('.mbk-why'), dd = why.querySelectorAll('dd'); why.hidden = all;
     if (!all) { dd[0].innerHTML = d.at; dd[1].textContent = d.same; dd[2].innerHTML = `<code>${d.git}</code>`; }
     const pv = q('.bx-pg .p'), nx = q('.bx-pg .n');

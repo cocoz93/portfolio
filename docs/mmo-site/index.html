@@ -2037,6 +2037,8 @@ body.pop-hold #scene .chips{opacity:0}
 }
 @media (prefers-reduced-motion:reduce){.mbk .pu{animation:none}.mbk .rm0{transition:none}}
 .mbk-why code{font:600 .92em var(--mono);color:#dbe9fb;white-space:normal;overflow-wrap:anywhere}
+/* 59%를 누가 했나 — AI 탭 개요(.aiov-who)와 같은 문구 */
+.mbk-card .mbk-who{margin-top:10px; font-size:.92em; font-weight:600; color:#69bfff}
 :is(#p-ai,#p-rollout){margin-top:0}
 .ai-case,.ru-case{padding-top:clamp(18px,2.1vw,38px)}
 :is(#p-ai,#p-rollout) header{display:flex; gap:24px; justify-content:space-between; align-items:flex-end; margin-bottom:clamp(19px,1.65vw,30px)}
@@ -2077,6 +2079,8 @@ body.pop-hold #scene .chips{opacity:0}
 #ov-case button:focus-visible{outline:2px solid #80d2ff;outline-offset:3px}
 @media(max-width:600px){#ov-case .aiov{--w:128px}#ov-case .aiov-r,#ov-case .aiov-r p{white-space:normal}#ov-case .aiov-h{order:-1;padding:0 0 18px calc(var(--cp) + 1px)}#ov-case .aiov-h b br{display:none}#ov-case .aiov-h div{margin-left:0}#ov-case .aiov-b{grid-template-columns:1fr;row-gap:24px}#ov-case .aiov-r{order:-1}#ov-case .aiov-st{margin-right:96px}}
 @media(max-width:860px){#ov-case .aiov{grid-template-columns:1fr;gap:0}}
+/* 59%를 누가 했나 — 녹스 병목 개선 화면(.mbk-who)과 같은 문구 */
+#ov-case .aiov-r .aiov-who{margin:14px 0 0 clamp(24px,2.05vw,36px); font-size:14.5px; font-weight:600; line-height:1.5; letter-spacing:-.01em; color:#69bfff; word-break:keep-all}
 /* MMO 성능 공정과 존 서버 무점검 업데이트가 그림과 단계 카드의 기본 스타일을 공유한다. */
 :is(#p-ai,#p-rollout) :is(.ai-case,.ru-case){--acc:#6cc7ff}
 :is(#p-ai,#p-rollout) :is(.ai-case,.ru-case) header{margin-bottom:clamp(6px,.8vw,14px)}
@@ -2456,6 +2460,9 @@ body.pop-hold #scene .chips{opacity:0}
 @media(max-width:1020px){
   #ac-case .ex ol{grid-template-columns:1fr}
 }
+/* 제목 옆 공정 도구(GitHub Tools/Pipeline) 링크 */
+#ac-case .ac-src{margin-left:18px; font-size:16px; font-weight:600; letter-spacing:0; color:#69bfff; text-decoration:none; white-space:nowrap; vertical-align:middle}
+#ac-case .ac-src:hover{text-decoration:underline}
 #p-rollout #ru-case .amc-board{aspect-ratio:var(--aspect,1.82);max-width:calc((100vh - var(--nav-h) - 170px) * var(--aspect,1.82));container:ru-art / inline-size}
 #ru-case .storage.act{--t:#68dfb5;--l:#185545;--r:#2e876a;--pt:#0f292b;--pe:#62d3ad;--pg:#18403c;--fw:#297060;--s1:#113a33;--s2:#14503e;--g:#d8fff1}
 #ru-case .storage.act .glow{fill:#39ce99;opacity:.15}
@@ -4024,7 +4031,7 @@ body.pop-hold #scene .chips{opacity:0}
   </div>
   <section id="ov-case" class="ai-case" hidden><header><h1>게임 제작 AI 파이프라인</h1></header><div class="aiov"><div class="aiov-l"><section class="aiov-c"><div class="aiov-b">
 <ol class="aiov-st" style="--k:1"><li>신뢰성 확보</li><li>실측</li><li>개선</li><div class="aiov-lp"><span>반복</span></div></ol>
-<div class="aiov-r"><h2><button type="button" data-to="ai"><i>1</i><span>로직 성능 자가개선</span></button></h2><div class="aiov-v"><strong>59%</strong><div><p>틱 처리 시간 단축</p><small>NOX · 7회차</small></div></div></div></div></section><section class="aiov-c"><div class="aiov-b">
+<div class="aiov-r"><h2><button type="button" data-to="ai"><i>1</i><span>로직 성능 자가개선</span></button></h2><div class="aiov-v"><strong>59%</strong><div><p>틱 처리 시간 단축</p><small>NOX · 7회차</small></div></div><p class="aiov-who">목표·규칙 승인 본인 · 병목 찾기·수정 AI · 채택은 측정 기준 통과분만</p></div></div></section><section class="aiov-c"><div class="aiov-b">
 <ol class="aiov-st" style="--k:0"><li>AI 구현 · 수정</li><li>기계 판정</li><li>검수</li><div class="aiov-lp"><span>불합격이면<br>다시</span></div></ol>
 <div class="aiov-r"><h2><button type="button" data-to="ai-content"><i>2</i><span>컨텐츠 구현 / 디버그 재현 및 수정</span></button></h2><div class="aiov-v"><strong>0줄</strong><div><p>사람이 고친 코드</p><small>컨텐츠 8건</small></div></div></div></div></section></div>
 <div class="aiov-h"><b><i>3</i><span>파이프라인 <br>한계 점검</span></b><div><em>준비 중</em><p>신규 모델이 나올 때마다 1·2에서 AI가 맡는 공정을 더 늘릴 수 있는지 점검</p></div></div></div></section>
@@ -4071,7 +4078,7 @@ body.pop-hold #scene .chips{opacity:0}
         <section class="amc-res">
           <h3>실측 회차</h3>
           <a href="#mo-bneck" aria-label="NOX 7회차 기록 — 64방, 게임 스레드 1개에서 틱 처리 시간 59% 단축"><span><span class="nm">NOX · 7회차<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>64방 · 게임 스레드 1개</small></span><b><i>틱 처리 시간</i>59% 단축</b></a>
-          <a href="#bneck" aria-label="2D MMO 이전 기록 — 한 맵, 게임 스레드 1개에서 동접 200에서 5,000"><span><span class="nm">2D MMO · 이전 기록<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>한 맵 · 게임 스레드 1개</small></span><b><i>동접</i>200 → 5,000</b></a>
+          <a href="#bneck" aria-label="2D MMO 이전 기록 — 한 맵, 게임 스레드 1개, 단일 PC에서 동접 5,000"><span><span class="nm">2D MMO · 이전 기록<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>한 맵 · 게임 스레드 1개 · 단일 PC</small></span><b><i>동접</i>5,000</b></a>
           <p><span>Lyra</span><b>예정</b></p>
         </section>
       </aside>
@@ -4080,7 +4087,7 @@ body.pop-hold #scene .chips{opacity:0}
   
 
 <section id="ac-case" class="ai-case" hidden>
-<header><h1>컨텐츠 구현, 검증 자동화</h1></header>
+<header><h1>컨텐츠 구현, 검증 자동화<a class="ac-src" href="https://github.com/cocoz93/MMO_Zone/tree/main/Tools/Pipeline" target="_blank" rel="noopener">공정 도구 코드 ↗</a></h1></header>
 <div class="amc-grid">
 <div class="amc-board" aria-hidden="true"></div>
 <aside class="amc-card">
@@ -8801,6 +8808,7 @@ if(!pane.hidden) window.__crenderPlay();
     q('.bx-ba s').textContent = f(x); q('.bx-ba b').textContent = f(y);
     q('.bx-sub').textContent = all ? '' : d.note || ''; q('.bx-sub').hidden = all || !d.note;
     q('.bx-m').textContent = all ? '한 번에 한 곳만 고치고 다시 쟀다. 패킷 대조를 통과한 것만 남겼다' : d.fix;
+    if(all){ const w=document.createElement('div'); w.className='mbk-who'; w.textContent='목표·규칙 승인 본인 · 병목 찾기·수정 AI · 채택은 측정 기준 통과분만'; q('.bx-m').append(w); }
     const why = q('.mbk-why'), dd = why.querySelectorAll('dd'); why.hidden = all;
     if (!all) { dd[0].innerHTML = d.at; dd[1].textContent = d.same; dd[2].innerHTML = `<code>${d.git}</code>`; }
     const pv = q('.bx-pg .p'), nx = q('.bx-pg .n');

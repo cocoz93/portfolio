@@ -351,3 +351,5 @@
 }
 @media (prefers-reduced-motion:reduce){.mbk .pu{animation:none}.mbk .rm0{transition:none}}
 .mbk-why code{font:600 .92em var(--mono);color:#dbe9fb;white-space:normal;overflow-wrap:anywhere}
+/* 59%를 누가 했나 — AI 탭 개요(.aiov-who)와 같은 문구 */
+.mbk-card .mbk-who{margin-top:10px; font-size:.92em; font-weight:600; color:#69bfff}

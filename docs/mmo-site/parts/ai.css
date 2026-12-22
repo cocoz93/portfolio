@@ -38,3 +38,5 @@
 #ov-case button:focus-visible{outline:2px solid #80d2ff;outline-offset:3px}
 @media(max-width:600px){#ov-case .aiov{--w:128px}#ov-case .aiov-r,#ov-case .aiov-r p{white-space:normal}#ov-case .aiov-h{order:-1;padding:0 0 18px calc(var(--cp) + 1px)}#ov-case .aiov-h b br{display:none}#ov-case .aiov-h div{margin-left:0}#ov-case .aiov-b{grid-template-columns:1fr;row-gap:24px}#ov-case .aiov-r{order:-1}#ov-case .aiov-st{margin-right:96px}}
 @media(max-width:860px){#ov-case .aiov{grid-template-columns:1fr;gap:0}}
+/* 59%를 누가 했나 — 녹스 병목 개선 화면(.mbk-who)과 같은 문구 */
+#ov-case .aiov-r .aiov-who{margin:14px 0 0 clamp(24px,2.05vw,36px); font-size:14.5px; font-weight:600; line-height:1.5; letter-spacing:-.01em; color:#69bfff; word-break:keep-all}
