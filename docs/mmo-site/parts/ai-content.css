@@ -256,3 +256,17 @@
 @media(prefers-reduced-motion:reduce){
   :where(#p-ai) #dn svg{animation:none}
 }
+/* 구현과 검증 — 대표 사례 다섯 칸. 값의 출처 = 작업 기록 runs-ledger.md 「장비 강화」 */
+#ac-case .ex{margin-bottom:clamp(30px,3vw,52px)}
+#ac-case .ex h2{margin:0 0 14px;font:760 clamp(21px,1.6vw,28px)/1.2 var(--sans);letter-spacing:-.045em;color:#f1f5ff}
+#ac-case .ex ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#ac-case .ex li{margin:0;padding:16px;border:1px solid #29364b;border-radius:12px;background:#121a29;font-family:var(--sans);word-break:keep-all}
+#ac-case .ex li::before{content:none}
+#ac-case .ex li.re{border-color:#ffa23a}
+#ac-case .ex i{display:block;font:700 14px/1.2 var(--sans);color:#80d2ff}
+#ac-case .ex .re i{color:#ffb35c}
+#ac-case .ex b{display:block;margin:10px 0 7px;font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.03em;color:#f1f6fe}
+#ac-case .ex span{display:block;font-size:14px;font-weight:500;line-height:1.4;color:#93a5c0}
+@media(max-width:1020px){
+  #ac-case .ex ol{grid-template-columns:1fr}
+}

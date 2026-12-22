@@ -2442,6 +2442,20 @@ body.pop-hold #scene .chips{opacity:0}
 @media(prefers-reduced-motion:reduce){
   :where(#p-ai) #dn svg{animation:none}
 }
+/* 구현과 검증 — 대표 사례 다섯 칸. 값의 출처 = 작업 기록 runs-ledger.md 「장비 강화」 */
+#ac-case .ex{margin-bottom:clamp(30px,3vw,52px)}
+#ac-case .ex h2{margin:0 0 14px;font:760 clamp(21px,1.6vw,28px)/1.2 var(--sans);letter-spacing:-.045em;color:#f1f5ff}
+#ac-case .ex ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#ac-case .ex li{margin:0;padding:16px;border:1px solid #29364b;border-radius:12px;background:#121a29;font-family:var(--sans);word-break:keep-all}
+#ac-case .ex li::before{content:none}
+#ac-case .ex li.re{border-color:#ffa23a}
+#ac-case .ex i{display:block;font:700 14px/1.2 var(--sans);color:#80d2ff}
+#ac-case .ex .re i{color:#ffb35c}
+#ac-case .ex b{display:block;margin:10px 0 7px;font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.03em;color:#f1f6fe}
+#ac-case .ex span{display:block;font-size:14px;font-weight:500;line-height:1.4;color:#93a5c0}
+@media(max-width:1020px){
+  #ac-case .ex ol{grid-template-columns:1fr}
+}
 #p-rollout #ru-case .amc-board{aspect-ratio:var(--aspect,1.82);max-width:calc((100vh - var(--nav-h) - 170px) * var(--aspect,1.82));container:ru-art / inline-size}
 #ru-case .storage.act{--t:#68dfb5;--l:#185545;--r:#2e876a;--pt:#0f292b;--pe:#62d3ad;--pg:#18403c;--fw:#297060;--s1:#113a33;--s2:#14503e;--g:#d8fff1}
 #ru-case .storage.act .glow{fill:#39ce99;opacity:.15}
@@ -2699,6 +2713,9 @@ body.pop-hold #scene .chips{opacity:0}
 #p-intro .gi-num b{font-size:1.7rem}
 #p-intro .gi-num span{margin-top:3px}
 #mm-intro .gi-lead .gi-num b i{margin-left:7px}
+/* 5,000명 숫자 아래 측정 조건 두 줄 — 값의 출처는 노션 「IOCP 결론」 */
+#p-intro .gi-cond{margin:10px 0 0;font-size:.84rem;line-height:1.6;color:#a9bad6}
+#p-intro .gi-cond b,#p-intro .gi-cond a{color:#80d2ff}
 #mm-intro [data-clip-copy]:not([hidden]){display:contents}
 #mm-intro .trade-example{grid-column:1/-1;font-size:15px;font-weight:700;color:#8dcdfd}
 #mm-intro .trade-example p{margin:5px 0 0;font-weight:600;color:#e7f1fc}
@@ -3446,12 +3463,13 @@ body.pop-hold #scene .chips{opacity:0}
                 <li><b>계정 · 캐릭터 · 월드 · 존 서버로 나눔</b><span>IOCP · 내 ServerCore 라이브러리 위에</span></li>
                 <li><b>주변 3×3 섹터에만 전송</b><span>시야 밖 변화는 보내지 않음</span></li>
                 <li><b>판정은 서버, 웹 클라는 그리기만</b><span>브라우저에서 웹소켓 중계로 접속</span></li>
-                <li><b>마을 9곳 · 몬스터 34종 · 보스방</b><span>파티 · 거래 · 우편 · 퀘스트</span></li>
+                <li><b>마을 9곳 · 몬스터 36종 · 보스방</b><span>파티 · 거래 · 우편 · 퀘스트</span></li>
               </ul>
               <div class="gi-num">
                 <div><b>5,000<i>명</i></b><span>단일 게임 스레드</span></div>
                 <div><b>16<i>건</i></b><span>병목 개선 실험</span></div>
               </div>
+              <p class="gi-cond">실측 한계 <b>7,200명</b> · 틱 p99 40ms 이내<br>2026.08 · i9-10900 · 더미 이동 + 채팅 · <a href="https://feline-vacation-d6d.notion.site/3a516a0b9f5981639321d22af4aa2d38" target="_blank" rel="noopener">측정 상세 ↗</a></p>
             </div>
             <div data-clip-copy="trade" hidden>
               <div class="gi-k">2D MMORPG · 거래 저장</div>
@@ -4083,6 +4101,7 @@ body.pop-hold #scene .chips{opacity:0}
     </div>
 <section class="amc-res">
       <h3 class="ac-h3"><span>만든 컨텐츠 <em>8건</em></span><span>사람이 고친 코드 <em>0줄</em></span></h3>
+      <p><span class="nm">다시 고치게 한 구현</span><b class="on"><i>기록 7건 중</i>5건</b></p>
       <p><span class="nm">장비 착용 칸</span><b class="on"><i>통과한 검사</i>18 → 94</b></p>
       <p><span class="nm">장비 강화</span><b class="on"><i>통과한 검사</i>14 → 71</b></p>
       <p><span class="nm">1:1 결투</span><b class="on"><i>통과한 검사</i>19 → 51</b></p>
@@ -4091,6 +4110,7 @@ body.pop-hold #scene .chips{opacity:0}
   </aside>
 </div>
 <section class="all">
+<div class="ex"><h2>대표 사례 · 장비 강화</h2><ol><li><i>1 설계</i><b>AI가 쓰고 사람이 승인</b><span>승인 뒤에 테스트 작성</span></li><li><i>2 테스트 먼저</i><b>구현 전 14 / 65 통과</b><span>35분</span></li><li><i>3 구현</i><b>서버 · 웹 코드 작성</b><span>약 211분</span></li><li class="re"><i>4 다시 고침</i><b>+3만 테스트해 +1을 놓침</b><span>경계값 테스트 추가</span></li><li><i>5 결과</i><b>71 / 71 통과</b><span>기존 테스트 12 / 12</span></li></ol></div>
 <div class="alh"><h2>구현한 컨텐츠 8건</h2></div>
 <div class="wk">
 <article><div class="shots"><div class="shot"><img loading="lazy" src="media/ai-content/live-3-on.webp" alt="" style="object-position:84% 3%;transform-origin:84% 3%;transform:scale(1.5)"></div><div class="shot win"><img loading="lazy" src="media/ai-content/6-1-window.webp" alt=""></div><div class="shot win"><img loading="lazy" src="media/ai-content/6-2-bag.webp" alt=""></div></div><h3>장비 컨텐츠</h3><p>착용, 강화, 가방 정리</p></article>
@@ -5650,7 +5670,7 @@ const ZI={
     lead:"수락 · 수신 · 송신을 <b>세 갈래 전담 스레드</b>로 나눈다.",
     nodes:["accept","iocp","send"]},
   game:{nm:"게임",ac:"var(--game)",sub:"스레드 1",
-    sum:["무락 SwapQ","25fps 틱 방어"],
+    sum:["락 1회 통째 스왑","25fps 틱 방어"],
     icon:'<path d="m12 2.2 9 5v9.6l-9 5-9-5V7.2Z M3.3 7.4 12 12l8.7-4.6M12 12v9.5"/>',
     /* '한 코어' '25fps' '병목' 셋 다 안 적는다 — 강조된 씬의 게임 루프 이름표가 그대로
        말하고 있다(scene.js NODES game). 상세에는 그 이름표가 못 하는 말만 남긴다: 다른 스레드에는 게임 로직이 없다는 것.
