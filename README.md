@@ -18,7 +18,7 @@ Windows·Linux 라이브 3년 · 라그나로크 · 던전앤파이터 · 신규
 
 [![MMO 서버 전체 구조 — 클라 5,000 · 네트워크 8 · 게임 1 · DB 1](docs/mmo-structure.png)](https://cocoz93.github.io/portfolio/mmo-site/)
 
-실험 16건으로 병목을 하나씩 옮겨 맵당 동접 ~5,000.
+실험 15건으로 병목을 하나씩 옮겨 맵당 동접 ~5,000.
 
 ## 📂 함께 보는 저장소
 | 저장소 | 내용 |
