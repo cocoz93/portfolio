@@ -20,6 +20,9 @@
 #ru-case:not([data-stage="1"]) .ru-warrior{opacity:0}
 #ru-case:not([data-stage="1"]) .ru-arrived{opacity:1}
 #ru-case[data-stage="3"] .ru-v1:after{content:' 종료'}
+#ru-case>header{display:flex;flex-flow:row nowrap;justify-content:space-between;align-items:baseline;gap:18px}
+#ru-case .ac-src{font-size:16px;font-weight:600;line-height:1;color:#69bfff;text-decoration:none;white-space:nowrap}
+#ru-case .ac-src:hover{text-decoration:underline}
 #ru-case .amc-res h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:710}
 #ru-case .amc-res h3 span{font-size:clamp(12px,.76vw,15px);color:#93a5c0;font-weight:525}
 #ru-case .ru-bench{display:flex;justify-content:space-between;align-items:center;padding:clamp(6px,.5vw,10px) 0;letter-spacing:-.02em;line-height:1.2}

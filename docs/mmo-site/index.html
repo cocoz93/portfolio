@@ -2485,6 +2485,9 @@ body.pop-hold #scene .chips{opacity:0}
 #ru-case:not([data-stage="1"]) .ru-warrior{opacity:0}
 #ru-case:not([data-stage="1"]) .ru-arrived{opacity:1}
 #ru-case[data-stage="3"] .ru-v1:after{content:' 종료'}
+#ru-case>header{display:flex;flex-flow:row nowrap;justify-content:space-between;align-items:baseline;gap:18px}
+#ru-case .ac-src{font-size:16px;font-weight:600;line-height:1;color:#69bfff;text-decoration:none;white-space:nowrap}
+#ru-case .ac-src:hover{text-decoration:underline}
 #ru-case .amc-res h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:710}
 #ru-case .amc-res h3 span{font-size:clamp(12px,.76vw,15px);color:#93a5c0;font-weight:525}
 #ru-case .ru-bench{display:flex;justify-content:space-between;align-items:center;padding:clamp(6px,.5vw,10px) 0;letter-spacing:-.02em;line-height:1.2}
@@ -3602,7 +3605,7 @@ body.pop-hold #scene .chips{opacity:0}
   </section>
 <section class="panel" id="p-rollout" role="tabpanel" aria-label="무점검 업데이트" hidden>
   <section id="ru-case" class="ru-case">
-    <header><h1>존 서버 무점검 업데이트</h1></header>
+    <header><h1>존 서버 무점검 업데이트</h1><a class="ac-src" href="https://github.com/cocoz93/MMO_Zone/tree/main/ServerCommon/Deployment" target="_blank" rel="noopener">서버 코드 ↗</a></header>
     <div class="amc-grid">
       <div class="amc-board" aria-hidden="true"></div>
       <aside class="amc-card">
@@ -10260,7 +10263,7 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
    ['2026.10.02','NOX 서버','원작 규칙 이식','판 흐름 · 주문 · 길찾기 · 몬스터','media/hist-nox-rule.jpg','#mo',0,[['09.11','판 흐름 · 팀 배정'],['09.14','조준 주문 · 지속 주문'],['09.15','길찾기 구현'],['09.29','몬스터 추격 · 벽 부수기']]],
    ['2026.09.30','2D MMORPG','전투 · 성장','몬스터 · 경험치 · 바닥 아이템 · 스탯','media/hist-combat.jpg','#intro',0,[['09.20','몬스터 AI 추가'],['09.23','경험치 · 레벨업 · DB 저장'],['09.28','바닥 아이템 줍기'],['09.30','스탯 · 장착 · 피해 계산']]],
    ['2026.09.10','NOX 서버','정품 클라 둘 동시 접속','내 서버에 정품 클라 둘이 같이 들어온다','media/hist-nox-two.jpg','#mo',0,[['09.07','죽음 · 부활 패킷 해석 정정'],['09.08','정품 클라 둘 동시 입장'],['09.08','방향 바이트 결함 고침'],['09.10','소환수 · 몬스터 표시']]],
-   ['2026.09.06','NOX 서버','프로토콜 해독','통신을 기록해 메시지 242종 파악','media/mo-job-logo.jpg','#mo',0,[['09.02','메시지 242종 파악'],['09.03','덤프 XOR 키 자동 추출'],['09.05','원작 서버를 계측 도구로 활용'],['09.06','클라 없이 바이트 단위 대조']]],
+   ['2026.09.06','NOX 서버','프로토콜 해독','공개 메시지 표 242종 이식 · 실제 통신과 대조','media/mo-job-logo.jpg','#mo',0,[['09.02','공개 메시지 표 242종 이식'],['09.03','덤프 XOR 키 자동 추출'],['09.05','OpenNox 서버를 계측 도구로 활용'],['09.06','클라 없이 바이트 단위 대조']]],
    ['2026.08.23','2D MMORPG','리눅스 포팅','같은 서버를 epoll 로 리눅스에서 구동','linux','#build',0,[['07.23','플랫폼 층 분리 · epoll 에코 서버'],['08.03','리눅스에서 접속 · 이동 · 채팅 왕복'],['08.04','문자 폭을 char16_t 로 고정'],['08.23','epoll 송수신 결함 고침']]],
    ['2026.08.20','2D MMORPG','동접 6,600','시야 통보 묶기 · 좌표 14 → 9바이트','ceiling','#bneck',0,[['08.06','시야 통보를 섹터마다 한 번만'],['08.13','좌표를 정수 눈금으로 압축'],['08.19','과부하 때 새 접속 차단'],['08.20','동접 6,600 다시 측정']]],
    ['2026.07.31','2D MMORPG','전송 방식 비교 실험','RIO 구현 비교 · 이득 없는 셋은 기각','rejects','#bneck',0,[['07.20','RIO 송수신 구현'],['07.22','게임 스레드 코어 격리 기각'],['07.24','IOCP · RIO 무인 비교 도구'],['07.31','통지 묶기 · 겹쳐 보내기 기각']]],
