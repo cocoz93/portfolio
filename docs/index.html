@@ -207,6 +207,8 @@ section{scroll-margin-top:76px}
 .rd-wrap em{color:var(--hot); font-style:normal}
 #rd-heading{display:flex; align-items:center; gap:.21em; font-size:clamp(26px,3.3vw,38px);
   letter-spacing:-.048em; font-weight:800; line-height:1.2; margin:0 0 24px}
+.rd-when{font-family:var(--mono); font-size:.84rem; line-height:1.5; letter-spacing:0; color:var(--ink); white-space:nowrap; font-weight:700;
+  background:rgba(13,18,32,.58); border:1px solid var(--line2); padding:4px 10px; border-radius:8px; margin-left:10px}
 .rd-track{display:grid; grid-template-columns:8% minmax(0,1fr) 8%; gap:14px; align-items:center}
 .rd-track .rd-peek{position:relative; display:flex; overflow:hidden; height:86%; align-items:flex-end;
   justify-content:center; border:1px solid var(--edge); border-radius:16px; background:#111a2b}
@@ -473,7 +475,7 @@ body.inv #about,body.inv #contact{filter:invert(1) hue-rotate(180deg)}
             <h3>네오플 <span>던전앤파이터 중국서버팀</span></h3>
             <span class="when">2025.01 – 2025.07</span>
           </div>
-          <div class="tagnote">넥토리얼 4기 · 중국 라이브 서비스 (계약 종료)</div>
+          <div class="tagnote">넥토리얼 4기 · 중국 라이브 서비스 (계약 기간 만료)</div>
           <ul>
             <li>이벤트 시스템 <b>O(N) 순회 병목</b> → <b>O(1)</b> 구조 개선안 (팀 검토 완료)</li>
             <li>중국 서버 라이브 이슈 대응 및 신규 이벤트 개발</li>
@@ -504,7 +506,7 @@ body.inv #about,body.inv #contact{filter:invert(1) hue-rotate(180deg)}
 
   <section id="rnd" class="block">
     <div class="wrap rd-wrap" role="group" aria-labelledby="rd-heading" aria-roledescription="슬라이드">
-      <h2 id="rd-heading">Personal <em>R&amp;D</em></h2>
+      <h2 id="rd-heading">Personal <em>R&amp;D</em><span class="rd-when">2025.07 – 현재</span></h2>
       <div class="rd-track">
         <button class="rd-peek" hidden type="button" data-step="-1" aria-label="이전 프로젝트 · 인디게임">
           <img loading="lazy" src="mmo-site/media/snow-derby-scenes/lead.webp" alt="" draggable="false"><span>인디게임</span>
