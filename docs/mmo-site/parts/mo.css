@@ -198,14 +198,17 @@
   #sh-build .ms{grid-template-columns:minmax(0,1fr) clamp(285px,24vw,355px);align-items:center}
 }
 /* 전체 구조의 NOX · 슈팅 전환(12-18) — 두 판이 같은 자리에 같은 단추를 둔다(넓은 화면은 판 왼쪽 위에 고정 — 그림 높이가 달라도 단추가 안 움직이게). 고르기는 tabs.js */
-.sv-sw{display:inline-flex;gap:4px;margin-bottom:18px;padding:4px;border:1px solid #35465e;border-radius:10px;background:#0c1220}
+/* 12-23 — 단추 줄 오른쪽 끝에 나가는 링크(노션 · GitHub)를 둔다. 좁으면 단추 아래로 내려간다 */
+.sv-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;margin-bottom:18px}
+.sv-sw{display:inline-flex;gap:4px;padding:4px;border:1px solid #35465e;border-radius:10px;background:#0c1220}
 .sv-sw button{min-width:76px;padding:9px 16px;border:0;border-radius:7px;background:none;color:#a7b6cb;font:700 15px/1.2 var(--sans);cursor:pointer}
 .sv-sw button:hover{color:#fff}
 .sv-sw button[aria-pressed=true]{background:#203952;color:#a4dcff}
 .sv-sw button:focus-visible{outline:2px solid var(--net);outline-offset:1px}
 @media(min-width:1280px){
   #mo-build,#sh-build{position:relative}
-  .sv-sw{position:absolute;top:8px;left:0;z-index:2;margin:0}
+  .sv-top{position:absolute;top:8px;left:0;right:0;z-index:2;margin:0;pointer-events:none}   /* 줄 가운데 빈 곳이 그림 누르기를 막지 않게 */
+  .sv-top>*{pointer-events:auto}
 }
 .ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
 @media(min-width:1000px){
@@ -353,3 +356,7 @@
 .mbk-why code{font:600 .92em var(--mono);color:#dbe9fb;white-space:normal;overflow-wrap:anywhere}
 /* 59%를 누가 했나 — AI 탭 개요(.aiov-who)와 같은 문구 */
 .mbk-card .mbk-who{margin-top:10px; font-size:.92em; font-weight:600; color:#69bfff}
+/* 7번 고친 기록(노션 · 처음 288.4 → 117.5 · 416방이 적힌 쪽) */
+.mbk-card .lnks{margin-top:9px}   /* 1920 에서 카드 최소 높이(620) 안에 드는 값 */
+/* 낮은 창에서는 한 줄을 더 쓰면 화면이 넘친다(1536×730 실측 +13px) — 제목 옆 빈 오른쪽 위로 올린다 */
+@media (min-width:1021px) and (max-height:900px){.mbk-card{position:relative}.mbk-card .lnks{position:absolute;top:18px;right:18px;margin:0}}

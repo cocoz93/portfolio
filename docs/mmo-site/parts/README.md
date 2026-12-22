@@ -22,6 +22,8 @@
 
 카드 · 갈래 머리의 링크는 이 페이지 안 주소(`#bneck` 등)라 `tabs.js` 의 hashchange 가 그 탭을 연다. 클래스는 `.wk-*` 만 쓴다 — 사이트의 `.card`(1-1 구조도 카드 · position:absolute)와 이름이 겹치면 그 규칙이 묻어 온다. 카드 그림은 다른 탭의 `media/` 그림을 빌려 쓰고, 새 그림은 AI 파이프라인 카드 둘의 `media/work-ai-pipeline.webp` · `media/work-ai-motions.webp`(12-08)와 당시 게임 화면 `media/hist-*.jpg` 12장(12-20)이다. 보여 줄 화면이 없는 일은 `work.js` 의 `FIG`(큰 숫자 + 도형)로 그리고, 카드 표의 그림 칸에 그 이름을 적는다. 카드에는 날짜를 적지 않는다(12-20 — 표의 날짜는 자리 잡기에만 쓴다). 시안은 `_lab_worktab_lanes5.html`(작업용). 같은 날 그 아래 상위 탭 「링크 모음」(`#p-misc` · `.lk-*` · `media/link-*.jpg`)을 뺐다 — DEV LOG와 포트폴리오 홈은 12-15부터 상단 메뉴 오른쪽에 한 번씩만 둔다. 옛 `#misc` 는 첫 화면으로 간다.
 
+밖으로 나가는 링크(12-23)는 「↗」 대신 가는 곳의 로고를 앞에 단다. 로고는 `mmo.src.html` 맨 위의 `#lg-notion` · `#lg-github` · `#lg-home`, 모양은 `common.css` 의 `.lnk`(둥근 단추 · 크기 셋)와 `.lnk-in`(문장 속 로고)이다. 한 화면에 둘이면 노션(설명)이 먼저, GitHub(코드)가 다음이다. 이 페이지 안에서 옮겨 가는 링크에는 쓰지 않는다.
+
 MO 갈래(2026-11-17)는 위 둘과 스코프를 나누지 않는다 — `mo.js` · `mo-player.js` · `mo-tech.js` 는 각자 IIFE 안에서 끝난다.
 2026-12-03 NOX 서버 · 슈팅 서버 두 상위 탭을 「MO 서버」 하나로 합치며 판 여닫기 · 주소를 `tabs.js` 로 모았다 —
 상태는 `top="mo"` + `moPage`(`mo` · `shooter` · `mo-tech` · `shooter-tech` · `mo-bneck` — 보기 이름이 곧 주소). 묶음 줄은 셸의 `#mosel`(NOX · 슈팅 · 서버 · `data-mo`),

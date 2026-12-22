@@ -35,6 +35,8 @@
 </style>
 </head>
 <body>
+<!-- 밖으로 나가는 링크 앞에 다는 로고(12-23) — 쓰는 법은 common.css 의 .lnk 주석 -->
+<svg style="display:none" aria-hidden="true"><symbol id="lg-notion" viewBox="0 0 24 24"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></symbol><symbol id="lg-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol><symbol id="lg-home" viewBox="0 0 24 24"><path d="M3 11.6 12 4l9 7.6M5.6 9.8V20h12.8V9.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <header class="project-nav">
   <div class="tabrow">
@@ -60,8 +62,8 @@
       <button class="tab" data-tab="ai" role="tab" aria-controls="p-ai" aria-selected="false"><b>AI 파이프라인</b></button>
       <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>인디게임</b><span>개발 중</span></button>
     </nav>
-    <a class="tr-log" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener">DEV LOG <em>↗</em></a>
-    <a class="tr-home" href="https://cocoz93.github.io/portfolio/" target="_blank" rel="noopener">포트폴리오 홈 <em>↗</em></a>
+    <a class="tr-log" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>DEV LOG</a>
+    <a class="tr-home" href="https://cocoz93.github.io/portfolio/" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-home"/></svg>포트폴리오 홈</a>
     <!-- 스택 한 줄(C++17 · Windows IOCP)이 여기 있었다. 뺀 까닭은 줄이 안 맞아서다 —
          이 줄은 페이지 폭(.wrap)을 쓰고 바로 아래 소탭 줄의 문은 클라 판 폭(1700)에 묶여 있어,
          붙어 있는 두 줄의 오른쪽 끝이 80px 어긋났다(1920 창). 셋을 한 선에 세울 방법이 없어

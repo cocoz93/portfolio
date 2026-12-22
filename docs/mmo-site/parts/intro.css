@@ -86,7 +86,6 @@
 .gi-dense .gi-play{margin-top:14px}
 .gi-dense .gi-links{margin-top:16px}
 .gi-dense .gi-fine{padding-top:12px}
-.gi-go{font-size:.88rem;font-weight:700;color:var(--net);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;background:rgba(108,199,255,.07)}
 /* 저작권 줄은 카드 바닥에 붙인다 — 위 내용과 떨어져 꼬리말로 읽히게 */
 .gi-fine{margin:auto 0 0!important;padding-top:22px;font-size:.76rem!important;line-height:1.6!important;color:var(--dim)!important}
 

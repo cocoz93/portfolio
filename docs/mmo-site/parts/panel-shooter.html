@@ -76,7 +76,7 @@
               <dt>받침</dt><dd>체력 5곳 · 무기 10곳</dd>
               <dt>점수판</dt><dd>처치 · 죽음 · 도움</dd>
             </dl></div>
-            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/MO_Shooter" target="_blank" rel="noopener">GitHub ↗</a></div>
+            <div class="gi-links"><a class="lnk s" href="https://github.com/cocoz93/MO_Shooter" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>GitHub</a></div>
             <p class="gi-fine">Lyra 그림 · 애니 © Epic Games · 언리얼 엔진 EULA</p>
           </article>
           <!-- 세부 카드는 글 없이(.gi-bare — 띄우지 않는다) 세부마다 아이콘 · 그림 · 영상만 든다. 아이콘 = .gi-sub 안의 svg(직접 그린 24칸 선 그림) -->
@@ -96,9 +96,12 @@
     <!-- 전체 구조 — 상자를 누르면 같은 data-n 의 카드만 보인다(intro.js .ms[data-pick]). 선은 직교만.
          Shared 선 셋 = 서버 · 다리 · 봇이 같은 파일을 빌드한다(다리는 MOBShared*.cpp 로 감싸 빌드) -->
     <section class="sh-pane" id="sh-build" hidden aria-label="전체 구조">
-      <div class="sv-sw" role="group" aria-label="서버 선택">
-        <button type="button" data-mo="mo-tech" aria-pressed="false">NOX</button>
-        <button type="button" data-mo="shooter-tech" aria-pressed="true">슈팅</button>
+      <div class="sv-top">
+        <div class="sv-sw" role="group" aria-label="서버 선택">
+          <button type="button" data-mo="mo-tech" aria-pressed="false">NOX</button>
+          <button type="button" data-mo="shooter-tech" aria-pressed="true">슈팅</button>
+        </div>
+        <div class="lnks"><a class="lnk" href="https://feline-vacation-d6d.notion.site/Lyra-MO-Server-40c16a0b9f598027af28ec8a69318e4f" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>구현 기록</a><a class="lnk" href="https://github.com/cocoz93/MO_Shooter/tree/main/Server" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>서버 코드</a></div>
       </div>
       <div class="ms" data-pick>
         <div class="ms-fig">

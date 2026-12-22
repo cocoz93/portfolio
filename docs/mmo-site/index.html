@@ -97,10 +97,24 @@ html{scroll-padding-top:var(--nav-h)}
   line-height:1.3; font-weight:600; font-size:clamp(13px,1.08vw,16px); letter-spacing:-.01em; transition:color .15s}
 .tr-log{margin-left:auto}
 .tr-home::before{content:""; width:1px; height:14px; background:#34425c; margin-right:clamp(8px,1.3vw,24px)}
-.tr-home em, .tr-log em{font-style:normal; color:var(--net)}
+.tr-home .lg, .tr-log .lg{width:max(1em,14px); height:max(1em,14px); color:#69bfff}
 .tr-home:hover, .tr-log:hover{color:var(--ink)}
 .tr-home:focus-visible, .tr-log:focus-visible{outline:2px solid var(--net); outline-offset:3px; border-radius:4px}
 .tab:focus-visible{outline:2px solid var(--net); outline-offset:-2px; border-radius:6px}
+/* 밖으로 나가는 링크(12-23) — 「↗」 대신 가는 곳의 로고를 앞에 단다. 그림은 셸 맨 위(#lg-notion · #lg-github · #lg-home).
+   따로 선 링크 = 로고 + 둥근 단추(.lnk 제목 줄 · .s 카드 안 · .t 글 옆 작은 것), 문장 속 링크 = 로고만(.lnk-in). 여럿이면 .lnks 로 묶는다.
+   같은 화면에 둘이면 노션(설명)이 먼저, GitHub(코드)가 다음이다. 페이지 안에서 옮겨 가는 링크에는 쓰지 않는다. */
+.lg{flex:none; width:1em; height:1em; fill:currentColor}
+.lnks{display:flex; flex-wrap:wrap; gap:8px 10px}
+.lnk{display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border:1px solid #33506f; border-radius:999px; background:rgba(108,199,255,.07);
+  font:600 16px/1 var(--sans); letter-spacing:0; color:#69bfff; white-space:nowrap; text-decoration:none; transition:border-color .15s, background .15s}
+.lnk .lg{width:18px; height:18px}
+.lnk.s{gap:6px; padding:8px 14px; font-size:14px} .lnk.s .lg{width:16px; height:16px}
+.lnk.t{gap:5px; padding:6px 11px; font-size:13px} .lnk.t .lg{width:14px; height:14px}
+.lnk:hover{border-color:#69bfff; background:rgba(108,199,255,.15)}
+.lnk:focus-visible{outline:2px solid var(--net); outline-offset:2px}
+.lnk[hidden], .lnks[hidden]{display:none}
+.lnk-in{white-space:nowrap} .lnk-in .lg{margin-right:4px; vertical-align:-.13em}
 .tab svg, #chapters{display:none}
 /* PC에서는 상단 프로젝트 탭 한 줄과 왼쪽 목차를 각각 고정한다. */
 @media(min-width:1280px){
@@ -705,11 +719,7 @@ body.pop-hold #scene .chips{opacity:0}
      이유와 같다, panel-build.html 머리 주석) · 오른쪽 요약판 위·아래·안 · 씬 위 빈 띠 자르기(여백이 사라진다). */
 /* 문은 옛 재생 버튼과 같은 틀(크기·모서리·바탕)에 테두리만 파랑이다 — 같은 줄의 조작 버튼과 갈라 '밖으로 나가는 것' 으로 읽혔다 */
 /* 현재는 카드 제목 오른쪽에 고정해 구역을 바꿔도 같은 자리에서 연다. */
-.stage-door{position:absolute; top:0; right:0; display:inline-flex; flex-direction:row-reverse; align-items:center; gap:5px;
-  font:600 13px/1.5 var(--sans); color:#a7c3df; padding:3px 0 3px 5px; border-radius:4px; text-decoration:none}
-.stage-door em{font-style:normal; font-weight:700; font-size:15px; color:#76caff}
-.stage-door:hover{color:#fff; text-decoration:underline; text-underline-offset:4px}
-.stage-door:focus-visible{outline:2px solid var(--net); outline-offset:2px}
+.stage-door{position:absolute; top:0; right:0}
 
 /* 한때 노션으로 나가는 문이 씬 오른쪽 아래에 얹혀 있었다(테두리 있는 버튼 모양, .stage-more).
    그 뒤 소탭 줄 오른쪽 끝으로 올렸다 — 클라이언트 탭과 같은 자리라 '나가는 문은 늘 그 줄 끝' 이 됐다.
@@ -860,15 +870,15 @@ body.pop-hold #scene .chips{opacity:0}
 .bx-m{ margin-top:16px; font-size:1.08rem; line-height:1.55; color:#a9b8cd; text-wrap:balance }
 /* 나가는 문 둘(노션 원문 · 원리 그림)은 한 줄에 나란히 — 줄을 하나 더 쓰면 그 다섯 장(②⑥⑧⑨⑮)만
    판이 지도보다 길어진다(1440 실측 +23px) */
-.bx-out{ margin-top:16px; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:18px; row-gap:4px }
-.bx-out .bn-more, .bx-out .op-principle{ text-align:left; margin-top:0 }
+.bx-out{ margin:10px 0 4px; display:flex; flex-wrap:wrap; align-items:center; column-gap:18px; row-gap:4px }
+.bx-out .op-principle{ text-align:left; margin-top:0 }
 /* 두 칸이지만 지도가 낮아지는 폭(쌓기 분기 900 위) — 글을 한 단계 줄인다
    ※ 1320 → 1560 (2026-10-27). 58 39 로 판이 좁아져 1440 에서 판 폭이 557px 다(54 일 때 614).
    ※ 1560 → 1820 (2026-11-18) — 왼쪽 기둥(common.css · 1280 이상)이 본문을 260px 줄여서, 같은 본문 폭이 옛 화면 폭 + 260 에 온다.
      아래 1100 단계 · 1560 두 번째 벌 · bneck-tail.css 의 열 비율도 같은 까닭으로 같이 옮겼다. */
 @media (max-width:1820px) and (min-width:901px){
   .bx-nm{ font-size:1.7rem } .bx-ba b{ font-size:2.5rem } .bx-ba s{ font-size:1.1rem }
-  .bx-m{ margin-top:10px; font-size:.95rem } .bx-kl{ margin-top:10px } .bx-out{ margin-top:10px }
+  .bx-m{ margin-top:10px; font-size:.95rem } .bx-kl{ margin-top:10px }
 }
 @media (max-width:1100px) and (min-width:901px), (min-width:1280px) and (max-width:1360px){
   .bx-hero{ gap:22px } .bx-nm{ font-size:1.45rem } .bx-kl{ margin-top:8px } .bx-ba b{ font-size:2.1rem }
@@ -1017,11 +1027,7 @@ body.pop-hold #scene .chips{opacity:0}
 /* ── 노션 원문으로 나가는 문 ──
    한때 카드 열두 장이 저마다 ↗ 를 하나씩 달고 있었다. 같은 기호가 열두 번 반복돼 훑을 때마다
    이름 뒤에 걸렸는데, 정작 열리는 것은 고른 하나뿐이다. 한 짝으로 모으고 주소만 갈아 끼운다.
-   그쪽처럼 점선 알약은 안 두른다 — 칩 줄 밖의 문이다. 자리는 설명 바로 아래다(위 .bx-out). */
-.bn-more{ display:block; margin-top:9px; text-align:right; text-decoration:none;
-  font-family:var(--sans); font-size:.72rem; font-weight:700; color:#7d90ad }
-.bn-more:hover{ color:#cfe0ff }
-.bn-more em{ font-style:normal; font-family:var(--mono); font-size:.66rem; color:var(--dim) }
+   자리는 설명 바로 아래다(위 .bx-out). 모양은 12-23 부터 다른 나가는 링크와 같은 로고 단추(common.css .lnk.t). */
 /* ═══════════ 클라이언트 탭 — 그림이 먼저, 글은 고른 것 하나만 ═══════════
    서버 탭과 같은 문법이다: 왼쪽 그림에서 무엇을 누르면 오른쪽 카드가 그것으로 바뀐다.
    클래스에 cl- 을 붙인 이유는 .stage · .hit 가 이미 설계 탭에 있어서다. */
@@ -1646,10 +1652,8 @@ body.pop-hold #scene .chips{opacity:0}
 .op-loading,.op-error{margin:0;padding:22px 20px;font-size:.88rem;line-height:1.6;color:var(--mut)}
 .op-error a{color:var(--net)}
 .op-footer{display:flex;align-items:flex-start;justify-content:flex-end;gap:16px;
-  margin:0 20px;padding:11px 0 13px;border-top:1px solid var(--line);flex-wrap:wrap}
+  margin:0 20px;padding:7px 0 8px;border-top:1px solid var(--line);flex-wrap:wrap}
 .op-footer p{margin:0;color:#a8b8ca;font-size:.84rem;line-height:1.65;flex:1 1 420px}
-.op-report{font-size:.84rem;font-weight:700;color:var(--net);text-decoration:none;white-space:nowrap}
-.op-report:hover{text-decoration:underline}
 .op-principle{display:block;margin-top:9px;text-align:right;color:var(--net);text-decoration:none;
   font-family:var(--sans);font-size:.72rem;font-weight:700}
 .op-principle:hover{text-decoration:underline}
@@ -1884,14 +1888,17 @@ body.pop-hold #scene .chips{opacity:0}
   #sh-build .ms{grid-template-columns:minmax(0,1fr) clamp(285px,24vw,355px);align-items:center}
 }
 /* 전체 구조의 NOX · 슈팅 전환(12-18) — 두 판이 같은 자리에 같은 단추를 둔다(넓은 화면은 판 왼쪽 위에 고정 — 그림 높이가 달라도 단추가 안 움직이게). 고르기는 tabs.js */
-.sv-sw{display:inline-flex;gap:4px;margin-bottom:18px;padding:4px;border:1px solid #35465e;border-radius:10px;background:#0c1220}
+/* 12-23 — 단추 줄 오른쪽 끝에 나가는 링크(노션 · GitHub)를 둔다. 좁으면 단추 아래로 내려간다 */
+.sv-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;margin-bottom:18px}
+.sv-sw{display:inline-flex;gap:4px;padding:4px;border:1px solid #35465e;border-radius:10px;background:#0c1220}
 .sv-sw button{min-width:76px;padding:9px 16px;border:0;border-radius:7px;background:none;color:#a7b6cb;font:700 15px/1.2 var(--sans);cursor:pointer}
 .sv-sw button:hover{color:#fff}
 .sv-sw button[aria-pressed=true]{background:#203952;color:#a4dcff}
 .sv-sw button:focus-visible{outline:2px solid var(--net);outline-offset:1px}
 @media(min-width:1280px){
   #mo-build,#sh-build{position:relative}
-  .sv-sw{position:absolute;top:8px;left:0;z-index:2;margin:0}
+  .sv-top{position:absolute;top:8px;left:0;right:0;z-index:2;margin:0;pointer-events:none}   /* 줄 가운데 빈 곳이 그림 누르기를 막지 않게 */
+  .sv-top>*{pointer-events:auto}
 }
 .ms-fig g:focus-visible rect.box{stroke:var(--net);stroke-width:3}
 @media(min-width:1000px){
@@ -2039,6 +2046,10 @@ body.pop-hold #scene .chips{opacity:0}
 .mbk-why code{font:600 .92em var(--mono);color:#dbe9fb;white-space:normal;overflow-wrap:anywhere}
 /* 59%를 누가 했나 — AI 탭 개요(.aiov-who)와 같은 문구 */
 .mbk-card .mbk-who{margin-top:10px; font-size:.92em; font-weight:600; color:#69bfff}
+/* 7번 고친 기록(노션 · 처음 288.4 → 117.5 · 416방이 적힌 쪽) */
+.mbk-card .lnks{margin-top:9px}   /* 1920 에서 카드 최소 높이(620) 안에 드는 값 */
+/* 낮은 창에서는 한 줄을 더 쓰면 화면이 넘친다(1536×730 실측 +13px) — 제목 옆 빈 오른쪽 위로 올린다 */
+@media (min-width:1021px) and (max-height:900px){.mbk-card{position:relative}.mbk-card .lnks{position:absolute;top:18px;right:18px;margin:0}}
 :is(#p-ai,#p-rollout){margin-top:0}
 .ai-case,.ru-case{padding-top:clamp(18px,2.1vw,38px)}
 :is(#p-ai,#p-rollout) header{display:flex; gap:24px; justify-content:space-between; align-items:flex-end; margin-bottom:clamp(19px,1.65vw,30px)}
@@ -2460,9 +2471,9 @@ body.pop-hold #scene .chips{opacity:0}
 @media(max-width:1020px){
   #ac-case .ex ol{grid-template-columns:1fr}
 }
-/* 제목 옆 공정 도구(GitHub Tools/Pipeline) 링크 */
-#ac-case .ac-src{margin-left:18px; font-size:16px; font-weight:600; letter-spacing:0; color:#69bfff; text-decoration:none; white-space:nowrap; vertical-align:middle}
-#ac-case .ac-src:hover{text-decoration:underline}
+/* 제목 줄 오른쪽 끝 공정 도구(GitHub Tools/Pipeline) 링크 */
+#ac-case>header{flex-flow:row wrap; align-items:baseline; gap:12px 18px}
+#ac-case>header .lnks{margin-bottom:-4px}
 /* 스프라이트 · 아이템 합친 페이지(12-23) — 짝 칸 · 직업 · 몬스터 크게 보기 창 */
 #it-case .itc{grid-template-columns:repeat(auto-fill,minmax(clamp(168px,12.4vw,232px),1fr))}
 #it-case .itc .pr span{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;gap:6%;padding:4% 6%}
@@ -2521,18 +2532,14 @@ body.pop-hold #scene .chips{opacity:0}
 #ru-case:not([data-stage="1"]) .ru-warrior{opacity:0}
 #ru-case:not([data-stage="1"]) .ru-arrived{opacity:1}
 #ru-case[data-stage="3"] .ru-v1:after{content:' 종료'}
-#ru-case>header{display:flex;flex-flow:row nowrap;justify-content:space-between;align-items:baseline;gap:18px}
-#ru-case .ac-src{font-size:16px;font-weight:600;line-height:1;color:#69bfff;text-decoration:none;white-space:nowrap}
-#ru-case .ac-src:hover{text-decoration:underline}
+#ru-case>header{display:flex;flex-flow:row wrap;justify-content:space-between;align-items:baseline;gap:12px 18px}
+#ru-case>header .lnks{margin-bottom:-4px}
 #ru-case .amc-res h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:710}
 #ru-case .amc-res h3 span{font-size:clamp(12px,.76vw,15px);color:#93a5c0;font-weight:525}
 #ru-case .ru-bench{display:flex;justify-content:space-between;align-items:center;padding:clamp(6px,.5vw,10px) 0;letter-spacing:-.02em;line-height:1.2}
 #ru-case .ru-bench+.ru-bench{border-top:1px solid #1e2a3e}
 #ru-case .ru-bench span{color:#c2d1e9;font-size:clamp(14px,.85vw,16px);font-weight:560}
 #ru-case .ru-bench:not(.fast) b{color:#a0b3cd;font-weight:620}
-#ru-case .amc-res a{justify-content:flex-start;border-top:1px solid #1e2a3e;padding-top:clamp(10px,.8vw,16px);color:var(--acc);font-size:clamp(13px,.85vw,16px);font-weight:620}
-#ru-case .amc-res a svg{color:inherit}
-#ru-case .amc-res a:hover{color:#dbf3ff}
 #ru-case .amc-lab{font-size:clamp(12px,2.08cqw,22px)}
 #ru-case .amc-step li{word-break:keep-all}
 @media(max-width:1020px){
@@ -2658,7 +2665,6 @@ body.pop-hold #scene .chips{opacity:0}
 .gi-dense .gi-play{margin-top:14px}
 .gi-dense .gi-links{margin-top:16px}
 .gi-dense .gi-fine{padding-top:12px}
-.gi-go{font-size:.88rem;font-weight:700;color:var(--net);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;background:rgba(108,199,255,.07)}
 /* 저작권 줄은 카드 바닥에 붙인다 — 위 내용과 떨어져 꼬리말로 읽히게 */
 .gi-fine{margin:auto 0 0!important;padding-top:22px;font-size:.76rem!important;line-height:1.6!important;color:var(--dim)!important}
 
@@ -2986,7 +2992,7 @@ body.pop-hold #scene .chips{opacity:0}
 .mmo-album .gi-g{flex-direction:row;flex-wrap:wrap;gap:6px}
 .album-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px;margin-bottom:20px}
 /* 서버 한 줄(12-04 · panel-intro.html 머리 주석) — 제목 줄 오른쪽 빈자리. 자리가 모자라면 설명 아래 줄로 내려간다(flex-wrap).
-   GitHub 단추는 NOX · 슈팅 카드와 같은 .gi-go(intro.css) */
+   GitHub 단추는 NOX · 슈팅 카드와 같은 .lnk(common.css) */
 .album-facts{display:flex;align-items:center;gap:12px;margin:0;color:var(--mut);font-size:clamp(.84rem,1vw,.95rem);white-space:nowrap}
 .album-heading{font:750 clamp(1.75rem,3vw,3.2rem)/1.12 var(--sans);letter-spacing:-.055em;margin:0 0 8px}
 .album-intro{font-size:clamp(.88rem,1.2vw,1.02rem);color:var(--mut);margin:0;word-break:keep-all}
@@ -3407,6 +3413,8 @@ body.pop-hold #scene .chips{opacity:0}
 </head>
 <body>
 
+<svg style="display:none" aria-hidden="true"><symbol id="lg-notion" viewBox="0 0 24 24"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></symbol><symbol id="lg-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol><symbol id="lg-home" viewBox="0 0 24 24"><path d="M3 11.6 12 4l9 7.6M5.6 9.8V20h12.8V9.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
 <header class="project-nav">
   <div class="tabrow">
     <nav class="tabs" role="tablist" aria-label="섹션">
@@ -3423,8 +3431,8 @@ body.pop-hold #scene .chips{opacity:0}
       <button class="tab" data-tab="ai" role="tab" aria-controls="p-ai" aria-selected="false"><b>AI 파이프라인</b></button>
       <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>인디게임</b><span>개발 중</span></button>
     </nav>
-    <a class="tr-log" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener">DEV LOG <em>↗</em></a>
-    <a class="tr-home" href="https://cocoz93.github.io/portfolio/" target="_blank" rel="noopener">포트폴리오 홈 <em>↗</em></a>
+    <a class="tr-log" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>DEV LOG</a>
+    <a class="tr-home" href="https://cocoz93.github.io/portfolio/" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-home"/></svg>포트폴리오 홈</a>
     
   </div>
 </header>
@@ -3515,7 +3523,7 @@ body.pop-hold #scene .chips{opacity:0}
                 <div><b>5,000<i>명</i></b><span>단일 게임 스레드</span></div>
                 <div><b>15<i>건</i></b><span>병목 개선 실험</span></div>
               </div>
-              <p class="gi-cond">실측 한계 <b>7,200명</b> · 틱 p99 40ms 이내<br>2026.08 · i9-10900 · 더미 이동 + 채팅 · <a href="https://feline-vacation-d6d.notion.site/3a516a0b9f5981639321d22af4aa2d38" target="_blank" rel="noopener">측정 상세 ↗</a></p>
+              <p class="gi-cond">실측 한계 <b>7,200명</b> · 틱 p99 40ms 이내<br>2026.08 · i9-10900 · 더미 이동 + 채팅 · <a class="lnk-in" href="https://feline-vacation-d6d.notion.site/3a516a0b9f5981639321d22af4aa2d38" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>측정 상세</a></p>
             </div>
             <div data-clip-copy="trade" hidden>
               <div class="gi-k">2D MMORPG · 거래 저장</div>
@@ -3529,7 +3537,7 @@ body.pop-hold #scene .chips{opacity:0}
                 <div class="trade-example">예시 · 물약 2개에 3개를 더한 거래<p>다시 저장할 때도 수량은 5개입니다.</p></div>
               </div>
             </div>
-            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/MMO_Zone" target="_blank" rel="noopener">GitHub ↗</a></div>
+            <div class="gi-links"><a class="lnk s" href="https://github.com/cocoz93/MMO_Zone" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>GitHub</a></div>
             <p class="gi-fine">구렁이 원화 = <a href="https://opengameart.org/content/lpc-monsters" target="_blank" rel="noopener">[LPC] Monsters</a> 색 변경 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
           </article>
           <article class="gi-card gi-bare" hidden>   
@@ -3570,8 +3578,8 @@ body.pop-hold #scene .chips{opacity:0}
       <div class="zone-details"></div>
     </div>
   
-    <a class="stage-door" href="https://feline-vacation-d6d.notion.site/IOCP-MMO-33616a0b9f5980e5a220c3e1928c2fe5"
-      target="_blank" rel="noopener"><em>↗</em> 자세히 보기</a>
+    <a class="stage-door lnk t" href="https://feline-vacation-d6d.notion.site/IOCP-MMO-33616a0b9f5980e5a220c3e1928c2fe5"
+      target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>자세히 보기</a>
   </div>
 
 </div>
@@ -3598,7 +3606,7 @@ body.pop-hold #scene .chips{opacity:0}
           
           <div id="bnc-b"></div>
           
-          <a class="bn-more" id="bn-more" target="_blank" rel="noopener">고른 실험의 실측 보고서 <em>노션 ↗</em></a>
+          <a class="bn-more lnk t" id="bn-more" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>고른 실험의 실측 보고서</a>
           <a class="op-principle" id="bn-principle" hidden>그림으로 원리 보기 →</a>
         </div>
       </div>
@@ -3632,7 +3640,7 @@ body.pop-hold #scene .chips{opacity:0}
           <p class="op-error" id="op-error" role="alert" hidden>그림을 불러오지 못했습니다. <a id="op-open-source" target="_blank" rel="noopener">그림 새 창에서 열기 ↗</a></p>
         </div>
         <div class="op-footer">
-          <a class="op-report" id="op-report" target="_blank" rel="noopener" hidden>관련 실측 보고서 ↗</a>
+          <a class="op-report lnk s" id="op-report" target="_blank" rel="noopener" hidden><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>관련 실측 보고서</a>
         </div>
       </div>
       <aside class="op-explanation" id="op-explanation" aria-labelledby="op-title" hidden></aside>
@@ -3641,7 +3649,7 @@ body.pop-hold #scene .chips{opacity:0}
   </section>
 <section class="panel" id="p-rollout" role="tabpanel" aria-label="무점검 업데이트" hidden>
   <section id="ru-case" class="ru-case">
-    <header><h1>존 서버 무점검 업데이트</h1><a class="ac-src" href="https://github.com/cocoz93/MMO_Zone/tree/main/ServerCommon/Deployment" target="_blank" rel="noopener">서버 코드 ↗</a></header>
+    <header><h1>존 서버 무점검 업데이트</h1><div class="lnks"><a class="lnk" href="https://feline-vacation-d6d.notion.site/2D-MMO-43616a0b9f59805bb3cfda26ac6db422" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>설계와 검증 기록</a><a class="lnk" href="https://github.com/cocoz93/MMO_Zone/tree/main/ServerCommon/Deployment" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>서버 코드</a></div></header>
     <div class="amc-grid">
       <div class="amc-board" aria-hidden="true"></div>
       <aside class="amc-card">
@@ -3686,7 +3694,6 @@ body.pop-hold #scene .chips{opacity:0}
           <h3>128명 전체 이전 시간<span>단일 PC 전투 시험</span></h3>
           <div class="ru-bench"><span>한 명씩 이전</span><b>약 46초</b></div>
           <div class="ru-bench fast"><span>부하에 맞춰 이전</span><b>약 10초</b></div>
-          <a href="https://feline-vacation-d6d.notion.site/2D-MMO-43616a0b9f59805bb3cfda26ac6db422" rel="noreferrer noopener" target="_blank">설계와 검증 기록 <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M3 2h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
         </section>
       </aside>
     </div>
@@ -3815,7 +3822,7 @@ body.pop-hold #scene .chips{opacity:0}
               <div><b>416<i>방</i></b><span>동시 방 · 스레드 1개</span></div>
               <div><b>−59<i>%</i></b><span>처리 시간 · 7차례 개선</span></div>
             </div>
-            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/Nox_MatchServer" target="_blank" rel="noopener">GitHub ↗</a><span class="mo-dm">다른 플레이어 · 로비 방 = 촬영용 더미</span></div>
+            <div class="gi-links"><a class="lnk s" href="https://github.com/cocoz93/Nox_MatchServer" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>GitHub</a><span class="mo-dm">다른 플레이어 · 로비 방 = 촬영용 더미</span></div>
             <p class="gi-fine">「Nox」 EA 상표 · Westwood Studios(2000) 저작권 · EA와 무관한 비공식 학습 프로젝트(배포 · 운영 안 함) · 서버 코드는 <span style="white-space:nowrap">opennox(GPL-3.0)</span> 참고</p>
           </article>
           
@@ -3888,9 +3895,12 @@ body.pop-hold #scene .chips{opacity:0}
 
     
     <section class="mo-pane" id="mo-build" hidden aria-label="전체 구조">
-      <div class="sv-sw" role="group" aria-label="서버 선택">
-        <button type="button" data-mo="mo-tech" aria-pressed="true">NOX</button>
-        <button type="button" data-mo="shooter-tech" aria-pressed="false">슈팅</button>
+      <div class="sv-top">
+        <div class="sv-sw" role="group" aria-label="서버 선택">
+          <button type="button" data-mo="mo-tech" aria-pressed="true">NOX</button>
+          <button type="button" data-mo="shooter-tech" aria-pressed="false">슈팅</button>
+        </div>
+        <div class="lnks"><a class="lnk" href="https://github.com/cocoz93/Nox_MatchServer/tree/main/server" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>서버 코드</a></div>
       </div>
       <div class="ms">
         <div class="ms-fig"></div>
@@ -3947,7 +3957,7 @@ body.pop-hold #scene .chips{opacity:0}
               <dt>받침</dt><dd>체력 5곳 · 무기 10곳</dd>
               <dt>점수판</dt><dd>처치 · 죽음 · 도움</dd>
             </dl></div>
-            <div class="gi-links"><a class="gi-go" href="https://github.com/cocoz93/MO_Shooter" target="_blank" rel="noopener">GitHub ↗</a></div>
+            <div class="gi-links"><a class="lnk s" href="https://github.com/cocoz93/MO_Shooter" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>GitHub</a></div>
             <p class="gi-fine">Lyra 그림 · 애니 © Epic Games · 언리얼 엔진 EULA</p>
           </article>
           
@@ -3966,9 +3976,12 @@ body.pop-hold #scene .chips{opacity:0}
 
     
     <section class="sh-pane" id="sh-build" hidden aria-label="전체 구조">
-      <div class="sv-sw" role="group" aria-label="서버 선택">
-        <button type="button" data-mo="mo-tech" aria-pressed="false">NOX</button>
-        <button type="button" data-mo="shooter-tech" aria-pressed="true">슈팅</button>
+      <div class="sv-top">
+        <div class="sv-sw" role="group" aria-label="서버 선택">
+          <button type="button" data-mo="mo-tech" aria-pressed="false">NOX</button>
+          <button type="button" data-mo="shooter-tech" aria-pressed="true">슈팅</button>
+        </div>
+        <div class="lnks"><a class="lnk" href="https://feline-vacation-d6d.notion.site/Lyra-MO-Server-40c16a0b9f598027af28ec8a69318e4f" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>구현 기록</a><a class="lnk" href="https://github.com/cocoz93/MO_Shooter/tree/main/Server" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>서버 코드</a></div>
       </div>
       <div class="ms" data-pick>
         <div class="ms-fig">
@@ -4125,7 +4138,7 @@ body.pop-hold #scene .chips{opacity:0}
   
 
 <section id="ac-case" class="ai-case" hidden>
-<header><h1>컨텐츠 구현, 검증 자동화<a class="ac-src" href="https://github.com/cocoz93/MMO_Zone/tree/main/Tools/Pipeline" target="_blank" rel="noopener">공정 도구 코드 ↗</a></h1></header>
+<header><h1>컨텐츠 구현, 검증 자동화</h1><div class="lnks"><a class="lnk" href="https://github.com/cocoz93/MMO_Zone/tree/main/Tools/Pipeline" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>공정 도구 코드</a></div></header>
 <div class="amc-grid">
 <div class="amc-board" aria-hidden="true"></div>
 <aside class="amc-card">
@@ -8620,7 +8633,7 @@ if(!pane.hidden) window.__crenderPlay();
   /* 카드 */
   const CH = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   card.innerHTML = '<div class="bx-mid"><div class="bx-hero"><div class="bx-rw"></div><div class="bx-tx"><div class="bx-st"></div><div class="bx-nm"></div></div></div>'
-    + '<div class="bx-kl"></div><div class="bx-ba"><s></s><span class="ar">→</span><span><b></b> <span class="u">ms/초</span></span></div><div class="bx-m"></div><div class="bx-sub"></div>'
+    + '<div class="bx-kl"></div><div class="bx-ba"><s></s><span class="ar">→</span><span><b></b> <span class="u">ms/초</span></span></div><div class="bx-m"></div><div class="lnks"><a class="lnk t" href="https://feline-vacation-d6d.notion.site/42316a0b9f5981c9950cd34adf938b53" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>측정과 개선 기록</a></div><div class="bx-sub"></div>'
     + '<details class="mbk-why"><summary>병목 자리 · 검증</summary><dl><dt>병목 자리</dt><dd></dd><dt>같은 결과</dt><dd></dd><dt>커밋</dt><dd></dd></dl></details></div>'
     + `<div class="bx-foot"><div class="bx-pg"><button type="button" class="p">${CH('M10 3 5 8l5 5')}<span class="w"><span class="k">이전</span><span class="t"></span></span></button><button type="button" class="n"><span class="w"><span class="k">다음</span><span class="t"></span></span>${CH('m6 3 5 5-5 5')}</button></div>`
     + '<div class="bx-strip"><span class="bx-tag"></span></div><div class="bx-nums"></div></div>';
@@ -8684,6 +8697,7 @@ if(!pane.hidden) window.__crenderPlay();
     q('.bx-kl').textContent = d.busy && !all ? '게임 스레드가 바쁜 시간' : '틱 합 · 틱 안에서 쓴 시간';
     q('.bx-ba s').textContent = f(x); q('.bx-ba b').textContent = f(y);
     q('.bx-sub').textContent = all ? '' : d.note || ''; q('.bx-sub').hidden = all || !d.note;
+    q('.lnks').hidden = !all;   /* 일곱 번을 한데 적은 쪽이라 「전체 결과」에서만 — 차수마다 두면 카드 높이가 누를 때마다 바뀐다(1920 실측 620 → 625~656) */
     q('.bx-m').textContent = all ? '한 번에 한 곳만 고치고 다시 쟀다. 패킷 대조를 통과한 것만 남겼다' : d.fix;
     if(all){ const w=document.createElement('div'); w.className='mbk-who'; w.textContent='목표·규칙 승인 본인 · 병목 찾기·수정 AI · 채택은 측정 기준 통과분만'; q('.bx-m').append(w); }
     const why = q('.mbk-why'), dd = why.querySelectorAll('dd'); why.hidden = all;

@@ -92,7 +92,7 @@
   /* 카드 */
   const CH = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   card.innerHTML = '<div class="bx-mid"><div class="bx-hero"><div class="bx-rw"></div><div class="bx-tx"><div class="bx-st"></div><div class="bx-nm"></div></div></div>'
-    + '<div class="bx-kl"></div><div class="bx-ba"><s></s><span class="ar">→</span><span><b></b> <span class="u">ms/초</span></span></div><div class="bx-m"></div><div class="bx-sub"></div>'
+    + '<div class="bx-kl"></div><div class="bx-ba"><s></s><span class="ar">→</span><span><b></b> <span class="u">ms/초</span></span></div><div class="bx-m"></div><div class="lnks"><a class="lnk t" href="https://feline-vacation-d6d.notion.site/42316a0b9f5981c9950cd34adf938b53" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>측정과 개선 기록</a></div><div class="bx-sub"></div>'
     + '<details class="mbk-why"><summary>병목 자리 · 검증</summary><dl><dt>병목 자리</dt><dd></dd><dt>같은 결과</dt><dd></dd><dt>커밋</dt><dd></dd></dl></details></div>'
     + `<div class="bx-foot"><div class="bx-pg"><button type="button" class="p">${CH('M10 3 5 8l5 5')}<span class="w"><span class="k">이전</span><span class="t"></span></span></button><button type="button" class="n"><span class="w"><span class="k">다음</span><span class="t"></span></span>${CH('m6 3 5 5-5 5')}</button></div>`
     + '<div class="bx-strip"><span class="bx-tag"></span></div><div class="bx-nums"></div></div>';
@@ -156,6 +156,7 @@
     q('.bx-kl').textContent = d.busy && !all ? '게임 스레드가 바쁜 시간' : '틱 합 · 틱 안에서 쓴 시간';
     q('.bx-ba s').textContent = f(x); q('.bx-ba b').textContent = f(y);
     q('.bx-sub').textContent = all ? '' : d.note || ''; q('.bx-sub').hidden = all || !d.note;
+    q('.lnks').hidden = !all;   /* 일곱 번을 한데 적은 쪽이라 「전체 결과」에서만 — 차수마다 두면 카드 높이가 누를 때마다 바뀐다(1920 실측 620 → 625~656) */
     q('.bx-m').textContent = all ? '한 번에 한 곳만 고치고 다시 쟀다. 패킷 대조를 통과한 것만 남겼다' : d.fix;
     if(all){ const w=document.createElement('div'); w.className='mbk-who'; w.textContent='목표·규칙 승인 본인 · 병목 찾기·수정 AI · 채택은 측정 기준 통과분만'; q('.bx-m').append(w); }
     const why = q('.mbk-why'), dd = why.querySelectorAll('dd'); why.hidden = all;

@@ -270,9 +270,9 @@
 @media(max-width:1020px){
   #ac-case .ex ol{grid-template-columns:1fr}
 }
-/* 제목 옆 공정 도구(GitHub Tools/Pipeline) 링크 */
-#ac-case .ac-src{margin-left:18px; font-size:16px; font-weight:600; letter-spacing:0; color:#69bfff; text-decoration:none; white-space:nowrap; vertical-align:middle}
-#ac-case .ac-src:hover{text-decoration:underline}
+/* 제목 줄 오른쪽 끝 공정 도구(GitHub Tools/Pipeline) 링크 */
+#ac-case>header{flex-flow:row wrap; align-items:baseline; gap:12px 18px}
+#ac-case>header .lnks{margin-bottom:-4px}
 /* 스프라이트 · 아이템 합친 페이지(12-23) — 짝 칸 · 직업 · 몬스터 크게 보기 창 */
 #it-case .itc{grid-template-columns:repeat(auto-fill,minmax(clamp(168px,12.4vw,232px),1fr))}
 #it-case .itc .pr span{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;gap:6%;padding:4% 6%}

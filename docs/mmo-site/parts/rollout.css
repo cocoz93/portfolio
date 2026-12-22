@@ -20,18 +20,14 @@
 #ru-case:not([data-stage="1"]) .ru-warrior{opacity:0}
 #ru-case:not([data-stage="1"]) .ru-arrived{opacity:1}
 #ru-case[data-stage="3"] .ru-v1:after{content:' 종료'}
-#ru-case>header{display:flex;flex-flow:row nowrap;justify-content:space-between;align-items:baseline;gap:18px}
-#ru-case .ac-src{font-size:16px;font-weight:600;line-height:1;color:#69bfff;text-decoration:none;white-space:nowrap}
-#ru-case .ac-src:hover{text-decoration:underline}
+#ru-case>header{display:flex;flex-flow:row wrap;justify-content:space-between;align-items:baseline;gap:12px 18px}
+#ru-case>header .lnks{margin-bottom:-4px}
 #ru-case .amc-res h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:710}
 #ru-case .amc-res h3 span{font-size:clamp(12px,.76vw,15px);color:#93a5c0;font-weight:525}
 #ru-case .ru-bench{display:flex;justify-content:space-between;align-items:center;padding:clamp(6px,.5vw,10px) 0;letter-spacing:-.02em;line-height:1.2}
 #ru-case .ru-bench+.ru-bench{border-top:1px solid #1e2a3e}
 #ru-case .ru-bench span{color:#c2d1e9;font-size:clamp(14px,.85vw,16px);font-weight:560}
 #ru-case .ru-bench:not(.fast) b{color:#a0b3cd;font-weight:620}
-#ru-case .amc-res a{justify-content:flex-start;border-top:1px solid #1e2a3e;padding-top:clamp(10px,.8vw,16px);color:var(--acc);font-size:clamp(13px,.85vw,16px);font-weight:620}
-#ru-case .amc-res a svg{color:inherit}
-#ru-case .amc-res a:hover{color:#dbf3ff}
 #ru-case .amc-lab{font-size:clamp(12px,2.08cqw,22px)}
 #ru-case .amc-step li{word-break:keep-all}
 @media(max-width:1020px){
