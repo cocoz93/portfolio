@@ -9,12 +9,33 @@
       <button class="subtab" type="button" data-case="ai-skill" aria-controls="sk-case">스킬</button>
     </nav>
   </div>
-  <section id="ov-case" class="ai-case" hidden><header><h1>게임 제작 AI 파이프라인</h1></header><div class="aiov"><div class="aiov-l"><section class="aiov-c"><div class="aiov-b">
-<ol class="aiov-st" style="--k:1"><li>신뢰성 확보</li><li>실측</li><li>개선</li><div class="aiov-lp"><span>반복</span></div></ol>
-<div class="aiov-r"><h2><button type="button" data-to="ai"><i>1</i><span>로직 성능 자가개선</span></button></h2><div class="aiov-v"><strong>59%</strong><div><p>틱 처리 시간 단축</p><small>NOX · 7회차</small></div></div><p class="aiov-who">목표·규칙 승인 본인 · 병목 찾기·수정 AI · 채택은 측정 기준 통과분만</p></div></div></section><section class="aiov-c"><div class="aiov-b">
-<ol class="aiov-st" style="--k:0"><li>AI 구현 · 수정</li><li>기계 판정</li><li>검수</li><div class="aiov-lp"><span>불합격이면<br>다시</span></div></ol>
-<div class="aiov-r"><h2><button type="button" data-to="ai-content"><i>2</i><span>컨텐츠 구현 / 디버그 재현 및 수정</span></button></h2><div class="aiov-v"><strong>0줄</strong><div><p>사람이 고친 코드</p><small>컨텐츠 8건 · 심은 버그 재현과 수정 1건</small></div></div></div></div></section></div>
-<div class="aiov-h"><b><i>3</i><span>파이프라인 <br>한계 점검</span></b><div><em>준비 중</em><p>신규 모델이 나올 때마다 1·2에서 AI가 맡는 공정을 더 늘릴 수 있는지 점검</p></div></div></div></section>
+  <section id="ov-case" class="ai-case" hidden><header><h1>게임 제작 AI 파이프라인</h1></header>
+  <div class="aiov">
+    <p class="aiov-lead">일회성 도구가 아닌 작업경험이 <b class="aiov-in">쌓이는 구조</b></p>
+    <div class="aiov-main">
+      <svg class="aiov-wire" aria-hidden="true"></svg><svg class="aiov-wire aiov-pads" aria-hidden="true"></svg>
+      <div class="aiov-shelf"><h2>인사이트집</h2><div class="aiov-tiers" role="img" aria-label="파랑은 꺼내 쓰는 인사이트, 주황은 새로 모은 인사이트"><img src="media/ai-overview/books-1.svg" alt=""><img src="media/ai-overview/books-2.svg" alt=""><img src="media/ai-overview/books-3.svg" alt=""></div></div>
+      <div class="aiov-lanes">
+        <div class="aiov-lane" data-to="ai" role="button" tabindex="0" aria-label="1번 로직 성능 자가개선 자세히 보기">
+          <div class="aiov-who"><i class="aiov-no">1</i><h2 class="aiov-name">로직 성능<br>자가개선</h2></div>
+          <ol class="aiov-steps"><li>신뢰성 확보</li><li>실측</li><li>개선</li></ol>
+          <div class="aiov-out"><p class="aiov-num">59%<em>NOX 틱 처리<br>시간 단축</em></p><div class="aiov-pic aiov-pic-a"></div></div>
+        </div>
+        <div class="aiov-lane" data-to="ai-content" role="button" tabindex="0" aria-label="2번 컨텐츠 구현, 디버그 재현 및 수정 자세히 보기">
+          <div class="aiov-who"><i class="aiov-no">2</i><h2 class="aiov-name">컨텐츠 구현<br>디버그 재현 및 수정</h2></div>
+          <ol class="aiov-steps"><li>AI 구현 · 수정</li><li>기계 판정</li><li>검수</li></ol>
+          <div class="aiov-out"><p class="aiov-num">0<small>줄</small><em>컨텐츠 8건에서<br>사람이 고친 코드</em></p><div class="aiov-pic aiov-pic-b"></div></div>
+        </div>
+        <div class="aiov-lane" data-to="ai-item" role="button" tabindex="0" aria-label="3번 캐릭터, 아이템 제작 자세히 보기">
+          <div class="aiov-who"><i class="aiov-no">3</i><h2 class="aiov-name">캐릭터 · 아이템<br>제작</h2></div>
+          <ol class="aiov-steps"><li>원화</li><li>도트 변환</li><li>자동 판정</li></ol>
+          <div class="aiov-out"><p class="aiov-num">26/27<em>자동 판정이<br>사람과 일치</em></p><div class="aiov-pic aiov-pic-c"></div></div>
+        </div>
+      </div>
+      <p class="aiov-check"><i class="aiov-no">4</i><span>새 모델이 나올 때마다</span><b>한계 점검</b><em>준비 중</em></p>
+    </div>
+  </div>
+  </section>
   <section id="ai-mmo-case" class="ai-case">
     <header><h1>서버 성능 분석, 최적화 자동화</h1></header>
     <div class="amc-grid">

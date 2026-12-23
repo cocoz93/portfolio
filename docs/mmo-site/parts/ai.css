@@ -13,30 +13,120 @@
   :is(#p-ai,#p-rollout) header h1::before{display:none}
 }
 
-/* AI 탭 「개요」(12-21) — 1 로직 성능 자가개선 · 2 컨텐츠 구현 / 디버그 재현 및 수정 두 카드를 3 파이프라인 한계 점검 점선 테두리가 감싼다.
-   카드 안은 왼쪽 세로 단계 · 오른쪽 큰 제목. 3 제목은 1 제목과 같은 높이(--ct). 맨 위 「개요」 목차 줄(data-solo)은 묶음 제목처럼 크게. 시안 _lab_ai_ov18.html */
+/* AI 탭 「개요」(12-23) — 인사이트집에서 공정 셋이 인사이트를 꺼내 쓰고(파랑) 얻은 것을 다시 모은다(주황). 바깥 점선 = 새 모델 점검(준비 중).
+   배선은 ai-overview.js 가 요소 자리를 재서 그린다. 맨 위 「개요」 목차 줄(data-solo)은 묶음 제목처럼 크게. 시안 _lab_blind_s */
 @media(min-width:1280px){.chapter-list[data-solo] .chapter{font:780 clamp(21px,1.6vw,26px)/1.3 var(--sans);letter-spacing:-.025em;color:#eef4fd}.chapter-list[data-solo] .chapter[aria-current]{color:#a4dcff}}
-#ov-case .aiov{--w:clamp(150px,11.5vw,200px);--h:clamp(36px,5.2vh,50px);--g:clamp(18px,3vh,30px);--cp:clamp(24px,2.4vw,40px);--cg:clamp(110px,9vw,170px);--fp:clamp(16px,1.6vw,26px);--tf:clamp(23px,1.95vw,34px);--ct:clamp(16px,2.8vh,30px);display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,19vw,300px);column-gap:clamp(22px,2.4vw,40px);align-items:start;max-width:1320px;font-family:var(--sans);border:1.5px dashed #4f6383;border-radius:16px;padding:var(--fp)}
-#ov-case .aiov-h{padding-top:calc(var(--ct) + 1px)}#ov-case .aiov-h b{display:flex;white-space:nowrap;font:800 var(--tf)/1.22 var(--sans);letter-spacing:-.045em;color:#eef4fd}#ov-case .aiov-h b i{flex:none;width:1.05em;margin:0}#ov-case .aiov-h div{margin:14px 0 0 calc(var(--tf)*1.05)}#ov-case .aiov-h em{display:inline-block;padding:5px 8px;border-radius:5px;background:#33415e;color:#dbe6f7;font:700 12.5px/1 var(--sans);font-style:normal}#ov-case .aiov-h p{margin:12px 0 0;font:500 clamp(14px,1vw,16.5px)/1.45 var(--sans);letter-spacing:-.025em;color:#a9b8cc;word-break:keep-all}
-#ov-case .aiov-l{display:grid;gap:clamp(14px,2.2vh,22px)}
-#ov-case .aiov-c{background:#0b111d;border:1px solid #3f4d6b;border-radius:12px;padding:var(--ct) var(--cp);box-shadow:0 20px 42px -24px #000}
-#ov-case .aiov-c h2{margin:0;font:800 var(--tf)/1.22 var(--sans);letter-spacing:-.045em}#ov-case .aiov-c h2 i{display:inline-block;width:1.05em;margin:0}#ov-case .aiov-c h2 button{all:unset;cursor:pointer;color:#eef4fd;display:flex}#ov-case .aiov-c h2 button:hover span{text-decoration:underline;text-underline-offset:6px}#ov-case .aiov i{font-style:normal;color:#6cc7ff;margin-right:.45em}
-#ov-case .aiov-b{display:grid;grid-template-columns:var(--w) 1fr;column-gap:var(--cg);align-items:start}
-#ov-case .aiov-st{position:relative;list-style:none;margin:0;padding:0;display:grid;row-gap:var(--g)}
-#ov-case .aiov-st li{position:relative;height:var(--h);box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #34495f;border-radius:9px;background:#0f1a2b;font:700 clamp(15px,1.1vw,18px)/1 var(--sans);letter-spacing:-.03em;color:#d8e2ef;white-space:nowrap}
-#ov-case .aiov-st li+li::before{content:"";position:absolute;left:50%;top:calc(-1*var(--g) + 4px);height:calc(var(--g) - 10px);border-left:1.6px solid #4aa8f0}
-#ov-case .aiov-st li+li::after{content:"";position:absolute;left:calc(50% - 5px);top:-7px;border:5px solid transparent;border-top:7px solid #4aa8f0;border-bottom:0}
-#ov-case .aiov-lp{position:absolute;left:calc(100% + 1px);width:22px;top:calc(var(--k)*(var(--h) + var(--g)) + var(--h)/2);height:calc((2 - var(--k))*(var(--h) + var(--g)));border:1.6px dashed #f5b13d;border-left:0;border-radius:0 9px 9px 0}
-#ov-case .aiov-lp::before{content:"";position:absolute;left:-1px;top:-6px;border:5.5px solid transparent;border-right:8px solid #f5b13d;border-left:0}
-#ov-case .aiov-lp span{position:absolute;left:32px;top:50%;transform:translateY(-50%);line-height:1.35!important;font:700 clamp(13px,.92vw,15px)/1 var(--sans);letter-spacing:-.025em;color:#f5b13d;white-space:nowrap}
-#ov-case .aiov-r{white-space:nowrap}#ov-case .aiov-v{display:flex;align-items:center;gap:12px;margin:clamp(12px,2vh,18px) 0 0 1.05em;margin-left:clamp(24px,2.05vw,36px)}#ov-case .aiov-r strong{font:800 clamp(30px,2.4vw,42px)/1 var(--sans);letter-spacing:-.045em;color:#6cc7ff}#ov-case .aiov-r p{margin:0;font:700 clamp(15.5px,1.15vw,19px)/1.3 var(--sans);letter-spacing:-.03em;color:#e3ebf6}#ov-case .aiov-r small{display:block;margin-top:4px;font:500 clamp(13px,.92vw,15px)/1.4 var(--sans);color:#8ea0b8}
+#ov-case .aiov{--bl:#6cc7ff;--or:#f5b13d;--tx:#eef4fd;--dim:#93a5bd;--bg:#0c1220;--in:#0e1727;--ln:#3a5479;
+  --f1:46px;--f2:24px;--f3:16px;--f4:15px;--gap:clamp(16px,2.6vh,30px);--shelf:212px;--chip:44px;
+  display:grid;grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 272px);min-height:500px;max-height:820px;
+  font-family:var(--sans);color:var(--tx);letter-spacing:-.02em;word-break:keep-all}
+#ov-case.ai-case header h1{font-size:clamp(34px,3.05vw,58px);font-weight:800;line-height:1.16;letter-spacing:-.045em}
+#ov-case :where(.aiov) :where(p,h2,ol,li){margin:0;padding:0;list-style:none}
+#ov-case .aiov-lead{font-size:var(--f2);line-height:1.4;font-weight:500;color:#c6d3e6}
+#ov-case .aiov-lead b{font-weight:700;color:var(--or)}
+#ov-case .aiov-main{position:relative;display:grid;grid-template-columns:var(--shelf) minmax(0,1fr);margin-top:clamp(20px,2.9vh,32px);min-height:0;padding:clamp(26px,3.6vh,40px) 44px clamp(20px,2.8vh,34px)}
 
+/* 배선 */
+#ov-case .aiov-wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#ov-case .aiov-wire path{fill:none;stroke-width:1.8}
+#ov-case .aiov-wire .board{fill:var(--in);stroke:none}
+#ov-case .aiov-wire .b{stroke:var(--bl)}
+#ov-case .aiov-wire .o{stroke:var(--or)}
+#ov-case .aiov-wire .w{stroke:#dbe7f7}
+#ov-case .aiov-wire .ck{stroke:#7d92b4;stroke-dasharray:7 6}
+#ov-case .aiov-wire .a{stroke-width:3}
+#ov-case .aiov-wire .a0{stroke:var(--in);stroke-width:11}
+#ov-case .aiov-pads{z-index:2}
+#ov-case .aiov-wire .p{fill:var(--in);stroke-width:1.8}
+#ov-case .aiov-wire .g{stroke:#8ea3c4}
 
+/* 인사이트집 — 메모리가 꽂힌 자리 */
+#ov-case .aiov-shelf{position:relative;display:flex;flex-direction:column;min-height:0;padding:clamp(12px,2vh,20px) 20px clamp(12px,1.8vh,18px);background:#132038;border:1.5px solid var(--ln)}
+#ov-case .aiov-shelf h2{font-size:calc(var(--f2)*1.2);line-height:1.25;font-weight:800;letter-spacing:-.03em}
+#ov-case .aiov-tiers{flex:1 1 0;min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));margin-top:6px}
+#ov-case .aiov-tiers img{display:block;width:100%;height:100%;min-height:0}
 
+/* 공정 한 줄 */
+#ov-case .aiov-lanes{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap);min-width:0;min-height:0}
+#ov-case .aiov-lane{position:relative;display:grid;grid-template-columns:266px 408px minmax(0,1fr);column-gap:26px;align-items:center;padding-left:34px;min-height:0;cursor:pointer;outline:none}
+#ov-case .aiov-who{display:flex;align-items:center;gap:14px;min-width:0}
+#ov-case .aiov-no{flex:none;display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--bl);border-radius:50%;background:var(--in);font:800 18px/1 var(--sans);color:var(--tx)}
+#ov-case .aiov-name{font-size:var(--f2);line-height:1.32;font-weight:700;letter-spacing:-.035em;white-space:nowrap;transition:color .2s}
+#ov-case .aiov-name::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;border:solid var(--bl);border-width:2px 2px 0 0;transform:translateY(-3px) rotate(45deg)}
+#ov-case .aiov-lane:hover .aiov-name{color:var(--bl)}
+#ov-case .aiov-lane:focus-visible{outline:2px solid var(--bl);outline-offset:4px}
+#ov-case .aiov-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#ov-case .aiov-steps li{display:grid;place-items:center;height:var(--chip);background:#1a2c49;border:1.5px solid #4c6c9b;font-size:var(--f3);line-height:1;font-weight:650;color:#e6eefa;white-space:nowrap;position:relative}
+/* 부품 다리 */
+#ov-case .aiov-steps li::before,#ov-case .aiov-steps li::after{content:"";position:absolute;left:9px;right:9px;height:5px;background:repeating-linear-gradient(90deg,#4c6c9b 0 6px,transparent 6px calc((100% - 6px)/6))}
+#ov-case .aiov-steps li::before{top:-6px}
+#ov-case .aiov-steps li::after{bottom:-6px}
 
+/* 결과 — 숫자와 만든 화면이 한 부품 */
+#ov-case .aiov-out{align-self:stretch;display:grid;grid-template-columns:172px minmax(0,1fr);min-height:0;background:#132038;border:1.5px solid var(--ln)}
+#ov-case .aiov-num{align-self:center;padding-left:20px;font-size:var(--f1);line-height:1;font-weight:800;letter-spacing:-.045em;white-space:nowrap}
+#ov-case .aiov-num small{font-size:var(--f2);font-weight:700;margin-left:3px;letter-spacing:0}
+#ov-case .aiov-num em{display:block;margin-top:10px;font-size:var(--f4);line-height:1.4;font-style:normal;font-weight:600;letter-spacing:-.02em;color:#a9bad2}
+#ov-case .aiov-pic{margin:8px 8px 8px 0;background:#1a2742 center/cover no-repeat}
+#ov-case .aiov-pic-a{background-image:url(media/ai-overview/nox.webp);background-position:50% 58%}
+#ov-case .aiov-pic-b{background-image:url(media/ai-overview/boar.webp);background-size:auto;background-position:49% 54%;image-rendering:pixelated}
+#ov-case .aiov-pic-c{background-image:url(media/ai-overview/heroes.webp);background-size:auto;background-position:50% calc(100% - 12px);image-rendering:pixelated}
 
-#ov-case button:focus-visible{outline:2px solid #80d2ff;outline-offset:3px}
-@media(max-width:600px){#ov-case .aiov{--w:128px}#ov-case .aiov-r,#ov-case .aiov-r p{white-space:normal}#ov-case .aiov-h{order:-1;padding:0 0 18px calc(var(--cp) + 1px)}#ov-case .aiov-h b br{display:none}#ov-case .aiov-h div{margin-left:0}#ov-case .aiov-b{grid-template-columns:1fr;row-gap:24px}#ov-case .aiov-r{order:-1}#ov-case .aiov-st{margin-right:96px}}
-@media(max-width:860px){#ov-case .aiov{grid-template-columns:1fr;gap:0}}
-/* 59%를 누가 했나 — 녹스 병목 개선 화면(.mbk-who)과 같은 문구 */
-#ov-case .aiov-r .aiov-who{margin:14px 0 0 clamp(24px,2.05vw,36px); font-size:14.5px; font-weight:600; line-height:1.5; letter-spacing:-.01em; color:#69bfff; word-break:keep-all}
+/* 새 모델 점검 */
+#ov-case .aiov-check{position:absolute;right:64px;top:1px;transform:translateY(-50%);display:flex;align-items:center;gap:10px;padding:0 14px;white-space:nowrap}
+#ov-case .aiov-check .aiov-no{border-color:#8ea3c4}
+#ov-case .aiov-check span{font-size:var(--f2);line-height:1.3;font-weight:500;color:#c6d3e6}
+#ov-case .aiov-check b{font-size:var(--f2);line-height:1.3;font-weight:700;letter-spacing:-.03em}
+#ov-case .aiov-check em{padding:3px 8px;border-radius:4px;background:#2a3a58;color:#c6d3e6;font-size:var(--f4);line-height:1.4;font-style:normal;font-weight:600}
+
+@media (max-width:1500px){
+  #ov-case .aiov{--f1:34px;--f2:20px;--f3:14px;--f4:13px;--shelf:158px;--chip:34px;height:calc(100vh - 208px);min-height:430px}
+  #ov-case .aiov-main{padding-left:24px;padding-right:24px}
+  #ov-case .aiov-shelf{padding-left:14px;padding-right:14px}
+  #ov-case .aiov-lane{grid-template-columns:212px 306px minmax(0,1fr);column-gap:18px;padding-left:22px}
+  #ov-case .aiov-who{gap:10px}
+  #ov-case .aiov-no{width:30px;height:30px;font-size:15px}
+  #ov-case .aiov-steps{gap:14px}
+  #ov-case .aiov-out{grid-template-columns:128px minmax(0,1fr)}
+  #ov-case .aiov-num{padding-left:14px}
+  #ov-case .aiov-num em{margin-top:6px;line-height:1.35}
+  #ov-case .aiov-pic-c{padding:10px 10px 6px;background-origin:content-box;background-size:contain;background-position:50% 100%;image-rendering:auto}
+  #ov-case .aiov-check{right:40px}
+}
+/* 낮은 창 — 이름표가 반쯤 잘리지 않게 */
+@media (max-height:780px){
+  #ov-case .aiov-pic-b{background-size:auto 300%;background-position:48% 59%;image-rendering:auto}
+}
+
+/* 좁은 화면 — 인사이트집을 위에, 공정을 아래로 쌓는다. 파랑은 왼쪽으로 내려가고 주황은 오른쪽으로 올라온다(배선은 ai-overview.js) */
+@media (max-width:1099px){
+  #ov-case .aiov{--f1:36px;--f2:20px;--f3:15px;--f4:14px;--chip:38px;--side:30px;height:auto;min-height:0;max-height:none}
+  #ov-case .aiov-main{grid-template-columns:minmax(0,1fr);margin-top:34px;padding:34px 24px 26px}
+  #ov-case .aiov-shelf{padding:14px 18px}
+  #ov-case .aiov-tiers{flex:none;grid-template:104px/repeat(3,minmax(0,1fr));gap:18px;margin-top:4px}
+  #ov-case .aiov-lanes{grid-template-rows:none;gap:34px;margin-top:44px;padding:0 var(--side)}
+  #ov-case .aiov-lane{grid-template:auto auto/minmax(0,1fr) minmax(0,1fr);gap:16px 30px;padding:0}
+  #ov-case .aiov-who{align-self:end}
+  #ov-case .aiov-steps{align-self:start;gap:14px}
+  #ov-case .aiov-out{grid-area:1/2/3/3;min-height:128px;grid-template-columns:132px minmax(0,1fr)}
+  #ov-case .aiov-pic-b{background-size:auto 290%;background-position:49% 57%;image-rendering:auto}
+}
+@media (max-width:760px){
+  #ov-case .aiov{--f1:32px;--f2:18px;--f3:13px;--f4:13px;--chip:34px;--side:20px}
+  #ov-case .aiov-main{margin-top:28px;padding:30px 12px 22px}
+  #ov-case .aiov-shelf{padding:12px 14px}
+  #ov-case .aiov-tiers{grid-template:76px/minmax(0,1fr)}
+  #ov-case .aiov-tiers img+img{display:none}
+  #ov-case .aiov-lanes{gap:32px;margin-top:40px}
+  #ov-case .aiov-lane{grid-template:auto auto auto/minmax(0,1fr);gap:14px}
+  #ov-case .aiov-name{white-space:normal}
+  #ov-case .aiov-steps{grid-template-columns:1.32fr 1fr 1fr;gap:12px}
+  #ov-case .aiov-steps li{letter-spacing:-.045em}
+  #ov-case .aiov-out{grid-area:auto;min-height:112px;grid-template-columns:118px minmax(0,1fr)}
+  #ov-case .aiov-pic{margin:6px 6px 6px 0}
+  #ov-case .aiov-pic-b{background-size:auto 270%;background-position:49% 57%}
+  #ov-case .aiov-check{right:auto;left:50%;transform:translate(-50%,-50%);gap:6px;padding:0 8px}
+  #ov-case .aiov-check span,#ov-case .aiov-check b{font-size:14px}
+  #ov-case .aiov-check em{padding:2px 6px}
+  #ov-case .aiov-check .aiov-no{width:26px;height:26px;font-size:14px}
+}

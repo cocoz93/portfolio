@@ -354,7 +354,7 @@
 }
 @media (prefers-reduced-motion:reduce){.mbk .pu{animation:none}.mbk .rm0{transition:none}}
 .mbk-why code{font:600 .92em var(--mono);color:#dbe9fb;white-space:normal;overflow-wrap:anywhere}
-/* 59%를 누가 했나 — AI 탭 개요(.aiov-who)와 같은 문구 */
+/* 59%를 누가 했나 */
 .mbk-card .mbk-who{margin-top:10px; font-size:.92em; font-weight:600; color:#69bfff}
 /* 7번 고친 기록(노션 · 처음 288.4 → 117.5 · 416방이 적힌 쪽) */
 .mbk-card .lnks{margin-top:9px}   /* 1920 에서 카드 최소 높이(620) 안에 드는 값 */
