@@ -240,7 +240,7 @@ section{scroll-margin-top:76px}
 .rd-links{display:flex; margin-top:30px}
 .rd-go{display:inline-flex; align-items:center; gap:8px; font-size:17px; font-weight:700; color:#7acbff;
   letter-spacing:-.025em; line-height:1.2; min-height:45px; text-shadow:none}
-.rd-go span{font-size:18px}
+.rd-go svg{flex:none; width:min(21px,1.25em); height:min(21px,1.25em)}
 .rd-under{display:flex; align-items:center; gap:9px; position:absolute; bottom:21px; right:19px}
 .rd-under .rd-stamp,.rd-under .rd-pause{color:#f5f8ff; background:#07101fd9; box-shadow:0 1px 4px #0002;
   backdrop-filter:blur(9px); display:flex; justify-content:center; align-items:center}
@@ -370,6 +370,8 @@ body.inv #about,body.inv #contact{filter:invert(1) hue-rotate(180deg)}
 }
 </style>
 
+<!-- 카드 링크 아이콘은 셋만 쓴다(12-23) — 게임 #ic-pad · 서버 #ic-server · AI #ic-ai. 바깥으로 나가는 링크는 로고를 쓴다. -->
+<svg style="display:none" aria-hidden="true"><symbol id="ic-pad" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M17.32 4.5H6.68A4.4 4.4 0 0 0 2.3 8.5C1.9 11.6 1.4 15 1.4 16.2a3.5 3.5 0 0 0 3.5 3.5c1.2 0 1.8-.6 2.4-1.2l1.4-1.4a2 2 0 0 1 1.4-.6h3.8a2 2 0 0 1 1.4.6l1.4 1.4c.6.6 1.2 1.2 2.4 1.2a3.5 3.5 0 0 0 3.5-3.5c0-1.2-.5-4.6-.9-7.7a4.4 4.4 0 0 0-4.38-4zM7 7.6h2v1.9h1.9v2H9v1.9H7v-1.9H5.1v-2H7zM15 10.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM17.9 7.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></symbol><symbol id="ic-server" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.2 2.8h15.6a2.4 2.4 0 0 1 2.4 2.4v3.4a2.4 2.4 0 0 1-2.4 2.4H4.2a2.4 2.4 0 0 1-2.4-2.4V5.2a2.4 2.4 0 0 1 2.4-2.4zM6.3 5.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11.5 6h7v1.8h-7zM4.2 13h15.6a2.4 2.4 0 0 1 2.4 2.4v3.4a2.4 2.4 0 0 1-2.4 2.4H4.2a2.4 2.4 0 0 1-2.4-2.4v-3.4A2.4 2.4 0 0 1 4.2 13zM6.3 15.7a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11.5 16.2h7V18h-7z"/></symbol><symbol id="ic-ai" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9.6 4.2l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2zM18.6 1.6l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1zM18.9 15.7l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></symbol></svg>
 <div class="prog" id="prog"></div>
 
 <nav class="nav">
@@ -385,7 +387,7 @@ body.inv #about,body.inv #contact{filter:invert(1) hue-rotate(180deg)}
       <a href="#about" data-spy>소개</a>
     </div>
     <div class="navctas">
-      <a class="cta live" href="mmo-site/" target="_blank" rel="noopener"><svg class="pad" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M17.32 4.5H6.68A4.4 4.4 0 0 0 2.3 8.5C1.9 11.6 1.4 15 1.4 16.2a3.5 3.5 0 0 0 3.5 3.5c1.2 0 1.8-.6 2.4-1.2l1.4-1.4a2 2 0 0 1 1.4-.6h3.8a2 2 0 0 1 1.4.6l1.4 1.4c.6.6 1.2 1.2 2.4 1.2a3.5 3.5 0 0 0 3.5-3.5c0-1.2-.5-4.6-.9-7.7a4.4 4.4 0 0 0-4.38-4zM7 7.6h2v1.9h1.9v2H9v1.9H7v-1.9H5.1v-2H7zM15 10.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM17.9 7.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>PROJECTS</a>
+      <a class="cta live" href="mmo-site/" target="_blank" rel="noopener"><svg class="pad" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>PROJECTS</a>
       <a class="cta" href="#contact">CONTACT</a>
     </div>
     <button class="navtoggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navlinks">
@@ -520,37 +522,37 @@ body.inv #about,body.inv #contact{filter:invert(1) hue-rotate(180deg)}
             <div class="rd-kicker">2D MMORPG 서버</div>
             <h3>한 맵에 <em>5,000명</em></h3>
             <p>게임 스레드 1개 · 봇 부하 테스트</p>
-            <div class="rd-links"><a class="rd-go" href="mmo-site/#build" target="_blank" rel="noopener">서버 구조 보기<span aria-hidden="true">↗</span></a></div>
+            <div class="rd-links"><a class="rd-go" href="mmo-site/#build" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-server"/></svg>서버 구조 보기</a></div>
           </div>
           <div class="rd-short" data-key="projecth" data-art="mmo-site/media/projecth/mage.webp" hidden
                data-video="mmo-site/media/work-show-3d.mp4" data-poster="mmo-site/media/projecth/mage.webp" data-poster-label="마법사 · Black Hole">
             <div class="rd-kicker">3D MMORPG · ProjectH</div>
             <h3>직업 4종 <em>스킬 27개</em></h3>
             <p>언리얼 엔진 5.8 · 시험의 탑</p>
-            <div class="rd-links"><a class="rd-go" href="mmo-site/#projecth" target="_blank" rel="noopener">소개 영상 보기<span aria-hidden="true">↗</span></a></div>
+            <div class="rd-links"><a class="rd-go" href="mmo-site/#projecth" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>소개 영상 보기</a></div>
           </div>
           <div class="rd-short" data-key="mo" data-art="mmo-site/media/mo-job-logo.jpg" hidden>
             <div class="rd-kicker">MO 서버</div>
             <h3>NOX 호환 서버와 <em>슈팅 서버</em></h3>
             <p>NOX 동시 416방 · 슈팅 서버 60Hz</p>
             <div class="rd-links">
-              <a class="rd-go" href="mmo-site/#mo" target="_blank" rel="noopener">NOX 서버 보기<span aria-hidden="true">↗</span></a>
-              <a class="rd-go" href="mmo-site/#shooter" target="_blank" rel="noopener" hidden>슈팅 서버 보기<span aria-hidden="true">↗</span></a>
+              <a class="rd-go" href="mmo-site/#mo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-server"/></svg>NOX 서버 보기</a>
+              <a class="rd-go" href="mmo-site/#shooter" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-server"/></svg>슈팅 서버 보기</a>
             </div>
           </div>
           <div class="rd-short" data-key="ai" data-art="home/media/rnd-sprites.jpg" hidden>
             <div class="rd-kicker">AI 파이프라인</div>
             <h3>성능 실험과 <em>도트 제작</em></h3>
             <p>AI가 구현, 봇 테스트가 판정 · 컨텐츠 8건</p>
-            <div class="rd-links"><a class="rd-go" href="mmo-site/#ai-overview" target="_blank" rel="noopener">AI 파이프라인 보기<span aria-hidden="true">↗</span></a></div>
+            <div class="rd-links"><a class="rd-go" href="mmo-site/#ai-overview" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-ai"/></svg>AI 파이프라인 보기</a></div>
           </div>
           <div class="rd-short" data-key="indie" data-art="mmo-site/media/snow-derby-scenes/lead.webp" hidden>
             <div class="rd-kicker">인디게임 제작</div>
             <h3>땅굴 생존과 <em>눈덩이 레이스</em></h3>
             <p>Godot으로 만든 멀티플레이 게임 2종</p>
             <div class="rd-links">
-              <a class="rd-go" href="mmo-site/#burrowbound" target="_blank" rel="noopener">Burrow Bound 보기<span aria-hidden="true">↗</span></a>
-              <a class="rd-go" href="mmo-site/#snow-derby" target="_blank" rel="noopener" hidden>Snow Derby 보기<span aria-hidden="true">↗</span></a>
+              <a class="rd-go" href="mmo-site/#burrowbound" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>Burrow Bound 보기</a>
+              <a class="rd-go" href="mmo-site/#snow-derby" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>Snow Derby 보기</a>
             </div>
           </div>
           <div class="rd-under" hidden>
