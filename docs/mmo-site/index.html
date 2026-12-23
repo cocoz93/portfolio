@@ -2044,7 +2044,7 @@ body.pop-hold #scene .chips{opacity:0}
 }
 @media (prefers-reduced-motion:reduce){.mbk .pu{animation:none}.mbk .rm0{transition:none}}
 .mbk-why code{font:600 .92em var(--mono);color:#dbe9fb;white-space:normal;overflow-wrap:anywhere}
-/* 59%를 누가 했나 — AI 탭 개요(.aiov-who)와 같은 문구 */
+/* 59%를 누가 했나 */
 .mbk-card .mbk-who{margin-top:10px; font-size:.92em; font-weight:600; color:#69bfff}
 /* 7번 고친 기록(노션 · 처음 288.4 → 117.5 · 416방이 적힌 쪽) */
 .mbk-card .lnks{margin-top:9px}   /* 1920 에서 카드 최소 높이(620) 안에 드는 값 */
@@ -2065,33 +2065,123 @@ body.pop-hold #scene .chips{opacity:0}
   :is(#p-ai,#p-rollout) header h1::before{display:none}
 }
 
-/* AI 탭 「개요」(12-21) — 1 로직 성능 자가개선 · 2 컨텐츠 구현 / 디버그 재현 및 수정 두 카드를 3 파이프라인 한계 점검 점선 테두리가 감싼다.
-   카드 안은 왼쪽 세로 단계 · 오른쪽 큰 제목. 3 제목은 1 제목과 같은 높이(--ct). 맨 위 「개요」 목차 줄(data-solo)은 묶음 제목처럼 크게. 시안 _lab_ai_ov18.html */
+/* AI 탭 「개요」(12-23) — 인사이트집에서 공정 셋이 인사이트를 꺼내 쓰고(파랑) 얻은 것을 다시 모은다(주황). 바깥 점선 = 새 모델 점검(준비 중).
+   배선은 ai-overview.js 가 요소 자리를 재서 그린다. 맨 위 「개요」 목차 줄(data-solo)은 묶음 제목처럼 크게. 시안 _lab_blind_s */
 @media(min-width:1280px){.chapter-list[data-solo] .chapter{font:780 clamp(21px,1.6vw,26px)/1.3 var(--sans);letter-spacing:-.025em;color:#eef4fd}.chapter-list[data-solo] .chapter[aria-current]{color:#a4dcff}}
-#ov-case .aiov{--w:clamp(150px,11.5vw,200px);--h:clamp(36px,5.2vh,50px);--g:clamp(18px,3vh,30px);--cp:clamp(24px,2.4vw,40px);--cg:clamp(110px,9vw,170px);--fp:clamp(16px,1.6vw,26px);--tf:clamp(23px,1.95vw,34px);--ct:clamp(16px,2.8vh,30px);display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,19vw,300px);column-gap:clamp(22px,2.4vw,40px);align-items:start;max-width:1320px;font-family:var(--sans);border:1.5px dashed #4f6383;border-radius:16px;padding:var(--fp)}
-#ov-case .aiov-h{padding-top:calc(var(--ct) + 1px)}#ov-case .aiov-h b{display:flex;white-space:nowrap;font:800 var(--tf)/1.22 var(--sans);letter-spacing:-.045em;color:#eef4fd}#ov-case .aiov-h b i{flex:none;width:1.05em;margin:0}#ov-case .aiov-h div{margin:14px 0 0 calc(var(--tf)*1.05)}#ov-case .aiov-h em{display:inline-block;padding:5px 8px;border-radius:5px;background:#33415e;color:#dbe6f7;font:700 12.5px/1 var(--sans);font-style:normal}#ov-case .aiov-h p{margin:12px 0 0;font:500 clamp(14px,1vw,16.5px)/1.45 var(--sans);letter-spacing:-.025em;color:#a9b8cc;word-break:keep-all}
-#ov-case .aiov-l{display:grid;gap:clamp(14px,2.2vh,22px)}
-#ov-case .aiov-c{background:#0b111d;border:1px solid #3f4d6b;border-radius:12px;padding:var(--ct) var(--cp);box-shadow:0 20px 42px -24px #000}
-#ov-case .aiov-c h2{margin:0;font:800 var(--tf)/1.22 var(--sans);letter-spacing:-.045em}#ov-case .aiov-c h2 i{display:inline-block;width:1.05em;margin:0}#ov-case .aiov-c h2 button{all:unset;cursor:pointer;color:#eef4fd;display:flex}#ov-case .aiov-c h2 button:hover span{text-decoration:underline;text-underline-offset:6px}#ov-case .aiov i{font-style:normal;color:#6cc7ff;margin-right:.45em}
-#ov-case .aiov-b{display:grid;grid-template-columns:var(--w) 1fr;column-gap:var(--cg);align-items:start}
-#ov-case .aiov-st{position:relative;list-style:none;margin:0;padding:0;display:grid;row-gap:var(--g)}
-#ov-case .aiov-st li{position:relative;height:var(--h);box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #34495f;border-radius:9px;background:#0f1a2b;font:700 clamp(15px,1.1vw,18px)/1 var(--sans);letter-spacing:-.03em;color:#d8e2ef;white-space:nowrap}
-#ov-case .aiov-st li+li::before{content:"";position:absolute;left:50%;top:calc(-1*var(--g) + 4px);height:calc(var(--g) - 10px);border-left:1.6px solid #4aa8f0}
-#ov-case .aiov-st li+li::after{content:"";position:absolute;left:calc(50% - 5px);top:-7px;border:5px solid transparent;border-top:7px solid #4aa8f0;border-bottom:0}
-#ov-case .aiov-lp{position:absolute;left:calc(100% + 1px);width:22px;top:calc(var(--k)*(var(--h) + var(--g)) + var(--h)/2);height:calc((2 - var(--k))*(var(--h) + var(--g)));border:1.6px dashed #f5b13d;border-left:0;border-radius:0 9px 9px 0}
-#ov-case .aiov-lp::before{content:"";position:absolute;left:-1px;top:-6px;border:5.5px solid transparent;border-right:8px solid #f5b13d;border-left:0}
-#ov-case .aiov-lp span{position:absolute;left:32px;top:50%;transform:translateY(-50%);line-height:1.35!important;font:700 clamp(13px,.92vw,15px)/1 var(--sans);letter-spacing:-.025em;color:#f5b13d;white-space:nowrap}
-#ov-case .aiov-r{white-space:nowrap}#ov-case .aiov-v{display:flex;align-items:center;gap:12px;margin:clamp(12px,2vh,18px) 0 0 1.05em;margin-left:clamp(24px,2.05vw,36px)}#ov-case .aiov-r strong{font:800 clamp(30px,2.4vw,42px)/1 var(--sans);letter-spacing:-.045em;color:#6cc7ff}#ov-case .aiov-r p{margin:0;font:700 clamp(15.5px,1.15vw,19px)/1.3 var(--sans);letter-spacing:-.03em;color:#e3ebf6}#ov-case .aiov-r small{display:block;margin-top:4px;font:500 clamp(13px,.92vw,15px)/1.4 var(--sans);color:#8ea0b8}
+#ov-case .aiov{--bl:#6cc7ff;--or:#f5b13d;--tx:#eef4fd;--dim:#93a5bd;--bg:#0c1220;--in:#0e1727;--ln:#3a5479;
+  --f1:46px;--f2:24px;--f3:16px;--f4:15px;--gap:clamp(16px,2.6vh,30px);--shelf:212px;--chip:44px;
+  display:grid;grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 272px);min-height:500px;max-height:820px;
+  font-family:var(--sans);color:var(--tx);letter-spacing:-.02em;word-break:keep-all}
+#ov-case.ai-case header h1{font-size:clamp(34px,3.05vw,58px);font-weight:800;line-height:1.16;letter-spacing:-.045em}
+#ov-case :where(.aiov) :where(p,h2,ol,li){margin:0;padding:0;list-style:none}
+#ov-case .aiov-lead{font-size:var(--f2);line-height:1.4;font-weight:500;color:#c6d3e6}
+#ov-case .aiov-lead b{font-weight:700;color:var(--or)}
+#ov-case .aiov-main{position:relative;display:grid;grid-template-columns:var(--shelf) minmax(0,1fr);margin-top:clamp(20px,2.9vh,32px);min-height:0;padding:clamp(26px,3.6vh,40px) 44px clamp(20px,2.8vh,34px)}
 
+/* 배선 */
+#ov-case .aiov-wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#ov-case .aiov-wire path{fill:none;stroke-width:1.8}
+#ov-case .aiov-wire .board{fill:var(--in);stroke:none}
+#ov-case .aiov-wire .b{stroke:var(--bl)}
+#ov-case .aiov-wire .o{stroke:var(--or)}
+#ov-case .aiov-wire .w{stroke:#dbe7f7}
+#ov-case .aiov-wire .ck{stroke:#7d92b4;stroke-dasharray:7 6}
+#ov-case .aiov-wire .a{stroke-width:3}
+#ov-case .aiov-wire .a0{stroke:var(--in);stroke-width:11}
+#ov-case .aiov-pads{z-index:2}
+#ov-case .aiov-wire .p{fill:var(--in);stroke-width:1.8}
+#ov-case .aiov-wire .g{stroke:#8ea3c4}
 
+/* 인사이트집 — 메모리가 꽂힌 자리 */
+#ov-case .aiov-shelf{position:relative;display:flex;flex-direction:column;min-height:0;padding:clamp(12px,2vh,20px) 20px clamp(12px,1.8vh,18px);background:#132038;border:1.5px solid var(--ln)}
+#ov-case .aiov-shelf h2{font-size:calc(var(--f2)*1.2);line-height:1.25;font-weight:800;letter-spacing:-.03em}
+#ov-case .aiov-tiers{flex:1 1 0;min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));margin-top:6px}
+#ov-case .aiov-tiers img{display:block;width:100%;height:100%;min-height:0}
 
+/* 공정 한 줄 */
+#ov-case .aiov-lanes{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap);min-width:0;min-height:0}
+#ov-case .aiov-lane{position:relative;display:grid;grid-template-columns:266px 408px minmax(0,1fr);column-gap:26px;align-items:center;padding-left:34px;min-height:0;cursor:pointer;outline:none}
+#ov-case .aiov-who{display:flex;align-items:center;gap:14px;min-width:0}
+#ov-case .aiov-no{flex:none;display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--bl);border-radius:50%;background:var(--in);font:800 18px/1 var(--sans);color:var(--tx)}
+#ov-case .aiov-name{font-size:var(--f2);line-height:1.32;font-weight:700;letter-spacing:-.035em;white-space:nowrap;transition:color .2s}
+#ov-case .aiov-name::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;border:solid var(--bl);border-width:2px 2px 0 0;transform:translateY(-3px) rotate(45deg)}
+#ov-case .aiov-lane:hover .aiov-name{color:var(--bl)}
+#ov-case .aiov-lane:focus-visible{outline:2px solid var(--bl);outline-offset:4px}
+#ov-case .aiov-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#ov-case .aiov-steps li{display:grid;place-items:center;height:var(--chip);background:#1a2c49;border:1.5px solid #4c6c9b;font-size:var(--f3);line-height:1;font-weight:650;color:#e6eefa;white-space:nowrap;position:relative}
+/* 부품 다리 */
+#ov-case .aiov-steps li::before,#ov-case .aiov-steps li::after{content:"";position:absolute;left:9px;right:9px;height:5px;background:repeating-linear-gradient(90deg,#4c6c9b 0 6px,transparent 6px calc((100% - 6px)/6))}
+#ov-case .aiov-steps li::before{top:-6px}
+#ov-case .aiov-steps li::after{bottom:-6px}
 
+/* 결과 — 숫자와 만든 화면이 한 부품 */
+#ov-case .aiov-out{align-self:stretch;display:grid;grid-template-columns:172px minmax(0,1fr);min-height:0;background:#132038;border:1.5px solid var(--ln)}
+#ov-case .aiov-num{align-self:center;padding-left:20px;font-size:var(--f1);line-height:1;font-weight:800;letter-spacing:-.045em;white-space:nowrap}
+#ov-case .aiov-num small{font-size:var(--f2);font-weight:700;margin-left:3px;letter-spacing:0}
+#ov-case .aiov-num em{display:block;margin-top:10px;font-size:var(--f4);line-height:1.4;font-style:normal;font-weight:600;letter-spacing:-.02em;color:#a9bad2}
+#ov-case .aiov-pic{margin:8px 8px 8px 0;background:#1a2742 center/cover no-repeat}
+#ov-case .aiov-pic-a{background-image:url(media/ai-overview/nox.webp);background-position:50% 58%}
+#ov-case .aiov-pic-b{background-image:url(media/ai-overview/boar.webp);background-size:auto;background-position:49% 54%;image-rendering:pixelated}
+#ov-case .aiov-pic-c{background-image:url(media/ai-overview/heroes.webp);background-size:auto;background-position:50% calc(100% - 12px);image-rendering:pixelated}
 
-#ov-case button:focus-visible{outline:2px solid #80d2ff;outline-offset:3px}
-@media(max-width:600px){#ov-case .aiov{--w:128px}#ov-case .aiov-r,#ov-case .aiov-r p{white-space:normal}#ov-case .aiov-h{order:-1;padding:0 0 18px calc(var(--cp) + 1px)}#ov-case .aiov-h b br{display:none}#ov-case .aiov-h div{margin-left:0}#ov-case .aiov-b{grid-template-columns:1fr;row-gap:24px}#ov-case .aiov-r{order:-1}#ov-case .aiov-st{margin-right:96px}}
-@media(max-width:860px){#ov-case .aiov{grid-template-columns:1fr;gap:0}}
-/* 59%를 누가 했나 — 녹스 병목 개선 화면(.mbk-who)과 같은 문구 */
-#ov-case .aiov-r .aiov-who{margin:14px 0 0 clamp(24px,2.05vw,36px); font-size:14.5px; font-weight:600; line-height:1.5; letter-spacing:-.01em; color:#69bfff; word-break:keep-all}
+/* 새 모델 점검 */
+#ov-case .aiov-check{position:absolute;right:64px;top:1px;transform:translateY(-50%);display:flex;align-items:center;gap:10px;padding:0 14px;white-space:nowrap}
+#ov-case .aiov-check .aiov-no{border-color:#8ea3c4}
+#ov-case .aiov-check span{font-size:var(--f2);line-height:1.3;font-weight:500;color:#c6d3e6}
+#ov-case .aiov-check b{font-size:var(--f2);line-height:1.3;font-weight:700;letter-spacing:-.03em}
+#ov-case .aiov-check em{padding:3px 8px;border-radius:4px;background:#2a3a58;color:#c6d3e6;font-size:var(--f4);line-height:1.4;font-style:normal;font-weight:600}
+
+@media (max-width:1500px){
+  #ov-case .aiov{--f1:34px;--f2:20px;--f3:14px;--f4:13px;--shelf:158px;--chip:34px;height:calc(100vh - 208px);min-height:430px}
+  #ov-case .aiov-main{padding-left:24px;padding-right:24px}
+  #ov-case .aiov-shelf{padding-left:14px;padding-right:14px}
+  #ov-case .aiov-lane{grid-template-columns:212px 306px minmax(0,1fr);column-gap:18px;padding-left:22px}
+  #ov-case .aiov-who{gap:10px}
+  #ov-case .aiov-no{width:30px;height:30px;font-size:15px}
+  #ov-case .aiov-steps{gap:14px}
+  #ov-case .aiov-out{grid-template-columns:128px minmax(0,1fr)}
+  #ov-case .aiov-num{padding-left:14px}
+  #ov-case .aiov-num em{margin-top:6px;line-height:1.35}
+  #ov-case .aiov-pic-c{padding:10px 10px 6px;background-origin:content-box;background-size:contain;background-position:50% 100%;image-rendering:auto}
+  #ov-case .aiov-check{right:40px}
+}
+/* 낮은 창 — 이름표가 반쯤 잘리지 않게 */
+@media (max-height:780px){
+  #ov-case .aiov-pic-b{background-size:auto 300%;background-position:48% 59%;image-rendering:auto}
+}
+
+/* 좁은 화면 — 인사이트집을 위에, 공정을 아래로 쌓는다. 파랑은 왼쪽으로 내려가고 주황은 오른쪽으로 올라온다(배선은 ai-overview.js) */
+@media (max-width:1099px){
+  #ov-case .aiov{--f1:36px;--f2:20px;--f3:15px;--f4:14px;--chip:38px;--side:30px;height:auto;min-height:0;max-height:none}
+  #ov-case .aiov-main{grid-template-columns:minmax(0,1fr);margin-top:34px;padding:34px 24px 26px}
+  #ov-case .aiov-shelf{padding:14px 18px}
+  #ov-case .aiov-tiers{flex:none;grid-template:104px/repeat(3,minmax(0,1fr));gap:18px;margin-top:4px}
+  #ov-case .aiov-lanes{grid-template-rows:none;gap:34px;margin-top:44px;padding:0 var(--side)}
+  #ov-case .aiov-lane{grid-template:auto auto/minmax(0,1fr) minmax(0,1fr);gap:16px 30px;padding:0}
+  #ov-case .aiov-who{align-self:end}
+  #ov-case .aiov-steps{align-self:start;gap:14px}
+  #ov-case .aiov-out{grid-area:1/2/3/3;min-height:128px;grid-template-columns:132px minmax(0,1fr)}
+  #ov-case .aiov-pic-b{background-size:auto 290%;background-position:49% 57%;image-rendering:auto}
+}
+@media (max-width:760px){
+  #ov-case .aiov{--f1:32px;--f2:18px;--f3:13px;--f4:13px;--chip:34px;--side:20px}
+  #ov-case .aiov-main{margin-top:28px;padding:30px 12px 22px}
+  #ov-case .aiov-shelf{padding:12px 14px}
+  #ov-case .aiov-tiers{grid-template:76px/minmax(0,1fr)}
+  #ov-case .aiov-tiers img+img{display:none}
+  #ov-case .aiov-lanes{gap:32px;margin-top:40px}
+  #ov-case .aiov-lane{grid-template:auto auto auto/minmax(0,1fr);gap:14px}
+  #ov-case .aiov-name{white-space:normal}
+  #ov-case .aiov-steps{grid-template-columns:1.32fr 1fr 1fr;gap:12px}
+  #ov-case .aiov-steps li{letter-spacing:-.045em}
+  #ov-case .aiov-out{grid-area:auto;min-height:112px;grid-template-columns:118px minmax(0,1fr)}
+  #ov-case .aiov-pic{margin:6px 6px 6px 0}
+  #ov-case .aiov-pic-b{background-size:auto 270%;background-position:49% 57%}
+  #ov-case .aiov-check{right:auto;left:50%;transform:translate(-50%,-50%);gap:6px;padding:0 8px}
+  #ov-case .aiov-check span,#ov-case .aiov-check b{font-size:14px}
+  #ov-case .aiov-check em{padding:2px 6px}
+  #ov-case .aiov-check .aiov-no{width:26px;height:26px;font-size:14px}
+}
 /* MMO 성능 공정과 존 서버 무점검 업데이트가 그림과 단계 카드의 기본 스타일을 공유한다. */
 :is(#p-ai,#p-rollout) :is(.ai-case,.ru-case){--acc:#6cc7ff}
 :is(#p-ai,#p-rollout) :is(.ai-case,.ru-case) header{margin-bottom:clamp(6px,.8vw,14px)}
@@ -4082,12 +4172,33 @@ body.pop-hold #scene .chips{opacity:0}
       <button class="subtab" type="button" data-case="ai-skill" aria-controls="sk-case">스킬</button>
     </nav>
   </div>
-  <section id="ov-case" class="ai-case" hidden><header><h1>게임 제작 AI 파이프라인</h1></header><div class="aiov"><div class="aiov-l"><section class="aiov-c"><div class="aiov-b">
-<ol class="aiov-st" style="--k:1"><li>신뢰성 확보</li><li>실측</li><li>개선</li><div class="aiov-lp"><span>반복</span></div></ol>
-<div class="aiov-r"><h2><button type="button" data-to="ai"><i>1</i><span>로직 성능 자가개선</span></button></h2><div class="aiov-v"><strong>59%</strong><div><p>틱 처리 시간 단축</p><small>NOX · 7회차</small></div></div><p class="aiov-who">목표·규칙 승인 본인 · 병목 찾기·수정 AI · 채택은 측정 기준 통과분만</p></div></div></section><section class="aiov-c"><div class="aiov-b">
-<ol class="aiov-st" style="--k:0"><li>AI 구현 · 수정</li><li>기계 판정</li><li>검수</li><div class="aiov-lp"><span>불합격이면<br>다시</span></div></ol>
-<div class="aiov-r"><h2><button type="button" data-to="ai-content"><i>2</i><span>컨텐츠 구현 / 디버그 재현 및 수정</span></button></h2><div class="aiov-v"><strong>0줄</strong><div><p>사람이 고친 코드</p><small>컨텐츠 8건 · 심은 버그 재현과 수정 1건</small></div></div></div></div></section></div>
-<div class="aiov-h"><b><i>3</i><span>파이프라인 <br>한계 점검</span></b><div><em>준비 중</em><p>신규 모델이 나올 때마다 1·2에서 AI가 맡는 공정을 더 늘릴 수 있는지 점검</p></div></div></div></section>
+  <section id="ov-case" class="ai-case" hidden><header><h1>게임 제작 AI 파이프라인</h1></header>
+  <div class="aiov">
+    <p class="aiov-lead">일회성 도구가 아닌 작업경험이 <b class="aiov-in">쌓이는 구조</b></p>
+    <div class="aiov-main">
+      <svg class="aiov-wire" aria-hidden="true"></svg><svg class="aiov-wire aiov-pads" aria-hidden="true"></svg>
+      <div class="aiov-shelf"><h2>인사이트집</h2><div class="aiov-tiers" role="img" aria-label="파랑은 꺼내 쓰는 인사이트, 주황은 새로 모은 인사이트"><img src="media/ai-overview/books-1.svg" alt=""><img src="media/ai-overview/books-2.svg" alt=""><img src="media/ai-overview/books-3.svg" alt=""></div></div>
+      <div class="aiov-lanes">
+        <div class="aiov-lane" data-to="ai" role="button" tabindex="0" aria-label="1번 로직 성능 자가개선 자세히 보기">
+          <div class="aiov-who"><i class="aiov-no">1</i><h2 class="aiov-name">로직 성능<br>자가개선</h2></div>
+          <ol class="aiov-steps"><li>신뢰성 확보</li><li>실측</li><li>개선</li></ol>
+          <div class="aiov-out"><p class="aiov-num">59%<em>NOX 틱 처리<br>시간 단축</em></p><div class="aiov-pic aiov-pic-a"></div></div>
+        </div>
+        <div class="aiov-lane" data-to="ai-content" role="button" tabindex="0" aria-label="2번 컨텐츠 구현, 디버그 재현 및 수정 자세히 보기">
+          <div class="aiov-who"><i class="aiov-no">2</i><h2 class="aiov-name">컨텐츠 구현<br>디버그 재현 및 수정</h2></div>
+          <ol class="aiov-steps"><li>AI 구현 · 수정</li><li>기계 판정</li><li>검수</li></ol>
+          <div class="aiov-out"><p class="aiov-num">0<small>줄</small><em>컨텐츠 8건에서<br>사람이 고친 코드</em></p><div class="aiov-pic aiov-pic-b"></div></div>
+        </div>
+        <div class="aiov-lane" data-to="ai-item" role="button" tabindex="0" aria-label="3번 캐릭터, 아이템 제작 자세히 보기">
+          <div class="aiov-who"><i class="aiov-no">3</i><h2 class="aiov-name">캐릭터 · 아이템<br>제작</h2></div>
+          <ol class="aiov-steps"><li>원화</li><li>도트 변환</li><li>자동 판정</li></ol>
+          <div class="aiov-out"><p class="aiov-num">26/27<em>자동 판정이<br>사람과 일치</em></p><div class="aiov-pic aiov-pic-c"></div></div>
+        </div>
+      </div>
+      <p class="aiov-check"><i class="aiov-no">4</i><span>새 모델이 나올 때마다</span><b>한계 점검</b><em>준비 중</em></p>
+    </div>
+  </div>
+  </section>
   <section id="ai-mmo-case" class="ai-case">
     <header><h1>서버 성능 분석, 최적화 자동화</h1></header>
     <div class="amc-grid">
@@ -9319,6 +9430,52 @@ const createCircuitBoard = id => {
   return { ax, ay, bx, by, X, Y, f1, box, out, raw, poly, line, group, on, far, BODY, FIX,
     prism, shadow, floor, word, pawn, seat, server, trace, via, pin, bridge, DEFS };
 };
+/* AI 탭 「개요」 배선 — 자리를 재서 그린다. 파랑 = 인사이트를 꺼내 단계마다 넣는 줄 · 주황 = 단계마다 얻은 것을 되돌리는 줄 · 흰 줄 = 일의 차례 · 점선 = 새 모델 점검 */
+(() => {
+  const main = document.querySelector('#ov-case .aiov-main'); if (!main) return;
+  const [svg, top] = main.querySelectorAll('.aiov-wire'), shelf = main.querySelector('.aiov-shelf'), lanes = [...main.querySelectorAll('.aiov-lane')], check = main.querySelector('.aiov-check');
+  /* 꺾이는 자리를 45도로 깎은 길 */
+  const path = (p, c) => p.map((q, i) => { if (!i || i === p.length - 1) return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+    const cut = (a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = Math.min(c, L / 2) / L; return (a[0] + (b[0] - a[0]) * k).toFixed(1) + ' ' + (a[1] + (b[1] - a[1]) * k).toFixed(1); };
+    return 'L' + cut(q, p[i - 1]) + 'L' + cut(q, p[i + 1]); }).join('');
+  function draw() {
+    const M = main.getBoundingClientRect(); if (!M.width) return;
+    const box = e => { const r = e.getBoundingClientRect(); return { l: r.left - M.left, r: r.right - M.left, t: r.top - M.top, b: r.bottom - M.top, x: (r.left + r.right) / 2 - M.left, y: (r.top + r.bottom) / 2 - M.top }; };
+    const small = M.width < 1300, s = small ? 5.5 : 7, c = small ? 9 : 14, S = box(shelf), o = [], v = [];
+    const line = (k, p, cut = c) => o.push(`<path class="${k}" d="${path(p, cut)}"/>`), pad = (k, x, y, r = small ? 2.6 : 3.2) => v.push(`<circle class="p ${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`);
+    /* 줄 묶음 하나에 겹꺾쇠 하나 — 가는 쪽 */
+    const arrow = (k, x, y, d) => { const a = s + (small ? 4 : 5), q = [0, small ? 8 : 10].map(g => `M${x + g * d} ${y - a}l${a * d} ${a}l${-a * d} ${a}`).join(''); o.push(`<path class="a0" d="${q}"/><path class="a ${k}" d="${q}"/>`); };
+    /* 바깥 점선 — 새 모델 점검 */
+    const w = M.width, h = M.height, k = small ? 18 : 26, T = box(check), e = 1;
+    o.push(`<path class="board" d="M${k} ${e}H${w - k}L${w - e} ${k}V${h - k}L${w - k} ${h - e}H${k}L${e} ${h - k}V${k}z"/>`);
+    o.push(`<path class="ck" d="M${T.l} ${e}H${k}L${e} ${k}V${h - k}L${k} ${h - e}H${w - k}L${w - e} ${h - k}V${k}L${w - k} ${e}H${T.r}"/>`);
+    pad('g', T.l, e); pad('g', T.r, e);
+    if (matchMedia('(max-width:1099px)').matches) stack(); else lanes.forEach(L => { const B = box(L), st = [...L.querySelectorAll('li')].map(box), O = box(L.querySelector('.aiov-out'));
+      st.forEach((q, i) => { const up = B.t + (2 - i) * s + 4, dn = B.b - (2 - i) * s - 4;
+        line('b', [[S.r, up], [q.x, up], [q.x, q.t]]); pad('b', S.r, up); pad('b', q.x, q.t);
+        line('o', [[q.x, q.b], [q.x, dn], [S.r, dn]]); pad('o', S.r, dn); pad('o', q.x, q.b); });
+      const ax = box(L.querySelector('.aiov-name')).l + 4; arrow('b', ax, B.t + s + 4, 1); arrow('o', ax + 22, B.b - s - 4, -1);
+      const nx = [...st.slice(1), O]; st.forEach((q, i) => { const to = nx[i]; line('w', [[q.r, q.y], [to.l, q.y]]); pad('w', q.r, q.y); pad('w', to.l, q.y); });
+      line('ck', [[O.r, O.y], [w - e, O.y]]); pad('g', O.r, O.y); pad('g', w - e, O.y);
+    });
+    /* 쌓은 짜임 — 파랑은 왼쪽 여백으로 내려가 첫 단계로, 주황은 결과에서 오른쪽 여백으로 올라간다 */
+    function stack() {
+      const g = M.width < 700 ? 5 : 7, r = 2.4, C = 6; lanes.forEach((L, i) => { const st = [...L.querySelectorAll('li')].map(box), O = box(L.querySelector('.aiov-out')), xb = S.l + 4 + (2 - i) * g, xo = S.r - 4 - (2 - i) * g, side = O.l > st[2].r;
+        line('b', [[xb, S.b], [xb, st[0].y], [st[0].l, st[0].y]], C); pad('b', xb, S.b, r); pad('b', st[0].l, st[0].y, r);
+        line('o', [[O.r, O.y], [xo, O.y], [xo, S.b]], C); pad('o', O.r, O.y, r); pad('o', xo, S.b, r);
+        st.slice(1).forEach((q, k) => { line('w', [[st[k].r, st[k].y], [q.l, q.y]]); pad('w', st[k].r, st[k].y, r); pad('w', q.l, q.y, r); });
+        const q = st[2]; if (side) { line('w', [[q.r, q.y], [O.l, q.y]]); pad('w', q.r, q.y, r); pad('w', O.l, q.y, r); } else { line('w', [[q.x, q.b], [q.x, O.t]]); pad('w', q.x, q.b, r); pad('w', q.x, O.t, r); } });
+      const mark = (k, x, d) => { const a = g + 4, y = S.b + 21, q = [0, 7].map(n => `M${x - a} ${y + n * d}l${a} ${a * d}l${a} ${-a * d}`).join(''); o.push(`<path class="a0" d="${q}"/><path class="a ${k}" d="${q}"/>`); };
+      mark('b', S.l + 4 + g, 1); mark('o', S.r - 4 - g, -1);
+      line('ck', [[S.r, S.y], [w - e, S.y]]); pad('g', S.r, S.y, r); pad('g', w - e, S.y, r);
+    }
+    line('ck', [[e, S.y], [S.l, S.y]]); pad('g', e, S.y); pad('g', S.l, S.y);
+    [svg, top].forEach(e => e.setAttribute('viewBox', `0 0 ${w} ${h}`)); svg.innerHTML = o.join(''); top.innerHTML = v.join('');
+  }
+  /* 공정 줄은 단추라 키보드로도 열린다(누르기는 tabs.js) */
+  lanes.forEach(L => L.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); L.click(); } }));
+  new ResizeObserver(draw).observe(main); document.fonts && document.fonts.ready.then(draw);
+})();
 /* AI 파이프라인 「MMO 성능 공정」 — 구역 넷(시험 · 서버 · 코드 · 부하) 입체 그림과 단계 카드.
    단계를 넘기면 그 단계에 쓰는 구역만 켜진다: data-on = 켜지는 단계들 · data-show = 그 단계에만 보이는 것.
    그림은 2D 전체 구조(scene.js) · 녹스 전체 구조(mo-tech.js)와 같은 투영 값(YAW −12)으로 여기서 다 그린다.
