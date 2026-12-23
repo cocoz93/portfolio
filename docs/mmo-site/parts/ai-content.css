@@ -305,7 +305,9 @@
 #it-case .mn figure[data-i]:hover figcaption{color:#fff}
 #it-case .mn figure[data-i]:focus-visible,#it-case .jb article[data-i]:focus-visible{outline:2px solid #80d2ff;outline-offset:2px}
 #it-big.spr .ofv{padding-bottom:30px}
-#it-big.spr .ofv .mv img{width:auto;max-height:calc((100dvh - 230px) / 3)}
+#it-big.spr .ofv .mv img{width:auto;max-height:calc((100dvh - 262px) / 3)}
 :where(#p-ai) .itc .bg span{padding:22%}
 :where(#p-ai) #it-case .hrp{justify-content:center}
 :where(#p-ai) #it-case .hrp .gal{max-width:none}
+/* 낮은 창 — 공격 그림이 궤적만큼 높아져 아이템 이름이 안 잘리게 줄임 */
+@media (max-height:950px) and (min-width:700px){#it-big.of:not(.acc):not(.spr) .ofv{padding-top:44px}#it-big.of:not(.acc) .ofv .ic{margin-top:10px;padding-top:12px}#it-big.of:not(.acc) .ofv .ic span{width:92px;height:92px}#it-big.of:not(.acc) .ofv .ic img{max-width:88px;max-height:88px}#it-big.of:not(.acc):not(.spr) .ofv .mv img{width:auto;max-height:calc((92dvh - 254px) / 2)}}
