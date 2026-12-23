@@ -82,9 +82,9 @@ section{scroll-margin-top:76px}
   border-radius:9px; color:var(--ink); transition:border-color .2s,background .2s}
 .nav .cta:hover{border-color:var(--hot); background:rgba(62,166,255,.08)}
 .navctas{display:flex; align-items:center; gap:8px}
-.nav .cta.live{background:var(--hot); border-color:var(--hot); color:#0d1220; font-weight:700}
+.nav .cta.live{background:var(--hot); border-color:var(--hot); color:#0d1220; font-weight:700; white-space:nowrap}
 .nav .cta.live:hover{background:var(--hot-soft); border-color:var(--hot-soft)}
-.nav .cta.live svg.ext{width:13px; height:13px; margin-left:6px; vertical-align:-2px}
+.nav .cta.live svg.pad{width:17px; height:17px; margin-right:8px; vertical-align:-3.5px}
 .navtoggle{display:none; width:40px; height:40px; align-items:center; justify-content:center; flex:0 0 auto;
   background:transparent; border:1px solid var(--line2); border-radius:9px; color:var(--ink); cursor:pointer;
   transition:border-color .2s,background .2s}
@@ -126,7 +126,7 @@ section{scroll-margin-top:76px}
 .hero .hmeta.hm2{margin-top:.1em}
 @media(max-width:370px){
   .nav .cta{white-space:nowrap; padding:8px 9px; font-size:12px}
-  .nav .cta.live svg.ext{margin-left:2px}
+  .nav .cta.live svg.pad{width:15px; height:15px; margin-right:5px; vertical-align:-3px}
   .navctas{gap:5px; margin-right:6px}
 }
 @media(max-width:480px){
@@ -385,7 +385,7 @@ body.inv #about,body.inv #contact{filter:invert(1) hue-rotate(180deg)}
       <a href="#about" data-spy>소개</a>
     </div>
     <div class="navctas">
-      <a class="cta live" href="mmo-site/" target="_blank" rel="noopener">PROJECTS<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a class="cta live" href="mmo-site/" target="_blank" rel="noopener"><svg class="pad" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M17.32 4.5H6.68A4.4 4.4 0 0 0 2.3 8.5C1.9 11.6 1.4 15 1.4 16.2a3.5 3.5 0 0 0 3.5 3.5c1.2 0 1.8-.6 2.4-1.2l1.4-1.4a2 2 0 0 1 1.4-.6h3.8a2 2 0 0 1 1.4.6l1.4 1.4c.6.6 1.2 1.2 2.4 1.2a3.5 3.5 0 0 0 3.5-3.5c0-1.2-.5-4.6-.9-7.7a4.4 4.4 0 0 0-4.38-4zM7 7.6h2v1.9h1.9v2H9v1.9H7v-1.9H5.1v-2H7zM15 10.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM17.9 7.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>PROJECTS</a>
       <a class="cta" href="#contact">CONTACT</a>
     </div>
     <button class="navtoggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navlinks">
