@@ -3248,6 +3248,35 @@ body.pop-hold #scene .chips{opacity:0}
   .ig-c img{grid-row:1/4;aspect-ratio:1}
   .ig-c b{margin-top:8px}
 }
+
+/* 소개 — 인디게임(파랑)과 R&D(주황)를 상자 둘로(12-24) */
+#dev-overview .igb{border:1px solid #2a3a55;border-radius:16px;background:#101a2c;padding:clamp(16px,1.5vw,24px)}
+#dev-overview .igb+.igb{margin-top:clamp(22px,3vh,34px)}
+#dev-overview .igb h2{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font:780 clamp(20px,1.6vw,26px)/1.25 var(--sans);letter-spacing:-.035em;color:#8fd3ff}
+#dev-overview .igb h2 em{font:550 clamp(13px,.95vw,15px)/1.3 var(--sans);letter-spacing:-.02em;color:#a9b7ca}
+#dev-overview .igb-r{border-color:#5a4526;background:#1a1712}
+#dev-overview .igb-r h2{color:#f5b13d}#dev-overview .igb-r .ig-c small{color:#f0bd62}
+@media(min-width:781px){.igw .ig-c img{aspect-ratio:5/4}.igr{grid-template-columns:repeat(4,minmax(0,1fr))}.igr .ig-c img{aspect-ratio:16/9}
+.igb .ig-c b{margin-top:12px}.igb .ig-c span{margin-top:6px}
+.igw .ig-c:nth-child(1) img{object-position:50% 62%}.igw .ig-c:nth-child(2) img{object-position:50% 62%}.igw .ig-c:nth-child(3) img{object-position:50% 86%}.igw .ig-c:nth-child(4) img{object-position:50% 38%}.igw .ig-c:nth-child(5) img{object-position:50% 30%}
+#dev-overview header p{margin-bottom:clamp(16px,2.4vh,26px)}}
+
+/* R&D · FPS — 게임 넷을 두 줄 두 칸으로 한 화면에(12-24) */
+.fq{max-width:1450px;padding-top:clamp(16px,2.4vh,30px)}.fq[hidden]{display:none}
+.fq header{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-bottom:clamp(12px,1.8vh,18px)}
+.fq h1{margin:0;font:820 clamp(32px,2.7vw,46px)/1.1 var(--sans);letter-spacing:-.05em;color:#f1f5ff}
+.fq header p{margin:0;font:620 clamp(15px,1.25vw,20px)/1.4 var(--sans);letter-spacing:-.03em;color:#c3cfdf;word-break:keep-all}
+.fq-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:max(640px,calc((100svh - 236px)*1.7778 + 14px))}
+.fq-t{position:relative;display:block;padding:0;border:1px solid #2a3a55;border-radius:12px;overflow:hidden;background:#05080f;cursor:zoom-in;aspect-ratio:16/9}
+.fq-t video{display:block;width:100%;height:100%;object-fit:cover}
+.fq-t:hover,.fq-t:focus-visible{border-color:#f5b13d;outline:0}
+.fq-n{position:absolute;top:0;right:0;display:flex;align-items:center;gap:9px;padding:8px 12px 9px 14px;border-radius:0 0 0 10px;background:rgba(6,10,18,.78);color:#f1f5ff;font:700 clamp(13px,.98vw,16px)/1.2 var(--sans);letter-spacing:-.025em}
+.fq-n em{font-style:normal;font-weight:650;color:#f5b13d}.fq-n b{font-weight:720}
+.fq-n svg{width:15px;height:15px;fill:none;stroke:#a9b7ca;stroke-width:2}
+.fq-big{width:min(96vw,calc(94svh*1.7778));max-width:none;max-height:none;padding:0;border:0;border-radius:12px;overflow:hidden;background:#05080f;cursor:zoom-out}.fq-big::backdrop{background:rgba(3,6,12,.86)}.fq-big video{display:block;width:100%;height:auto}
+.fq-big button{position:absolute;top:12px;right:12px;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(6,10,18,.78);color:#f1f5ff;font:600 22px/1 var(--sans);cursor:pointer}
+.fq-src{margin:10px 0 0;font:500 12px/1.4 var(--sans);color:#8492a8}
+@media(max-width:780px){.fq-g{grid-template-columns:1fr;max-width:none}}
 /* 히스토리(12-07 · 처음 이름 작업 현황) — 상위 탭 「히스토리」(#p-work) 의 날짜순 덩어리 카드 판. 짜는 일은 work.js, 마크업 자리는 panel-work.html.
    세 갈래(MMORPG · MO 서버 · AI 파이프라인 · 인디게임 프로토타입)를 나란히 두고 높이가 곧 날짜다 — 위가 최근.
    클래스는 전부 .wk-* — 사이트에 이미 .card(1-1 구조도 카드 · position:absolute) 가 있어 같은 이름을 쓰면 그 규칙이 묻어 온다.
@@ -3521,7 +3550,7 @@ body.pop-hold #scene .chips{opacity:0}
       
       <button class="tab" data-tab="mo" role="tab" aria-selected="false"><b>MO 게임</b><span>NOX · 슈팅</span></button>
       <button class="tab" data-tab="ai" role="tab" aria-controls="p-ai" aria-selected="false"><b>AI 파이프라인</b></button>
-      <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>인디게임</b><span>개발 중</span></button>
+      <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>프로토타입</b></button>
     </nav>
     <a class="tr-log" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>DEV LOG</a>
     <a class="tr-home" href="https://cocoz93.github.io/portfolio/" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-home"/></svg>포트폴리오 홈</a>
@@ -4704,18 +4733,37 @@ body.pop-hold #scene .chips{opacity:0}
 <div id="dn">
 <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 7 7 7-7M5 12.500l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </section>
-<section class="panel" id="p-development" role="tabpanel" aria-label="인디게임" hidden>
-<div class="subtabs" id="devsub"><nav class="subnav" aria-label="인디게임"><button class="subtab act" type="button" data-game="development" aria-controls="dev-overview" aria-current="page">개요</button><button class="subtab" type="button" lang="en" data-game="burrowbound" aria-controls="dev-burrowbound">Burrow Bound</button><button class="subtab" type="button" lang="en" data-game="snow-derby" aria-controls="dev-snow-derby">Snow Derby</button><button class="subtab" type="button" data-game="over-the-fence" aria-controls="dev-over-the-fence">도치의 울타리</button><button class="subtab" type="button" data-game="wintergame" aria-controls="dev-wintergame">겨울나기</button><button class="subtab" type="button" data-game="zoo-break" aria-controls="dev-zoo-break">동물원 대탈출</button></nav></div>
+<section class="panel" id="p-development" role="tabpanel" aria-label="프로토타입" hidden>
+<div class="subtabs" id="devsub"><nav class="subnav" aria-label="프로토타입"><button class="subtab act" type="button" data-game="development" aria-controls="dev-overview" aria-current="page">소개</button><button class="subtab" type="button" lang="en" data-game="burrowbound" aria-controls="dev-burrowbound">Burrow Bound</button><button class="subtab" type="button" lang="en" data-game="snow-derby" aria-controls="dev-snow-derby">Snow Derby</button><button class="subtab" type="button" data-game="over-the-fence" aria-controls="dev-over-the-fence">도치의 울타리</button><button class="subtab" type="button" data-game="wintergame" aria-controls="dev-wintergame">겨울나기</button><button class="subtab" type="button" data-game="zoo-break" aria-controls="dev-zoo-break">동물원 대탈출</button><button class="subtab" type="button" data-game="fps" aria-controls="dev-fps" lang="en">FPS</button></nav></div>
 
-<section id="dev-overview" aria-label="인디게임 개요">
-<header><h1>인디게임</h1><p>그림체가 어디까지 되는지 시험하고, 기획 아이디어를 플레이되는 형태로 남기는 곳</p></header>
-<div class="ig">
+
+<section id="dev-overview" aria-label="프로토타입 소개">
+<header><h1>소개</h1><p>아트 한계 R&amp;D, 기획 아이디어 프로토타입</p></header>
+<section class="igb" aria-label="인디게임"><h2>인디게임</h2><div class="ig igw">
   <button type="button" class="ig-c" data-to="burrowbound"><img src="media/indie-overview/burrowbound.webp?v=0fefad70e7" alt="" width="600" height="800"><b>도트</b><small>Burrow Bound</small><span>벌레가 불빛을 따라오는 땅굴 생존</span></button>
   <button type="button" class="ig-c" data-to="snow-derby"><img src="media/indie-overview/snow-derby.webp" alt="" width="600" height="800"><b>고해상도 도트</b><small>Snow Derby</small><span>꼴찌가 선두를 눈사람으로 만드는 레이스</span></button>
   <button type="button" class="ig-c" data-to="over-the-fence"><img src="media/indie-overview/over-the-fence.webp" alt="" width="600" height="800"><b>색연필 그림책</b><small>도치의 울타리</small><span>짐을 싸 주면 혼자 다녀오는 고슴도치 여행</span></button>
   <button type="button" class="ig-c" data-to="wintergame"><img src="media/indie-overview/wintergame.webp" alt="" width="600" height="800"><b>먹선과 불빛</b><small>겨울나기</small><span>붙으면 따뜻하고 혼자면 어는 협동 생존</span></button>
   <button type="button" class="ig-c" data-to="zoo-break"><img src="media/indie-overview/zoo-break.webp" alt="" width="600" height="800"><b>3D 야간 조명</b><small>동물원 대탈출</small><span>동물을 풀어 경비를 따돌리는 탈출극</span></button>
+</div></section>
+<section class="igb igb-r" aria-label="R&amp;D"><h2>R&amp;D <em>모델 파일 없이 코드로 그린 FPS</em></h2><div class="ig igr">
+  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/sub-intro.jpg?v=b6b7af97fa" alt="" width="960" height="540"><b>실사풍</b><small>정전된 지하철</small><span>좀비가 걸어오는 어두운 승강장</span></button>
+  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/zen-intro.jpg?v=89e31c4d8d" alt="" width="960" height="540"><b>애니풍</b><small>봉쇄된 밤거리</small><span>고인 물에 비치는 간판과 구체</span></button>
+  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/toy-intro.jpg?v=ef28f01aac" alt="" width="960" height="540"><b>장난감풍</b><small>장난감 방</small><span>플라스틱 병정과 야광 알갱이 총</span></button>
+  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/bot-intro.jpg?v=b922423d56" alt="" width="960" height="540"><b>만화풍</b><small>붉은 협곡</small><span>먹선으로 그린 로봇과 사막</span></button>
+</div></section>
+</section>
+
+<section id="dev-fps" class="fq" hidden aria-label="코드로 그린 FPS">
+<header><h1>FPS</h1><p>모델 파일 없이 코드로 그린 네 가지 그림체</p></header>
+<div class="fq-g">
+  <button type="button" class="fq-t" aria-label="정전된 지하철 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/sub.mp4?v=d092197cf6" poster="media/fps-rnd/sub.jpg?v=76fb1fa536"></video><span class="fq-n"><em>실사풍</em><b>정전된 지하철</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="봉쇄된 밤거리 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/zen.mp4?v=637f271248" poster="media/fps-rnd/zen.jpg?v=ec4c6d4b44"></video><span class="fq-n"><em>애니풍</em><b>봉쇄된 밤거리</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="장난감 방 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/toy.mp4?v=6b5e734fdf" poster="media/fps-rnd/toy.jpg?v=44121a4d0a"></video><span class="fq-n"><em>장난감풍</em><b>장난감 방</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="붉은 협곡 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/bot.mp4?v=7e3b95af5b" poster="media/fps-rnd/bot.jpg?v=623c06b1c0"></video><span class="fq-n"><em>만화풍</em><b>붉은 협곡</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
 </div>
+<p class="fq-src">정전된 지하철의 걸음 동작 · 100STYLE (Ian Mason, CC BY 4.0) 편집</p>
+<dialog class="fq-big" aria-label="크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline></video><button type="button" aria-label="닫기">✕</button></dialog>
 </section>
 <article id="dev-burrowbound" class="bb-theatre" data-duration="49" hidden aria-label="Burrow Bound 게임플레이">
 <header><div class="bb-titleline"><h1 lang="en">Burrow Bound</h1><span class="bb-byline" lang="ko">버러우 바운드</span></div>
@@ -7435,7 +7483,7 @@ window.__flowReset=function(){
   /* 묶음 단추와 그 안의 보기. 3D MMO는 하위 보기 없이 단추가 곧 보기다. */
   const mmoGroups=Array.from(mmoSel.querySelectorAll("[data-mmo]"),button=>({button,views:subs.filter(view=>view.dataset.in===button.dataset.mmo)}));
   const games=Array.from(document.querySelectorAll("#devsub [data-game]"));
-  let game="development";   /* 인디게임 첫 화면 = 개요(12-21) */
+  let game="development";   /* 프로토타입 첫 화면 = 소개(12-21 개요 · 12-24 이름 바꿈) */
   const cases=Array.from(document.querySelectorAll("#aisub [data-case]"));
   let aiCase="ai-overview";
   const subbar=document.getElementById("subtabs");
@@ -7564,8 +7612,9 @@ window.__flowReset=function(){
   addGroup("ai",cases.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — 묶음 제목 없이 맨 위(크기는 ai.css) */
   addGroup("ai",cases.slice(1,2),{textContent:"서버 성능"});
   addGroup("ai",cases.slice(2),{textContent:"MMORPG 제작"});
-  addGroup("development",games.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — AI 탭과 같게 */
-  addGroup("development",games.slice(1));
+  addGroup("development",games.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「소개」 한 줄 — AI 탭의 「개요」와 같은 자리 */
+  addGroup("development",games.filter(button=>button.dataset.game!=="development"&&button.dataset.game!=="fps"),{textContent:"인디게임"});
+  addGroup("development",games.filter(button=>button.dataset.game==="fps"),{textContent:"R&D"});
 
   /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */
   function syncChapters(){
@@ -10269,6 +10318,21 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
   updateControls();
   syncPlayback();
 });
+
+/* FPS 한 화면: 판이 열려 있고 화면에 들어온 칸만 튼다. 누르면 페이지 안에서 크게(Esc·아무 데나 눌러 닫기) */
+(function(){
+  const sec=document.getElementById("dev-fps"), panel=sec.closest(".panel"), still=matchMedia("(prefers-reduced-motion: reduce)").matches, seen=new Set();
+  const tiles=Array.from(sec.querySelectorAll(".fq-t")), vid=t=>t.querySelector("video"), big=sec.querySelector(".fq-big"), bv=big.querySelector("video");
+  function sync(){
+    const open=!panel.hidden&&!sec.hidden&&!document.hidden;
+    tiles.forEach(t=>{ const v=vid(t); if(open&&!big.open&&seen.has(t)&&!still) v.play().catch(()=>{}); else v.pause(); });
+    if(open&&big.open) bv.play().catch(()=>{}); else bv.pause();
+  }
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); sync(); },{threshold:.35});
+  tiles.forEach(t=>{ io.observe(t); t.addEventListener("click",()=>{ const v=vid(t), at=v.currentTime; bv.poster=v.poster; bv.src=v.getAttribute("src"); bv.currentTime=at; big.showModal(); sync(); }); });
+  big.addEventListener("click",()=>big.close()); big.addEventListener("close",sync); document.addEventListener("visibilitychange",sync);
+  const mo=new MutationObserver(()=>{ if((panel.hidden||sec.hidden)&&big.open) big.close(); sync(); }); [panel,sec].forEach(e=>mo.observe(e,{attributes:true,attributeFilter:["hidden"]}));
+})();
 (function(){
   /* 작업 현황(12-07) — 상위 탭 「작업 현황」(#p-work). 덩어리 카드를 세 갈래에 날짜 높이로 세운다.
      판이 숨은 채 로드될 수 있으므로(주소가 다른 탭을 가리키면 · 12-07 부터 주소 없는 첫 화면은 히스토리) 자리 잡기는 판 폭이 생길 때 한다 — 아래 ResizeObserver.
