@@ -282,7 +282,7 @@
 #it-case .itc .pr.one .ic{height:60%}
 #it-big.of{width:min(1080px,95vw)}
 #it-big.of.wide{width:min(1400px,96vw)}
-#it-big.of.acc{width:min(560px,95vw)}
+#it-big.of.acc{width:min(660px,95vw)}
 #it-big.of .pic{display:none}
 #it-big:not(.of) .ofv{display:none}
 #it-big .ofv{padding:54px 56px 8px}
@@ -299,6 +299,10 @@
 #it-big .ofv .ic p{grid-template-columns:auto auto}
 #it-big .ofv .ic span{display:grid;place-items:center;width:132px;height:132px;background:#101a2c;border:1px solid #22304a;border-radius:8px}
 #it-big .ofv .ic img{width:auto;height:auto}
+/* 필드 칸 — 게임 사냥터 땅 위에 캐릭터와 같은 2배로 놓는다(인벤토리 그림과 구분) */
+#it-big .ofv .ic .fd{width:240px;background:url(media/ai-content/gear/field.webp) center;image-rendering:pixelated}
+#it-big .ofv .ic .fd img{filter:drop-shadow(2px 4px 0 rgba(24,16,8,.37))}
+@media (max-width:699px){#it-big .ofv .ic{display:grid;gap:12px}#it-big .ofv .ic p{grid-template-columns:auto;justify-items:center;gap:8px}#it-big .ofv .ic .fd{width:min(200px,calc(100vw - 180px))}}
 #it-big:not(.spr) .odr{display:none}
 #it-big.spr .ofv .ic{display:none}
 #it-case .mn figure[data-i]:hover span,#it-case .jb article[data-i]:hover{border-color:#6cc7ff;background:#15233b}
@@ -310,4 +314,4 @@
 :where(#p-ai) #it-case .hrp{justify-content:center}
 :where(#p-ai) #it-case .hrp .gal{max-width:none}
 /* 낮은 창 — 공격 그림이 궤적만큼 높아져 아이템 이름이 안 잘리게 줄임 */
-@media (max-height:950px) and (min-width:700px){#it-big.of:not(.acc):not(.spr) .ofv{padding-top:44px}#it-big.of:not(.acc) .ofv .ic{margin-top:10px;padding-top:12px}#it-big.of:not(.acc) .ofv .ic span{width:92px;height:92px}#it-big.of:not(.acc) .ofv .ic img{max-width:88px;max-height:88px}#it-big.of:not(.acc):not(.spr) .ofv .mv img{width:auto;max-height:calc((92dvh - 254px) / 2)}}
+@media (max-height:950px) and (min-width:700px){#it-big.of:not(.acc):not(.spr) .ofv{padding-top:44px}#it-big.of:not(.acc) .ofv .ic{margin-top:10px;padding-top:12px}#it-big.of:not(.acc) .ofv .ic span{width:92px;height:92px}#it-big.of:not(.acc) .ofv .ic .fd{width:240px}#it-big.of:not(.acc) .ofv .ic img{max-width:88px;max-height:88px}#it-big.of:not(.acc):not(.spr) .ofv .mv img{width:auto;max-height:calc((92dvh - 254px) / 2)}}
