@@ -23,7 +23,7 @@
   /* 묶음 단추와 그 안의 보기. 3D MMO는 하위 보기 없이 단추가 곧 보기다. */
   const mmoGroups=Array.from(mmoSel.querySelectorAll("[data-mmo]"),button=>({button,views:subs.filter(view=>view.dataset.in===button.dataset.mmo)}));
   const games=Array.from(document.querySelectorAll("#devsub [data-game]"));
-  let game="development";   /* 인디게임 첫 화면 = 개요(12-21) */
+  let game="development";   /* 프로토타입 첫 화면 = 소개(12-21 개요 · 12-24 이름 바꿈) */
   const cases=Array.from(document.querySelectorAll("#aisub [data-case]"));
   let aiCase="ai-overview";
   const subbar=document.getElementById("subtabs");
@@ -152,8 +152,9 @@
   addGroup("ai",cases.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — 묶음 제목 없이 맨 위(크기는 ai.css) */
   addGroup("ai",cases.slice(1,2),{textContent:"서버 성능"});
   addGroup("ai",cases.slice(2),{textContent:"MMORPG 제작"});
-  addGroup("development",games.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — AI 탭과 같게 */
-  addGroup("development",games.slice(1));
+  addGroup("development",games.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「소개」 한 줄 — AI 탭의 「개요」와 같은 자리 */
+  addGroup("development",games.filter(button=>button.dataset.game!=="development"&&button.dataset.game!=="fps"),{textContent:"인디게임"});
+  addGroup("development",games.filter(button=>button.dataset.game==="fps"),{textContent:"R&D"});
 
   /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */
   function syncChapters(){

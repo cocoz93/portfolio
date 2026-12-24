@@ -120,3 +120,18 @@ document.querySelectorAll("#p-development .bb-theatre, #p-projecth .bb-theatre")
   updateControls();
   syncPlayback();
 });
+
+/* FPS 한 화면: 판이 열려 있고 화면에 들어온 칸만 튼다. 누르면 페이지 안에서 크게(Esc·아무 데나 눌러 닫기) */
+(function(){
+  const sec=document.getElementById("dev-fps"), panel=sec.closest(".panel"), still=matchMedia("(prefers-reduced-motion: reduce)").matches, seen=new Set();
+  const tiles=Array.from(sec.querySelectorAll(".fq-t")), vid=t=>t.querySelector("video"), big=sec.querySelector(".fq-big"), bv=big.querySelector("video");
+  function sync(){
+    const open=!panel.hidden&&!sec.hidden&&!document.hidden;
+    tiles.forEach(t=>{ const v=vid(t); if(open&&!big.open&&seen.has(t)&&!still) v.play().catch(()=>{}); else v.pause(); });
+    if(open&&big.open) bv.play().catch(()=>{}); else bv.pause();
+  }
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); sync(); },{threshold:.35});
+  tiles.forEach(t=>{ io.observe(t); t.addEventListener("click",()=>{ const v=vid(t), at=v.currentTime; bv.poster=v.poster; bv.src=v.getAttribute("src"); bv.currentTime=at; big.showModal(); sync(); }); });
+  big.addEventListener("click",()=>big.close()); big.addEventListener("close",sync); document.addEventListener("visibilitychange",sync);
+  const mo=new MutationObserver(()=>{ if((panel.hidden||sec.hidden)&&big.open) big.close(); sync(); }); [panel,sec].forEach(e=>mo.observe(e,{attributes:true,attributeFilter:["hidden"]}));
+})();

@@ -1,15 +1,34 @@
-<section class="panel" id="p-development" role="tabpanel" aria-label="인디게임" hidden>
-<div class="subtabs" id="devsub"><nav class="subnav" aria-label="인디게임"><button class="subtab act" type="button" data-game="development" aria-controls="dev-overview" aria-current="page">개요</button><button class="subtab" type="button" lang="en" data-game="burrowbound" aria-controls="dev-burrowbound">Burrow Bound</button><button class="subtab" type="button" lang="en" data-game="snow-derby" aria-controls="dev-snow-derby">Snow Derby</button><button class="subtab" type="button" data-game="over-the-fence" aria-controls="dev-over-the-fence">도치의 울타리</button><button class="subtab" type="button" data-game="wintergame" aria-controls="dev-wintergame">겨울나기</button><button class="subtab" type="button" data-game="zoo-break" aria-controls="dev-zoo-break">동물원 대탈출</button></nav></div>
+<section class="panel" id="p-development" role="tabpanel" aria-label="프로토타입" hidden>
+<div class="subtabs" id="devsub"><nav class="subnav" aria-label="프로토타입"><button class="subtab act" type="button" data-game="development" aria-controls="dev-overview" aria-current="page">소개</button><button class="subtab" type="button" lang="en" data-game="burrowbound" aria-controls="dev-burrowbound">Burrow Bound</button><button class="subtab" type="button" lang="en" data-game="snow-derby" aria-controls="dev-snow-derby">Snow Derby</button><button class="subtab" type="button" data-game="over-the-fence" aria-controls="dev-over-the-fence">도치의 울타리</button><button class="subtab" type="button" data-game="wintergame" aria-controls="dev-wintergame">겨울나기</button><button class="subtab" type="button" data-game="zoo-break" aria-controls="dev-zoo-break">동물원 대탈출</button><button class="subtab" type="button" data-game="fps" aria-controls="dev-fps" lang="en">FPS</button></nav></div>
 <!-- 개요(12-21) — 게임만 나열하면 마무리를 못 짓는 것처럼 보여 용도(그림체 시험 · 기획 아이디어)를 먼저 말한다. 제목은 게임 이름이 아니라 그림체. 같은 까닭으로 게임마다 붙어 있던 「개발 중」도 뺐다 -->
-<section id="dev-overview" aria-label="인디게임 개요">
-<header><h1>인디게임</h1><p>그림체가 어디까지 되는지 시험하고, 기획 아이디어를 플레이되는 형태로 남기는 곳</p></header>
-<div class="ig">
+<!-- 12-24 이름을 「소개」로 바꾸고 인디게임(기획 아이디어)과 R&D(아트 한계)를 상자 둘로 나눴다 -->
+<section id="dev-overview" aria-label="프로토타입 소개">
+<header><h1>소개</h1><p>아트 한계 R&amp;D, 기획 아이디어 프로토타입</p></header>
+<section class="igb" aria-label="인디게임"><h2>인디게임</h2><div class="ig igw">
   <button type="button" class="ig-c" data-to="burrowbound"><img src="media/indie-overview/burrowbound.webp?v=0fefad70e7" alt="" width="600" height="800"><b>도트</b><small>Burrow Bound</small><span>벌레가 불빛을 따라오는 땅굴 생존</span></button>
   <button type="button" class="ig-c" data-to="snow-derby"><img src="media/indie-overview/snow-derby.webp" alt="" width="600" height="800"><b>고해상도 도트</b><small>Snow Derby</small><span>꼴찌가 선두를 눈사람으로 만드는 레이스</span></button>
   <button type="button" class="ig-c" data-to="over-the-fence"><img src="media/indie-overview/over-the-fence.webp" alt="" width="600" height="800"><b>색연필 그림책</b><small>도치의 울타리</small><span>짐을 싸 주면 혼자 다녀오는 고슴도치 여행</span></button>
   <button type="button" class="ig-c" data-to="wintergame"><img src="media/indie-overview/wintergame.webp" alt="" width="600" height="800"><b>먹선과 불빛</b><small>겨울나기</small><span>붙으면 따뜻하고 혼자면 어는 협동 생존</span></button>
   <button type="button" class="ig-c" data-to="zoo-break"><img src="media/indie-overview/zoo-break.webp" alt="" width="600" height="800"><b>3D 야간 조명</b><small>동물원 대탈출</small><span>동물을 풀어 경비를 따돌리는 탈출극</span></button>
+</div></section>
+<section class="igb igb-r" aria-label="R&amp;D"><h2>R&amp;D <em>모델 파일 없이 코드로 그린 FPS</em></h2><div class="ig igr">
+  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/sub-intro.jpg?v=b6b7af97fa" alt="" width="960" height="540"><b>실사풍</b><small>정전된 지하철</small><span>좀비가 걸어오는 어두운 승강장</span></button>
+  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/zen-intro.jpg?v=89e31c4d8d" alt="" width="960" height="540"><b>애니풍</b><small>봉쇄된 밤거리</small><span>고인 물에 비치는 간판과 구체</span></button>
+  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/toy-intro.jpg?v=ef28f01aac" alt="" width="960" height="540"><b>장난감풍</b><small>장난감 방</small><span>플라스틱 병정과 야광 알갱이 총</span></button>
+  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/bot-intro.jpg?v=b922423d56" alt="" width="960" height="540"><b>만화풍</b><small>붉은 협곡</small><span>먹선으로 그린 로봇과 사막</span></button>
+</div></section>
+</section>
+<!-- R&D · FPS(12-24) — 게임 넷을 한 화면에서 같이 튼다. 걸음 동작 출처 줄은 라이선스 조건이라 빼지 말 것 -->
+<section id="dev-fps" class="fq" hidden aria-label="코드로 그린 FPS">
+<header><h1>FPS</h1><p>모델 파일 없이 코드로 그린 네 가지 그림체</p></header>
+<div class="fq-g">
+  <button type="button" class="fq-t" aria-label="정전된 지하철 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/sub.mp4?v=d092197cf6" poster="media/fps-rnd/sub.jpg?v=76fb1fa536"></video><span class="fq-n"><em>실사풍</em><b>정전된 지하철</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="봉쇄된 밤거리 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/zen.mp4?v=637f271248" poster="media/fps-rnd/zen.jpg?v=ec4c6d4b44"></video><span class="fq-n"><em>애니풍</em><b>봉쇄된 밤거리</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="장난감 방 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/toy.mp4?v=6b5e734fdf" poster="media/fps-rnd/toy.jpg?v=44121a4d0a"></video><span class="fq-n"><em>장난감풍</em><b>장난감 방</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="붉은 협곡 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/bot.mp4?v=7e3b95af5b" poster="media/fps-rnd/bot.jpg?v=623c06b1c0"></video><span class="fq-n"><em>만화풍</em><b>붉은 협곡</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
 </div>
+<p class="fq-src">정전된 지하철의 걸음 동작 · 100STYLE (Ian Mason, CC BY 4.0) 편집</p>
+<dialog class="fq-big" aria-label="크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline></video><button type="button" aria-label="닫기">✕</button></dialog>
 </section>
 <article id="dev-burrowbound" class="bb-theatre" data-duration="49" hidden aria-label="Burrow Bound 게임플레이">
 <header><div class="bb-titleline"><h1 lang="en">Burrow Bound</h1><span class="bb-byline" lang="ko">버러우 바운드</span></div>
