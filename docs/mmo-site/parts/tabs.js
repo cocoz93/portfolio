@@ -148,10 +148,8 @@
   }
   for(const {button,views} of mmoGroups) addGroup("mmo",views.length ? views : [button],button);
   for(const button of moTops) addGroup("mo",button.dataset.mo==="mo-tech" ? moSubs : [button],button);
-  /* AI 는 첫 단추(MMO 성능 공정)만 서버 성능, 나머지는 게임별 제작 묶음. 다른 게임이 들어오면 「MO 게임 제작」처럼 묶음을 하나 더 만든다 */
   addGroup("ai",cases.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — 묶음 제목 없이 맨 위(크기는 ai.css) */
-  addGroup("ai",cases.slice(1,2),{textContent:"서버 성능"});
-  addGroup("ai",cases.slice(2),{textContent:"MMORPG 제작"});
+  addGroup("ai",cases.slice(1).filter(b=>!b.dataset.with));  /* data-with = 그 탭 안에서 제목 옆 단추로 여는 화면(맵 / 스킬) */
   addGroup("development",games.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「소개」 한 줄 — AI 탭의 「개요」와 같은 자리 */
   addGroup("development",games.filter(button=>button.dataset.game!=="development"&&button.dataset.game!=="fps"),{textContent:"인디게임"});
   addGroup("development",games.filter(button=>button.dataset.game==="fps"),{textContent:"R&D"});
@@ -249,6 +247,7 @@
     document.getElementById("p-projecth").hidden = !(top==="mmo" && sub==="projecth");
     document.getElementById("p-ai").hidden = (top!=="ai");
     selectPage(cases,"case",aiCase);
+    for(const b of cases) if(b.dataset.with && b.classList.contains("act")){const m=cases.find(c=>c.dataset.case===b.dataset.with); m.classList.add("act"); m.setAttribute("aria-current","page");}
     document.getElementById("p-development").hidden = (top!=="development");
     selectPage(games,"game",game);
     document.getElementById("p-work").hidden  = (top!=="work");   /* 히스토리(12-07 · 처음 이름 작업 현황) */
@@ -299,8 +298,8 @@
   /* 개요 그림을 누르면 그 게임으로 — data-to = 하위 탭 data-game */
   document.querySelectorAll("#dev-overview [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="development"; game=b.dataset.to; paint();}));
   cases.forEach(button=>button.addEventListener("click",()=>{top="ai"; aiCase=button.dataset.case; paint();}));
-  /* 개요 카드 제목을 누르면 그 칸으로 — data-to = 하위 탭 data-case */
-  document.querySelectorAll("#ov-case [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="ai"; aiCase=b.dataset.to; paint();}));
+  /* 맵 / 스킬 제목 옆 단추 — data-to = 하위 탭 data-case. 개요 화면의 줄 누르기는 ai-overview.js */
+  document.querySelectorAll("#p-ai .sv-sw [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="ai"; aiCase=b.dataset.to; paint();}));
   /* 묶음 · 보기 · 전체 구조 안의 NOX · 슈팅 단추 모두 제 data-mo 를 연다. */
   for(const button of [...moTops,...moSubs,...moSwitch]) button.addEventListener("click",function(){
     if(scrollY>0) scrollTo(0,0);

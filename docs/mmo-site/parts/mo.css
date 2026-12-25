@@ -203,6 +203,8 @@
 .sv-sw{display:inline-flex;gap:4px;padding:4px;border:1px solid #35465e;border-radius:10px;background:#0c1220}
 .sv-sw button{min-width:76px;padding:9px 16px;border:0;border-radius:7px;background:none;color:#a7b6cb;font:700 15px/1.2 var(--sans);cursor:pointer}
 .sv-sw button:hover{color:#fff}
+#aisub [data-with]{display:none}
+#p-ai header.pair{display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:10px 26px}
 .sv-sw button[aria-pressed=true]{background:#203952;color:#a4dcff}
 .sv-sw button:focus-visible{outline:2px solid var(--net);outline-offset:1px}
 @media(min-width:1280px){

@@ -2,39 +2,79 @@
   <div class="subtabs" id="aisub">
     <nav class="subnav" aria-label="AI 파이프라인 사례">
       <button class="subtab act" type="button" data-case="ai-overview" aria-controls="ov-case" aria-current="page">개요</button>
-      <button class="subtab" type="button" data-case="ai" aria-controls="ai-mmo-case">MMO 성능 공정</button>
-      <button class="subtab" type="button" data-case="ai-content" aria-controls="ac-case">구현과 검증</button>
+      <button class="subtab" type="button" data-case="ai" aria-controls="ai-mmo-case">성능 자가개선</button>
+      <button class="subtab" type="button" data-case="ai-content" aria-controls="ac-case">구현 및 검증</button>
       <button class="subtab" type="button" data-case="ai-item" aria-controls="it-case">스프라이트</button>
-      <button class="subtab" type="button" data-case="ai-map" aria-controls="mp-case">맵</button>
-      <button class="subtab" type="button" data-case="ai-skill" aria-controls="sk-case">스킬</button>
+      <button class="subtab" type="button" data-case="ai-map" aria-controls="mp-case">맵 / 스킬</button>
+      <button class="subtab" type="button" data-case="ai-skill" aria-controls="sk-case" data-with="ai-map">스킬</button>
     </nav>
   </div>
   <section id="ov-case" class="ai-case" hidden><header><h1>게임 제작 AI 파이프라인</h1></header>
-  <div class="aiov">
-    <p class="aiov-lead">일회성 도구가 아닌 작업경험이 <b class="aiov-in">쌓이는 구조</b></p>
-    <div class="aiov-main">
-      <svg class="aiov-wire" aria-hidden="true"></svg><svg class="aiov-wire aiov-pads" aria-hidden="true"></svg>
-      <div class="aiov-shelf"><h2>인사이트집</h2><div class="aiov-tiers" role="img" aria-label="파랑은 꺼내 쓰는 인사이트, 주황은 새로 모은 인사이트"><img src="media/ai-overview/books-1.svg" alt=""><img src="media/ai-overview/books-2.svg" alt=""><img src="media/ai-overview/books-3.svg" alt=""></div></div>
-      <div class="aiov-lanes">
-        <div class="aiov-lane" data-to="ai" role="button" tabindex="0" aria-label="1번 로직 성능 자가개선 자세히 보기">
-          <div class="aiov-who"><i class="aiov-no">1</i><h2 class="aiov-name">로직 성능<br>자가개선</h2></div>
-          <ol class="aiov-steps"><li>신뢰성 확보</li><li>실측</li><li>개선</li></ol>
-          <div class="aiov-out"><p class="aiov-num">59%<em>NOX 틱 처리<br>시간 단축</em></p><div class="aiov-pic aiov-pic-a"></div></div>
-        </div>
-        <div class="aiov-lane" data-to="ai-content" role="button" tabindex="0" aria-label="2번 컨텐츠 구현, 디버그 재현 및 수정 자세히 보기">
-          <div class="aiov-who"><i class="aiov-no">2</i><h2 class="aiov-name">컨텐츠 구현<br>디버그 재현 및 수정</h2></div>
-          <ol class="aiov-steps"><li>AI 구현 · 수정</li><li>기계 판정</li><li>검수</li></ol>
-          <div class="aiov-out"><p class="aiov-num">0<small>줄</small><em>컨텐츠 8건에서<br>사람이 고친 코드</em></p><div class="aiov-pic aiov-pic-b"></div></div>
-        </div>
-        <div class="aiov-lane" data-to="ai-item" role="button" tabindex="0" aria-label="3번 캐릭터, 아이템 제작 자세히 보기">
-          <div class="aiov-who"><i class="aiov-no">3</i><h2 class="aiov-name">캐릭터 · 아이템<br>제작</h2></div>
-          <ol class="aiov-steps"><li>원화</li><li>도트 변환</li><li>자동 판정</li></ol>
-          <div class="aiov-out"><p class="aiov-num">26/27<em>자동 판정이<br>사람과 일치</em></p><div class="aiov-pic aiov-pic-c"></div></div>
-        </div>
+  <div class="cx"><div id="stage-wrap">
+  <canvas id="cx-scene"></canvas>
+
+  <div id="ui">
+    <!-- Top Header -->
+    <header id="topbar">
+      <div class="top-right">
+        <span id="sweep-pill"><span class="cx-pulse"></span>새 모델 · 재점검</span>
+        <span class="disclaimer">12.25 실제 기록 196 · 21 — 오르내림은 예시</span>
       </div>
-      <p class="aiov-check"><i class="aiov-no">4</i><span>새 모델이 나올 때마다</span><b>한계 점검</b><em>준비 중</em></p>
+    </header>
+
+    <!-- Pipelines Header -->
+    <div id="pipe-head" class="zone-head">
+      <span class="zone-title">병렬 파이프라인</span>
+      <span class="zone-meta">계속 늘어나는 중</span>
     </div>
+
+    <!-- Active Pipelines (populated by JS) -->
+    <div id="pipes-layer"></div>
+
+    <!-- Conduit directional tags -->
+    <div id="tag-in" class="conduit-tag in">올림 · 수집 →</div>
+    <div id="tag-out" class="conduit-tag out">← 꺼내 쓰기 · 공유</div>
+    <div id="limit-rail-tag">막힌 것만 따로 보냄 →</div>
+
+    <!-- Center: 인사이트 -->
+    <div id="core-center">
+      <div class="core-label">인사이트</div>
+      <div class="core-num">196</div>
+      <div class="core-desc"><span>모으고 서로 꺼내 쓰는 곳</span><span class="trim">새 모델엔 필요 없는 것 정리</span></div>
+    </div>
+
+    <!-- Breakthrough Probe Tag -->
+    <div id="probe-tag">다시 시켜 봄</div>
+
+    <!-- Live Sweep Curtain Tag -->
+    <div id="sweep-tag">새 모델 · 재점검</div>
+
+    <!-- Right: 한계 -->
+    <aside id="limit-vault">
+      <div class="vault-top"><span class="vault-title">한계</span><span class="zone-meta">AI로 아직 안 되는 것</span><span class="vault-num">21</span></div>
+      <div class="lim"><i>01</i><b>스킬 파이프라인 제작</b><em class="why">고칠수록 모양이 바뀜</em><img class="th" loading="lazy" src="media/ai-overview/r0.webp" alt=""></div><div class="lim"><i>02</i><b>2D 스프라이트</b><em class="why">주문한 옷이 안 나옴</em><img class="th" loading="lazy" src="media/ai-overview/r1.webp" alt=""></div><div class="lim"><i>03</i><b>3D 아트 퀄리티</b><em class="why">화면 완성도가 모자람</em><img class="th" loading="lazy" src="media/ai-overview/r2.webp" alt=""></div><div class="lim"><i>04</i><b>게임풍 시안 파이프라인</b><em class="why">뻔하고 AI 티가 남</em><img class="th" loading="lazy" src="media/ai-overview/r3.webp" alt=""></div>
+    </aside>
+
+    <!-- Bottom Strip -->
+    <footer id="bottombar">
+      <div class="legend">
+        <span class="legend-item"><span class="sw-amber"></span>인사이트 올리고 꺼내기</span>
+        <span class="legend-item"><span class="sw-crimson"></span>한계 따로 보관</span>
+        <span class="legend-item"><span class="sw-cyan"></span>새 모델 재점검 파동</span>
+      </div>
+      <div class="cycle-wrap">
+        <span id="cy-lbl-flow" class="cycle-label">수집 · 공유</span>
+        <div class="cycle-track">
+          <div class="cycle-sweep-zone"></div>
+          <div id="cycle-head"></div>
+        </div>
+        <span id="cy-lbl-sweep" class="cycle-label">새 모델 점검</span>
+      </div>
+    </footer>
   </div>
+</div>
+
+</div>
   </section>
   <section id="ai-mmo-case" class="ai-case">
     <header><h1>서버 성능 분석, 최적화 자동화</h1></header>
