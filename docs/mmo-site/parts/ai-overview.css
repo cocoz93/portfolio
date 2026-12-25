@@ -404,7 +404,6 @@
   .th { width: var(--th); height: var(--th); flex: none; border-radius: 10px; object-fit: cover; image-rendering: auto; background: #131c2d; box-shadow: 0 0 0 1px rgba(150, 180, 225, 0.22); }
   .pipe-lane .th { margin-right: 2px; } .pipe-name, .pipe-state { position: relative; top: -7px; }
   #limit-vault .lim { position: absolute; left: 0; right: 0; height: auto; padding: 0; align-items: center; justify-content: space-between; transform: translateY(-50%); }
-  #limit-vault .why { position: absolute; left: 0; top: calc(50% + 14px); font-style: normal; font-size: 16px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: #f0cbc7; }
   #limit-vault .lim b { font-weight: inherit; position: relative; top: -7px; }
   #limit-vault .th { filter: grayscale(0.3) brightness(0.9); box-shadow: 0 0 0 1px rgba(222, 90, 78, 0.5); transition: filter 0.4s ease, box-shadow 0.4s ease; }
   #limit-vault .check .th { filter: none; box-shadow: 0 0 0 1px rgba(120, 234, 246, 0.85); }
