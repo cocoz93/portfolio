@@ -28,6 +28,7 @@
 #ru-case .ru-bench+.ru-bench{border-top:1px solid #1e2a3e}
 #ru-case .ru-bench span{color:#c2d1e9;font-size:clamp(14px,.85vw,16px);font-weight:560}
 #ru-case .ru-bench:not(.fast) b{color:#a0b3cd;font-weight:620}
+#ru-case .ru-note{margin:clamp(4px,.35vw,7px) 0 0;color:#93a5c0;font-size:clamp(12px,.76vw,15px);font-weight:525;letter-spacing:-.02em;line-height:1.3}
 #ru-case .amc-lab{font-size:clamp(12px,2.08cqw,22px)}
 #ru-case .amc-step li{word-break:keep-all}
 @media(max-width:1020px){

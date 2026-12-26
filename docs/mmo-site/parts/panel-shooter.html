@@ -38,7 +38,7 @@
        점프대 pf_jp2_launch_self_2(쏘아 올림 순간) · 순간이동 pf_tp2_teleport_self_1 · 수류탄 pf_gs_22(터진 연기) ·
        근접 pf_ml_react_1(미는 봇 1 + -MOBHumanCheck 판 — 다가가 근접한 순간 상대가 맞고 꺾이는 사진. 봇 없이 자동 근접만 찍은 장은 전부 허공이라 뺐다).
        사격 후보 pf_cb2_hit_3 은 Lyra 조준점 글 「탄약 없음!」이 떠서 뺐다.
-       수치 출처(MO_Shooter) — 60Hz kTickRate · 방 하나 10명 kMaxPlayersInRoom · 프로토콜 18(Shared/GameProtocol.h, 11-18 판은 10) ·
+       수치 출처(MO_Shooter) — 60Hz kTickRate · 방 하나 10명 kMaxPlayersInRoom · 프로토콜 번호는 자주 바뀌어 화면에 안 적음(Shared/GameProtocol.h) ·
        수류탄 신관 2초 kGrenadeFuseFrames 120 · 반경 4.5m kGrenadeBlastRadius(Shared/Grenade.h) · 대시 0.25초 kDashForceDuration ·
        쿨다운 91입력 ≈ 1.5초 kDashCooldownInputs(Shared/Dash.h) · 점프대 8개(다리 판 jpB2 서버 byPad 여덟 칸) · Lyra 대조 도구 10개(Tools/*Check) ·
        되감기 18틱 = 0.3초 kRewindLimitTicks(Server/Room.h) · 근접 350cm · 피해 100 kMeleeDistance · kMeleeDamage ·
@@ -136,7 +136,7 @@
         </div>
         <div>
           <div class="mo-card" data-n="lyra" hidden><div class="mo-k">전체 구조</div><h3>Lyra 클라</h3><p>Epic 의 Lyra 샘플 그대로 — 화면 · 애니 · HUD · 소리. 사람이 하는 클라다.</p><div class="sv">스스로 판정하지 않는다 — 다리가 막는다</div></div>
-          <div class="mo-card" data-n="bridge" hidden><div class="mo-k">전체 구조</div><h3>MOBridge 다리</h3><p>Lyra 에 붙인 플러그인. 입력을 서버로 보내고, Lyra 가 스스로 내리던 판정을 막은 뒤 서버 결과를 Lyra 시스템에 넣는다. 내 캐릭터는 공용 계산으로 먼저 움직여 본다(예측).</p><div class="sv">서버와 TCP · 프로토콜 18</div></div>
+          <div class="mo-card" data-n="bridge" hidden><div class="mo-k">전체 구조</div><h3>MOBridge 다리</h3><p>Lyra 에 붙인 플러그인. 입력을 서버로 보내고, Lyra 가 스스로 내리던 판정을 막은 뒤 서버 결과를 Lyra 시스템에 넣는다. 내 캐릭터는 공용 계산으로 먼저 움직여 본다(예측).</p><div class="sv">서버와 TCP</div></div>
           <div class="mo-card" data-n="bot" hidden><div class="mo-k">전체 구조</div><h3>봇 클라</h3><p>그림 없이 같은 프로토콜로 붙어 걷고 쏜다. 판정 대조와 부하 측정에 쓴다.</p><div class="sv">사람 판의 상대로도 들어간다</div></div>
           <div class="mo-card" data-n="router" hidden><div class="mo-k">전체 구조</div><h3>라우터</h3><p>접속 · 끊김 · 인사를 한 곳에서 받아, 자리가 남은 가장 앞 방에 앉히고 없으면 새 방을 만든다. 로그인 · 로비는 아직 없다.</p><div class="sv">앉은 뒤 입력은 네트워크 워커가 그 방의 게임 스레드로 바로 넣는다 · 네트워크는 직접 만든 <b>ServerCore</b>(IOCP)</div></div>
           <div class="mo-card" data-n="game" hidden><div class="mo-k">전체 구조</div><h3>게임 스레드 · 방</h3><p>스레드 하나가 고정 배정된 방들을 60Hz 로 돌린다. 방 안 상태는 그 스레드만 만진다. 방 하나에 최대 10명.</p><div class="sv">사격은 쏜 사람 화면 시점으로 최대 0.3초 되감아 판정</div></div>
