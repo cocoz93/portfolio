@@ -171,7 +171,7 @@ function paintNav(it){
     c.style.boxShadow = on&&rj ? "inset 0 0 0 2px "+COL.rj : "";
   });
   /* 고른 막대 위 꼬리표 — 막대 높이가 동접이라는 것을 범례 없이 알린다 */
-  P.tag.innerHTML='동접 <b>'+ccuOf(it).toLocaleString("ko-KR")+'</b>';
+  P.tag.innerHTML='실험 동접 <b>'+ccuOf(it).toLocaleString("ko-KR")+'</b>';
   P.tag.style.setProperty("--h",BARS[i].style.getPropertyValue("--h"));
 }
 

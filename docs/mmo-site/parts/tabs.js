@@ -105,29 +105,31 @@
   const chapters=document.getElementById("chapters");
   const groups=[];
   const sections=[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"]];
-  function addGroup(key, sources, project){
+  /* self = 묶음 제목이 제 화면을 따로 가진다(프로토타입 「소개」 · 12-25). 없으면 제목은 첫 항목을 연다. */
+  function addGroup(key, sources, project, self){
     const group=document.createElement("div");
     group.className="chapter-list";
     group.dataset.project=key;
     group.hidden=true;
+    const items=[];
     if(project){
       const title=document.createElement("h3");
       const link=document.createElement("button");
       link.type="button";
       link.textContent=project.textContent;
       /* 묶음 제목은 그 묶음의 첫 항목을 연다. */
-      link.setAttribute("aria-controls",sources[0].getAttribute("aria-controls"));
-      link.addEventListener("click",()=>sources[0].click());
+      link.setAttribute("aria-controls",(self ? project : sources[0]).getAttribute("aria-controls"));
+      link.addEventListener("click",()=>{ if(self && scrollY>0) scrollTo(0,0); (self ? project : sources[0]).click(); });
+      if(self) items.push({button:link,source:project});
       title.append(link);
       group.append(title);
     }
-    const items=[];
     function add(source, label, panel){
       const button=document.createElement("button");
       button.type="button";
       button.className="chapter";
       button.textContent=label;
-      if(project) button.setAttribute("aria-label",project.textContent+" "+label);
+      if(project && !self) button.setAttribute("aria-label",project.textContent+" "+label);
       const target=panel || source.getAttribute("aria-controls");
       if(target) button.setAttribute("aria-controls",target);
       button.addEventListener("click",function(){
@@ -150,9 +152,7 @@
   for(const button of moTops) addGroup("mo",button.dataset.mo==="mo-tech" ? moSubs : [button],button);
   addGroup("ai",cases.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — 묶음 제목 없이 맨 위(크기는 ai.css) */
   addGroup("ai",cases.slice(1).filter(b=>!b.dataset.with));  /* data-with = 그 탭 안에서 제목 옆 단추로 여는 화면(맵 / 스킬) */
-  addGroup("development",games.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「소개」 한 줄 — AI 탭의 「개요」와 같은 자리 */
-  addGroup("development",games.filter(button=>button.dataset.game!=="development"&&button.dataset.game!=="fps"),{textContent:"인디게임"});
-  addGroup("development",games.filter(button=>button.dataset.game==="fps"),{textContent:"R&D"});
+  addGroup("development",games.slice(1).filter(b=>!b.dataset.with),games[0],true);   /* 프로토타입(12-25) = 「소개」 아래 인디게임 · R&D 둘 */
 
   /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */
   function syncChapters(){
@@ -247,9 +247,10 @@
     document.getElementById("p-projecth").hidden = !(top==="mmo" && sub==="projecth");
     document.getElementById("p-ai").hidden = (top!=="ai");
     selectPage(cases,"case",aiCase);
-    for(const b of cases) if(b.dataset.with && b.classList.contains("act")){const m=cases.find(c=>c.dataset.case===b.dataset.with); m.classList.add("act"); m.setAttribute("aria-current","page");}
+    markParent(cases,"case");
     document.getElementById("p-development").hidden = (top!=="development");
     selectPage(games,"game",game);
+    markParent(games,"game");
     document.getElementById("p-work").hidden  = (top!=="work");   /* 히스토리(12-07 · 처음 이름 작업 현황) */
     syncChapters();
     alignTabs();   /* 활성 탭이 방금 바뀌었으니 하위 줄 들여쓰기도 그 탭에 맞춘다(12-03 판 여닫기 뒤로 옮김 — 넘침은 보이는 하위 줄로 잰다) */
@@ -283,6 +284,12 @@
       document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
     }
   }
+  /* 제목 옆 단추로 여는 화면(data-with)이면 목차에서는 그 부모 줄을 켠다 — 맵 / 스킬 · R&D 의 벨트스크롤 */
+  function markParent(buttons,key){
+    for(const b of buttons) if(b.dataset.with && b.classList.contains("act")){
+      const m=buttons.find(c=>c.dataset[key]===b.dataset.with); m.classList.add("act"); m.setAttribute("aria-current","page");
+    }
+  }
   /* 고정 탭은 개발 이력 아래에서도 누를 수 있다. 같은 탭을 다시 눌러도 첫 화면으로 돌아간다. */
   tabs.forEach(function(t){ t.addEventListener("click",function(){
     if(scrollY>0) scrollTo(0,0);
@@ -295,11 +302,11 @@
     top="mmo"; sub=t.dataset.sub || t.dataset.mmo; paint();
   }); });
   games.forEach(button=>button.addEventListener("click",()=>{top="development"; game=button.dataset.game; paint();}));
-  /* 개요 그림을 누르면 그 게임으로 — data-to = 하위 탭 data-game */
-  document.querySelectorAll("#dev-overview [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="development"; game=b.dataset.to; paint();}));
   cases.forEach(button=>button.addEventListener("click",()=>{top="ai"; aiCase=button.dataset.case; paint();}));
   /* 맵 / 스킬 제목 옆 단추 — data-to = 하위 탭 data-case. 개요 화면의 줄 누르기는 ai-overview.js */
   document.querySelectorAll("#p-ai .sv-sw [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="ai"; aiCase=b.dataset.to; paint();}));
+  /* R&D 제목 옆 단추 — FPS · 벨트스크롤 */
+  document.querySelectorAll("#p-development .sv-sw [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="development"; game=b.dataset.to; paint();}));
   /* 묶음 · 보기 · 전체 구조 안의 NOX · 슈팅 단추 모두 제 data-mo 를 연다. */
   for(const button of [...moTops,...moSubs,...moSwitch]) button.addEventListener("click",function(){
     if(scrollY>0) scrollTo(0,0);
@@ -310,7 +317,7 @@
   function readAddress(){
     if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
-    top="work"; sub="intro"; moPage="mo";   /* 주소 없음 = 히스토리(12-07) */
+    top="work"; sub="intro"; moPage="mo";   /* 주소 없음 = 프로젝트 */
     let toOpt=false;
     if(h0==="intro"||h0==="build"||h0==="bneck"||h0==="rollout"||h0==="projecth"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
@@ -321,6 +328,8 @@
     else if(games.some(button=>button.dataset.game===h0)){
       top="development"; game=h0;
     }
+    /* 게임별 주소(#burrowbound 등) — 인디게임 화면을 열고 창은 development.js 가 주소를 보고 띄운다 */
+    else if(document.querySelector('#dev-indie [data-key="'+CSS.escape(h0)+'"]')){ top="development"; game="indie"; }
     /* MO 서버(12-03) — 옛 주소 #mo(녹스 소개) · #shooter(슈팅 소개) · ?mo=build#mo · ?mo=bneck#mo(옛 하위 탭 · mo.js 가 읽던 것)는 그대로 열고,
        새 주소 #mo-tech(전체 구조) · #mo-bneck(병목 개선 · 12-07 부터 따로 선 보기 — 그 전엔 같은 화면을 거기까지 내렸다) · #shooter-tech */
     else if(Object.hasOwn(moPages,h0)){

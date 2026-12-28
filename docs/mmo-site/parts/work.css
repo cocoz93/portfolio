@@ -1,5 +1,5 @@
 /* 히스토리(12-07 · 처음 이름 작업 현황) — 상위 탭 「히스토리」(#p-work) 의 날짜순 덩어리 카드 판. 짜는 일은 work.js, 마크업 자리는 panel-work.html.
-   세 갈래(MMORPG · MO 서버 · AI 파이프라인 · 인디게임 프로토타입)를 나란히 두고 높이가 곧 날짜다 — 위가 최근.
+   네 갈래(MMORPG · MO 게임 · AI 파이프라인 · 인디 / 게임풍 R&D)를 나란히 두고 달마다 높이를 맞춘다 — 위가 최근.
    클래스는 전부 .wk-* — 사이트에 이미 .card(1-1 구조도 카드 · position:absolute) 가 있어 같은 이름을 쓰면 그 규칙이 묻어 온다.
    시안 = _lab_worktab_lanes5.html(작업용 · 커밋 안 됨) */
 /* overflow-x:clip — 오른쪽 갈래 카드는 들어오기 전 56px 오른쪽에 있다가 미끄러져 들어온다. 판이 화면 오른쪽 20px 앞에서 끝나 그 사이 가로 스크롤이 생겼다(1440 에서 36px).
@@ -8,146 +8,73 @@
 /* 프로젝트 제목은 상단 탭과 겹쳐 화면에서만 숨긴다. DEV LOG는 셸 상단 링크로 옮겼다. */
 .wk-hd{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 /* 첫 화면 폭은 아래 이력 카드 끝에 맞춘다(work.js의 layout). */
-.wk-hero{display:flex;flex-direction:column;margin-inline:auto}
-/* 홈의 영상 카드와 같은 순서로 양옆 미리보기 · 선택한 프로젝트 · 표시점을 둔다.
-   글자와 영상 크기는 프로젝트 영역의 너비를 따른다. */
-.wk-pjs{width:100%;container-type:inline-size;touch-action:pan-y pinch-zoom;color:#eef3fc;word-break:keep-all}
+.wk-hero{position:relative;display:flex;flex-direction:column;margin-inline:auto}
+/* 큰 영상 위에 설명, 아래에 고르는 그림 여섯. 프로토타입 소개(.ov-*)와 같은 꼴이다.
+   높이는 아래 이력 단추까지 한 화면에 들어오게 잡는다. */
+.wk-pjs{--in:clamp(18px,2.4vw,40px);--up:clamp(14px,2.6vh,26px);--th:min(5.9vw,94px);--h:clamp(430px,calc(100svh - var(--nav-h,80px) - 128px),760px);position:relative;width:100%;height:var(--h);margin-bottom:12px;border-radius:14px;overflow:hidden;background:#05080f;color:#eef3fc;word-break:keep-all}
 .wk-pjs [hidden]{display:none!important}
-.wk-pjs button{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
-.wk-pjs :focus-visible{outline:2px solid #92d8ff;outline-offset:3px}
-.wk-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* 양쪽 단추는 제자리에 두고, 그 아래의 영상 카드만 움직인다. */
-.wk-carousel{--edge:12%;--tuck:20px;position:relative;isolation:isolate;display:grid;user-select:none;
-  grid-template-columns:minmax(0,1fr);container-type:inline-size}
-.wk-carousel .wk-peek{position:absolute;top:8%;left:0;width:var(--edge);height:84%;z-index:6;
-  display:flex;align-items:flex-end;justify-content:center;border-radius:16px}
-.wk-carousel .wk-peek[data-step="1"]{left:auto;right:0}
-.wk-peek span{position:relative;font-size:clamp(12px,1.38cqw,18px);letter-spacing:-.025em;
-  padding-bottom:2.12cqw;color:#ebf1fa;font-weight:700;text-shadow:0 1px 5px #030916}
-.wk-peek::before,.wk-peek::after{content:"";position:absolute;left:50%;top:50%;z-index:1;box-sizing:border-box}
-.wk-peek::before{width:52px;height:52px;border-radius:50%;transform:translate(-50%,-50%);
-  border:2px solid var(--net);background:rgba(13,24,42,.95);box-shadow:0 2px 8px #020b1973,0 0 0 1px #06112747}
-.wk-peek[data-step="-1"]{--arrow-dir:-1}
-.wk-peek::after{width:28px;height:28px;
-  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M5 14h18M15.3 6.3 23 14l-7.7 7.7' fill='none' stroke='%23e8f4ff' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  transform:translate(-50%,-50%) scaleX(var(--arrow-dir,1)) translateX(var(--arrow-offset,0px))}
-.wk-peek:focus-visible::before{background:#1b466d;border-color:#c4ebff}
-@media(hover:hover){
- .wk-peek:hover::before{background:#173d63;border-color:#a3e1ff}
- .wk-pjs .wk-go:hover{color:#b9e3ff;text-decoration:underline;text-underline-offset:5px}
-}
-@media(prefers-reduced-motion:no-preference){
- .wk-peek::before{transition:background-color .16s,border-color .16s}
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .wk-peek::after{transition:transform .16s ease-out}
- .wk-peek:hover{--arrow-offset:3px}
-}
-/* 같은 칸에 겹쳐 둔다. 모바일에서도 설명 길이에 따라 전환 중 높이가 달라지지 않는다. */
-.wk-feature{grid-area:1/1;position:relative;overflow:hidden;isolation:isolate;z-index:2;
-  width:76%;min-width:0;transform-origin:0 50%;transform:translateX(12cqw);
-  /* 화면 높이의 60%에 맞추되 카드 높이는 최대 9%만 줄인다. */
-  --base-height:clamp(337px,44cqw,min(635px,calc(100svh - var(--nav-h) - 151px)));
-  height:clamp(max(337px,var(--base-height) * .91),60svh,var(--base-height));border-radius:var(--tuck);background:#0a1220}
-.wk-feature[data-seat="off"]{visibility:hidden}
-.wk-feature[data-seat="0"]{z-index:4;box-shadow:0 1.2cqw 3.3cqw #0107148c,0 0 1.5cqw #050a16a8}
-.wk-feature[data-flow]{visibility:visible;will-change:transform,clip-path}
-.wk-feature[data-flow="out"]{z-index:3}
-.wk-cover{position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(0deg,#060d1dfc,transparent 35%),#060e1d30}
-.wk-feature[data-seat="0"] .wk-cover{opacity:0}
-.wk-feature::after{content:"";position:absolute;inset:0;pointer-events:none;
-  border:1px solid #7ca8e451;border-radius:inherit}
-.wk-rehearsal{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);opacity:.003;overflow:hidden;pointer-events:none}
-.wk-vbox{position:absolute;left:0;top:0;height:100%;aspect-ratio:var(--ratio,16/9);overflow:hidden;
-  transform-origin:0 0;mask-image:linear-gradient(90deg,transparent,#000 17%)}
-.wk-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* 영상에 새겨진 자막은 카드의 장면명과 겹치므로 화면 밖으로 뺀다. */
-.wk-feature[data-k="burrow"] .wk-video{height:112%;object-position:center top}
-.wk-face{position:relative;display:flex;align-items:center;height:100%}
-.wk-feature[inert] .wk-face{opacity:0}
-.wk-shade{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#0a1220 31.8%,#0a1220f5 35%,#0a1220c7 41%,#0a122052 51%,#0a12200d 64%,#0a122008),linear-gradient(0deg,#040812b8,transparent 26%)}
-.wk-short{position:relative;width:53%;padding:clamp(21px,4cqw,59px);text-shadow:0 1px 10px #07102080}
-.wk-kicker{color:#c0cce0;font-size:clamp(14px,1.59cqw,19px);font-weight:650;letter-spacing:-.01em}
-.wk-short h3{font:800 clamp(31px,4.55cqw,59px)/1.13 var(--sans);color:#eef3fc;letter-spacing:-.044em;
-  margin:12px 0 15px;padding:0;border:0;text-wrap:balance}
+.wk-big video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0;transition:opacity .45s}
+.wk-big video.on{opacity:1}
+.wk-big::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040812f5 0,#040812cc 25%,transparent 60%),linear-gradient(90deg,#040812d9 0,#040812a6 26%,transparent 54%)}
+.wk-pjs::after{content:"";position:absolute;inset:0;border:1px solid #2a3a55;border-radius:inherit;pointer-events:none}
+/* AI 영상은 글자가 든 도식이라 자르지 않고, 왼쪽 설명을 피해 오른쪽에 전체를 놓는다 */
+.wk-big video[data-k="ai"]{inset:-10px -14px auto auto;width:min(var(--h)*1.42,100% - clamp(290px,28vw,440px));height:auto;aspect-ratio:1560/974;--m:linear-gradient(90deg,transparent,#000 3%),linear-gradient(0deg,transparent 12%,#000 24%);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+/* 도식의 왼쪽 줄이 어두운 띠에 묻히지 않게 AI 편만 띠를 좁히고, 바탕은 찍은 화면의 바탕색에 맞춰 둘레가 안 보이게 한다 */
+.wk-big{position:absolute;inset:0;transition:background-color .45s}
+.wk-big:has(video.on[data-k="ai"]){background-color:#0d1220}
+.wk-big:has(video.on[data-k="ai"])::after{background:linear-gradient(0deg,#0d1220 0,#0d1220d9 20%,transparent 40%)}
+.wk-face{position:absolute;z-index:1;left:var(--in);bottom:calc(var(--up) + var(--th) + 26px + clamp(16px,3.2vh,34px))}
+.wk-kicker{color:#c0cce0;font-size:clamp(15px,1.1vw,20px);font-weight:650;letter-spacing:-.01em;text-shadow:0 1px 10px #0008}
+.wk-short h3{margin:8px 0 10px;padding:0;border:0;font:820 clamp(36px,min(4.2vw,8.6vh),80px)/1.06 var(--sans);letter-spacing:-.048em;color:#fff}
 .wk-short h3::before,.wk-short h3::after{content:none}
-.wk-short h3 em{display:block;font-style:normal;margin-top:3px;color:#67c1ff}
-.wk-short p{font-size:clamp(13px,1.52cqw,18px);margin:0;color:#cdd8eb;line-height:1.66;letter-spacing:-.013em;font-weight:500;text-wrap:pretty}
-.wk-go{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:clamp(17px,2.6cqw,36px);
-  font-size:clamp(15px,1.62cqw,19px);font-weight:700;color:#7acbff;letter-spacing:-.025em;line-height:1.35;min-height:45px;text-shadow:none;text-decoration:none}
+.wk-short h3 em{font-style:normal;color:#67c1ff}
+.wk-short[data-k="ai"] h3 em{display:block}
+.wk-short p{margin:0;font-size:clamp(15px,1.12vw,20px);line-height:1.5;font-weight:550;letter-spacing:-.013em;color:#d5dfec}
+.wk-go{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:clamp(10px,1.9vh,20px);font-size:clamp(15px,1.12vw,20px);font-weight:700;letter-spacing:-.025em;line-height:1.35;color:#7acbff;text-decoration:none}
 .wk-go svg{flex:none;width:min(21px,1.25em);height:min(21px,1.25em)}
-/* 3D 영상에서 왼쪽으로 구르는 궁수까지 보이도록 제목 뒤 그늘을 좁힌다. */
-@media(min-width:961px){
- .wk-feature[data-k="3d"] .wk-shade{background:linear-gradient(90deg,#0a1220 19%,#0a1220ee 26%,#0a122098 33%,#0a12201a 42%,#0a122008 58%),linear-gradient(0deg,#04081299,transparent 18%)}
-}
-@media(min-width:761px) and (max-width:960px){
- .wk-feature[data-k="3d"] .wk-shade{background:linear-gradient(90deg,#0a1220 22%,#0a1220ef 28%,#0a122077 37%,#0a122008 46%),linear-gradient(0deg,#04081299,transparent 18%)}
-}
-@media(min-width:761px){
- .wk-feature[data-k="ai"] .wk-video{object-fit:contain}
- .wk-feature[data-k="ai"] .wk-shade{background:linear-gradient(90deg,#0a1220 31%,#0a1220cc 34%,transparent 46%),linear-gradient(0deg,#030914ba,transparent 22%)}
- .wk-feature[data-k="ai"] .wk-short p{max-width:30cqw}
- .wk-feature:is([data-k="ai"],[data-k="burrow"]) h3{font-size:clamp(30px,4.12cqw,55px)}
-}
-/* 인디 두 편은 카드 안의 아이콘으로 선택한다. */
-.wk-sw{position:absolute;right:calc(var(--edge) + 14px);top:14px;z-index:5;display:flex;gap:4px;padding:4px;border-radius:12px;
-  background:rgba(7,11,20,.72);border:1px solid #2c3f60;backdrop-filter:blur(6px)}
-.wk-sw button{width:42px;height:42px;border:2px solid transparent;border-radius:8px;overflow:hidden;opacity:.5;transition:opacity .2s,border-color .2s}
-.wk-sw img{width:100%;height:100%;object-fit:cover;display:block}
-.wk-sw button:last-child img{object-position:22% 38%}
-.wk-sw button:hover{opacity:.85}
-.wk-sw button[aria-pressed="true"]{opacity:1;border-color:#78d3ff}
-.wk-under{display:flex;align-items:center;gap:9px;position:absolute;bottom:21px;right:calc(var(--edge) + 19px);z-index:5}
-.wk-under .wk-stamp,.wk-under .wk-pause{color:#f5f8ff;background:#07101fd9;box-shadow:0 1px 4px #0002;
-  backdrop-filter:blur(9px);display:flex;justify-content:center;align-items:center}
-.wk-stamp{font-size:13px;padding:7px 13px;border-radius:7px;font-weight:600;line-height:1.4}
-.wk-under .wk-pause{border-radius:50%;height:36px;width:36px;border:1px solid #d9e8ff55}
-.wk-under .wk-pause:hover{background:#16416c}
-.wk-pause i{width:0;height:0;border:solid transparent;border-width:7px 0 7px 10px;border-left-color:currentColor;margin-left:3px}
-.wk-pause.playing i{width:10px;height:12px;border:solid currentColor;border-width:0 3px;margin:0}
-.wk-progress{position:absolute;inset:auto calc(var(--edge) + 12px) 0;height:3px;background:#c8ddff38;pointer-events:none;z-index:5}
-.wk-progress i{display:block;height:100%;background:#63c1ff;transform-origin:left;transform:scaleX(0)}
-.wk-dots{display:flex;align-items:center;justify-content:center;margin:3px auto 0}
-.wk-dots button{display:grid;place-items:center;width:24px;height:44px;border-radius:12px}
-.wk-dots button::before{content:"";display:block;width:8px;height:8px;border-radius:6px;background:#445168}
-.wk-dots button:hover::before{background:#819abb}
-.wk-dots button[aria-pressed="true"]{width:44px}
-.wk-dots button[aria-pressed="true"]::before{background:#53b9ff;width:29px}
-@media(max-width:760px){
- /* 날짜순 카드가 바깥으로 튀지 않게 하는 clip 영역에 양옆 미리보기까지 넣는다. */
- #p-work{margin-inline:-20px;padding-inline:20px;padding-top:6px}
- .wk-carousel{--tuck:14px;--mv:clamp(139px,46cqw,335px);margin-inline:-12px}
- .wk-carousel .wk-peek{border-radius:12px;min-width:44px}
- .wk-feature{height:auto}
- .wk-vbox{mask-image:linear-gradient(0deg,transparent,#000 22%)}
- .wk-face{display:block;padding-top:var(--mv)}
- .wk-shade{height:var(--mv);bottom:auto;background:linear-gradient(0deg,#0a1220bb,transparent 23%)}
- .wk-short{width:100%;padding:21px 19px 23px}
+.wk-go:hover{color:#b9e3ff;text-decoration:underline;text-underline-offset:5px}
+.wk-go:focus-visible{outline:2px solid #92d8ff;outline-offset:4px;border-radius:4px}
+.wk-n{position:absolute;z-index:2;left:var(--in);right:var(--in);bottom:var(--up);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,.85vw,14px)}
+.wk-n button{appearance:none;min-width:0;margin:0;padding:0;border:0;background:none;color:#b9c5d6;font-family:var(--sans);text-align:left;cursor:pointer;outline:0}
+.wk-n img{display:block;width:100%;height:var(--th);object-fit:cover;border-radius:8px;filter:brightness(.6);outline:1px solid #2a3a55;outline-offset:-1px}
+.wk-n b{display:block;margin-top:7px;font-weight:720;font-size:clamp(13px,.98vw,17px);line-height:19px;letter-spacing:-.04em;white-space:nowrap}
+.wk-n [aria-pressed="true"] img,.wk-n button:hover img,.wk-n button:focus-visible img{filter:none}
+.wk-n [aria-pressed="true"] img{outline:3px solid #72c9ff}
+.wk-n button:focus-visible img{outline:3px solid #fff}
+.wk-n [aria-pressed="true"],.wk-n button:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){.wk-big video{transition:none}}
+@media(max-width:860px){
+ .wk-pjs{height:auto;margin:0;overflow:visible;background:none}
+ .wk-pjs::after{display:none}
+ .wk-big{position:relative;inset:auto;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background-color:#05080f}
+ .wk-big::after{background:linear-gradient(0deg,#040812f2 0,#040812b3 40%,transparent 72%)}
+ .wk-big video[data-k="ai"]{inset:-2% 5% auto;width:90%}
+ /* 설명은 영상(4:3) 아래쪽에 겹친다 — 높이가 폭의 3/4 이라 그만큼의 칸에 바닥 맞춤 */
+ .wk-face{left:0;right:0;top:0;bottom:auto;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 14px;box-sizing:border-box}
  .wk-kicker{font-size:14px}
- .wk-short h3{font-size:clamp(24px,6.9vw,33px);margin:6px 0 9px}
- .wk-short h3 em{display:inline}
- .wk-short p{font-size:14px}
- .wk-go{margin-top:17px;font-size:15px;min-height:44px}
- .wk-sw{top:8px;left:calc(var(--edge) + 8px);right:auto;padding:3px}
- .wk-sw button{width:38px;height:38px}
- .wk-under{bottom:auto;top:calc(var(--mv) - 54px);right:calc(var(--edge) + 10px);gap:6px}
- .wk-stamp{font-size:12px;padding:6px 9px;max-width:calc(100% - 50px);white-space:nowrap}
- .wk-under .wk-pause{width:44px;height:44px}
- .wk-progress{top:calc(var(--mv) - 3px);bottom:auto;left:var(--edge);right:var(--edge)}
- .wk-dots{margin-top:1px}
- .wk-dots button{width:32px}
- .wk-dots button::before{height:7px;width:7px}
- .wk-dots button[aria-pressed="true"]::before{width:24px}
+ .wk-short h3{margin:4px 0 5px;font-size:clamp(27px,8vw,44px)}
+ .wk-short[data-k="ai"] h3 em{display:inline}
+ .wk-short p{font-size:14px;line-height:1.45}
+ .wk-go{margin-top:4px;min-height:36px;font-size:15px}
+ .wk-n{position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:18px}
+ .wk-n img{height:auto;aspect-ratio:16/9}
 }
-@media(max-width:540px){
- .wk-peek span{display:none}
- .wk-short h3{font-size:clamp(20px,5.65vw,28px)}
+@media(max-width:600px){.wk-big video[data-k="ai"]{inset:-2% 17% auto;width:66%}}
+@media(max-width:760px){
+ /* 날짜순 카드가 바깥으로 튀지 않게 하는 clip 영역에 화면 양옆 여백까지 넣는다. */
+ #p-work{margin-inline:-20px;padding-inline:20px;padding-top:6px}
 }
-@media(max-width:365px){
- .wk-short{padding:18px 14px}
-}
+/* 큰 화면 양옆 화살표(work.js 의 sideArrows) — 화면 밖 여백에 놓는다. 이 판은 overflow-x:clip 이라 잘리는 선을 창 끝 10px 앞까지 넓힌다 */
+@media(min-width:861px){#p-work{margin-inline:calc((100% - 100vw)/2 + 10px);padding-inline:calc((100vw - 100%)/2 - 10px)}}
+#dev-overview{position:relative}
+@media(min-width:861px){#dev-overview{margin-inline:28px}}
+:is(#wk-hero,#dev-overview) .sd{appearance:none;position:absolute;z-index:8;top:calc(var(--sh,742px)/2 - 32px);width:32px;height:64px;padding:0;border:0;background:none;color:#a9c4e2;cursor:pointer;display:grid;place-items:center;transition:color .16s}
+:is(#wk-hero,#dev-overview) .sd[hidden]{display:none}
+:is(#wk-hero,#dev-overview) .sd-l{right:calc(100% + var(--gap,5px))}
+:is(#wk-hero,#dev-overview) .sd-r{left:calc(100% + var(--gap,5px))}
+.sd svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sd:hover{color:#fff}
+.sd:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
 /* 개발 이력으로 이동하는 원형 단추. 그림과 움직임은 common.css의 .subdown과 공유한다. */
 .wk-down{position:relative;align-self:center;flex:none;margin:0;padding:0;border:0;background:none;line-height:0;cursor:pointer}
 @media(max-width:900px){.wk-down{display:none}}
@@ -157,7 +84,7 @@
 .wk-lh .wk-group{display:flex;flex-direction:column;justify-content:center;padding:8px 0;border-bottom:1px solid #344761;color:var(--ink)}
 .wk-lh .wk-group b{font-size:17px;line-height:1.45}
 .wk-lh .wk-group span{font-size:12.5px;color:var(--mut);line-height:1.5}
-/* 판 — 높이 = 날짜. 같은 날이면 같은 높이, 며칠 차이면 그만큼 어긋난다 */
+/* 판 — 달마다 다시 시작하고 갈래끼리는 60px 씩 어긋난다(가로줄을 맞추지 않는다) */
 .wk-board{position:relative}
 .wk-mk{position:absolute;left:0;font:700 16px var(--mono);color:#cfd8e6;line-height:1.15}
 .wk-mk i{display:block;font-style:normal;font-size:11px;color:var(--dim);font-weight:500}
@@ -176,12 +103,11 @@
 .wk-card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;opacity:0;transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1),border-color .2s}
 .wk-ev[data-k="0"] .wk-card{transform:translateX(-56px)}
 .wk-ev[data-k="1"] .wk-card{transform:translateY(40px)}
-.wk-ev[data-k="2"] .wk-card{transform:translateX(56px)}
+.wk-ev[data-k="2"] .wk-card{transform:translateY(40px)}
+.wk-ev[data-k="3"] .wk-card{transform:translateX(56px)}
 .wk-ev.in[data-k] .wk-card{opacity:1;transform:none}
 .wk-card[href]:hover{border-color:#3d5a85}
 .wk-ev.live .wk-card{border-color:#6b5220}
-/* AI 파이프라인 카드 — 인디게임과 같은 갈래라 점선 테두리로 갈래 안에서 갈라 보인다(12-07 시안 셋 중 ① · 새 색은 안 씀 — 주황은 「진행 중」이 쓴다) */
-.wk-ev.ai .wk-card,.wk-ev.ai .wk-more{border:1px dashed rgba(70,177,255,.6)}
 .wk-pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0f19}
 .wk-pic img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .wk-ev.in .wk-pic img{transform:scale(1)}
@@ -190,9 +116,9 @@
 .wk-tag{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:6px;background:rgba(10,15,25,.82);font:700 12px var(--mono);color:#a9c9f0}
 .wk-tag em{font-style:normal;color:#fff;margin-right:8px}
 .wk-tag.live{color:var(--am)}
-.wk-tx{padding:13px 16px 15px}
-.wk-tx b{display:block;font-size:18px;line-height:1.35;letter-spacing:-.01em}
-.wk-tx span{display:block;margin-top:3px;color:var(--mut);font-size:14px;line-height:1.45}
+.wk-tx{padding:8px 12px 10px}
+.wk-tx b{display:block;font-size:15px;line-height:1.35;letter-spacing:-.01em}
+.wk-tx span{display:block;margin-top:2px;color:var(--mut);font-size:13px;line-height:1.45}
 .wk-nn{position:absolute;right:10px;bottom:10px;white-space:nowrap;padding:2px 8px;border-radius:6px;background:rgba(10,15,25,.82);font:600 11.5px var(--mono);color:#a9c9f0}
 /* ServerCore — 두 갈래가 같이 쓰니 경계 위에 */
 .wk-ev.core .wk-card{display:flex;align-items:center;gap:12px;padding:10px 14px;border-color:#2c4a73;background:linear-gradient(160deg,#16243b,#111a2b)}
@@ -206,18 +132,19 @@
 /* 세부 — 카드에 마우스를 올리면(손가락 화면은 누르면) 그림이 어두워지고 한 일 이름만 칩으로 뜬다(12-07 사용자가 다섯 방식 중 E 를 고름).
    칩 17px 넷 — 1440 폭에서 칩이 안 꺾이고 세부 창이 카드 밖으로 거의 안 넘치는 선(18px 은 동접 칩 둘이 꺾였다) */
 .wk-ev:hover,.wk-ev.open,.wk-ev:focus-within{z-index:5}
-.wk-more{position:absolute;left:0;right:0;top:0;min-height:100%;display:block;text-decoration:none;color:var(--ink);padding:14px 16px 16px;border:1px solid #3d5a85;border-radius:12px;background:rgba(9,13,22,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.wk-more{position:absolute;left:0;right:0;top:0;min-height:100%;display:block;text-decoration:none;color:var(--ink);padding:12px 13px 13px;border:1px solid #3d5a85;border-radius:12px;background:rgba(9,13,22,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
 .wk-more.live{border-color:#6b5220}
 .wk-ev:hover .wk-more,.wk-ev.open .wk-more,.wk-ev:focus-within .wk-more{opacity:1;transform:none;pointer-events:auto;transition-delay:.1s}
-.wk-more>b{display:block;font-size:19px;line-height:1.3}
-.wk-more>em{display:block;margin:3px 0 11px;font:600 12px var(--mono);color:var(--mut);font-style:normal}
-.wk-more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
-.wk-more li{padding:5px 12px;border:1px solid #2c4a73;border-radius:9px;background:#12233b;font-size:17px;line-height:1.4}
+.wk-more>b{display:block;font-size:16px;line-height:1.3}
+.wk-more>em{display:block;margin:2px 0 9px;font:600 12px var(--mono);color:var(--mut);font-style:normal}
+.wk-more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.wk-more li{padding:4px 10px;border:1px solid #2c4a73;border-radius:8px;background:#12233b;font-size:13.5px;line-height:1.4}
 .wk-more.live li{border-color:#6b5220;background:#2a2110}
-/* 노트북 폭(1400 이하)은 칩 16px — 갈래가 290px(1366)·261px(1280)로 좁아져 17px 이면 꺾인 칩이 1·15개였다. 16px 은 0·4개, 15px 은 0·1개라 크기를 덜 깎는 16 으로(12-07 실측) */
-@media(max-width:1400px){.wk-more li{font-size:16px}}
-/* 좁은 화면(1100 이하) — 한 갈래로 이어 붙이고 갈래 머리 · 달 눈금은 걷는다(work.js 의 one) */
-@media(max-width:1100px){
+/* 12-26 카드 폭을 440 → 270 으로 줄이며 칩도 17 → 13.5로 낮췄다. 아래는 줄이기 전 기록.
+   노트북 폭(1400 이하)은 칩 16px — 갈래가 290px(1366)·261px(1280)로 좁아져 17px 이면 꺾인 칩이 1·15개였다. 16px 은 0·4개, 15px 은 0·1개라 크기를 덜 깎는 16 으로(12-07 실측) */
+@media(max-width:1400px){.wk-more li{font-size:13px}}
+/* 좁은 화면(1200 이하 · 네 갈래가 210px 아래로 좁아지는 선) — 한 갈래로 이어 붙이고 갈래 머리 · 달 눈금은 걷는다(work.js 의 one) */
+@media(max-width:1200px){
   .wk-lh,.wk-mk{display:none}
   .wk-ev[data-k] .wk-card{transform:translateY(30px)}
 }

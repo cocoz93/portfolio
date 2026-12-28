@@ -12,13 +12,13 @@
 | **공통** — 단독 작업만 | 셸 `mmo.src.html` · `tabs.js` · 상단 탭과 왼쪽 목차(`common.css` 의 1280 블록) |
 | **MO 서버** — 상위 탭 「MO 게임」(12-18 전 이름 「MO」 · NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
 | **소개 판** — MMORPG 첫 하위 탭(목록 · 그림 · 카드) + 슈팅 서버 판 마크업 + MO 게임 소개 판 짜임(`intro.css` 끝 블록) | `intro.css` `intro.js` `panel-intro.html` `panel-shooter.html` |
-| **개발이력** — 맨 위 상위 탭이자 주소 없는 첫 화면(12-07 히스토리 · 12-08 개발이력 · 처음 이름 작업 현황 · 위 = 좌우로 넘기는 프로젝트 영상 카드, 아래 = 날짜순 덩어리 카드) | `work.css` `panel-work.html` `work.js` |
+| **프로젝트와 개발 이력** — 첫 화면의 게임 영상과 오른쪽 필름, 단추로 여는 개발 이력 | `work.css` `work-film.css` `panel-work.html` `work.js` |
 
-히스토리 갈래(2026-12-07 · 처음 이름 작업 현황 — `data-tab` · 주소 `#work` · 판 `#p-work` 는 그 이름 그대로)도 `work.js` 한 IIFE 안에서 끝난다 — 카드 표 `E` · 갈래 표 `LANE`(MMORPG · MO 서버 · AI 파이프라인과 인디게임 프로토타입 셋, ServerCore 는 앞 둘 경계 위). 같은 날 맨 위 탭 · 첫 화면으로 올렸다(`tabs.js` 기본값 `top="work"` · 첫 화면은 주소를 안 쓰고, MMORPG 소개는 `#intro` 를 쓴다). 판이 다른 탭 주소로 열리면 숨은 채 로드되므로 자리 잡기는 판 폭이 생길 때(ResizeObserver) 한다.
+개발 이력(#p-history)은 프로젝트 아래의 단추로 연다. work.js에서 E는 전체 작업, PICK은 대표 작업이고 LANE은 MMORPG · MO 게임 · AI 파이프라인 · 인디와 R&D 네 갈래다. 대표와 전체를 바꿀 때와 창 너비가 바뀔 때 카드 위치를 다시 계산한다.
 
-첫 화면(`#wk-hero`)에서 카드 순서는 `.wk-dots`의 단추, 설명과 상세 링크는 `.wk-short`에 있다. 양쪽을 `data-k`로 연결한다. NOX와 슈터는 각각 한 장씩 두고, 인디게임은 `.wk-sw`로 Burrow Bound와 Snow Derby를 전환한다. 아래 화살표(`.wk-down`)는 날짜순 개발 이력으로 이동한다.
+기본 화면은 프로젝트(#work)다. panel-work.html에서 .cx-pick과 .cx-copy, work.js의 영상 목록을 data-k로 연결한다. 첫 프로젝트는 2D MMO이며 키보드, 휠, 터치로 다른 프로젝트를 고른다. 화면이 숨으면 재생을 멈춘다. 표지와 전용 영상은 media/work-loop에 둔다.
 
-중앙과 양옆 영상은 카드가 화면에 들어올 때 준비한다. 옆 카드는 첫 장면이나 마지막으로 멈춘 장면을 표시한다. 넘기는 동안 두 영상을 함께 재생하고, 약 0.34초 뒤 중앙 영상만 무음으로 반복한다. 기본 경로는 `media/work-show-{k}.mp4`이고 AI 카드는 홈의 `../home/media/rnd-ai.mp4`를 쓴다. 영상을 교체할 때는 `work.js`의 장면별 이름과 시각(`scenes`), 양옆에 보이는 위치(`focus`), 화면 비율(`makeCard`)도 확인한다.
+영상 둘을 번갈아 쓴다. 다음 편의 첫 장면이 준비되면 영상과 설명을 함께 바꾸고, 한 편이 끝나면 다음 편으로 간다. 화면에 보일 때만 소리 없이 재생하고, 움직임 줄이기 설정이면 멈춘 채 둔다. 영상 주소는 단추의 `data-src`에 적는다. 2D MMO · NOX · AI 파이프라인은 이 화면용으로 만든 `media/work-loop/`를, 나머지는 다른 화면의 영상을 함께 쓴다. AI 영상만 잘리지 않게 오른쪽에 전체를 놓는다(`work.css`의 `video[data-k="ai"]`).
 
 카드 · 갈래 머리의 링크는 이 페이지 안 주소(`#bneck` 등)라 `tabs.js` 의 hashchange 가 그 탭을 연다. 클래스는 `.wk-*` 만 쓴다 — 사이트의 `.card`(1-1 구조도 카드 · position:absolute)와 이름이 겹치면 그 규칙이 묻어 온다. 카드 그림은 다른 탭의 `media/` 그림을 빌려 쓰고, 새 그림은 AI 파이프라인 카드 둘의 `media/work-ai-pipeline.webp` · `media/work-ai-motions.webp`(12-08)와 당시 게임 화면 `media/hist-*.jpg` 12장(12-20)이다. 보여 줄 화면이 없는 일은 `work.js` 의 `FIG`(큰 숫자 + 도형)로 그리고, 카드 표의 그림 칸에 그 이름을 적는다. 카드에는 날짜를 적지 않는다(12-20 — 표의 날짜는 자리 잡기에만 쓴다). 시안은 `_lab_worktab_lanes5.html`(작업용). 같은 날 그 아래 상위 탭 「링크 모음」(`#p-misc` · `.lk-*` · `media/link-*.jpg`)을 뺐다 — DEV LOG와 포트폴리오 홈은 12-15부터 상단 메뉴 오른쪽에 한 번씩만 둔다. 옛 `#misc` 는 첫 화면으로 간다.
 
@@ -66,8 +66,10 @@ AI 파이프라인(`panel-ai.html` · `ai.css`)의 왼쪽 목차는 개요(`#ai-
 
 MMO 성능 공정의 입체 그림과 단계 넘기기는 `ai-mmo.js`, 색과 짜임은 `ai-mmo.css`(접두어 `.amc-*`)가 맡는다. 단계 글과 실측 회차는 `panel-ai.html`의 `.amc-step` · `.amc-res`에 있다. `data-on`은 켜지는 단계, `data-show`는 그 단계에만 보이는 것이다. 개선에 들어올 때마다 다음 소스 파일이 솟고, 개선 다음은 실측으로 돌아간다. 그림 비율(1.8167)은 `ai-mmo.css`에도 적혀 있어 구역 크기를 바꾸면 함께 고친다.
 서버의 병목 지도와 핵심 최적화는 `sections`에서 하나씩 만들고 `data-bn`으로 판을 바꾼다. 좁은 화면은 병목 개선 탭에 두 판을 이어 둔다. 실서버 화면은 `sub="crender"`(주소 `#crender`)인 따로 선 보기다.
-MO는 NOX(게임 소개) · 슈팅(게임 소개) · 서버(전체 구조 · 병목 개선) 세 묶음을 함께 펼친다(12-18 · MMORPG 와 같은 짜임). 묶음 제목을 누르면 첫 보기가 열린다. 프로토타입(12-24 · 그 전 이름 「인디게임」)은 맨 위 「소개」 한 줄(`#development` · 12-21 · 첫 화면 · 판 `#dev-overview` · 그림 `media/indie-overview/` · 규칙은 `development.css` 끝) 아래에 인디게임 · R&D 두 묶음을 두고, 인디게임은 게임명만 표시한다. 게임을 더하면 소개에도 그림체 이름 · 기획 한 줄 · 세로 그림(600×800)을 같이 넣는다.
-R&D는 「FPS」 한 줄(`#fps` · 판 `#dev-fps`)이고, 게임 넷의 영상을 한 화면에 두 줄 두 칸으로 같이 튼다. 화면에 들어온 칸만 돌고, 누르면 `dialog`로 크게 본다(`development.js` 끝). 영상 · 첫 장면 · 소개 그림은 `media/fps-rnd/{sub,zen,toy,bot}`에 있고, 바꾸면 `?v=`(md5 앞 10자리)도 고친다. 지하철 걸음 동작은 100STYLE(CC BY 4.0)을 편집한 것이라 출처 줄을 빼지 말 것.
+MO는 NOX(게임 소개) · 슈팅(게임 소개) · 서버(전체 구조 · 병목 개선) 세 묶음을 함께 펼친다(12-18 · MMORPG 와 같은 짜임). 묶음 제목을 누르면 첫 보기가 열린다. 프로토타입(12-24 · 그 전 이름 「인디게임」)은 맨 위 「소개」 한 줄(`#development` · 12-21 · 첫 화면 · 판 `#dev-overview` · 영상과 그림 `media/overview-loop/` · 규칙은 `development.css` 끝 · 차례로 트는 코드는 `development.js` 끝) 아래에 인디게임 · R&D 두 줄을 둔다(12-25 · 게임마다 한 줄씩 두던 목록과 게임별 화면은 걷었다). 「소개」는 묶음 제목이면서 제 화면을 가진다(`addGroup`의 `self`). 소개는 큰 화면 하나에 아홉 편을 차례로 틀고 아래 그림 줄에서 고른다. 게임을 더하면 이 줄에도 이름 · 기획 한 줄 · 5초 안팎 영상 · 첫 그림을 같이 넣는다.
+R&D 는 두 화면이다(12-27) — FPS(`#fps` · `#dev-fps`)와 벨트스크롤(`#belt` · `#dev-belt`). 목차에는 「R&D」 한 줄만 서고(`#devsub` 의 `data-with="fps"`), 제목 옆 단추(`.sv-sw` · `data-to`)로 바꾼다. AI 탭의 맵 / 스킬과 같은 방식이고 부모 줄 켜기는 `tabs.js` 의 `markParent` 가 한다. 벨트스크롤은 영상 판(`.bb-theatre`)의 공용 재생 코드를 쓰되 분위기 칸 넷(`.bw-sc`)을 `development.js` 가 영상 안 재생 줄로 옮긴다. 「직접 해 보기」는 게임 한 장짜리 `media/belt/play.html`(31.5MB · 요청 없이 혼자 돈다)을 새 창으로 연다. 이 파일에도 방문 분석 조각이 들어 있으니 다시 묶을 때 같이 넣는다. 배경 재료에 Poly Haven(CC0) 모델이 있어 「모델 파일 없이」라고 쓰지 않는다.
+인디게임(`#indie` · 판 `#dev-indie`)은 게임 다섯을 한 줄에 셋씩 같이 튼다. 칸의 영상은 소개 영상에서 플레이 구간만 잘라 소리 없이 줄인 `media/indie-loop/`이고, 누르면 소개 영상 전체(`data-full`)가 네모 창으로 뜬다. 창 밖 · ✕ · Esc 로 닫는다. 게임별 주소(`#burrowbound` · `#snow-derby` · `#over-the-fence` · `#wintergame` · `#zoo-break` = 칸의 `data-key`)는 홈과 히스토리에서 걸어 둔 것이라 살려 두었고, 열면 그 게임 창이 바로 뜬다.
+FPS는 media/fps-rnd의 fps.mp4 한 편으로 시작한다. 네 편 비교를 누르면 sub, zen, toy, bot을 함께 재생한다. 구간 버튼의 data-sec는 합본의 시작 시각이다. 전환은 development.js, 배치는 fps.css에서 맡는다. 영상을 바꾸면 해당 파일의 ?v= 값도 갱신한다. 지하철 걸음은 100STYLE(CC BY 4.0)을 편집했으므로 출처를 유지한다.
 MO는 화면 폭과 관계없이 `paintMo`가 `moPage`에 맞는 본문 하나만 연다. 보기를 추가할 때는 `#mosub`의 단추와 `moPages` 표를 함께 고친다(주소는 표에서 저절로 열린다).
 기둥 오른쪽 경계선은 상단 메뉴 아래부터 화면 아래끝까지 닿는다 — `.wrap` 여백만큼 margin 을 음수로 당기고 padding 으로 돌려줘서 본문 자리는 그대로다(`common.css` 기둥 블록).
 셸의 `.main` 은 넓은 화면에서 기둥 옆 칸이 되는 감싸개일 뿐 판을 숨기지 않는다.

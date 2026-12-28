@@ -1,188 +1,69 @@
 <section class="panel" id="p-development" role="tabpanel" aria-label="프로토타입" hidden>
-<div class="subtabs" id="devsub"><nav class="subnav" aria-label="프로토타입"><button class="subtab act" type="button" data-game="development" aria-controls="dev-overview" aria-current="page">소개</button><button class="subtab" type="button" lang="en" data-game="burrowbound" aria-controls="dev-burrowbound">Burrow Bound</button><button class="subtab" type="button" lang="en" data-game="snow-derby" aria-controls="dev-snow-derby">Snow Derby</button><button class="subtab" type="button" data-game="over-the-fence" aria-controls="dev-over-the-fence">도치의 울타리</button><button class="subtab" type="button" data-game="wintergame" aria-controls="dev-wintergame">겨울나기</button><button class="subtab" type="button" data-game="zoo-break" aria-controls="dev-zoo-break">동물원 대탈출</button><button class="subtab" type="button" data-game="fps" aria-controls="dev-fps" lang="en">FPS</button></nav></div>
-<!-- 개요(12-21) — 게임만 나열하면 마무리를 못 짓는 것처럼 보여 용도(그림체 시험 · 기획 아이디어)를 먼저 말한다. 제목은 게임 이름이 아니라 그림체. 같은 까닭으로 게임마다 붙어 있던 「개발 중」도 뺐다 -->
-<!-- 12-24 이름을 「소개」로 바꾸고 인디게임(기획 아이디어)과 R&D(아트 한계)를 상자 둘로 나눴다 -->
+<div class="subtabs" id="devsub"><nav class="subnav" aria-label="프로토타입"><button class="subtab act" type="button" data-game="development" aria-controls="dev-overview" aria-current="page">소개</button><button class="subtab" type="button" data-game="indie" aria-controls="dev-indie">인디게임</button><button class="subtab" type="button" data-game="fps" aria-controls="dev-fps" lang="en">R&amp;D</button><button class="subtab" type="button" data-game="belt" data-with="fps" aria-controls="dev-belt">벨트스크롤</button></nav></div>
+<!-- 소개(12-25) — 큰 화면 하나에 열 편(인디게임 다섯 · R&D 다섯)을 차례로 틀고, 아래 그림 줄에서 고른다. 큰 화면은 누르지 않는다 — 자세히 보기는 왼쪽 「인디게임」 · 「R&D」에서.
+     영상은 게임마다 5초 안팎으로 잘라 소리를 뺀 것(media/overview-loop). 바꾸면 ?v=(md5 앞 10자리)도 고친다 -->
 <section id="dev-overview" aria-label="프로토타입 소개">
-<header><h1>소개</h1><p>아트 한계 R&amp;D, 기획 아이디어 프로토타입</p></header>
-<section class="igb" aria-label="인디게임"><h2>인디게임</h2><div class="ig igw">
-  <button type="button" class="ig-c" data-to="burrowbound"><img src="media/indie-overview/burrowbound.webp?v=0fefad70e7" alt="" width="600" height="800"><b>도트</b><small>Burrow Bound</small><span>벌레가 불빛을 따라오는 땅굴 생존</span></button>
-  <button type="button" class="ig-c" data-to="snow-derby"><img src="media/indie-overview/snow-derby.webp" alt="" width="600" height="800"><b>고해상도 도트</b><small>Snow Derby</small><span>꼴찌가 선두를 눈사람으로 만드는 레이스</span></button>
-  <button type="button" class="ig-c" data-to="over-the-fence"><img src="media/indie-overview/over-the-fence.webp" alt="" width="600" height="800"><b>색연필 그림책</b><small>도치의 울타리</small><span>짐을 싸 주면 혼자 다녀오는 고슴도치 여행</span></button>
-  <button type="button" class="ig-c" data-to="wintergame"><img src="media/indie-overview/wintergame.webp" alt="" width="600" height="800"><b>먹선과 불빛</b><small>겨울나기</small><span>붙으면 따뜻하고 혼자면 어는 협동 생존</span></button>
-  <button type="button" class="ig-c" data-to="zoo-break"><img src="media/indie-overview/zoo-break.webp" alt="" width="600" height="800"><b>3D 야간 조명</b><small>동물원 대탈출</small><span>동물을 풀어 경비를 따돌리는 탈출극</span></button>
-</div></section>
-<section class="igb igb-r" aria-label="R&amp;D"><h2>R&amp;D <em>모델 파일 없이 코드로 그린 FPS</em></h2><div class="ig igr">
-  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/sub-intro.jpg?v=4b695b8916" alt="" width="960" height="540"><b>실사풍</b><small>정전된 지하철</small><span>좀비가 걸어오는 어두운 승강장</span></button>
-  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/zen-intro.jpg?v=8dfa6ea50f" alt="" width="960" height="540"><b>애니풍</b><small>봉쇄된 밤거리</small><span>고인 물에 비치는 간판과 구체</span></button>
-  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/toy-intro.jpg?v=7c1860927a" alt="" width="960" height="540"><b>장난감풍</b><small>장난감 방</small><span>플라스틱 병정과 야광 알갱이 총</span></button>
-  <button type="button" class="ig-c" data-to="fps"><img src="media/fps-rnd/bot-intro.jpg?v=0f27a66adc" alt="" width="960" height="540"><b>만화풍</b><small>붉은 협곡</small><span>먹선으로 그린 로봇과 사막</span></button>
-</div></section>
+<h1>소개</h1>
+<div class="ov-h">
+  <div class="ov-v"><video width="1280" height="720" preload="none" muted playsinline poster="media/overview-loop/burrow.webp?v=28e718a2dc"></video><video width="1280" height="720" preload="none" muted playsinline></video><span class="ov-t"><b>Burrow Bound</b><span>벌레가 불빛을 따라오는 땅굴 생존</span></span></div>
+  <div class="ov-n">
+    <section style="--n:5"><h2>기획 아이디어 프로토타입</h2><div>
+      <button type="button" data-src="media/overview-loop/burrow.mp4?v=5a61e414c6" data-d="벌레가 불빛을 따라오는 땅굴 생존"><img src="media/overview-loop/burrow.webp?v=28e718a2dc" width="1280" height="720" loading="lazy" alt=""><b lang="en">Burrow Bound</b></button>
+      <button type="button" data-src="media/overview-loop/fence.mp4?v=9b6fa8b1b7" data-d="짐을 싸 주면 혼자 다녀오는 고슴도치 여행"><img src="media/overview-loop/fence.webp?v=d6b0081378" width="1280" height="720" loading="lazy" alt=""><b>도치의 울타리</b></button>
+      <button type="button" data-src="media/overview-loop/winter.mp4?v=b4abc6fa83" data-d="붙으면 따뜻하고 혼자면 어는 협동 생존"><img src="media/overview-loop/winter.webp?v=a9fb90ce84" width="1280" height="720" loading="lazy" alt=""><b>겨울나기</b></button>
+      <button type="button" data-src="media/overview-loop/zoo.mp4?v=6909d3e915" data-d="동물을 풀어 경비를 따돌리는 탈출극"><img src="media/overview-loop/zoo.webp?v=69a56ff77c" width="1280" height="720" loading="lazy" alt=""><b>동물원 대탈출</b></button>
+      <button type="button" data-src="media/overview-loop/snow.mp4?v=8af6aaab5c" data-d="꼴찌가 선두를 눈사람으로 만드는 레이스"><img src="media/overview-loop/snow.webp?v=9d50a4a923" width="1280" height="720" loading="lazy" alt=""><b lang="en">Snow Derby</b></button>
+    </div></section>
+    <section class="ov-r" style="--n:5"><h2>아트 한계 R&amp;D</h2><div>
+      <button type="button" data-src="media/overview-loop/sub.mp4?v=4eaf9046fa" data-d="좀비가 걸어오는 어두운 승강장"><img src="media/overview-loop/sub.webp?v=89d05b86b0" width="1280" height="720" loading="lazy" alt=""><b>실사풍</b></button>
+      <button type="button" data-src="media/overview-loop/zen.mp4?v=c16d7a69ae" data-d="고인 물에 비치는 간판과 구체"><img src="media/overview-loop/zen.webp?v=830b29d37b" width="1280" height="720" loading="lazy" alt=""><b>애니풍</b></button>
+      <button type="button" data-src="media/overview-loop/toy.mp4?v=11e8dea718" data-d="플라스틱 병정과 야광 알갱이 총"><img src="media/overview-loop/toy.webp?v=7ed249fcf1" width="1280" height="720" loading="lazy" alt=""><b>장난감풍</b></button>
+      <button type="button" data-src="media/overview-loop/bot.mp4?v=b052cd130c" data-d="먹선으로 그린 로봇과 사막"><img src="media/overview-loop/bot.webp?v=06ff3337a3" width="1280" height="720" loading="lazy" alt=""><b>만화풍</b></button>
+      <button type="button" data-src="media/overview-loop/belt.mp4?v=a90ad6a88f" data-d="노을, 밤, 새벽, 낮으로 바뀌는 싸움"><img src="media/overview-loop/belt.webp?v=76daaec103" width="1280" height="720" loading="lazy" alt=""><b>벨트스크롤</b></button>
+    </div></section>
+  </div>
+</div>
 </section>
-<!-- R&D · FPS(12-24) — 게임 넷을 한 화면에서 같이 튼다. 걸음 동작 출처 줄은 라이선스 조건이라 빼지 말 것 -->
-<section id="dev-fps" class="fq" hidden aria-label="코드로 그린 FPS">
-<header><h1>FPS</h1><p>모델 파일 없이 코드로 그린 네 가지 그림체</p></header>
+<!-- 인디게임(12-25) — 게임 다섯을 R&D 와 같은 꼴로 한 화면에서 같이 튼다(한 줄에 셋). 칸의 영상은 게임별 소개 영상에서 제목 · 결과 화면을 뺀
+     플레이 구간만 잘라 소리 없이 줄인 것(media/indie-loop). 누르면 소개 영상 전체(data-full)를 네모 창으로 띄우고, 창 밖을 누르면 닫힌다.
+     게임별 주소(#burrowbound 등 = data-key)는 홈 · 히스토리에서 걸어 둔 것이라 그대로 살려 이 화면을 열고 그 게임 창을 띄운다 -->
+<section id="dev-indie" class="fq fq-three" hidden aria-label="인디게임">
+<header><h1>인디게임</h1><p>기획 아이디어 프로토타입</p></header>
 <div class="fq-g">
-  <button type="button" class="fq-t" aria-label="정전된 지하철 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/sub.mp4?v=d47f588832" poster="media/fps-rnd/sub.jpg?v=2ce21503f9"></video><span class="fq-n"><em>실사풍</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
-  <button type="button" class="fq-t" aria-label="봉쇄된 밤거리 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/zen.mp4?v=e67a7c048f" poster="media/fps-rnd/zen.jpg?v=d7a5ee3752"></video><span class="fq-n"><em>애니풍</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
-  <button type="button" class="fq-t" aria-label="장난감 방 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/toy.mp4?v=2499eb21a8" poster="media/fps-rnd/toy.jpg?v=f44c574e82"></video><span class="fq-n"><em>장난감풍</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
-  <button type="button" class="fq-t" aria-label="붉은 협곡 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/bot.mp4?v=76fe50a543" poster="media/fps-rnd/bot.jpg?v=5d0009dd45"></video><span class="fq-n"><em>만화풍</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" data-key="burrowbound" data-full="media/burrowbound/burrow-story-60.mp4?v=125d62f604" data-poster="media/burrowbound/story-poster.webp?v=a16675edad" aria-label="Burrow Bound 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/indie-loop/burrowbound.mp4?v=ec6430b7f9" poster="media/indie-loop/burrowbound.jpg?v=dc8d28df84"></video><span class="fq-n"><em lang="en">Burrow Bound</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" data-key="over-the-fence" data-full="media/over-the-fence/over-the-fence.mp4?v=4d967aa51f" data-poster="media/over-the-fence/poster.webp?v=e2da945a50" aria-label="도치의 울타리 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/indie-loop/over-the-fence.mp4?v=730692ed7d" poster="media/indie-loop/over-the-fence.jpg?v=06bccad1df"></video><span class="fq-n"><em>도치의 울타리</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" data-key="wintergame" data-full="media/wintergame/wintergame.mp4" data-poster="media/wintergame/poster.webp" aria-label="겨울나기 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/indie-loop/wintergame.mp4?v=6a48091e2a" poster="media/indie-loop/wintergame.jpg?v=9c4f1cbe8e"></video><span class="fq-n"><em>겨울나기</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" data-key="zoo-break" data-full="media/zoo-break/zoo-break.mp4" data-poster="media/zoo-break/poster.webp" aria-label="동물원 대탈출 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/indie-loop/zoo-break.mp4?v=6537e770ad" poster="media/indie-loop/zoo-break.jpg?v=dcd1268916"></video><span class="fq-n"><em>동물원 대탈출</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" data-key="snow-derby" data-full="media/snow-derby-gameplay.mp4?v=9c673eb935" data-poster="media/snow-derby-poster.webp?v=4bb51ae396" aria-label="Snow Derby 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/indie-loop/snow-derby.mp4?v=1cb2f8bfea" poster="media/indie-loop/snow-derby.jpg?v=07a5797158"></video><span class="fq-n"><em lang="en">Snow Derby</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+</div>
+<dialog class="fq-big" aria-label="크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline controls></video><button type="button" aria-label="닫기">✕</button></dialog>
+</section>
+<!-- R&D 는 두 화면(FPS · 벨트스크롤)이고 제목 옆 단추로 바꾼다(12-27 · AI 탭의 맵 / 스킬과 같은 방식) -->
+<!-- R&D · FPS(12-24) — 사격 영상의 그림체 네 가지를 이어 보거나 한 화면에서 비교한다. 걸음 동작 출처 줄은 라이선스 조건이라 빼지 말 것 -->
+<section id="dev-fps" class="bb-theatre bw" data-duration="16" hidden aria-label="코드로 그린 FPS">
+<header class="rd-hd"><h1 lang="en">R&amp;D</h1><div class="sv-sw" role="group" aria-label="화면 선택"><button type="button" data-to="fps" aria-pressed="true">FPS</button><button type="button" data-to="belt" aria-pressed="false">벨트스크롤</button></div><p>모델 파일 없이 코드로 그린 네 가지 그림체</p>
+  <button type="button" id="fps-layout" aria-pressed="false" aria-controls="fps-player fps-grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg><span>네 편 비교</span></button>
+</header>
+<div class="bb-player" id="fps-player"><video id="fps-film" width="1280" height="720" preload="none" controls playsinline muted loop data-silent poster="media/fps-rnd/fps.webp?v=5a64196b61" src="media/fps-rnd/fps.mp4?v=eb06d7896f" aria-label="실사풍, 애니풍, 장난감풍, 만화풍 사격 장면, 무음"></video></div>
+<nav class="bw-sc" aria-label="그림체 선택"><button type="button" data-sec="0"><b>실사풍</b><i></i></button><button type="button" data-sec="4"><b>애니풍</b><i></i></button><button type="button" data-sec="8"><b>장난감풍</b><i></i></button><button type="button" data-sec="12"><b>만화풍</b><i></i></button></nav>
+<div class="fq" id="fps-grid" hidden>
+<div class="fq-g">
+  <button type="button" class="fq-t" aria-label="정전된 지하철 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/sub.mp4?v=5c58a466e8" poster="media/fps-rnd/sub.webp?v=c9f2832141"></video><span class="fq-n"><em>실사풍</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="봉쇄된 밤거리 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/zen.mp4?v=a615142a8c" poster="media/fps-rnd/zen.webp?v=b9036c84ba"></video><span class="fq-n"><em>애니풍</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="장난감 방 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/toy.mp4?v=9eeb1590e2" poster="media/fps-rnd/toy.webp?v=40836f68d5"></video><span class="fq-n"><em>장난감풍</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+  <button type="button" class="fq-t" aria-label="붉은 협곡 크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline src="media/fps-rnd/bot.mp4?v=d6ea91b358" poster="media/fps-rnd/bot.webp?v=38d32bd76c"></video><span class="fq-n"><em>만화풍</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+</div>
+<dialog class="fq-big" aria-label="크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline></video><button type="button" aria-label="닫기">✕</button></dialog>
 </div>
 <p class="fq-src">정전된 지하철의 걸음 동작 · 100STYLE (Ian Mason, CC BY 4.0) 편집</p>
-<dialog class="fq-big" aria-label="크게 보기"><video width="1280" height="720" preload="none" loop muted playsinline></video><button type="button" aria-label="닫기">✕</button></dialog>
 </section>
-<article id="dev-burrowbound" class="bb-theatre" data-duration="49" hidden aria-label="Burrow Bound 게임플레이">
-<header><div class="bb-titleline"><h1 lang="en">Burrow Bound</h1><span class="bb-byline" lang="ko">버러우 바운드</span></div>
-<p class="bb-intro">곤충과 벌레, 배신이 난무하는 땅굴속에서 살아남기</p></header>
-<div class="bb-screening">
-  <div class="bb-film-column">
-    <div class="bb-player"><video id="bb-film" width="1280" height="720" preload="none" controls playsinline muted poster="media/burrowbound/story-poster.webp?v=a16675edad" aria-label="Burrow Bound 게임플레이, 한글 자막과 게임 효과음" src="media/burrowbound/burrow-story-60.mp4?v=125d62f604"></video></div>
-    <a class="bb-first-film" href="media/burrowbound-gameplay.mp4?v=7c90e89a41">처음 소개 영상 보기 <span>0:40</span></a>
-  </div>
-  <nav class="bb-chapters" aria-label="영상 장면 선택">
-    <h2>장면 골라보기</h2>
-    <button type="button" data-sec="2.200">
-      <span class="bb-thumb"><img src="media/burrowbound/scout.webp?v=14c0820c58" loading="lazy" alt="" width="432" height="243"><time>0:02</time></span>
-      <span class="bb-card-copy"><strong>굴을 찾아서</strong><small>작은 굴과 큰 굴 사이</small></span>
-    </button>
-    <button type="button" data-sec="10.600">
-      <span class="bb-thumb"><img src="media/burrowbound/loadout.webp?v=791d68be1e" loading="lazy" alt="" width="432" height="243"><time>0:10</time></span>
-      <span class="bb-card-copy"><strong>석궁 먼저, 채석기 먼저?</strong><small>같은 철 4개로 갈리는 선택</small></span>
-    </button>
-    <button type="button" data-sec="28.200">
-      <span class="bb-thumb"><img src="media/burrowbound/reroute.webp?v=d401ecde0b" loading="lazy" alt="" width="432" height="243"><time>0:28</time></span>
-      <span class="bb-card-copy"><strong>불을 끄면 어디로 갈까?</strong><small>불빛을 따라가는 벌레들</small></span>
-    </button>
-    <button type="button" data-sec="36.600">
-      <span class="bb-thumb"><img src="media/burrowbound/ally.webp?v=4008e333a1" loading="lazy" alt="" width="432" height="243"><time>0:36</time></span>
-      <span class="bb-card-copy"><strong>동료가 벽을 허물면?</strong><small>공동 방벽에 열린 틈</small></span>
-    </button>
-  </nav>
-</div>
-</article>
-<!-- 12-07 Burrow Bound · 3D MMORPG 판과 같은 양식으로(사용자 「레이아웃이나 배치, 양식같은걸 둘이 맞추는게 좋지않을까」) — 제목 + 한글 이름 줄 · 영상 | 오른쪽 「장면 골라보기」 카드.
-     옛 판은 영상 오른쪽 200px 칸에 그림만 든 장면 칸 다섯(글자는 그림 위) · 한글 이름 줄 없음이라 탭을 옮기면 제목 높이 · 영상 크기 · 목록 모양이 같이 바뀌었다.
-     장면 설명(data-note)은 영상 아래 한 줄(.derby-note)에서 지금 장면에 맞춰 바뀐다(development.js) — 이 영상엔 자막이 없어 Burrow Bound 의 박힌 자막 몫. 카드엔 장면 이름만 -->
-<article id="dev-snow-derby" class="bb-theatre" data-duration="16" hidden aria-label="Snow Derby 게임플레이">
-<header><div class="bb-titleline"><h1 lang="en">Snow Derby</h1><span class="bb-byline" lang="ko">스노우 더비</span></div>
-<p class="bb-intro">꼴찌가 옆 레일의 선두를 눈사람으로 만드는 6인 눈싸움 레이스</p></header>
-<div class="bb-screening">
-  <div class="bb-film-column">
-    <div class="bb-player"><video id="derby-film" width="1280" height="720" preload="none" controls playsinline muted data-silent poster="media/snow-derby-poster.webp?v=4bb51ae396" aria-label="Snow Derby 6인 경기 영상" src="media/snow-derby-gameplay.mp4?v=9c673eb935"></video></div>
-    <p class="derby-note">AI는 자기보다 앞선 주자를 노려요. 꼴찌인 하루도 옆 레일의 선두에게 눈을 던집니다.</p>
-  </div>
-  <nav class="bb-chapters" aria-label="영상 장면 선택">
-    <h2>장면 골라보기</h2>
-    <button type="button" data-sec="0" data-note="AI는 자기보다 앞선 주자를 노려요. 꼴찌인 하루도 옆 레일의 선두에게 눈을 던집니다." aria-current="true">
-      <span class="bb-thumb"><img src="media/snow-derby-scenes/target.webp" loading="lazy" alt="" width="400" height="225"><time>0:00</time></span>
-      <span class="bb-card-copy"><strong>꼴찌의 눈덩이</strong></span>
-    </button>
-    <button type="button" data-sec="2.8" data-note="눈덩이 두 발에 선두 가람이 눈사람이 됩니다. 그사이 빨간 모자 송이가 왕관을 가져가요.">
-      <span class="bb-thumb"><img src="media/snow-derby-scenes/lead.webp" loading="lazy" alt="" width="400" height="225"><time>0:02</time></span>
-      <span class="bb-card-copy"><strong>3등 송이의 역전</strong></span>
-    </button>
-    <button type="button" data-sec="5" data-note="세 바퀴를 달리는 레이스예요. 보니가 눈을 뭉치려고 잠깐 멈추자 가람이 앞질러요.">
-      <span class="bb-thumb"><img src="media/snow-derby-scenes/pack.webp" loading="lazy" alt="" width="400" height="225"><time>0:05</time></span>
-      <span class="bb-card-copy"><strong>눈 한 발의 대가</strong></span>
-    </button>
-    <button type="button" data-sec="7.55" data-note="상대 근처를 클릭하면 달릴 위치까지 조준을 도와줘요. 보니가 앞서가는 가람을 맞힙니다.">
-      <span class="bb-thumb"><img src="media/snow-derby-scenes/aim.webp" loading="lazy" alt="" width="400" height="225"><time>0:07</time></span>
-      <span class="bb-card-copy"><strong>달리는 상대 조준</strong></span>
-    </button>
-    <button type="button" data-sec="11.2" data-note="두 경기 모두 내 주자는 팽이예요. 상대 다섯은 무작위로 뽑혀서 마주치는 고유 기술도 달라져요.">
-      <span class="bb-thumb"><img src="media/snow-derby-scenes/lineup.webp" loading="lazy" alt="" width="400" height="225"><time>0:11</time></span>
-      <span class="bb-card-copy"><strong>매번 달라지는 상대</strong></span>
-    </button>
-  </nav>
-</div>
-</article>
-<article id="dev-over-the-fence" class="bb-theatre" data-duration="35" hidden aria-label="도치의 울타리 게임 소개">
-<header><div class="bb-titleline"><h1>도치의 울타리</h1></div>
-<p class="bb-intro">처음엔 대문까지만 가려고 했다. 그다음엔 골목 끝까지.</p></header>
-<div class="bb-screening">
-  <div class="bb-film-column">
-    <div class="bb-player"><video id="fence-film" width="1600" height="900" preload="none" controls playsinline muted data-silent poster="media/over-the-fence/poster.webp?v=e2da945a50" aria-label="도치의 울타리 여행 영상, 무음" src="media/over-the-fence/over-the-fence.mp4?v=4d967aa51f"></video></div>
-  </div>
-  <nav class="bb-chapters" aria-label="영상 장면 선택">
-    <h2>장면 골라보기</h2>
-    <button type="button" data-sec="0">
-      <span class="bb-thumb"><img src="media/over-the-fence/first.webp?v=ff9e6e190e" loading="lazy" alt="" width="432" height="243"><time>0:00</time></span>
-      <span class="bb-card-copy"><strong>새잎 봇짐을 메고</strong><small>대문 밖, 참새와 빨간 병뚜껑</small></span>
-    </button>
-    <button type="button" data-sec="5.7">
-      <span class="bb-thumb"><img src="media/over-the-fence/paper.webp?v=fe01e7530b" loading="lazy" alt="" width="432" height="243"><time>0:05</time></span>
-      <span class="bb-card-copy"><strong>수첩을 펼치면</strong><small>노을 진 옷가게와 두 계절의 화단</small></span>
-    </button>
-    <button type="button" data-sec="15.2">
-      <span class="bb-thumb"><img src="media/over-the-fence/friends.webp?v=52f8ec35c7" loading="lazy" alt="" width="432" height="243"><time>0:15</time></span>
-      <span class="bb-card-copy"><strong>달빛 연못 너머</strong><small>도쿄와 쑤저우를 지나 파리로</small></span>
-    </button>
-    <button type="button" data-sec="25.43">
-      <span class="bb-thumb"><img src="media/over-the-fence/shelf.webp?v=6b46f96fc0" loading="lazy" alt="" width="432" height="243"><time>0:25</time></span>
-      <span class="bb-card-copy"><strong>가득 찬 선반</strong><small>기념품 31종과 집에서 마시는 차</small></span>
-    </button>
-  </nav>
-</div>
-</article>
-<article id="dev-wintergame" class="bb-theatre" data-duration="33.98" hidden aria-label="겨울나기 게임플레이">
-<header><div class="bb-titleline"><h1>겨울나기</h1></div>
-<p class="bb-intro">혼자면 얼고 붙으면 따뜻한, 작은 동물 넷의 겨울 일곱 밤</p></header>
-<div class="bb-screening">
-  <div class="bb-film-column">
-    <div class="bb-player"><video id="winter-film" width="1280" height="720" preload="none" controls playsinline muted data-silent poster="media/wintergame/poster.webp" aria-label="겨울나기 게임플레이 영상" src="media/wintergame/wintergame.mp4"></video></div>
-    <p class="derby-note">낮에는 땔감과 먹이를 모아 불가에 쌓아요. 동물 넷 중 하나를 고르면 빈자리는 AI가 맡습니다.</p>
-  </div>
-  <nav class="bb-chapters" aria-label="영상 장면 선택">
-    <h2>장면 골라보기</h2>
-    <button type="button" data-sec="0" data-note="낮에는 땔감과 먹이를 모아 불가에 쌓아요. 동물 넷 중 하나를 고르면 빈자리는 AI가 맡습니다." aria-current="true">
-      <span class="bb-thumb"><img src="media/wintergame/day.webp" loading="lazy" alt="" width="432" height="243"><time>0:00</time></span>
-      <span class="bb-card-copy"><strong>해 지기 전에 모으기</strong></span>
-    </button>
-    <button type="button" data-sec="7.6" data-note="눈보라가 치면 불이 빨리 타요. 땔감을 넣고 넷이 붙어 앉으면 덜 추워집니다.">
-      <span class="bb-thumb"><img src="media/wintergame/huddle.webp" loading="lazy" alt="" width="432" height="243"><time>0:07</time></span>
-      <span class="bb-card-copy"><strong>붙으면 따뜻한 밤</strong></span>
-    </button>
-    <button type="button" data-sec="15.9" data-note="몸이 다 식으면 눈덩이가 돼요. 친구가 안아 주면 녹아서 다시 움직입니다.">
-      <span class="bb-thumb"><img src="media/wintergame/hug.webp" loading="lazy" alt="" width="432" height="243"><time>0:15</time></span>
-      <span class="bb-card-copy"><strong>눈덩이가 된 토끼</strong></span>
-    </button>
-    <button type="button" data-sec="21.87" data-note="늑대는 쌓아 둔 먹이를 노려요. 불가에서 횃불을 들고 다가가면 달아납니다.">
-      <span class="bb-thumb"><img src="media/wintergame/wolf.webp" loading="lazy" alt="" width="432" height="243"><time>0:21</time></span>
-      <span class="bb-card-copy"><strong>횃불로 늑대 쫓기</strong></span>
-    </button>
-    <button type="button" data-sec="27.87" data-note="일곱 밤을 넘기면 봄이 와요. 누가 누구를 녹여 줬고 무엇을 모았는지 함께 돌아봅니다.">
-      <span class="bb-thumb"><img src="media/wintergame/spring.webp" loading="lazy" alt="" width="432" height="243"><time>0:27</time></span>
-      <span class="bb-card-copy"><strong>일곱 밤 뒤의 봄</strong></span>
-    </button>
-  </nav>
-</div>
-</article>
-<article id="dev-zoo-break" class="bb-theatre" data-duration="41" hidden aria-label="동물원 대탈출 게임플레이">
-<header><div class="bb-titleline"><h1>동물원 대탈출</h1></div>
-<p class="bb-intro">친구들을 풀어 주며 경비를 따돌리는 너구리의 야간 탈출극</p></header>
-<div class="bb-screening">
-  <div class="bb-film-column">
-    <div class="bb-player"><video id="zoo-film" width="1920" height="1080" preload="none" controls playsinline muted poster="media/zoo-break/poster.webp" aria-label="동물원 대탈출 게임플레이, 배경음악과 게임 효과음" src="media/zoo-break/zoo-break.mp4"></video></div>
-  </div>
-  <nav class="bb-chapters" aria-label="영상 장면 선택">
-    <h2>장면 골라보기</h2>
-    <button type="button" data-sec="4">
-      <span class="bb-thumb"><img src="media/zoo-break/rabbits.webp" loading="lazy" alt="" width="432" height="243"><time>0:04</time></span>
-      <span class="bb-card-copy"><strong>토끼를 쫓는 경비</strong><small>그 틈에 다음 우리로</small></span>
-    </button>
-    <button type="button" data-sec="8">
-      <span class="bb-thumb"><img src="media/zoo-break/skunk.webp" loading="lazy" alt="" width="432" height="243"><time>0:08</time></span>
-      <span class="bb-card-copy"><strong>스컹크 냄새 구름</strong><small>콜록대느라 못 보는 경비</small></span>
-    </button>
-    <button type="button" data-sec="24.3">
-      <span class="bb-thumb"><img src="media/zoo-break/army.webp" loading="lazy" alt="" width="432" height="243"><time>0:24</time></span>
-      <span class="bb-card-copy"><strong>군인까지 출동</strong><small>헬기에서 줄 타고 투입</small></span>
-    </button>
-    <button type="button" data-sec="28">
-      <span class="bb-thumb"><img src="media/zoo-break/chase.webp" loading="lazy" alt="" width="432" height="243"><time>0:28</time></span>
-      <span class="bb-card-copy"><strong>수송차까지 질주</strong><small>문 앞에서 끝내 붙잡힘</small></span>
-    </button>
-  </nav>
-</div>
+<!-- R&D · 벨트스크롤(12-27) — 영상 하나를 크게 튼다. 분위기 넷은 영상 안 재생 줄에 있고(칸 = 그 분위기의 재생 막대 · data-sec = 영상 초), 해 보기 단추는 제목 줄 오른쪽 끝.
+     play.html 은 게임 한 장짜리(31.5MB · 요청 없이 혼자 돈다) · 방문 분석 조각이 들어 있다 -->
+<article id="dev-belt" class="bb-theatre bw" data-duration="28.833" hidden aria-label="벨트스크롤 싸움 영상">
+<header class="rd-hd"><h1 lang="en">R&amp;D</h1><div class="sv-sw" role="group" aria-label="화면 선택"><button type="button" data-to="fps" aria-pressed="false">FPS</button><button type="button" data-to="belt" aria-pressed="true">벨트스크롤</button></div><p>같은 싸움을 빛과 적만 바꿔 네 가지 분위기로</p>
+<div class="bw-go"><p>방향키 걷기 · J 때리기 · K 스킬<small>PC 전용 · 31MB</small></p><a href="media/belt/play.html" title="방향키 걷기 · J 때리기 · K 스킬" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>직접 해 보기</a></div></header>
+<div class="bb-player"><video id="belt-film" width="1600" height="900" preload="none" controls playsinline muted data-silent poster="media/belt/poster.webp?v=15a13d0c0f" aria-label="벨트스크롤 싸움 영상, 무음" src="media/belt/belt.mp4?v=0331c6437d"></video></div>
+<nav class="bw-sc" aria-label="분위기 선택"><button type="button" data-sec="0"><b>노을</b><i></i></button><button type="button" data-sec="7.4"><b>밤</b><i></i></button><button type="button" data-sec="14.4"><b>새벽</b><i></i></button><button type="button" data-sec="21.4"><b>낮</b><i></i></button></nav>
 </article>
 <template id="dev-playback-controls"><div class="bb-controls" aria-label="재생 조절" hidden><button type="button" class="bb-btn" data-control="toggle" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon="play"><path d="m8 5 10 7-10 7Z" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" hidden data-icon="pause"><path d="M8.5 5v14M15.5 5v14" stroke-width="3.5"/></svg></button>
 <input type="range" class="bb-slider" aria-label="재생 위치" min="0" max="39.725" step=".1" value="0"><span class="bb-time">0:00 / 0:40</span>

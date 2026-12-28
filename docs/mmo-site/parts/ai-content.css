@@ -149,7 +149,10 @@
   :where(#p-ai) .alc button{padding:9px 10px}
 }
 @media(max-width:700px){
+  /* 세 칸 × 여섯 줄이면 그림 칸(1.62:1) 위아래로 넘쳐 제목과 설명을 덮었다 — 두 줄(여섯)만 두고 칸 비율을 그만큼 세로로 늘린다. 나머지는 아래 목록에 다 있다 */
+  :where(#p-ai) #it-case .it{aspect-ratio:1.2}
   :where(#p-ai) .hr .hg{grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+  :where(#p-ai) .hr .hg figure:nth-child(n+7){display:none}
   :where(#p-ai) .hr p{gap:18px;margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -315,3 +318,9 @@
 :where(#p-ai) #it-case .hrp .gal{max-width:none}
 /* 낮은 창 — 공격 그림이 궤적만큼 높아져 아이템 이름이 안 잘리게 줄임 */
 @media (max-height:950px) and (min-width:700px){#it-big.of:not(.acc):not(.spr) .ofv{padding-top:44px}#it-big.of:not(.acc) .ofv .ic{margin-top:10px;padding-top:12px}#it-big.of:not(.acc) .ofv .ic span{width:92px;height:92px}#it-big.of:not(.acc) .ofv .ic .fd{width:240px}#it-big.of:not(.acc) .ofv .ic img{max-width:88px;max-height:88px}#it-big.of:not(.acc):not(.spr) .ofv .mv img{width:auto;max-height:calc((92dvh - 254px) / 2)}}
+/* 긴 목록 접기 — 처음엔 두 줄(휴대폰 세 줄)만 · 단추를 누르면 전부(ai-content.js 끝) */
+#p-ai .fd{display:none}
+.fold-btn{display:block;margin:24px auto 0;padding:13px 24px;border:1px solid #35506f;border-radius:8px;background:#14243a;color:#a4dcff;font:700 15px/1 var(--sans);letter-spacing:-.02em;cursor:pointer}
+.fold-btn[hidden]{display:none}
+.fold-btn:hover{border-color:#6cc7ff;color:#fff}
+.fold-btn:focus-visible{outline:2px solid var(--net);outline-offset:2px}

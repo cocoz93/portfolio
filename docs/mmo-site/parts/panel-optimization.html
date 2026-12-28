@@ -9,11 +9,11 @@
       <nav class="op-index" aria-label="핵심 최적화 다섯 가지">
         <!-- 머리 글자는 A~E 가 아니라 위 1-2 카드 번호다(2026-10-27) — 같은 실험을 위아래가 다른 이름으로
              부르면 고르는 줄이 두 벌로 읽힌다. 번호는 손으로 적지 않고 optimization.js 가 EXPS[].no 에서 채운다. -->
-        <button type="button" data-optimization="wsasend" aria-pressed="true" aria-controls="op-detail" title="WSASend 호출 묶기"><em></em><span class="op-nav-text">WSASend 호출 묶기</span></button>
-        <button type="button" data-optimization="msg-bundle" aria-pressed="false" aria-controls="op-detail" title="이동 정보 묶기"><em></em><span class="op-nav-text">이동 정보 묶기</span></button>
-        <button type="button" data-optimization="msg-sharing" aria-pressed="false" aria-controls="op-detail" title="직렬화버퍼 재사용"><em></em><span class="op-nav-text">직렬화버퍼 재사용</span></button>
-        <button type="button" data-optimization="digest" aria-pressed="false" aria-controls="op-detail" title="수신 섹터별 Digest"><em></em><span class="op-nav-text">수신 섹터별 Digest</span></button>
-        <button type="button" data-optimization="quantization" aria-pressed="false" aria-controls="op-detail" title="좌표 양자화"><em></em><span class="op-nav-text">좌표 양자화</span></button>
+        <button type="button" data-optimization="wsasend" aria-pressed="true" aria-controls="op-detail" title="WSASend 호출 묶기"><em></em><span class="op-nav-text">WSASend 호출 묶기</span><span class="op-nav-short" aria-hidden="true">호출</span></button>
+        <button type="button" data-optimization="msg-bundle" aria-pressed="false" aria-controls="op-detail" title="이동 정보 묶기"><em></em><span class="op-nav-text">이동 정보 묶기</span><span class="op-nav-short" aria-hidden="true">이동</span></button>
+        <button type="button" data-optimization="msg-sharing" aria-pressed="false" aria-controls="op-detail" title="직렬화버퍼 재사용"><em></em><span class="op-nav-text">직렬화버퍼 재사용</span><span class="op-nav-short" aria-hidden="true">버퍼</span></button>
+        <button type="button" data-optimization="digest" aria-pressed="false" aria-controls="op-detail" title="수신 섹터별 Digest"><em></em><span class="op-nav-text">수신 섹터별 Digest</span><span class="op-nav-short" aria-hidden="true">섹터</span></button>
+        <button type="button" data-optimization="quantization" aria-pressed="false" aria-controls="op-detail" title="좌표 양자화"><em></em><span class="op-nav-text">좌표 양자화</span><span class="op-nav-short" aria-hidden="true">좌표</span></button>
       </nav>
       <div class="op-detail" id="op-detail" role="region" aria-labelledby="op-title">
         <div class="op-heading">

@@ -18,97 +18,103 @@
     <svg style="display:none" aria-hidden="true"><symbol id="ic-pad" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M17.32 4.5H6.68A4.4 4.4 0 0 0 2.3 8.5C1.9 11.6 1.4 15 1.4 16.2a3.5 3.5 0 0 0 3.5 3.5c1.2 0 1.8-.6 2.4-1.2l1.4-1.4a2 2 0 0 1 1.4-.6h3.8a2 2 0 0 1 1.4.6l1.4 1.4c.6.6 1.2 1.2 2.4 1.2a3.5 3.5 0 0 0 3.5-3.5c0-1.2-.5-4.6-.9-7.7a4.4 4.4 0 0 0-4.38-4zM7 7.6h2v1.9h1.9v2H9v1.9H7v-1.9H5.1v-2H7zM15 10.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM17.9 7.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></symbol><symbol id="ic-server" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.2 2.8h15.6a2.4 2.4 0 0 1 2.4 2.4v3.4a2.4 2.4 0 0 1-2.4 2.4H4.2a2.4 2.4 0 0 1-2.4-2.4V5.2a2.4 2.4 0 0 1 2.4-2.4zM6.3 5.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11.5 6h7v1.8h-7zM4.2 13h15.6a2.4 2.4 0 0 1 2.4 2.4v3.4a2.4 2.4 0 0 1-2.4 2.4H4.2a2.4 2.4 0 0 1-2.4-2.4v-3.4A2.4 2.4 0 0 1 4.2 13zM6.3 15.7a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11.5 16.2h7V18h-7z"/></symbol><symbol id="ic-ai" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9.6 4.2l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2zM18.6 1.6l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1zM18.9 15.7l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></symbol></svg>
     <div class="wk-hero" id="wk-hero">
     <h1 class="wk-hd">프로젝트</h1>
-<!-- 홈과 같은 방식으로 한 장씩 넘긴다. 아래 표시점 순서가 카드 순서이며 인디 두 편만 한 장에 둔다. -->
-    <div class="wk-pjs" id="wk-pjs" role="group" aria-label="프로젝트" aria-roledescription="슬라이드">
-      <div class="wk-carousel">
-        <button class="wk-peek" type="button" data-step="-1" hidden><span></span></button>
-        <div class="wk-feature" data-k="mmo">
-          <div class="wk-vbox">
-            <video class="wk-video" muted playsinline loop preload="none" poster="media/mmo-town.jpg" aria-label="2D MMO 무음 미리보기"></video>
-          </div>
-          <div class="wk-cover"></div>
-          <div class="wk-face">
-            <div class="wk-shade"></div>
-<!-- data-k는 work-show-{k}.mp4의 이름. 다른 경로는 data-video로 지정한다. 3D 카드는 17초 스킬 연계 영상을 쓴다. -->
-            <div class="wk-short" data-k="mmo" data-poster="media/work-show-mmo.jpg">
-              <div class="wk-kicker">2D 탑뷰 MMORPG</div>
-              <h3>한 맵에 <em>5,000명</em></h3>
-              <p>게임 스레드 1개 · 봇 부하 테스트</p>
-              <a class="wk-go" href="#intro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>게임 소개 보기</a>
-            </div>
-            <div class="wk-short" data-k="3d" data-video="media/work-show-3d-combo.mp4?v=c3452e43ee" data-poster="media/work-show-3d-combo.webp?v=7dd55e418e" data-poster-label="성기사 · 회전 베기" hidden>
-              <div class="wk-kicker">3D MMORPG · ProjectH</div>
-              <h3>직업 4종 <em>스킬 27개</em></h3>
-              <p>언리얼 엔진 5.8 · 시험의 탑</p>
-              <a class="wk-go" href="#projecth"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>소개 영상 보기</a>
-            </div>
-            <div class="wk-short" data-k="nox" data-poster="media/mo-ov-s3.jpg" hidden>
-              <div class="wk-kicker">NOX 호환 서버</div>
-              <h3>동시에 <em>416방</em></h3>
-              <p>게임 스레드 1개 · 30분 부하 테스트</p>
-              <a class="wk-go" href="#mo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-server"/></svg>NOX 서버 보기</a>
-            </div>
-            <div class="wk-short" data-k="sh" data-poster="media/sh-play.jpg" hidden>
-              <div class="wk-kicker">3인칭 슈팅 서버</div>
-              <h3>게임 루프 <em>60Hz</em></h3>
-              <p>언리얼 Lyra 클라이언트 연동</p>
-              <a class="wk-go" href="#shooter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-server"/></svg>슈팅 서버 보기</a>
-            </div>
-            <div class="wk-short" data-k="ai" data-poster="../home/media/rnd-ai.jpg" data-video="../home/media/rnd-ai.mp4" hidden>
-              <div class="wk-kicker">AI 파이프라인</div>
-              <h3>처리 시간 <em>59% 단축</em></h3>
-              <p>NOX 서버 · 성능 실험 7회<br>동작 시트 판정 27칸 중 26칸이 사람과 일치</p>
-              <a class="wk-go" href="#ai"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-ai"/></svg>AI 파이프라인 보기</a>
-            </div>
-            <div class="wk-short" data-k="burrow" data-video="media/work-show-burrow.mp4?v=e64cdaa253" data-poster="media/burrowbound/ally.webp?v=4008e333a1" hidden>
-              <div class="wk-kicker">인디게임 · Burrow Bound</div>
-              <h3>땅굴 탐험과 <em>협동 방어</em></h3>
-              <p>Godot · 멀티플레이 생존 게임</p>
-              <a class="wk-go" href="#burrowbound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>게임 소개 보기</a>
-            </div>
-            <div class="wk-short" data-k="snow" data-poster="media/snow-derby-scenes/lead.webp" hidden>
-              <div class="wk-kicker">인디게임 · Snow Derby</div>
-              <h3>6인 눈싸움 <em>레이스</em></h3>
-              <p>뒤처질수록 커지는 눈덩이</p>
-              <a class="wk-go" href="#snow-derby"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>게임 소개 보기</a>
-            </div>
-          </div>
-        </div>
-        <div class="wk-sw" role="group" aria-label="인디게임 선택" hidden>
-          <button type="button" data-k="burrow" aria-label="Burrow Bound"><img src="media/burrowbound/ally.webp?v=4008e333a1" alt=""></button>
-          <button type="button" data-k="snow" aria-label="Snow Derby"><img src="media/snow-derby-scenes/lead.webp" alt=""></button>
-        </div>
-        <div class="wk-under" hidden>
-          <span class="wk-stamp"></span>
-          <button type="button" class="wk-pause" aria-label="영상 재생"><i aria-hidden="true"></i></button>
-        </div>
-        <div class="wk-progress" aria-hidden="true"><i></i></div>
-        <button class="wk-peek" type="button" data-step="1" hidden><span></span></button>
-      </div>
-      <div class="wk-status" role="status"></div>
-      <div class="wk-dots" role="group" aria-label="프로젝트 선택" hidden>
-        <button type="button" data-k="mmo" aria-label="2D MMO" title="2D MMO"></button>
-        <button type="button" data-k="3d" aria-label="3D MMO" title="3D MMO"></button>
-        <button type="button" data-k="nox" aria-label="NOX" title="NOX"></button>
-        <button type="button" data-k="sh" aria-label="슈터" title="슈터"></button>
-        <button type="button" data-k="ai" aria-label="AI 자동화" title="AI 자동화"></button>
-        <button type="button" data-k="burrow" aria-label="인디게임" title="인디게임"></button>
-      </div>
-    </div>
-
-    <!-- 아래 화살표를 누르면 날짜순 개발 이력으로 이동한다. -->
-    <button class="wk-down" type="button" aria-label="개발 이력으로">
-      <svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true">
-        <circle cx="20" cy="20" r="17" class="subdown-bg"/>
-        <path d="M20 13v13M14.5 20.5 20 26l5.5-5.5" class="subtop-ar"/>
-      </svg>
+    <!-- 프로젝트 일곱 편의 영상과 필름은 data-k로 연결한다. 아래 단추로 이력을 연다. -->
+    <div class="wk-spot rt rt-8 straight" id="wk-pjs" role="group" aria-label="프로젝트" data-current="mmo">
+    <div class="cx-reel" data-k="mmo">
+  <video muted playsinline loop preload="none" poster="media/work-loop/mmo.webp?v=e74b51efc5" data-src="media/work-loop/mmo.mp4?v=44b1d81cb9" aria-label="2D 탑뷰 MMORPG"></video>
+  <canvas class="last-scene" width="1" height="1" aria-hidden="true"></canvas>
+</div>
+    <div class="cx-details" aria-live="polite"><div class="cx-copy" data-k="mmo">
+  <div class="cx-name">2D 탑뷰 MMORPG</div>
+  <h3>한 맵에 <em>5,000명</em></h3>
+  <p>게임 스레드 1개 · 봇 부하 테스트</p>
+  <div class="film-actions"><a class="wk-go" href="#intro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>게임 소개 보기</a>
+  <button type="button" class="cx-toggle" aria-label="2D 탑뷰 MMORPG 영상 재생"><svg class="cx-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8q0-1.55 1.4-.8l11 7.1q1.4.9 0 1.8L8.4 20q-1.4.75-1.4-.8z"/></svg><svg class="cx-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="time-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/></svg></button></div>
+</div>
+      <div class="cx-copy" data-k="3d" hidden>
+  <div class="cx-name">3D MMORPG · ProjectH</div>
+  <h3>직업 4종 <em>스킬 27개</em></h3>
+  <p>언리얼 엔진 5.8 · 시험의 탑</p>
+  <div class="film-actions"><a class="wk-go" href="#projecth"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>소개 영상 보기</a></div>
+</div>
+      <div class="cx-copy" data-k="nox" hidden>
+  <div class="cx-name">NOX 호환 서버</div>
+  <h3>동시에 <em>416방</em></h3>
+  <p>게임 스레드 1개 · 30분 부하 테스트</p>
+  <div class="film-actions"><a class="wk-go" href="#mo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-server"/></svg>NOX 서버 보기</a></div>
+</div>
+      <div class="cx-copy" data-k="sh" hidden>
+  <div class="cx-name">3인칭 슈팅 서버</div>
+  <h3>게임 루프 <em>60Hz</em></h3>
+  <p>언리얼 Lyra 클라이언트 연동</p>
+  <div class="film-actions"><a class="wk-go" href="#shooter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-server"/></svg>슈팅 서버 보기</a></div>
+</div>
+      <div class="cx-copy" data-k="ai" hidden>
+  <div class="cx-name">AI 파이프라인</div>
+  <h3>처리 시간 <em>59% 단축</em></h3>
+  <p>NOX 서버 · 성능 실험 7회<br>동작 시트 판정 27칸 중 26칸이 사람과 일치</p>
+  <div class="film-actions"><a class="wk-go" href="#ai-overview"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-ai"/></svg>AI 파이프라인 보기</a></div>
+</div>
+      <div class="cx-copy" data-k="zoo" hidden>
+  <div class="cx-name">인디게임 · 동물원 대탈출</div>
+  <h3>야간 동물원 <em>탈출</em></h3>
+  <p>손전등을 피해 달아나는 동물들</p>
+  <div class="film-actions"><a class="wk-go" href="#zoo-break"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>게임 소개 보기</a></div>
+</div>
+      <div class="cx-copy" data-k="rnd" hidden>
+  <div class="cx-name">아트 한계 R&amp;D</div>
+  <h3>FPS 그림체 <em>네 가지</em></h3>
+  <p>모델 파일 없이 코드로 구현</p>
+  <div class="film-actions"><a class="wk-go" href="#fps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-ai"/></svg>R&amp;D 보기</a></div>
+</div></div>
+    <div class="rt-picker" data-wk-format="8" role="group" aria-label="프로젝트 선택 · 필름" data-drag>
+  <div class="rt-lane">
+   <button type="button" class="cx-pick" data-k="mmo" aria-label="2D 탑뷰 MMORPG · 한 맵에 5,000명" aria-pressed="true" aria-hidden="false" tabindex="0" data-slot="0" style="--pos:0;--dist:0"><span class="rt-still"><img src="media/work-loop/mmo.png?v=b7317fcce0" style="object-position:50% 40%" alt="" draggable="false"><span class="rt-text"><b>2D MMO</b><strong>5,000명</strong></span></span><small aria-hidden="true">01</small></button>
+   <button type="button" class="cx-pick" data-k="3d" aria-label="3D MMORPG · ProjectH · 직업 4종 스킬 27개" aria-pressed="false" aria-hidden="false" tabindex="-1" data-slot="1" style="--pos:1;--dist:1"><span class="rt-still"><img src="media/work-loop/3d.jpg?v=db7c27f55c" style="object-position:50% 20%" alt="" draggable="false"><span class="rt-text"><b>3D MMO</b><strong>스킬 27개</strong></span></span><small aria-hidden="true">02</small></button>
+   <button type="button" class="cx-pick" data-k="nox" aria-label="NOX 호환 서버 · 동시에 416방" aria-pressed="false" aria-hidden="false" tabindex="-1" data-slot="2" style="--pos:2;--dist:2"><span class="rt-still"><img src="media/work-covers/nox-mark.webp" style="object-fit:contain;scale:.92;transform-origin:50% 0%;mask-image:none" alt="" draggable="false"><span class="rt-text"><b>NOX 서버</b><strong>416방</strong></span></span><small aria-hidden="true">03</small></button>
+   <button type="button" class="cx-pick" data-k="sh" aria-label="3인칭 슈팅 서버 · 게임 루프 60Hz" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="3" style="--pos:3;--dist:3"><span class="rt-still"><img src="media/work-loop/sh.jpg?v=0250006738" style="object-position:50% 20%" alt="" draggable="false"><span class="rt-text"><b>슈팅 서버</b><strong>60Hz</strong></span></span><small aria-hidden="true">04</small></button>
+   <button type="button" class="cx-pick" data-k="ai" aria-label="AI 파이프라인 · 처리 시간 59% 단축" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="4" style="--pos:4;--dist:4"><span class="rt-still"><img src="media/work-loop/ai.png?v=14b5360948" style="object-position:50% 9%" alt="" draggable="false"><span class="rt-text"><b>AI 파이프라인</b><strong>59% 단축</strong></span></span><small aria-hidden="true">05</small></button>
+   <button type="button" class="cx-pick" data-k="zoo" aria-label="인디게임 · 동물원 대탈출 · 야간 동물원 탈출" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="5" style="--pos:5;--dist:5"><span class="rt-still"><img src="media/work-loop/zoo.jpg?v=d183a7edcb" style="object-position:50% 25%" alt="" draggable="false"><span class="rt-text"><b>인디게임</b><strong>야간 탈출</strong></span></span><small aria-hidden="true">06</small></button>
+   <button type="button" class="cx-pick" data-k="rnd" aria-label="아트 한계 R&amp;D · FPS 그림체 네 가지" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="6" style="--pos:6;--dist:6"><span class="rt-still"><img src="media/work-loop/rnd.jpg?v=3e1d069280" style="object-position:50% 20%" alt="" draggable="false"><span class="rt-text"><b>아트 R&amp;D</b><strong>그림체 4종</strong></span></span><small aria-hidden="true">07</small></button>
+   <button type="button" class="cx-pick" data-k="mmo" aria-label="2D 탑뷰 MMORPG · 한 맵에 5,000명" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="-7" style="--pos:-7;--dist:7"><span class="rt-still"><img src="media/work-loop/mmo.png?v=b7317fcce0" style="object-position:50% 40%" alt="" draggable="false"><span class="rt-text"><b>2D MMO</b><strong>5,000명</strong></span></span><small aria-hidden="true">01</small></button>
+   <button type="button" class="cx-pick" data-k="3d" aria-label="3D MMORPG · ProjectH · 직업 4종 스킬 27개" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="-6" style="--pos:-6;--dist:6"><span class="rt-still"><img src="media/work-loop/3d.jpg?v=db7c27f55c" style="object-position:50% 20%" alt="" draggable="false"><span class="rt-text"><b>3D MMO</b><strong>스킬 27개</strong></span></span><small aria-hidden="true">02</small></button>
+   <button type="button" class="cx-pick" data-k="nox" aria-label="NOX 호환 서버 · 동시에 416방" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="-5" style="--pos:-5;--dist:5"><span class="rt-still"><img src="media/work-covers/nox-mark.webp" style="object-fit:contain;scale:.92;transform-origin:50% 0%;mask-image:none" alt="" draggable="false"><span class="rt-text"><b>NOX 서버</b><strong>416방</strong></span></span><small aria-hidden="true">03</small></button>
+   <button type="button" class="cx-pick" data-k="sh" aria-label="3인칭 슈팅 서버 · 게임 루프 60Hz" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="-4" style="--pos:-4;--dist:4"><span class="rt-still"><img src="media/work-loop/sh.jpg?v=0250006738" style="object-position:50% 20%" alt="" draggable="false"><span class="rt-text"><b>슈팅 서버</b><strong>60Hz</strong></span></span><small aria-hidden="true">04</small></button>
+   <button type="button" class="cx-pick" data-k="ai" aria-label="AI 파이프라인 · 처리 시간 59% 단축" aria-pressed="false" aria-hidden="true" tabindex="-1" data-slot="-3" style="--pos:-3;--dist:3"><span class="rt-still"><img src="media/work-loop/ai.png?v=14b5360948" style="object-position:50% 9%" alt="" draggable="false"><span class="rt-text"><b>AI 파이프라인</b><strong>59% 단축</strong></span></span><small aria-hidden="true">05</small></button>
+   <button type="button" class="cx-pick" data-k="zoo" aria-label="인디게임 · 동물원 대탈출 · 야간 동물원 탈출" aria-pressed="false" aria-hidden="false" tabindex="-1" data-slot="-2" style="--pos:-2;--dist:2"><span class="rt-still"><img src="media/work-loop/zoo.jpg?v=d183a7edcb" style="object-position:50% 25%" alt="" draggable="false"><span class="rt-text"><b>인디게임</b><strong>야간 탈출</strong></span></span><small aria-hidden="true">06</small></button>
+   <button type="button" class="cx-pick" data-k="rnd" aria-label="아트 한계 R&amp;D · FPS 그림체 네 가지" aria-pressed="false" aria-hidden="false" tabindex="-1" data-slot="-1" style="--pos:-1;--dist:1"><span class="rt-still"><img src="media/work-loop/rnd.jpg?v=3e1d069280" style="object-position:50% 20%" alt="" draggable="false"><span class="rt-text"><b>아트 R&amp;D</b><strong>그림체 4종</strong></span></span><small aria-hidden="true">07</small></button>
+  </div>
+  <div class="cx-steps">
+  <button type="button" aria-label="이전 프로젝트" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+  <span data-total="07"><b>01</b> / 07</span>
+  <button type="button" aria-label="다음 프로젝트" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+</div>
+ </div>
+    <button type="button" class="wk-history-link" aria-controls="p-history" aria-expanded="false">
+      개발 이력
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     </div>
-    <p class="wk-sub">개발 이력 · 최신순</p>
-    <div class="wk-lh" id="wk-lh"><div></div>
+    </div>
+  </section>
+
+  <section id="p-history" aria-labelledby="history-title" hidden>
+    <header class="wk-history-head">
+      <div class="wk-history-name">
+        <h1 id="history-title" tabindex="-1">개발 이력</h1>
+        <span id="wk-range"></span>
+      </div>
+      <div class="wk-scope" role="group" aria-label="이력 범위">
+        <button type="button" aria-controls="wk-board" aria-pressed="true">대표 작업 <b></b></button>
+        <button type="button" aria-controls="wk-board" aria-pressed="false">전체 이력 <b></b></button>
+      </div>
+    </header>
+    <div class="wk-lh" id="wk-lh">
       <div class="wk-group"><b>MMORPG</b><span>2D MMORPG · 3D MMORPG</span></div>
       <div class="wk-group"><b>MO 게임</b><span>NOX · 슈팅</span></div>
-      <div class="wk-group"><b>AI 파이프라인 · 인디게임 프로토타입</b><span>원화 스프라이트 · Burrow Bound · Snow Derby</span></div>
+      <div class="wk-group"><b>AI 파이프라인</b><span>성능 · 제작 · 도트</span></div>
+      <div class="wk-group"><b>인디 / 게임풍 R&amp;D</b><span>인디게임 5종 · FPS 그림체</span></div>
     </div>
     <div class="wk-board" id="wk-board"></div>
+    <button type="button" class="fold-btn" id="wk-all"></button>
   </section>

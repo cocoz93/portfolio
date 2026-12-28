@@ -209,6 +209,7 @@
 .sv-sw button:focus-visible{outline:2px solid var(--net);outline-offset:1px}
 @media(min-width:1280px){
   #mo-build,#sh-build{position:relative}
+  :is(#mo-build,#sh-build):not([hidden]){padding-top:66px}   /* 낮은 창에서 제목이 위에 고정된 단추 줄(8 + 44)과 겹치지 않게 */
   .sv-top{position:absolute;top:8px;left:0;right:0;z-index:2;margin:0;pointer-events:none}   /* 줄 가운데 빈 곳이 그림 누르기를 막지 않게 */
   .sv-top>*{pointer-events:auto}
 }

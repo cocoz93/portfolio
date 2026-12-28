@@ -89,3 +89,19 @@ d.onclick=e=>{if(e.target===d)d.close()};d.onkeydown=e=>{if(e.key==='ArrowLeft')
 const see=()=>{a=[...document.querySelectorAll('.ai-case>.all')].find(e=>e.getClientRects().length)||null;const on=!!a&&scrollY<40&&document.documentElement.scrollHeight>innerHeight+120;d.classList.toggle('on',on);b.tabIndex=on?0:-1;if(!on)return;b.setAttribute('aria-label',a.querySelector('h2').textContent+' 보기');const g=a.getBoundingClientRect();b.style.left=g.left+g.width/2+'px';d.style.left='0';};
 b.onclick=()=>{if(!a)return;const nav=parseFloat(getComputedStyle(a.querySelector('.alh')).top)||0;scrollTo({top:a.getBoundingClientRect().top+scrollY-nav,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 addEventListener('scroll',see,{passive:true});addEventListener('resize',see);new MutationObserver(see).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});see();setTimeout(see,600)})();
+
+/* 긴 목록 접기 — 거르기(hidden)와 따로 class 로 감춘다. 크게 보기의 이전 · 다음은 접힌 것까지 다 넘긴다 */
+(()=>{const nar=matchMedia('(max-width:700px)');
+const fold=(g,items,unit)=>{if(!g)return;const b=document.createElement('button');b.type='button';b.className='fold-btn';g.after(b);let open=false,w=0;
+ const draw=()=>{if(!g.clientWidth)return;const v=items.filter(e=>!e.hidden),rows=nar.matches?3:2,n=g.matches('.res')?1:getComputedStyle(g).gridTemplateColumns.split(' ').length*rows;
+  items.forEach(e=>e.classList.remove('fd'));if(!open)v.slice(n).forEach(e=>e.classList.add('fd'));
+  b.hidden=v.length<=n;b.textContent=open?'접기':unit(v)+' 모두 보기';b.setAttribute('aria-expanded',open)};
+ b.onclick=()=>{open=!open;draw();if(!open){const s=g.closest('.all'),y=s.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(s.querySelector('.alh')).top)||0);if(scrollY>y)scrollTo({top:y})}};
+ g.closest('.all').querySelectorAll('.alc button').forEach(x=>x.addEventListener('click',draw));
+ new ResizeObserver(()=>{if(g.clientWidth!==w){w=g.clientWidth;draw()}}).observe(g)};
+const $=s=>document.querySelector('#p-ai '+s),kids=(s,c)=>[...document.querySelectorAll('#p-ai '+s+'>'+c)];
+fold($('.mn'),kids('.mn','figure'),v=>'몬스터 '+v.length+'종');
+fold($('.itc'),kids('.itc','button'),v=>v.length+'개');
+fold($('.mpc'),kids('.mpc','button'),v=>v.length+'곳');
+fold($('.res'),kids('.res','div'),()=>'주민 '+document.querySelectorAll('#p-ai .res figure').length+'명');
+})();

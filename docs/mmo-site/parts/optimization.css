@@ -43,18 +43,22 @@
 .op-index button[aria-pressed="true"]{border-color:#2c5f85;background:#14243a;color:var(--ink)}
 .op-index button[aria-pressed="true"]::before{background:var(--net)}
 .op-index button[aria-pressed="true"] em{color:var(--net)}
+.op-nav-short{display:none}
 .op-index button:focus-visible,.op-report:focus-visible,.op-principle:focus-visible{outline:2px solid var(--net);outline-offset:2px}
-/* 1000px 넘는 화면은 번호만 밑줄 탭으로 — 칸 64px 고정, 고른 번호만 파랑 글자 + 파랑 밑줄(2026-10-30).
+/* ※ 2026-12-27 번호 밑에 두 글자 이름(.op-nav-short)을 붙였다 — 번호만으로는 무엇을 고르는지 안 보인다는 지적. 시안 넷(제목 옆 이름 줄 ·
+   결과 카드 · 이전/다음 · 번호 밑 두 글자) 중 넷째. 칸은 64 고정 대신 오른쪽 칸 폭을 다섯으로 나눈다. 아래는 번호만 쓰던 때의 기록.
+   1000px 넘는 화면은 번호만 밑줄 탭으로 — 칸 64px 고정, 고른 번호만 파랑 글자 + 파랑 밑줄(2026-10-30).
    번호는 위 병목 판 번호 줄(bneck.css .bx-nums)과 같은 실험 번호다. 위가 이미 상자 단추라 아래까지 상자를 쓰면
    같은 모양이 두 벌로 서므로 상자를 뺐다. 이름은 화면에서만 숨기고 읽기 프로그램에는 남긴다.
    밑줄은 줄 하나가 아니라 칸마다 끊어 깐다 — 고른 칸에만 밑줄이 있으면 숫자가 쪽 번호처럼 읽혀 누를 곳으로 안 보였다. */
 @media(min-width:1001px){
-  .op-index{flex-direction:row;gap:6px;width:max-content;max-width:100%}
-  .op-index button{width:64px;flex:0 1 auto;min-width:0;height:42px;padding:0;justify-content:center;gap:0;
+  .op-index{flex-direction:row;gap:6px;max-width:400px}
+  .op-index button{flex:1 1 0;min-width:0;height:58px;padding:0;flex-direction:column;justify-content:center;gap:2px;
     border:0;border-bottom:2px solid #3a4760;border-radius:0;
     background:none;color:#a7b3c8;font:700 1rem var(--mono);transition:border-color .15s,color .15s}
   .op-index button::before{content:none}
-  .op-index button em{font-size:inherit;color:inherit}
+  .op-index button em{font-size:1.02rem;line-height:1.2;color:inherit}
+  .op-nav-short{display:block;font:600 .82rem/1.4 var(--sans)}
   .op-index button .op-nav-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .op-index button:hover{background:none;color:#e3ebf7;border-bottom-color:#6b7a94}
   .op-index button[aria-pressed="true"]{border-bottom:3px solid var(--net);background:none;color:var(--net)}
@@ -87,10 +91,9 @@
 }
 /* 오른쪽 칸이 260px 아래로 줄면(1000 + 틈 28 + 260) 그림 칸을 줄이고 설명 칸 300 을 지킨다(2026-12-09) — 예전엔 여기서
    바로 한 줄로 쌓아서, 노트북(1366~1536)에선 이름·효과·설명이 그림 아래 첫 화면 밖으로 밀리고 번호 탭만 보였다.
-   단추 칸 54 = 다섯 개 + 틈 6 넷이 300 안에 든다. 아래 1029 범위는 빼야 한다 — 거기 단추는 이름까지 쓰는 목록이라 54 로 좁히면 이름이 접힌다 */
+   단추는 칸 폭을 다섯으로 나누므로 300 안에서 한 칸이 약 55 가 된다. */
 @container op-layout (min-width:1030px) and (max-width:1287px){
   .op-workspace{grid-template-columns:minmax(0,1fr) 300px;gap:26px 24px}
-  .op-index button{width:54px}
 }
 /* 그림 칸이 660 아래로 줄면(판 1029 이하) 단추 → 그림 → 설명 한 줄로 쌓는다 — 그림 파일 안의 좁은 폭 규칙(659px)이
    걸려 그림 짜임이 바뀌는 선이다. 판 폭 - 366(설명 300 + 틈 24 + 그림 카드 안쪽 여백) = 그림 폭 */
