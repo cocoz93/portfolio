@@ -14,7 +14,7 @@
 | **소개 판** — MMORPG 첫 하위 탭(목록 · 그림 · 카드) + 슈팅 서버 판 마크업 + MO 게임 소개 판 짜임(`intro.css` 끝 블록) | `intro.css` `intro.js` `panel-intro.html` `panel-shooter.html` |
 | **프로젝트와 개발 이력** — 첫 화면의 게임 영상과 오른쪽 필름, 단추로 여는 개발 이력 | `work.css` `work-film.css` `panel-work.html` `work.js` |
 
-개발 이력(#p-history)은 프로젝트 소개 버튼과 재생 버튼 사이의 단추로 연다. 프로젝트를 바꾸면 이력과 재생 단추가 함께 이동한다. work.js에서 E는 전체 작업, PICK은 대표 작업이고 LANE은 MMORPG · MO 게임 · AI 파이프라인 · 인디와 R&D 네 갈래다. 연표는 분야별로 묶고 목록은 최신순으로 표시한다. 두 보기의 상세는 같은 함수로 만든다.
+개발 이력(#p-history)은 프로젝트 소개 버튼과 재생 버튼 사이의 단추로 연다. 프로젝트를 바꾸면 이력과 재생 단추가 함께 이동한다. work.js에서 E는 전체 작업, PICK은 대표 작업이고 LANE은 MMORPG · MO 게임 · AI 파이프라인 · 인디와 R&D 네 갈래다. 처음엔 대표 작업만 보이고 맨 아래 단추로 전체를 편다. 연표는 분야별로 묶고 목록은 최신순으로 표시하며 월은 그 달의 첫 줄에만 보인다. 두 보기의 상세는 같은 함수로 만든다.
 
 기본 화면은 프로젝트(#work)다. panel-work.html에서 .cx-pick과 .cx-copy, work.js의 영상 목록을 data-k로 연결한다. 첫 프로젝트는 2D MMO이며 키보드, 휠, 터치로 다른 프로젝트를 고른다. 화면이 숨으면 재생을 멈춘다. 표지와 전용 영상은 media/work-loop에 둔다.
 

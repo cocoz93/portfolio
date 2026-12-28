@@ -4389,7 +4389,7 @@ body.pop-hold #scene .chips{opacity:0}
  }
 }
 
-/* 이력 범위와 보기 방식은 독립적으로 선택한다. */
+/* 머리에서는 보기 방식(연표 · 목록)만 고른다. */
 #p-history{--az:#72caff;--am:#f5b13d;overflow-x:clip;padding:clamp(18px,3.3vw,54px) 0 clamp(60px,12vh,132px);margin:0 auto;max-width:1516px}
 .wk-history-head,.wk-history-name,.wk-scope,.wk-scope button{display:flex;align-items:center}
 .wk-history-head{justify-content:space-between;gap:22px;padding-bottom:clamp(20px,1.9vw,32px);border-bottom:1px solid #2a374e}
@@ -4400,8 +4400,6 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-scope button{border:0;border-radius:6px;justify-content:center;gap:10px;padding:11px 18px;font:640 15px/1.32 var(--sans);letter-spacing:-.02em;background:transparent;color:#a8b9d2;cursor:pointer}
 .wk-scope button:hover{color:#fff;background:#131f34}
 .wk-scope button[aria-pressed=true]{background:#203a56;color:#e1f3ff;box-shadow:0 0 0 1px #45789e inset}
-.wk-scope button b{font:620 13px/1.35 var(--mono);color:#97aac8}
-.wk-scope button[aria-pressed=true] b{color:#86d4ff}
 .wk-scope button:focus-visible,.wk-history-link:focus-visible{outline:2px solid #8ed5ff;outline-offset:2px}
 
 @media(max-width:719px),(orientation:portrait){
@@ -4437,6 +4435,7 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-rows{position:relative;max-height:clamp(370px,calc(100dvh - var(--nav-h) - 190px),620px);overflow:auto;scrollbar-width:thin;scrollbar-color:#466487 transparent}
 .wk-rows .wk-entry{min-height:49px;display:grid;grid-template-columns:10% 21% 1fr auto;align-items:center;gap:5px;border-bottom:1px solid #263448;padding:8px 12px}
 .wk-rows .wk-entry[aria-pressed=true]{box-shadow:inset 4px 0 var(--tint)}
+.wk-rows time.same{opacity:0}
 .wk-rows span{font-size:16px;color:var(--tint)}
 .wk-rows small{color:#93a7bd;font-size:15px}
 .wk-detail{min-width:0;color:#edf4ff}
@@ -5959,10 +5958,6 @@ body:has(.wk-dialog[open]){overflow:hidden}
         <h1 id="history-title" tabindex="-1">개발 이력</h1>
         <span id="wk-range"></span>
       </div>
-      <div class="wk-scope" role="group" aria-label="이력 범위">
-        <button type="button" aria-controls="wk-board" aria-pressed="true">대표 작업 <b></b></button>
-        <button type="button" aria-controls="wk-board" aria-pressed="false">전체 이력 <b></b></button>
-      </div>
       <div class="wk-scope wk-views" role="group" aria-label="이력 보기">
         <button type="button" aria-controls="wk-board" aria-pressed="true"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M4 2v16M11 2v16M18 2v16M1 6h6m1 7h6m1-7h6"/></svg>연표</button>
         <button type="button" aria-controls="wk-board" aria-pressed="false"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1 4h3m3 0h14M1 10h3m3 0h14M1 16h3m3 0h14"/></svg>목록</button>
@@ -5973,7 +5968,7 @@ body:has(.wk-dialog[open]){overflow:hidden}
       <button class="wk-close" type="button" aria-label="상세 닫기" autofocus>×</button>
       <div class="wk-detail"></div>
     </dialog>
-    <button type="button" class="fold-btn" id="wk-all"></button>
+    <button type="button" class="fold-btn" id="wk-all" aria-controls="wk-board"></button>
   </section>
 </div>
 </div>
@@ -12793,7 +12788,7 @@ document.querySelectorAll("#p-development .fq").forEach(function(sec){
   });
   addEventListener('hashchange',closeDetail);
 
-  function entry(row){
+  function entry(row,i,rows){
     const [date,project,title,summary,,,,tasks]=row;
     const button=document.createElement('button');
     button.type='button';
@@ -12801,7 +12796,9 @@ document.querySelectorAll("#p-development .fq").forEach(function(sec){
     button.dataset.lane=lane(row);
     if(listView){
       button.setAttribute('aria-pressed',String(selected===row));
-      button.innerHTML=`${month(date)}<span>${project}</span><b>${title}</b><small>세부 ${tasks.length}　›</small>`;
+      /* 월은 그 달의 첫 줄에만 보인다(12-29) — 글자는 남겨 두어 칸 너비와 읽어 주기가 그대로다 */
+      const same=i>0 && rows[i-1][0].slice(0,7)===date.slice(0,7);
+      button.innerHTML=`${same?month(date).replace('<time','<time class="same"'):month(date)}<span>${project}</span><b>${title}</b><small>세부 ${tasks.length}　›</small>`;
     }else{
       button.setAttribute('aria-haspopup','dialog');
       button.innerHTML=`${tag(row)}<b>${title}</b><span class="wk-summary">${summary}</span>`;
@@ -13164,15 +13161,12 @@ document.querySelectorAll("#p-development .fq").forEach(function(sec){
   document.querySelector('.tab[data-tab="work"]').addEventListener('click',foldHistory);
   new MutationObserver(()=>{if(workPanel.hidden)foldHistory()}).observe(workPanel,{attributes:true,attributeFilter:['hidden']});
 
-  /* 개발 이력 안에서 대표 작업과 전체를 전환한다. */
-  const fold=document.getElementById('wk-all'),modes=Array.from(document.querySelectorAll('#p-history .wk-scope:not(.wk-views) button'));
+  /* 처음엔 대표 작업만 보이고 맨 아래 단추로 전체를 편다. 머리의 「대표 작업 · 전체 이력」 단추는 같은 일을 해서 뺐다(12-29) */
+  const fold=document.getElementById('wk-all');
   const range=document.getElementById('wk-range');
-  modes[0].querySelector('b').textContent=featured.length;
-  modes[1].querySelector('b').textContent=E.length;
   function markScope(){
     const rows=full?E:featured;
     range.textContent=rows.at(-1)[0].slice(0,7)+' — '+rows[0][0].slice(0,7);
-    for(const [i,btn] of modes.entries())btn.setAttribute('aria-pressed',String(i===Number(full)));
     fold.textContent=full?'대표 작업만 보기':'전체 이력 '+E.length+'건 보기';
     fold.setAttribute('aria-expanded',String(full));
   }
@@ -13182,8 +13176,7 @@ document.querySelectorAll("#p-development .fq").forEach(function(sec){
     layout();
     logPanel.scrollIntoView({block:'start',behavior:'instant'});
   }
-  modes.forEach((btn,i)=>btn.addEventListener('click',()=>changeScope(i===1)));
-  fold.addEventListener('click',()=>{changeScope(!full);modes[Number(full)].focus({preventScroll:true})});
+  fold.addEventListener('click',()=>changeScope(!full));
   markScope();
 })();
 </script>

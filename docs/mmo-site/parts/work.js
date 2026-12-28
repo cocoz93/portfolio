@@ -121,7 +121,7 @@
   });
   addEventListener('hashchange',closeDetail);
 
-  function entry(row){
+  function entry(row,i,rows){
     const [date,project,title,summary,,,,tasks]=row;
     const button=document.createElement('button');
     button.type='button';
@@ -129,7 +129,9 @@
     button.dataset.lane=lane(row);
     if(listView){
       button.setAttribute('aria-pressed',String(selected===row));
-      button.innerHTML=`${month(date)}<span>${project}</span><b>${title}</b><small>세부 ${tasks.length}　›</small>`;
+      /* 월은 그 달의 첫 줄에만 보인다(12-29) — 글자는 남겨 두어 칸 너비와 읽어 주기가 그대로다 */
+      const same=i>0 && rows[i-1][0].slice(0,7)===date.slice(0,7);
+      button.innerHTML=`${same?month(date).replace('<time','<time class="same"'):month(date)}<span>${project}</span><b>${title}</b><small>세부 ${tasks.length}　›</small>`;
     }else{
       button.setAttribute('aria-haspopup','dialog');
       button.innerHTML=`${tag(row)}<b>${title}</b><span class="wk-summary">${summary}</span>`;
@@ -492,15 +494,12 @@
   document.querySelector('.tab[data-tab="work"]').addEventListener('click',foldHistory);
   new MutationObserver(()=>{if(workPanel.hidden)foldHistory()}).observe(workPanel,{attributes:true,attributeFilter:['hidden']});
 
-  /* 개발 이력 안에서 대표 작업과 전체를 전환한다. */
-  const fold=document.getElementById('wk-all'),modes=Array.from(document.querySelectorAll('#p-history .wk-scope:not(.wk-views) button'));
+  /* 처음엔 대표 작업만 보이고 맨 아래 단추로 전체를 편다. 머리의 「대표 작업 · 전체 이력」 단추는 같은 일을 해서 뺐다(12-29) */
+  const fold=document.getElementById('wk-all');
   const range=document.getElementById('wk-range');
-  modes[0].querySelector('b').textContent=featured.length;
-  modes[1].querySelector('b').textContent=E.length;
   function markScope(){
     const rows=full?E:featured;
     range.textContent=rows.at(-1)[0].slice(0,7)+' — '+rows[0][0].slice(0,7);
-    for(const [i,btn] of modes.entries())btn.setAttribute('aria-pressed',String(i===Number(full)));
     fold.textContent=full?'대표 작업만 보기':'전체 이력 '+E.length+'건 보기';
     fold.setAttribute('aria-expanded',String(full));
   }
@@ -510,7 +509,6 @@
     layout();
     logPanel.scrollIntoView({block:'start',behavior:'instant'});
   }
-  modes.forEach((btn,i)=>btn.addEventListener('click',()=>changeScope(i===1)));
-  fold.addEventListener('click',()=>{changeScope(!full);modes[Number(full)].focus({preventScroll:true})});
+  fold.addEventListener('click',()=>changeScope(!full));
   markScope();
 })();

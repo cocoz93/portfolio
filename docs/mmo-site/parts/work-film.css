@@ -509,7 +509,7 @@
  }
 }
 
-/* 이력 범위와 보기 방식은 독립적으로 선택한다. */
+/* 머리에서는 보기 방식(연표 · 목록)만 고른다. */
 #p-history{--az:#72caff;--am:#f5b13d;overflow-x:clip;padding:clamp(18px,3.3vw,54px) 0 clamp(60px,12vh,132px);margin:0 auto;max-width:1516px}
 .wk-history-head,.wk-history-name,.wk-scope,.wk-scope button{display:flex;align-items:center}
 .wk-history-head{justify-content:space-between;gap:22px;padding-bottom:clamp(20px,1.9vw,32px);border-bottom:1px solid #2a374e}
@@ -520,8 +520,6 @@
 .wk-scope button{border:0;border-radius:6px;justify-content:center;gap:10px;padding:11px 18px;font:640 15px/1.32 var(--sans);letter-spacing:-.02em;background:transparent;color:#a8b9d2;cursor:pointer}
 .wk-scope button:hover{color:#fff;background:#131f34}
 .wk-scope button[aria-pressed=true]{background:#203a56;color:#e1f3ff;box-shadow:0 0 0 1px #45789e inset}
-.wk-scope button b{font:620 13px/1.35 var(--mono);color:#97aac8}
-.wk-scope button[aria-pressed=true] b{color:#86d4ff}
 .wk-scope button:focus-visible,.wk-history-link:focus-visible{outline:2px solid #8ed5ff;outline-offset:2px}
 
 @media(max-width:719px),(orientation:portrait){
@@ -557,6 +555,7 @@
 .wk-rows{position:relative;max-height:clamp(370px,calc(100dvh - var(--nav-h) - 190px),620px);overflow:auto;scrollbar-width:thin;scrollbar-color:#466487 transparent}
 .wk-rows .wk-entry{min-height:49px;display:grid;grid-template-columns:10% 21% 1fr auto;align-items:center;gap:5px;border-bottom:1px solid #263448;padding:8px 12px}
 .wk-rows .wk-entry[aria-pressed=true]{box-shadow:inset 4px 0 var(--tint)}
+.wk-rows time.same{opacity:0}
 .wk-rows span{font-size:16px;color:var(--tint)}
 .wk-rows small{color:#93a7bd;font-size:15px}
 .wk-detail{min-width:0;color:#edf4ff}

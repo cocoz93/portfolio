@@ -103,10 +103,6 @@
         <h1 id="history-title" tabindex="-1">개발 이력</h1>
         <span id="wk-range"></span>
       </div>
-      <div class="wk-scope" role="group" aria-label="이력 범위">
-        <button type="button" aria-controls="wk-board" aria-pressed="true">대표 작업 <b></b></button>
-        <button type="button" aria-controls="wk-board" aria-pressed="false">전체 이력 <b></b></button>
-      </div>
       <div class="wk-scope wk-views" role="group" aria-label="이력 보기">
         <button type="button" aria-controls="wk-board" aria-pressed="true"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M4 2v16M11 2v16M18 2v16M1 6h6m1 7h6m1-7h6"/></svg>연표</button>
         <button type="button" aria-controls="wk-board" aria-pressed="false"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1 4h3m3 0h14M1 10h3m3 0h14M1 16h3m3 0h14"/></svg>목록</button>
@@ -117,5 +113,5 @@
       <button class="wk-close" type="button" aria-label="상세 닫기" autofocus>×</button>
       <div class="wk-detail"></div>
     </dialog>
-    <button type="button" class="fold-btn" id="wk-all"></button>
+    <button type="button" class="fold-btn" id="wk-all" aria-controls="wk-board"></button>
   </section>
