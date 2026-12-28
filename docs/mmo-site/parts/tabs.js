@@ -105,31 +105,22 @@
   const chapters=document.getElementById("chapters");
   const groups=[];
   const sections=[["p-bneck","병목 지도"],["p-optimization","핵심 최적화"]];
-  /* self = 묶음 제목이 제 화면을 따로 가진다(프로토타입 「소개」 · 12-25). 없으면 제목은 첫 항목을 연다. */
-  function addGroup(key, sources, project, self){
+  /* 큰 화면의 제목은 분류만 표시한다. 화면 전환은 아래 항목이 맡는다. */
+  function addGroup(key, heading, sources){
     const group=document.createElement("div");
     group.className="chapter-list";
     group.dataset.project=key;
     group.hidden=true;
     const items=[];
-    if(project){
-      const title=document.createElement("h3");
-      const link=document.createElement("button");
-      link.type="button";
-      link.textContent=project.textContent;
-      /* 묶음 제목은 그 묶음의 첫 항목을 연다. */
-      link.setAttribute("aria-controls",(self ? project : sources[0]).getAttribute("aria-controls"));
-      link.addEventListener("click",()=>{ if(self && scrollY>0) scrollTo(0,0); (self ? project : sources[0]).click(); });
-      if(self) items.push({button:link,source:project});
-      title.append(link);
-      group.append(title);
-    }
+    const title=document.createElement("h3");
+    title.textContent=heading;
+    group.append(title);
     function add(source, label, panel){
       const button=document.createElement("button");
       button.type="button";
       button.className="chapter";
       button.textContent=label;
-      if(project && !self) button.setAttribute("aria-label",project.textContent+" "+label);
+      button.setAttribute("aria-label",heading+" "+label);
       const target=panel || source.getAttribute("aria-controls");
       if(target) button.setAttribute("aria-controls",target);
       button.addEventListener("click",function(){
@@ -148,11 +139,17 @@
     chapters.append(group);
     groups.push({key,group,items});
   }
-  for(const {button,views} of mmoGroups) addGroup("mmo",views.length ? views : [button],button);
-  for(const button of moTops) addGroup("mo",button.dataset.mo==="mo-tech" ? moSubs : [button],button);
-  addGroup("ai",cases.slice(0,1)); groups[groups.length-1].group.dataset.solo="";  /* 「개요」 한 줄 — 묶음 제목 없이 맨 위(크기는 ai.css) */
-  addGroup("ai",cases.slice(1).filter(b=>!b.dataset.with));  /* data-with = 그 탭 안에서 제목 옆 단추로 여는 화면(맵 / 스킬) */
-  addGroup("development",games.slice(1).filter(b=>!b.dataset.with),games[0],true);   /* 프로토타입(12-25) = 「소개」 아래 인디게임 · R&D 둘 */
+  /* 좁은 화면의 프로젝트 단추를 그대로 연결해 실서버 화면에서도 2D MMO를 표시한다. */
+  const gamesMMO=mmoGroups.filter(g=>g.button.dataset.mmo!=="build").map(g=>g.button);
+  const serverMMO=mmoGroups.find(g=>g.button.dataset.mmo==="build");
+  addGroup("mmo","게임 소개",gamesMMO);
+  addGroup("mmo","서버",serverMMO.views);
+  addGroup("mo","게임 소개",moTops.filter(b=>b.dataset.mo!=="mo-tech"));
+  addGroup("mo","서버",moSubs);
+  addGroup("ai","파이프라인 소개",cases.slice(0,1));
+  addGroup("ai","자동화",cases.slice(1).filter(b=>!b.dataset.with));
+  addGroup("development","게임 소개",games.slice(0,2));
+  addGroup("development","아트 R&D",games.slice(2));
 
   /* 선택 표시는 각 단추가 그린다. 창 크기와 글꼴이 바뀌어도 좌표를 다시 잴 필요가 없다. */
   function syncChapters(){
@@ -161,7 +158,9 @@
       group.hidden=key!==top;
       if(group.hidden) continue;
       for(const {button,source,panel} of items){
-        const on=source.classList.contains("act") && (!panel || panel===wrapEl.dataset.bn);
+        /* 좁은 화면은 R&D로 묶지만 왼쪽 목차는 FPS와 2D Belt를 따로 표시한다. */
+        const on=key==="development" ? source.dataset.game===game
+          : source.classList.contains("act") && (!panel || panel===wrapEl.dataset.bn);
         if(on) button.setAttribute("aria-current","page");
         else button.removeAttribute("aria-current");
       }
@@ -284,7 +283,7 @@
       document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
     }
   }
-  /* 제목 옆 단추로 여는 화면(data-with)이면 목차에서는 그 부모 줄을 켠다 — 맵 / 스킬 · R&D 의 벨트스크롤 */
+  /* 제목 옆 단추로 여는 화면(data-with)이면 하위 탭의 부모 줄도 켠다 — 맵 / 스킬 · R&D 의 벨트스크롤 */
   function markParent(buttons,key){
     for(const b of buttons) if(b.dataset.with && b.classList.contains("act")){
       const m=buttons.find(c=>c.dataset[key]===b.dataset.with); m.classList.add("act"); m.setAttribute("aria-current","page");

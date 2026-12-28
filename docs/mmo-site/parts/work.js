@@ -1,10 +1,7 @@
 (function(){
-  /* 작업 현황(12-07) — 상위 탭 「작업 현황」(#p-work). 덩어리 카드를 네 갈래에 달 높이로 세운다.
-     판이 숨은 채 로드될 수 있으므로(주소가 다른 탭을 가리키면 · 12-07 부터 주소 없는 첫 화면은 히스토리) 자리 잡기는 판 폭이 생길 때 한다 — 아래 ResizeObserver.
-     카드 = 그 덩어리가 끝난 날 높이 · 날짜는 각 리포 git 기록(2026-12-07) · 칩 = 그 덩어리에서 한 일 넷(17px — work.css 주석)
-     [끝난 날, 프로젝트, 이름, 한 줄, 그림(null = 준비 중), 갈 곳(이 페이지 안 주소 · 빈 값 = 갈 곳 없음), 진행 중, [[날짜, 칩]]] · 그림 칸에 FIG 이름을 적으면 설명 그림 */
-  const board=document.getElementById("wk-board"), lh=document.getElementById("wk-lh"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
-  if(!board||!lh) return;
+  /* 개발 이력은 같은 날짜순 표를 연표와 목록에서 공유한다. */
+  const board=document.getElementById("wk-board"), pjs=document.getElementById("wk-pjs"), hero=document.getElementById("wk-hero");
+  if(!board) return;
   const E=[
    ['2026.12.25','아트 한계 R&D','FPS 그림체 네 가지','실사 · 애니 · 장난감 · 만화풍','media/overview-loop/sub.webp','#fps',0,[['12.25','실사풍 · 지하철'],['12.25','애니풍'],['12.25','장난감풍'],['12.25','만화풍']]],
    ['2026.12.24','2D MMORPG','장비 겉모습','입은 옷과 무기가 캐릭터에 그대로 표시','media/hist-gear.webp','#ai-item',0,[['12.23','전사 칼 26자루 · 휘두르기 궤적'],['12.23','걸을 때 땅 떨림 제거'],['12.24','옷 28벌 · 무기 19자루 추가'],['12.24','바닥에 떨어진 장비 그림']]],
@@ -60,7 +57,7 @@
    ['2026.05.01','2D MMORPG','서버 골격','IOCP 서버와 게임 서버를 나눈 골격','media/client-console.jpg','#build',0,[['12.25','IOCP 서버와 게임 서버를 나눔'],['12.27','세션과 플레이어를 분리'],['05.01','에코 더미로 송수신 검증']]],
   ];
 
-  /* 처음엔 대표 열둘(갈래마다 셋)만 세우고, 단추를 누르면 달마다 전부 편다 — 다 펴면 길어서 센 결과가 끝에 묻힌다(12-27) */
+  /* 처음엔 대표 열둘(갈래마다 셋)만 세우고, 단추를 누르면 전체 이력을 편다 — 다 펴면 길어서 센 결과가 끝에 묻힌다(12-27) */
   const PICK=new Set(['무점검 업데이트','동접 한계 7,200','송신 최적화','부하 한계 측정','슈팅 서버 시작 · 되감기 판정','정품 클라 둘 동시 접속','MMO 제작 공정','MMO 성능 공정','AI 도트 동작 파이프라인','FPS 그림체 네 가지','야간 동물원 탈출','땅굴 생존 시제품']);
   let full=false;
   const LANE={'2D MMORPG':0,'3D MMORPG':0,'NOX 서버':1,'슈팅 서버':1,'Burrow Bound':3,'Snow Derby':3,'도치의 울타리':3,'겨울나기':3,'동물원 대탈출':3,'아트 한계 R&D':3,'AI 파이프라인':2,'ServerCore':'core'};
@@ -88,69 +85,103 @@
    wheel:['한 칸만','틱마다 검사할 세션',many(16,i=>{const a=i*Math.PI/8;return`<circle class="${i===2?'f':'b'}" cx="${(304+54*Math.sin(a)).toFixed(1)}" cy="${(118-54*Math.cos(a)).toFixed(1)}" r="8"/>`})+ln('M304 118l27-27','a')],
   };
   const fig=k=>{const [n,t,a]=FIG[k];return`<svg class="wk-fig" viewBox="0 0 400 225" role="img" aria-label="${n} ${t}"><text class="n${n.length>5&&/[가-힣·]/.test(n)?' long':''}" x="22" y="132">${n}</text><text class="t" x="23" y="200">${t}</text><g transform="translate(0 -8)">${a}</g></svg>`};
-  const day=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5;
-  const H=h=>h?` href="${h}"`:'';   /* 갈 곳이 없는 카드는 링크가 아니다 */
-  const more=(p,t,it,href,live)=>`<a class="wk-more${live?' live':''}"${H(href)} tabindex="-1"><b>${t}</b><em>${p} · 세부 ${it.length}</em><ul>${it.map(([d,x])=>`<li>${x}</li>`).join('')}</ul></a>`;
-  const evs=E.map(([d,p,t,s,img,href,live,it])=>{const el=document.createElement('div');const core=LANE[p]==='core';
-   el.className='wk-ev'+(live?' live':'')+(core?' core':'');el.dataset.k=core?1:LANE[p];
-   el.innerHTML=(core?`<i class="wk-arm"></i><a class="wk-card"${H(href)}>${CORE}<div class="wk-tx"><em>${p}</em><b>${t}</b><span>${s}</span></div><span class="wk-nn">세부 ${it.length}</span></a>`
-    :`<i class="wk-dot"></i><a class="wk-card"${H(href)}><div class="wk-pic${img?'':' ph'}">${FIG[img]?fig(img):img?`<img src="${img}" alt="" loading="lazy">`:PH+'<small>그림 준비 중</small>'}<span class="wk-tag${live?' live':''}">${p}${live?' · 진행 중':''}</span><span class="wk-nn">세부 ${it.length}</span></div><div class="wk-tx"><b>${t}</b><span>${s}</span></div></a>`)+more(p,t,it,href,live);
-const date=document.createElement('time');
-   date.dateTime=d.replaceAll('.','-');
-   date.textContent=d.slice(5);
-   date.title=d;
-   el.querySelector('.wk-tx').prepend(date);
-   board.append(el);return el;});
-  /* 마우스가 없는 화면 — 카드를 누르면 세부가 열리고, 열린 세부를 누르면 그 탭으로 간다 */
-  const touch=matchMedia('(hover: none)');
-  evs.forEach(e=>e.querySelector('.wk-card').addEventListener('click',ev=>{if(!touch.matches)return;ev.preventDefault();evs.forEach(o=>o!==e&&o.classList.remove('open'));e.classList.add('open');}));
-  document.addEventListener('click',ev=>{if(!ev.target.closest('.wk-ev'))evs.forEach(o=>o.classList.remove('open'));});
-  /* 다른 탭으로 가는 카드를 누르면 세부를 닫아 둔다 — 돌아왔을 때 열린 채로 남지 않게 */
-  addEventListener('hashchange',()=>evs.forEach(o=>o.classList.remove('open')));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});
-  evs.forEach(e=>io.observe(e));
-  /* 자리 잡기 — 달마다 새로 시작하고, 달 안에서는 갈래별로 새것부터 붙여 쌓는다(12-26 「화면에 꽉 차 보이게」).
-     갈래끼리 가로줄은 맞추지 않는다 — 그 달 첫 카드가 새것인 갈래부터 STEP 씩 내려 어긋나게 둔다
-     (12-07 사용자가 60 으로 정함 · 90 은 「벌어진 느낌」, 70 도 「좀만 더」 · 12-26 에 맞췄다가 다시 지적받음) */
-  function layout(){
-   const W=board.clientWidth; if(!W) return;   /* 판이 숨어 있다 — 보일 때 ResizeObserver 가 다시 부른다 */
-   board.querySelectorAll('.wk-mk,.wk-track').forEach(e=>e.remove());
-   /* 카드 폭 = 네 갈래(12-26 AI 와 인디를 나눔)가 첫 화면 폭을 꽉 채우는 만큼(12-26 「네모 하나마다 너무 큰 거 같은데」 — 440 → 340 → 270 → 꽉 차게 약 311). 갈래 사이는 44 로 붙이고 묶음 전체를 첫 화면 가운데에 둔다(OFF).
-      한 갈래로 이어 붙인 화면에선 440 까지 */
-   const one=innerWidth<=1200,DC=one?0:110,FULL=one?0:Math.min(440,(W-DC-30-56)/3)*3+56,G=one?0:44,DL=full?DC:0,ALL=FULL+DC-DL,LW=one?Math.min(440,W-30):Math.floor((ALL-3*G)/4),OFF=one?0:Math.floor((ALL-4*LW-3*G)/2);
-   /* 대표만 볼 때는 달 눈금 칸(DC)이 비므로 카드가 그 폭까지 나눠 쓴다 — 전체 폭은 편 때와 같다 */
-   const LX=k=>one?30:OFF+DL+30+k*(LW+G);
-   if(!one)lh.style.gridTemplateColumns=`repeat(4,${LW}px)`,lh.style.columnGap=G+'px',lh.style.paddingLeft=LX(0)+'px';
-   /* 이력은 프로젝트 영상과 폭을 따로 계산한다. */
-   const GAP=26,TOP=24,STEP=60;let seen=[],base=TOP;let last=[TOP,TOP,TOP,TOP],lastM='';const months=[];
-   const pos=[];
-   evs.forEach((el,i)=>{const d=E[i][0],p=E[i][1],L=LANE[p],m=d.slice(0,7);
-    el.hidden=!full&&!PICK.has(E[i][2]);if(el.hidden){pos.push(-1);return;}
-    if(full&&m!==lastM&&!one){if(i)base=Math.max(...last)+30;last=last.map(()=>base);seen=[];}
-    if(!one)for(const k of L==='core'?[0,1]:[L])if(!seen.includes(k)){last[k]=base+seen.length*STEP;seen.push(k);}
-    let y=TOP;
-    if(one)y=Math.max(TOP,last[0]);
-    if(L==='core'&&!one){const x0=LX(0)+LW*.35,x1=LX(1)+LW*.65;el.style.left=x0+'px';el.style.width=(x1-x0)+'px';
-     y=Math.max(y,last[0],last[1]);el.style.top=y+'px';last[0]=y+el.offsetHeight+GAP;last[1]=last[0]+STEP;}   /* 두 갈래에 걸친 카드 뒤에도 다시 어긋나게 */
-    else{const k=one?0:L;el.style.left=LX(k)+'px';el.style.width=LW+'px';y=Math.max(y,last[k]);el.style.top=y+'px';last[k]=y+el.offsetHeight+GAP;}
-    if(one)last=[last[0],last[0],last[0],last[0]];
-    if(full&&m!==lastM){lastM=m;if(i)months.push({m,y});}
-    pos.push(y);});
-   board.style.height=Math.max(...last)+20+'px';
-   /* 왼쪽 눈금 — 달마다 그 달의 첫 일 높이(맨 위 달도 「오늘」 대신 달 이름 · 12-07 사용자) */
-   if(full){const m=E[0][0];board.insertAdjacentHTML('afterbegin',`<div class="wk-mk" style="left:${OFF}px;top:${TOP+12}px">${+m.slice(5,7)}월<i>${m.slice(0,4)}</i></div>`);}
-   months.forEach(({m,y})=>board.insertAdjacentHTML('afterbegin',`<div class="wk-mk" style="left:${OFF}px;top:${y+12}px">${+m.slice(5)}월<i>${m.slice(0,4)}</i></div>`));
-   /* 갈래 줄 — 맨 위(오늘)부터 그 갈래 첫 일까지 · 어두운 한 색(채우기를 뺀 까닭 · 점이 한 모양인 까닭은 work.css .wk-track) */
-   const n=one?1:4;for(let k=0;k<n;k++){let bot=0;evs.forEach((el,i)=>{const L=LANE[E[i][1]];if(pos[i]>=0&&(one||L===k))bot=Math.max(bot,pos[i]+27);});
-    const x=LX(k)-20;board.insertAdjacentHTML('afterbegin',`<i class="wk-track" style="left:${x}px;top:0;height:${bot}px"></i>`);}
-   if(!one)evs.forEach((el,i)=>{if(LANE[E[i][1]]==='core'){const a=el.querySelector('.wk-arm');a.style.left=(LX(0)-20-parseFloat(el.style.left))+'px';a.style.width=(LX(1)-LX(0))+'px';a.style.zIndex=-1;}});
-   /* 한 화면에 같이 들어오는 카드는 갈래 차례로 조금씩 늦게 */
-   evs.forEach(e=>{const c=e.querySelector('.wk-card');c.style.transitionDelay=one?'0s':(+e.dataset.k*.09)+'s';});
-   }
-  /* 판이 보이거나 폭이 바뀔 때마다 다시 — 창 크기 바꾸기 · 탭 열기 둘 다 판 폭으로 잡힌다 */
-  let lastW=0;new ResizeObserver(()=>{const w=board.clientWidth;if(w&&w!==lastW){lastW=w;layout();}}).observe(board);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+  /* 화면에는 월까지만 보인다. 정렬은 날짜가 있는 원본 표의 순서를 따른다. */
+  const groups=['MMORPG','MO 게임','AI 파이프라인','인디 / 게임풍 R&D'];
+  const featured=E.filter(row=>PICK.has(row[2]));
+  const dialog=document.getElementById('wk-dialog');
+  const views=document.querySelectorAll('#p-history .wk-views button');
+  let listView=false, selected=featured.find(row=>LANE[row[1]]===0) || featured[0];
 
+  function lane(row){
+    return LANE[row[1]]==='core'?1:LANE[row[1]];
+  }
+  function month(date){
+    return '<time datetime="'+date.slice(0,7).replace('.','-')+'">'+Number(date.slice(5,7))+'월</time>';
+  }
+  function tag([date,project,,,,,live]){
+    return `<span class="wk-label">${project}${live?' · 진행 중':''}${month(date)}</span>`;
+  }
+  function detail(target,row){
+    const [,project,title,summary,img,href,,tasks]=row;
+    const picture=LANE[project]==='core'?CORE:FIG[img]?fig(img):img?`<img src="${img}" alt="">`:PH;
+    target.dataset.lane=lane(row);
+    target.innerHTML=`<div class="wk-art">${picture}</div>
+      <div>${tag(row)}<h3${listView?'':' id="wk-detail-title"'}>${title}</h3><p>${summary}</p>
+      <ul>${tasks.map(([,text])=>`<li>${text}</li>`).join('')}</ul>
+      ${href?`<a href="${href}">관련 화면 보기 →</a>`:''}</div>`;
+  }
+  function closeDetail(){
+    if(dialog.open)dialog.close();
+  }
+  dialog.addEventListener('click',e=>{
+    if(e.target===dialog || e.target.closest('.wk-close,a'))closeDetail();
+  });
+  dialog.addEventListener('close',()=>{
+    if(!dialog.open)dialog.querySelector('.wk-detail').replaceChildren();
+  });
+  addEventListener('hashchange',closeDetail);
+
+  function entry(row){
+    const [date,project,title,summary,,,,tasks]=row;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='wk-entry';
+    button.dataset.lane=lane(row);
+    if(listView){
+      button.setAttribute('aria-pressed',String(selected===row));
+      button.innerHTML=`${month(date)}<span>${project}</span><b>${title}</b><small>세부 ${tasks.length}　›</small>`;
+    }else{
+      button.setAttribute('aria-haspopup','dialog');
+      button.innerHTML=`${tag(row)}<b>${title}</b><span class="wk-summary">${summary}</span>`;
+    }
+    button.addEventListener('click',()=>{
+      selected=row;
+      if(!listView){
+        detail(dialog.querySelector('.wk-detail'),row);
+        dialog.showModal();
+        return;
+      }
+      board.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-pressed','true');
+      detail(board.querySelector('.wk-detail'),row);
+    });
+    return button;
+  }
+  function layout(){
+    const rows=full?E:featured;
+    if(!rows.includes(selected))selected=rows[0];
+    board.replaceChildren();
+    board.classList.toggle('wk-list',listView);
+    views.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(listView))));
+    if(listView){
+      const list=document.createElement('div'), info=document.createElement('div');
+      list.className='wk-rows';
+      info.className='wk-detail';
+      info.setAttribute('aria-live','polite');
+      list.append(...rows.map(entry));
+      detail(info,selected);
+      board.append(list,info);
+      const active=list.querySelector('[aria-pressed="true"]');
+      if(active)list.scrollTop=Math.max(0,active.offsetTop-list.clientHeight/2);
+      return;
+    }
+    groups.forEach((name,i)=>{
+      const items=rows.filter(row=>lane(row)===i);
+      const column=document.createElement('section');
+      column.dataset.lane=i;
+      column.innerHTML=`<h2>${name}<small>${String(items.length).padStart(2,'0')}</small></h2>`;
+      column.append(...items.map(entry));
+      board.append(column);
+    });
+  }
+  views.forEach((button,i)=>button.addEventListener('click',()=>{
+    listView=i===1;
+    layout();
+  }));
+
+
+
+  const historyButton=pjs.querySelector('.wk-history-link');
   /* 프로젝트 첫 화면. 왼쪽 영상과 오른쪽 선택 항목은 같은 data-k를 사용한다. */
   (function(root,projects){
     const panel=root.closest('.panel'),motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -323,8 +354,8 @@ const date=document.createElement('time');
       copies.forEach(c=>{c.hidden=c.dataset.k!==p.k;c.inert=c.hidden});
       root.querySelector('.cx-steps b').textContent=String(key+1).padStart(2,'0');
 
-      copies[key].querySelector('.film-actions').append(toggle);
-      if(focus===toggle)toggle.focus({preventScroll:true});
+      copies[key].querySelector('.film-actions').append(historyButton,toggle);
+      if(focus===toggle||focus===historyButton)focus.focus({preventScroll:true});
       else if(onIntro)copies[key].querySelector('.wk-go').focus({preventScroll:true});
       choose(current,p,p.thumb);
       layout(turn);
@@ -436,12 +467,12 @@ const date=document.createElement('time');
 
   sideArrows(document.getElementById('dev-overview'),document.querySelector('#dev-overview .ov-h'),'.ov-n button');
 
-/* 이력은 아래 버튼으로만 펼치고, 첫 화면으로 돌아오면 접는다. */
+/* 이력은 프로젝트 소개 옆 버튼으로 펼치고, 첫 화면으로 돌아오면 접는다. */
   const workPanel=document.getElementById('p-work'),logPanel=document.getElementById('p-history');
-  const historyButton=pjs.querySelector('.wk-history-link');
   let leftTop=false;
   function foldHistory(){
     if(logPanel.hidden)return;
+    closeDetail();
     logPanel.hidden=true;
     historyButton.setAttribute('aria-expanded','false');
     leftTop=false;
@@ -462,9 +493,8 @@ const date=document.createElement('time');
   new MutationObserver(()=>{if(workPanel.hidden)foldHistory()}).observe(workPanel,{attributes:true,attributeFilter:['hidden']});
 
   /* 개발 이력 안에서 대표 작업과 전체를 전환한다. */
-  const fold=document.getElementById('wk-all'),modes=Array.from(document.querySelectorAll('#p-history .wk-scope button'));
+  const fold=document.getElementById('wk-all'),modes=Array.from(document.querySelectorAll('#p-history .wk-scope:not(.wk-views) button'));
   const range=document.getElementById('wk-range');
-  const featured=E.filter(row=>PICK.has(row[2]));
   modes[0].querySelector('b').textContent=featured.length;
   modes[1].querySelector('b').textContent=E.length;
   function markScope(){

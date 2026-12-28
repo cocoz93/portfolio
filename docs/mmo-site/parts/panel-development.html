@@ -1,5 +1,5 @@
 <section class="panel" id="p-development" role="tabpanel" aria-label="프로토타입" hidden>
-<div class="subtabs" id="devsub"><nav class="subnav" aria-label="프로토타입"><button class="subtab act" type="button" data-game="development" aria-controls="dev-overview" aria-current="page">소개</button><button class="subtab" type="button" data-game="indie" aria-controls="dev-indie">인디게임</button><button class="subtab" type="button" data-game="fps" aria-controls="dev-fps" lang="en">R&amp;D</button><button class="subtab" type="button" data-game="belt" data-with="fps" aria-controls="dev-belt">벨트스크롤</button></nav></div>
+<div class="subtabs" id="devsub"><nav class="subnav" aria-label="프로토타입"><button class="subtab act" type="button" data-game="development" data-chapter="전체 영상" aria-controls="dev-overview" aria-current="page">소개</button><button class="subtab" type="button" data-game="indie" aria-controls="dev-indie">인디게임</button><button class="subtab" type="button" data-game="fps" data-chapter="FPS" aria-controls="dev-fps" lang="en">R&amp;D</button><button class="subtab" type="button" data-game="belt" data-chapter="2D Belt" data-with="fps" aria-controls="dev-belt">벨트스크롤</button></nav></div>
 <!-- 소개(12-25) — 큰 화면 하나에 열 편(인디게임 다섯 · R&D 다섯)을 차례로 틀고, 아래 그림 줄에서 고른다. 큰 화면은 누르지 않는다 — 자세히 보기는 왼쪽 「인디게임」 · 「R&D」에서.
      영상은 게임마다 5초 안팎으로 잘라 소리를 뺀 것(media/overview-loop). 바꾸면 ?v=(md5 앞 10자리)도 고친다 -->
 <section id="dev-overview" aria-label="프로토타입 소개">
@@ -57,11 +57,10 @@
 </div>
 <p class="fq-src">정전된 지하철의 걸음 동작 · 100STYLE (Ian Mason, CC BY 4.0) 편집</p>
 </section>
-<!-- R&D · 벨트스크롤(12-27) — 영상 하나를 크게 튼다. 분위기 넷은 영상 안 재생 줄에 있고(칸 = 그 분위기의 재생 막대 · data-sec = 영상 초), 해 보기 단추는 제목 줄 오른쪽 끝.
-     play.html 은 게임 한 장짜리(31.5MB · 요청 없이 혼자 돈다) · 방문 분석 조각이 들어 있다 -->
+<!-- R&D · 벨트스크롤(12-27) — 영상 하나를 크게 튼다. 분위기 넷은 영상 안 재생 줄에 둔다(칸 = 그 분위기의 재생 막대 · data-sec = 영상 초). -->
 <article id="dev-belt" class="bb-theatre bw" data-duration="28.833" hidden aria-label="벨트스크롤 싸움 영상">
 <header class="rd-hd"><h1 lang="en">R&amp;D</h1><div class="sv-sw" role="group" aria-label="화면 선택"><button type="button" data-to="fps" aria-pressed="false">FPS</button><button type="button" data-to="belt" aria-pressed="true">벨트스크롤</button></div><p>같은 싸움을 빛과 적만 바꿔 네 가지 분위기로</p>
-<div class="bw-go"><p>방향키 걷기 · J 때리기 · K 스킬<small>PC 전용 · 31MB</small></p><a href="media/belt/play.html" title="방향키 걷기 · J 때리기 · K 스킬" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-pad"/></svg>직접 해 보기</a></div></header>
+</header>
 <div class="bb-player"><video id="belt-film" width="1600" height="900" preload="none" controls playsinline muted data-silent poster="media/belt/poster.webp?v=15a13d0c0f" aria-label="벨트스크롤 싸움 영상, 무음" src="media/belt/belt.mp4?v=0331c6437d"></video></div>
 <nav class="bw-sc" aria-label="분위기 선택"><button type="button" data-sec="0"><b>노을</b><i></i></button><button type="button" data-sec="7.4"><b>밤</b><i></i></button><button type="button" data-sec="14.4"><b>새벽</b><i></i></button><button type="button" data-sec="21.4"><b>낮</b><i></i></button></nav>
 </article>
