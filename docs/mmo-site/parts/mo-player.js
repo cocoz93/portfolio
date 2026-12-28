@@ -1,5 +1,5 @@
 /* MO 서버 게임 소개 판(12-03) — 시안 mo-server/player.js 를 옮김. NOX(#mo-intro) · 슈팅(#sh-intro) 두 판의 .gi[data-player] 를 다시 세운다.
-   12-09 부터 2D MMORPG 게임 소개(#mm-intro)도 이 파일이 녹스와 같은 구간 판으로 세운다(옛 사진 앨범 · mmo-album.js 판을 갈음).
+   2D MMORPG 게임 소개(#mm-intro)는 12-29 부터 영상 한 편 + 장면 단추 판(아래 setupScenes)이다 — 12-09 ~ 12-29 는 녹스와 같은 구간 판이었다.
    마크업은 옛 소개 판 짜임(왼쪽 목록 .gi-it · 세부 카드 .gi-card 안 .gi-sub)을 그대로 들고 있고, 이 파일이 그걸 표로 읽어
    ① 목록을 걷고 ② 개요 카드 안에 「개요 영상 · ○○ 영상 · ○○ 영상」 단추를 달고 ③ 영상 아래 세부 아이콘 줄(.clip-picker)과
    대전 장면 띠(.clip-steps)를 붙인다. 그래서 intro.js 는 data-player 판을 건너뛴다(짝 검사 · 영상 이중 생성 방지).
@@ -200,7 +200,64 @@
     }).observe(frame);
     selectGroup('overview',false);
   }
+  /* 장면 판(12-29 · 2D MMORPG) — 영상은 한 편이고, 카드 단추(.video-groups)와 영상 아래 띠(.sc)의 단추가 그 안의 시작 초(data-t)로 건너뛴다.
+     띠에는 지금 묶음(data-scene)의 장면만 보이고 막대(--p)가 그 장면의 진행을 채운다. 거래를 직접 누르면 카드 글이 거래 저장 글로 바뀌고, 다른 단추를 누르면 돌아온다.
+     좁은 화면(840 이하)은 액자 아래 빈 띠가 얇아 띠를 카드 맨 위로 옮긴다(intro.css .sc.nar) */
+  function setupScenes(prefix, project){
+    const intro=document.getElementById(prefix+'-intro');
+    const layout=intro&&intro.querySelector('.gi[data-player]'); if(!layout) return;
+    const chapter=document.createElement('section');
+    chapter.className='intro-chapter';
+    chapter.id=intro.id+'-overview';
+    chapter.innerHTML='<h2 class="chapter-heading">게임 소개</h2>';
+    intro.append(chapter);
+    chapter.append(layout);
+    layout.classList.add('media-fixed');
+    const frame=layout.querySelector('.gi-fr'), cards=layout.querySelector('.gi-cards'), still=frame.querySelector('img'), bar=frame.querySelector('.sc');
+    const shots=[...bar.children], groups=[...layout.querySelectorAll('.video-groups button')], copies=layout.querySelectorAll('[data-clip-copy]');
+    const at=shots.map(b=>+b.dataset.t), ends=[...at.slice(1),+bar.dataset.end];
+    const video=document.createElement('video');
+    video.id=project+'-player';
+    video.playsInline=video.muted=video.loop=true; video.preload='none';
+    video.poster=still.getAttribute('src'); video.src=bar.dataset.vid;
+    video.setAttribute('aria-label',still.alt);
+    still.hidden=true; still.after(video);
+    const narrow=matchMedia('(max-width:840px)');
+    function place(){ bar.classList.toggle('nar',narrow.matches); if(narrow.matches) cards.prepend(bar); else frame.append(bar); }
+    narrow.addEventListener('change',place); place();
+    let now=-1, raf=0;
+    function mark(){
+      const t=video.currentTime; let k=0;
+      at.forEach((a,i)=>{ if(t>=a) k=i; });
+      if(k!==now){
+        now=k; const scene=shots[k].dataset.scene;
+        shots.forEach((b,i)=>{
+          b.hidden=b.dataset.scene!==scene; b.classList.toggle('on',i===k); b.style.setProperty('--p',i<k?1:0);
+          if(i===k) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+        });
+        groups.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
+      }
+      shots[k].style.setProperty('--p',Math.max(0,Math.min(1,(t-at[k])/(ends[k]-at[k]))).toFixed(4));
+    }
+    function loop(){ raf=0; mark(); if(!video.paused) raf=requestAnimationFrame(loop); }
+    ['timeupdate','seeked','loadedmetadata'].forEach(n=>video.addEventListener(n,mark));
+    video.addEventListener('playing',()=>{ if(!raf) raf=requestAnimationFrame(loop); });
+    function play(){ if(frame.getClientRects().length) video.play().catch(()=>{}); }
+    function go(k){
+      copies.forEach(el=>{ el.hidden=el.dataset.clipCopy!==(shots[k].dataset.copy||''); });
+      video.currentTime=at[k]+.02;   // 딱 그 초면 앞 장면의 끝 그림이 한 번 비친다
+      play(); mark();
+    }
+    shots.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+    groups.forEach(b=>{
+      b.setAttribute('aria-controls',video.id);
+      b.addEventListener('click',()=>go(shots.findIndex(s=>s.dataset.scene===b.dataset.scene)));
+    });
+    /* 판이 숨으면 멈추고, 다시 보이면 튼다 */
+    new IntersectionObserver(entries=>{ if(entries.at(-1).isIntersecting) play(); else video.pause(); }).observe(frame);
+    mark();
+  }
   setupPlayer('mo','nox',[['overview','개요'],['jobs','직업'],['matches','대전']],true);   // 단추 이름 뒤에 영상 수가 붙는다(직업 3 · 대전 2)
   setupPlayer('sh','shooter',[['overview','개요 영상'],['movement','이동 영상'],['combat','전투 영상']]);
-  setupPlayer('mm','mmo',[['overview','개요'],['combat','전투'],['systems','컨텐츠'],['world','월드']],true);   // 12-09 2D MMORPG(#mm-intro · panel-intro.html) — 녹스와 같은 구간 판
+  setupScenes('mm','mmo');
 })();

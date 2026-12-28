@@ -401,3 +401,14 @@
   :is(#mo-intro #mo-intro-overview,#mm-intro #mm-intro-overview) .gi-lead .video-groups{padding-top:8px}
 }
 #mm-intro .gi-fine a{color:inherit;text-decoration-color:rgba(160,175,200,.4)}   /* 2D 저작권 줄의 [LPC] Monsters · CC BY-SA 링크 — 기본 파란 밑줄이 카드 맨 아래서 튀었다 */
+/* 2D MMORPG 장면 띠(12-29 · mo-player.js setupScenes) — 4:3 액자에서 16:9 영상이 남기는 아래 빈 띠에 지금 묶음의 세부 장면과 진행 막대를 편다 */
+#mm-intro .sc{position:absolute;z-index:3;left:0;right:0;bottom:0;height:calc((100% - 56.25cqw) / 2);box-sizing:border-box;display:flex;align-items:flex-start;gap:8px;padding:clamp(6px,1cqw,12px) 20px 0}
+#mm-intro .sc button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-width:0;padding:8px 0;font:680 16px/1.2 var(--sans);letter-spacing:-.03em;color:#8fa3bf;white-space:nowrap}
+#mm-intro .sc button[hidden]{display:none}
+#mm-intro .sc em{display:block;height:4px;margin-bottom:10px;border-radius:2px;background:#26364e;overflow:hidden}
+#mm-intro .sc em i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--net)}
+#mm-intro .sc button:hover{color:#fff}
+#mm-intro .sc .on{color:#a4dcff}
+#mm-intro .sc button:focus-visible{outline:2px solid var(--net);outline-offset:2px}
+#mm-intro .sc.nar{position:static;height:auto;padding:0 2px 6px;gap:6px}
+#mm-intro .sc.nar button{font-size:14px}

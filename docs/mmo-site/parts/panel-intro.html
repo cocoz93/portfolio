@@ -1,25 +1,35 @@
   <section class="panel" id="p-intro" role="tabpanel">
     <!-- 2D MMORPG 게임 소개(12-09) — 녹스 판 짜임으로 바꿨다(사용자 「바람의나라 쪽 … 다른쪽이랑 양식 맞춰서 시안」 → 시안 셋 중 B 「B가 괜찮네 적용해서」).
-         마크업 형식 = panel-mo.html #mo-intro 와 같다 — mo-player.js 가 목록(.gi-it) · 세부 카드(.gi-sub)를 표로 읽어 [액자 | 카드] 로 다시 세운다(짜임 intro.css 끝 블록 · 글 넷 mo.css .mo-pts).
-         묶음 = 개요 + 전투 3 · 컨텐츠 4 · 월드 4(월드는 옛 앨범 묶음 넷의 첫 장 — 사냥터만 영상). 옛 사진 앨범(59장 · mmo-album.js)은 화면에서 빠졌다 — 마크업은 커밋 67d3e20 의 이 파일.
+         12-29 영상 한 편 + 장면 단추로 바꿨다 — 카드 단추 넷(전투 · 보스 · 컨텐츠 · 월드)을 누르면 그 장면부터, 세부 이름은 영상 아래 빈 띠(.sc)에 진행 막대와 함께. 안 눌러도 다음 장면으로 넘어간다.
+         세우는 일 = mo-player.js setupScenes(짜임 intro.css 끝 블록 · 글 넷 mo.css .mo-pts). 그 전 영상 11편 묶음 마크업은 커밋 f3aff17 의 이 파일.
          글 출처: 서버 넷 · 3×3 섹터 · 동접 5,000 = 옛 앨범 「프로젝트 정보」 / 200→5,000(×25) · 단일 게임 스레드 = 포폴 홈 #rnd / ServerCore = MMO_Zone CMakeLists.txt CORE_BASE ·
          웹소켓 중계 = MMO_Zone WebClient/relay.js / 판정은 서버 · 클라는 그리기만 = 바람 컨텐츠 원칙 / 마을 9 · 몬스터 34 · 파티 · 거래 · 우편 · 퀘스트 = 옛 앨범 글.
          「IOCP · epoll 둘 다」는 쓰지 않는다 — epoll 은 MMOServer/poc/EpollEchoServer.h 시험 파일뿐.
-         개요 영상은 장면 모음 30초(12-20 · 필드 보스 → 마을 → 사냥 → 거래 · 장착 · 결투 → 사냥터 → 400명). 새 기술 그림 · 보스 체력 · 기술 수치는 촬영용 사본에만 있다.
-         각본 = MyDocs/claude-plans/pf-menu-work/mmo-intro-20261220. 그 전 「첫 사냥」은 media/mmo-first-hunt.* -->
+         영상은 55초 · 장면 15개(12-29). 새 기술 그림 · 남의 옷과 무기 · 몬스터 체력과 공격력 · 기술 수치 · 떨구는 확률은 촬영용 사본에만 있다. 400명은 시험용 캐릭터(전사 200 · 도사 200, 옷과 무기 짝이 모두 다름).
+         각본 = MyDocs/claude-plans/pf-menu-work/mmo-intro-20261220/각본-1229 -->
     <div class="gi-band">
     <section class="mo-pane" id="mm-intro">
       <div class="gi" style="--gi-ar:4/3" data-player>
-        <div class="gi-list">
-          <div class="gi-g"><span class="gi-k">게임</span>
-            <button type="button" class="gi-it act" data-img="media/mmo-intro.jpg" data-vid="media/mmo-intro.mp4" data-alt="개요 영상 — 필드 보스를 여럿이 잡고, 초가마을 · 세 직업 사냥 · 거래와 장착 · 1:1 결투 · 사냥터 네 곳을 지나 한 맵에 400명이 모이는 장면">개요</button>
-            <button type="button" class="gi-it" data-img="media/mmo-dungeon-current.jpg" data-alt="전투 영상"><i>01</i>전투</button>
-            <button type="button" class="gi-it" data-img="media/mmo-album/party-invite.webp" data-alt="컨텐츠 영상"><i>02</i>컨텐츠</button>
-            <button type="button" class="gi-it" data-img="media/mmo-album/00-choga.webp" data-alt="월드 사진"><i>03</i>월드</button>
-          </div>
-        </div>
-        <div class="gi-fr"><img src="media/mmo-intro.jpg" alt="개요 영상 — 필드 보스를 여럿이 잡고, 초가마을 · 세 직업 사냥 · 거래와 장착 · 1:1 결투 · 사냥터 네 곳을 지나 한 맵에 400명이 모이는 장면" width="1280" height="720" loading="lazy">
+        <div class="gi-fr"><img src="media/mmo-intro.jpg?v=6c765a0499" alt="소개 영상 55초 — 세 직업의 기술, 여럿이 잡는 필드 보스, 파티 · 거래 · 장비 · 강화 · 결투, 마을과 사냥터를 지나 한 맵에 400명이 모이는 장면" width="1280" height="720" loading="lazy">
           <p class="mo-own"><span>화면 = 브라우저 웹 클라</span><b>판정 = 직접 짠 C++ 서버</b></p>
+          <!-- 장면 — data-t = 영상 초(영상을 다시 뽑으면 같이 고친다 · 각본 cut.py 가 내는 scenes.json 과 같은 값). 지금 묶음의 것만 보인다 -->
+          <div class="sc" role="group" aria-label="세부 장면" data-vid="media/mmo-intro.mp4?v=5e2305d7ad" data-end="55">
+            <button type="button" data-scene="combat" data-t="0"><em><i></i></em>전사</button>
+            <button type="button" data-scene="combat" data-t="5"><em><i></i></em>자객</button>
+            <button type="button" data-scene="combat" data-t="8.5"><em><i></i></em>도사</button>
+            <button type="button" data-scene="boss" data-t="13"><em><i></i></em>여럿이 함께</button>
+            <button type="button" data-scene="boss" data-t="22"><em><i></i></em>마무리</button>
+            <button type="button" data-scene="systems" data-t="26"><em><i></i></em>파티</button>
+            <button type="button" data-scene="systems" data-t="28.5" data-copy="trade"><em><i></i></em>거래</button>
+            <button type="button" data-scene="systems" data-t="31.5"><em><i></i></em>장비</button>
+            <button type="button" data-scene="systems" data-t="35"><em><i></i></em>강화</button>
+            <button type="button" data-scene="systems" data-t="37.5"><em><i></i></em>결투</button>
+            <button type="button" data-scene="world" data-t="41"><em><i></i></em>마을</button>
+            <button type="button" data-scene="world" data-t="43"><em><i></i></em>사냥터</button>
+            <button type="button" data-scene="world" data-t="45"><em><i></i></em>광산</button>
+            <button type="button" data-scene="world" data-t="47"><em><i></i></em>바닷속</button>
+            <button type="button" data-scene="world" data-t="49"><em><i></i></em>400명</button>
+          </div>
         </div>
         <div class="gi-cards">
           <article class="gi-card gi-lead gi-dense">
@@ -50,25 +60,9 @@
                 <div class="trade-example">예시 · 물약 2개에 3개를 더한 거래<p>다시 저장할 때도 수량은 5개입니다.</p></div>
               </div>
             </div>
+            <div class="video-groups" role="group" aria-label="영상 장면"><button type="button" data-scene="combat">전투</button><button type="button" data-scene="boss">보스</button><button type="button" data-scene="systems">컨텐츠</button><button type="button" data-scene="world">월드</button></div>
             <div class="gi-links"><a class="lnk s" href="https://github.com/cocoz93/MMO_Zone" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-github"/></svg>GitHub</a></div>
             <p class="gi-fine">구렁이 원화 = <a href="https://opengameart.org/content/lpc-monsters" target="_blank" rel="noopener">[LPC] Monsters</a> 색 변경 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
-          </article>
-          <article class="gi-card gi-bare" hidden>   <!-- 01 전투 -->
-            <div class="gi-sub" data-label="필드 사냥" data-img="media/mmo-dungeon-current.jpg" data-vid="media/mmo-field-hunt.mp4" data-alt="필드 사냥 — 들판 1층에서 멧돼지와 싸우는 전사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4H20v5.5L9 20.5 3.5 15z"/><path d="M6 12.5l5.5 5.5M4 20l3-3"/></svg></div>
-            <div class="gi-sub" data-label="필드 보스" data-img="media/mmo-album/boss-area.webp" data-vid="media/mmo-field-boss.mp4" data-alt="필드 보스 — 노란 원형 범위 안에서 망령 장군에게 맞는 전사" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a7 7 0 0 1 14 0v5l-2 2v3H7v-3l-2-2z"/><circle cx="9.3" cy="11" r="1.6"/><circle cx="14.7" cy="11" r="1.6"/><path d="M10 19v-2.5M14 19v-2.5"/></svg></div>
-            <div class="gi-sub" data-label="보스방" data-img="media/mmo-album/room-party.webp" data-vid="media/mmo-room-fight.mp4" data-alt="보스방 — 파티 보스방에서 전사와 도적 앞에 다가오는 뱀왕" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V10a7 7 0 0 1 14 0v11"/><path d="M3 21h18M12 3v18M9 14h.01M15 14h.01"/></svg></div>
-          </article>
-          <article class="gi-card gi-bare" hidden>   <!-- 02 컨텐츠 -->
-            <div class="gi-sub" data-label="파티" data-img="media/mmo-album/party-invite.webp" data-vid="media/mmo-party.mp4" data-alt="파티 — 상대 이름과 수락 · 거절 단추가 뜬 파티 초대 창"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c3 .1 5 2.3 5 5.8"/></svg></div>
-            <div class="gi-sub" data-label="거래" data-copy="trade" data-img="media/mmo-album/trade-offer.webp" data-vid="media/mmo-trade.mp4" data-alt="거래 — 두 캐릭터의 물약과 확인 상태가 보이는 거래 창" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg></div>
-            <div class="gi-sub" data-label="우편" data-img="media/mmo-album/mail-list.webp" data-vid="media/mmo-mail.mp4" data-alt="우편 — 수신함에 도착한 숯가마 사냥 준비 편지" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg></div>
-            <div class="gi-sub" data-label="퀘스트" data-img="media/mmo-album/quest-offer.webp" data-vid="media/mmo-quest.mp4" data-alt="퀘스트 — 푸줏간 주인이 보여 주는 의뢰의 목표와 보상" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l3 3v15H6z"/><path d="M12 8v6M12 17.5h.01"/></svg></div>
-          </article>
-          <article class="gi-card gi-bare" hidden>   <!-- 03 월드 — 옛 앨범 묶음 넷(마을 · 길목 사냥터 · 던전 · 몬스터 도감)의 첫 장 -->
-            <div class="gi-sub" data-label="마을" data-img="media/mmo-album/00-choga.webp" data-alt="초가마을 — 우물과 이정표를 지나면 푸줏간이 보인다. 첫 멧돼지 사냥 의뢰를 받는 마을"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
-            <div class="gi-sub" data-label="사냥터" data-img="media/mmo-album/25-kiln-road.webp" data-vid="media/mmo-kiln.mp4" data-alt="숯가마 옛길 — 초가마을 동문 밖 흙길. 멧돼지는 길 양옆에 나타난다" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 8h-3l4 6H6l4-6H7z"/><path d="M12 17v4"/></svg></div>
-            <div class="gi-sub" data-label="던전" data-img="media/mmo-album/05-boar-field.webp" data-alt="들판 1층 — 발밑에 풀이 넓게 펼쳐지는 첫 던전. 들판의 세 층에는 서로 다른 멧돼지가 산다" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20v-8a7 7 0 0 1 14 0v8"/><path d="M9 20v-6a3 3 0 0 1 6 0v6"/></svg></div>
-            <div class="gi-sub" data-label="도감" data-img="media/mmo-album/family-field.webp" data-alt="들판에 사는 다섯 종 — 멧돼지 · 붉은 멧돼지 · 갈기 멧돼지 · 검은 멧돼지 · 늙은 산돼지" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg></div>
           </article>
         </div>
       </div>
