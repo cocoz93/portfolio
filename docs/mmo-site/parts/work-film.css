@@ -490,12 +490,23 @@
  }
 }
 
-/* 설명 위쪽 공간에 도식의 양쪽 연결선과 범례를 원본 비율로 보인다. */
-#wk-pjs .cx-reel[data-k=ai]{background:#080f1f}
+/* 궤도형 도식은 왼쪽 80%에 항목을 담고 아래 40%의 왼쪽을 소개 문구에 내준다. */
+#wk-pjs .cx-reel[data-k=ai]{right:0;background:#080f1f}
 #wk-pjs .cx-reel[data-k=ai]::after{background:none}
-#wk-pjs .cx-reel[data-k=ai] video{inset:0 auto auto 0;width:calc(100cqw - var(--strip) - var(--outer) - 3cqw);height:var(--diagram-height,54cqh);object-fit:contain;object-position:50% 50%;background:#080f1f}
+#wk-pjs .cx-reel[data-k=ai] video{
+ --area:calc(100cqw - var(--strip) - var(--outer));
+ --size:min(100cqw,calc(var(--area) * 1.25),calc(100cqh * 1536 / 786),calc(var(--diagram-height,60cqh) * 3.33));
+ inset:0 auto auto max(0px,calc(var(--area) / 2 - var(--size) * .4));
+ width:var(--size);height:auto;aspect-ratio:1536/786;object-fit:contain;object-position:0 0;background:#080f1f;
+ mask-image:linear-gradient(90deg,transparent,#000 4%,#000 82%,transparent),linear-gradient(#000 93%,transparent);
+ mask-composite:intersect
+}
 @media (orientation:portrait), (max-width:719px) and (min-height:520px), (max-width:559px){
- #wk-pjs .cx-reel[data-k=ai] video{width:100%}
+ /* 오른쪽 필름 자리를 제외한 도식 전체와 범례를 제목 위에 놓는다. */
+ #wk-pjs .cx-reel[data-k=ai] video{
+  --size:min(125cqw,calc(var(--diagram-height,54cqh) * 1536 / 786));
+  left:calc(50cqw - var(--size) * .4);top:calc((var(--diagram-height,54cqh) - var(--size) * 786 / 1536) / 2)
+ }
 }
 
 /* 이력 범위와 보기 방식은 독립적으로 선택한다. */
@@ -513,14 +524,6 @@
 .wk-scope button[aria-pressed=true] b{color:#86d4ff}
 .wk-scope button:focus-visible,.wk-history-link:focus-visible{outline:2px solid #8ed5ff;outline-offset:2px}
 
-/* 프로젝트 소개와 재생 단추를 도식 아래에 나란히 둔다. 배경 영상은 추가하지 않는다. */
-@media(min-width:960px) and (orientation:landscape) and (min-height:520px){
- #wk-pjs[data-current=ai] .cx-details{left:4.9cqw;bottom:7.5cqh;width:calc(100cqw - var(--strip) - var(--outer) - 10cqw);max-width:none}
- #wk-pjs .cx-copy[data-k=ai] h3{font-size:min(4.25cqw,8.3cqh);margin:1cqh 0}
- #wk-pjs .cx-copy[data-k=ai] p{font-size:clamp(14px,1.3cqw,22px)}
- #wk-pjs .cx-copy[data-k=ai] .film-actions{position:absolute;right:0;bottom:0;margin:0}
- #wk-pjs .cx-reel[data-k=ai] video{left:4.9cqw;top:2.7cqh;width:calc(100cqw - var(--strip) - var(--outer) - 10cqw);height:calc(var(--diagram-height,69cqh) - 4.7cqh);border-radius:14px;outline:1px solid #cadaff24}
-}
 @media(max-width:719px),(orientation:portrait){
  #wk-pjs .cx-copy h3{font-size:min(var(--result),8.7cqw)}
  #wk-pjs .cx-copy p{padding-inline:10px;text-wrap:balance;word-break:keep-all}

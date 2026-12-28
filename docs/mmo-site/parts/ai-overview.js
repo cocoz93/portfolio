@@ -4,10 +4,10 @@
 
   // ── 파이프라인 넷 ──
   const PIPELINES = [
-    { id: 0, idx: '01', name: '성능 자가개선', speed: 0.37, offset: 0.12 },
-    { id: 1, idx: '02', name: '구현 및 검증', speed: 0.31, offset: 0.56 },
-    { id: 2, idx: '03', name: '스프라이트', speed: 0.34, offset: 0.28 },
-    { id: 3, idx: '04', name: '맵 / 스킬', speed: 0.28, offset: 0.78 }
+    { id: 0, idx: '01', name: '서버 성능 최적화', speed: 0.37, offset: 0.12 },
+    { id: 1, idx: '02', name: '콘텐츠 구현 및 검증', speed: 0.31, offset: 0.56 },
+    { id: 2, idx: '03', name: '캐릭터·장비 제작', speed: 0.34, offset: 0.28 },
+    { id: 3, idx: '04', name: '맵·배경 제작', speed: 0.28, offset: 0.78 }
   ];
 
   const INSIGHT_COUNT = 79;   // 원 둘레 눈금 수(모양)
@@ -910,7 +910,9 @@
       }
       // 큰 모습 = 제자리 모습을 그대로 k배
       const a = f.th.getBoundingClientRect(), b = f.nm.getBoundingClientRect(), fs = parseFloat(getComputedStyle(f.nm).fontSize);
-      const B = L.st ? Math.min(150, L.W * 0.25) : Math.min(300, L.W * 0.19, L.H * 0.4), k = B / a.width, g = 11 * k, nw = b.width * k, nh = b.height * k, x0 = (L.W - B - g - nw) / 2;
+      /* 여는 장면에서 그림과 긴 제목을 한 줄로 함께 확대할 수 있는 너비. */
+      const maxPic = L.W * 0.94 * a.width / (a.width + 11 + b.width);
+      const B = Math.min(maxPic, L.st ? Math.min(150, L.W * 0.25) : Math.min(300, L.W * 0.19, L.H * 0.4)), k = B / a.width, g = 11 * k, nw = b.width * k, nh = b.height * k, x0 = (L.W - B - g - nw) / 2;
       const pop = 1 - Math.pow(1 - clamp01(tl / f.a), 3), z = (0.88 + 0.12 * pop) * (1 + 0.02 * clamp01(tl / (f.a + f.h)) * (1 - e));
       const put = (el, w, h, bx, by, r) => {
         const q = z * (1 - e) + e / k, px = (L.W / 2 + (bx + w / 2 - L.W / 2) * z) * (1 - e) + (r.left + r.width / 2 - S.left) * e, py = (L.cy + (by + h / 2 - L.cy) * z) * (1 - e) + (r.top + r.height / 2 - S.top) * e;

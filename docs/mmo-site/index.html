@@ -2247,7 +2247,7 @@ body.pop-hold #scene .chips{opacity:0}
     position: absolute;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     padding-right: 16px;
     pointer-events: auto;
     cursor: default;
@@ -2273,12 +2273,17 @@ body.pop-hold #scene .chips{opacity:0}
     transition: color 0.25s ease, text-shadow 0.25s ease;
   }
 
+  @media (max-width: 350px) {
+    .pipe-lane { gap: 5px; }
+    .pipe-name { font-size: 14px; }
+  }
+
   .pipe-state {
     margin-left: auto;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    padding: 2px 8px;
+    padding: 2px 5px;
     border-radius: 999px;
     opacity: 0;
     transform: translateX(-3px);
@@ -4353,12 +4358,23 @@ body.pop-hold #scene .chips{opacity:0}
  }
 }
 
-/* 설명 위쪽 공간에 도식의 양쪽 연결선과 범례를 원본 비율로 보인다. */
-#wk-pjs .cx-reel[data-k=ai]{background:#080f1f}
+/* 궤도형 도식은 왼쪽 80%에 항목을 담고 아래 40%의 왼쪽을 소개 문구에 내준다. */
+#wk-pjs .cx-reel[data-k=ai]{right:0;background:#080f1f}
 #wk-pjs .cx-reel[data-k=ai]::after{background:none}
-#wk-pjs .cx-reel[data-k=ai] video{inset:0 auto auto 0;width:calc(100cqw - var(--strip) - var(--outer) - 3cqw);height:var(--diagram-height,54cqh);object-fit:contain;object-position:50% 50%;background:#080f1f}
+#wk-pjs .cx-reel[data-k=ai] video{
+ --area:calc(100cqw - var(--strip) - var(--outer));
+ --size:min(100cqw,calc(var(--area) * 1.25),calc(100cqh * 1536 / 786),calc(var(--diagram-height,60cqh) * 3.33));
+ inset:0 auto auto max(0px,calc(var(--area) / 2 - var(--size) * .4));
+ width:var(--size);height:auto;aspect-ratio:1536/786;object-fit:contain;object-position:0 0;background:#080f1f;
+ mask-image:linear-gradient(90deg,transparent,#000 4%,#000 82%,transparent),linear-gradient(#000 93%,transparent);
+ mask-composite:intersect
+}
 @media (orientation:portrait), (max-width:719px) and (min-height:520px), (max-width:559px){
- #wk-pjs .cx-reel[data-k=ai] video{width:100%}
+ /* 오른쪽 필름 자리를 제외한 도식 전체와 범례를 제목 위에 놓는다. */
+ #wk-pjs .cx-reel[data-k=ai] video{
+  --size:min(125cqw,calc(var(--diagram-height,54cqh) * 1536 / 786));
+  left:calc(50cqw - var(--size) * .4);top:calc((var(--diagram-height,54cqh) - var(--size) * 786 / 1536) / 2)
+ }
 }
 
 /* 이력 범위와 보기 방식은 독립적으로 선택한다. */
@@ -4376,14 +4392,6 @@ body.pop-hold #scene .chips{opacity:0}
 .wk-scope button[aria-pressed=true] b{color:#86d4ff}
 .wk-scope button:focus-visible,.wk-history-link:focus-visible{outline:2px solid #8ed5ff;outline-offset:2px}
 
-/* 프로젝트 소개와 재생 단추를 도식 아래에 나란히 둔다. 배경 영상은 추가하지 않는다. */
-@media(min-width:960px) and (orientation:landscape) and (min-height:520px){
- #wk-pjs[data-current=ai] .cx-details{left:4.9cqw;bottom:7.5cqh;width:calc(100cqw - var(--strip) - var(--outer) - 10cqw);max-width:none}
- #wk-pjs .cx-copy[data-k=ai] h3{font-size:min(4.25cqw,8.3cqh);margin:1cqh 0}
- #wk-pjs .cx-copy[data-k=ai] p{font-size:clamp(14px,1.3cqw,22px)}
- #wk-pjs .cx-copy[data-k=ai] .film-actions{position:absolute;right:0;bottom:0;margin:0}
- #wk-pjs .cx-reel[data-k=ai] video{left:4.9cqw;top:2.7cqh;width:calc(100cqw - var(--strip) - var(--outer) - 10cqw);height:calc(var(--diagram-height,69cqh) - 4.7cqh);border-radius:14px;outline:1px solid #cadaff24}
-}
 @media(max-width:719px),(orientation:portrait){
  #wk-pjs .cx-copy h3{font-size:min(var(--result),8.7cqw)}
  #wk-pjs .cx-copy p{padding-inline:10px;text-wrap:balance;word-break:keep-all}
@@ -5227,7 +5235,6 @@ body:has(.wk-dialog[open]){overflow:hidden}
     
     <div id="pipe-head" class="zone-head">
       <span class="zone-title">병렬 파이프라인</span>
-      <span class="zone-meta">계속 늘어나는 중</span>
     </div>
 
     
@@ -5254,7 +5261,7 @@ body:has(.wk-dialog[open]){overflow:hidden}
     
     <aside id="limit-vault">
       <div class="vault-top"><span class="vault-title">한계</span><span class="zone-meta">AI로 아직 안 되는 것</span><span class="vault-num">21</span></div>
-      <div class="lim"><i>01</i><b>스킬 파이프라인 제작</b><img class="th" loading="lazy" src="media/ai-overview/r0.webp" alt=""></div><div class="lim"><i>02</i><b>2D 스프라이트</b><img class="th" loading="lazy" src="media/ai-overview/r1.webp" alt=""></div><div class="lim"><i>03</i><b>3D 아트 퀄리티</b><img class="th" loading="lazy" src="media/ai-overview/r2.webp" alt=""></div><div class="lim"><i>04</i><b>게임풍 시안 파이프라인</b><img class="th" loading="lazy" src="media/ai-overview/r3.webp" alt=""></div>
+      <div class="lim"><i>01</i><b>스킬 이펙트 완성도</b><img class="th" loading="lazy" src="media/ai-overview/r0.webp" alt=""></div><div class="lim"><i>02</i><b>캐릭터 외형 일관성</b><img class="th" loading="lazy" src="media/ai-overview/r1.webp" alt=""></div><div class="lim"><i>03</i><b>자연스러운 애니메이션</b><img class="th" loading="lazy" src="media/ai-overview/r2.webp" alt=""></div><div class="lim"><i>04</i><b>대량 생성 시 품질 유지</b><img class="th" loading="lazy" src="media/ai-overview/r3.webp" alt=""></div>
     </aside>
 
     
@@ -10428,10 +10435,10 @@ const createCircuitBoard = id => {
 
   // ── 파이프라인 넷 ──
   const PIPELINES = [
-    { id: 0, idx: '01', name: '성능 자가개선', speed: 0.37, offset: 0.12 },
-    { id: 1, idx: '02', name: '구현 및 검증', speed: 0.31, offset: 0.56 },
-    { id: 2, idx: '03', name: '스프라이트', speed: 0.34, offset: 0.28 },
-    { id: 3, idx: '04', name: '맵 / 스킬', speed: 0.28, offset: 0.78 }
+    { id: 0, idx: '01', name: '서버 성능 최적화', speed: 0.37, offset: 0.12 },
+    { id: 1, idx: '02', name: '콘텐츠 구현 및 검증', speed: 0.31, offset: 0.56 },
+    { id: 2, idx: '03', name: '캐릭터·장비 제작', speed: 0.34, offset: 0.28 },
+    { id: 3, idx: '04', name: '맵·배경 제작', speed: 0.28, offset: 0.78 }
   ];
 
   const INSIGHT_COUNT = 79;   // 원 둘레 눈금 수(모양)
@@ -11334,7 +11341,9 @@ const createCircuitBoard = id => {
       }
       // 큰 모습 = 제자리 모습을 그대로 k배
       const a = f.th.getBoundingClientRect(), b = f.nm.getBoundingClientRect(), fs = parseFloat(getComputedStyle(f.nm).fontSize);
-      const B = L.st ? Math.min(150, L.W * 0.25) : Math.min(300, L.W * 0.19, L.H * 0.4), k = B / a.width, g = 11 * k, nw = b.width * k, nh = b.height * k, x0 = (L.W - B - g - nw) / 2;
+      /* 여는 장면에서 그림과 긴 제목을 한 줄로 함께 확대할 수 있는 너비. */
+      const maxPic = L.W * 0.94 * a.width / (a.width + 11 + b.width);
+      const B = Math.min(maxPic, L.st ? Math.min(150, L.W * 0.25) : Math.min(300, L.W * 0.19, L.H * 0.4)), k = B / a.width, g = 11 * k, nw = b.width * k, nh = b.height * k, x0 = (L.W - B - g - nw) / 2;
       const pop = 1 - Math.pow(1 - clamp01(tl / f.a), 3), z = (0.88 + 0.12 * pop) * (1 + 0.02 * clamp01(tl / (f.a + f.h)) * (1 - e));
       const put = (el, w, h, bx, by, r) => {
         const q = z * (1 - e) + e / k, px = (L.W / 2 + (bx + w / 2 - L.W / 2) * z) * (1 - e) + (r.left + r.width / 2 - S.left) * e, py = (L.cy + (by + h / 2 - L.cy) * z) * (1 - e) + (r.top + r.height / 2 - S.top) * e;
@@ -12973,7 +12982,7 @@ document.querySelectorAll("#p-development .fq").forEach(function(sec){
     const first=projects.findIndex(p=>p.k===query.get('first'));
     if(first>0)show(first);else layout(0);
 
-  })(pjs,[{"k":"mmo","src":"media/work-loop/mmo.mp4?v=44b1d81cb9","name":"2D 탑뷰 MMORPG","thumb":"media/work-loop/mmo.webp?v=e74b51efc5"},{"k":"3d","src":"media/work-show-3d-combo.mp4?v=c3452e43ee","name":"3D MMORPG · ProjectH","thumb":"media/work-show-3d-combo.webp?v=7dd55e418e"},{"k":"nox","src":"media/work-loop/nox.mp4?v=8647147e32","name":"NOX 호환 서버","thumb":"media/mo-ov-s3.jpg"},{"k":"sh","src":"media/sh-play.mp4","name":"3인칭 슈팅 서버","thumb":"media/sh-play.jpg"},{"k":"ai","src":"media/work-loop/diagram.mp4?v=f024a60fd5","name":"AI 파이프라인","thumb":"media/work-loop/diagram.jpg?v=5effa4aaa0"},{"k":"zoo","src":"media/overview-loop/zoo.mp4?v=6909d3e915","name":"인디게임 · 동물원 대탈출","thumb":"media/zoo-break/poster.webp?v=b760f662cd"},{"k":"rnd","src":"media/work-loop/rnd.mp4?v=50a79efda9","name":"아트 한계 R&D","thumb":"media/overview-loop/sub.webp?v=89d05b86b0"}]);
+  })(pjs,[{"k":"mmo","src":"media/work-loop/mmo.mp4?v=44b1d81cb9","name":"2D 탑뷰 MMORPG","thumb":"media/work-loop/mmo.webp?v=e74b51efc5"},{"k":"3d","src":"media/work-show-3d-combo.mp4?v=c3452e43ee","name":"3D MMORPG · ProjectH","thumb":"media/work-show-3d-combo.webp?v=7dd55e418e"},{"k":"nox","src":"media/work-loop/nox.mp4?v=8647147e32","name":"NOX 호환 서버","thumb":"media/mo-ov-s3.jpg"},{"k":"sh","src":"media/sh-play.mp4","name":"3인칭 슈팅 서버","thumb":"media/sh-play.jpg"},{"k":"ai","src":"media/work-loop/diagram.mp4?v=00ea90440f","name":"AI 파이프라인","thumb":"media/work-loop/diagram.jpg?v=b3e65224c4"},{"k":"zoo","src":"media/overview-loop/zoo.mp4?v=6909d3e915","name":"인디게임 · 동물원 대탈출","thumb":"media/zoo-break/poster.webp?v=b760f662cd"},{"k":"rnd","src":"media/work-loop/rnd.mp4?v=50a79efda9","name":"아트 한계 R&D","thumb":"media/overview-loop/sub.webp?v=89d05b86b0"}]);
 
   /* 큰 화면 양옆의 이전 · 다음 화살표(12-26) — 프로젝트 첫 화면과 프로토타입 소개가 같이 쓴다.
      누르면 옆 그림 단추를 대신 누른다. 양옆 여백이 38px 이 안 되면(좁은 화면) 숨긴다 */
