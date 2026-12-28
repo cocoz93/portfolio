@@ -86,7 +86,7 @@
   node('client', [-32, 10], 14, g => {
     const cubes = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 10; j++) cubes.push([-58 + i * 18, -96 + j * 20]);
     cubes.sort((a, b) => DEPTH(b[0], b[1]) - DEPTH(a[0], a[1]));
-    cubes.forEach(p => { const top = prism(g, p[0], p[1], 11, 11, 0, 13, CROWD); top.setAttribute('class', 'cl'); });
+    cubes.forEach(p => { const sq = el('g', { class: 'sq' }), top = prism(sq, p[0], p[1], 11, 11, 0, 13, CROWD); top.setAttribute('class', 'cl'); g.append(sq); });   /* 등장 때 하나씩 앉는다(enter.js) */
   });
   node('launcher', [-32, 151], 12, BOX(DIM, -52, 136, 40, 30, 12));
   node('login', [92, 150], 38, BOX(NET, 60, 120, 64, 60, 38));
@@ -211,7 +211,7 @@
       if (!live) { G.st = 2; G.chips.forEach(c => { c.e.style.display = 'none'; c.e.free = true; }); } });
     if (CYC.legs.every(G => G.st === 2)) CYC.rest = 0;
   }
-  cycStart();
+  cycStart(); window.__noxFlow = cycStart;
   const t0 = performance.now(); let pN = t0;
   function frame(now) {
     const t = (now - t0) / 1000, dt = Math.min(.05, (now - pN) / 1000); pN = now;
@@ -251,7 +251,7 @@
   /* 처음 보일 때 한 번 — 2D 전체 구조의 구역 순회처럼 넷을 2.2초씩 비추고 전체로 돌아온다. 화면 밖을 누르거나 굴리면 멈춘다 */
   function startTour() {
     let ti = 0; const step = () => { ti++; if (ti > ZROWS.length) { tour = null; pick(0); return; } pick(ti); tour = setTimeout(step, 2200); };
-    tour = setTimeout(step, 1200);
+    tour = setTimeout(step, 1600);   /* 등장(enter.js 1.2초)이 끝나고 한 박자 뒤 — 12-29 까지는 1200 */
     ['pointerdown', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, e => { if (tour && !card.contains(e.target)) { stopTour(); pick(0); } }, { once: true }));
   }
   /* 화면에 보일 때만 돈다 — 숨은 판(다른 탭)이나 스크롤 밖에선 그리기를 멈춘다.

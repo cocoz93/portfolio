@@ -19,15 +19,15 @@
   const routing='1 3', transfer='2', every='1 2 3';
   const tagList=[];
   const tag=(name,id,t,u,v,z,dx=0,dy=0)=>tagList.push([name,id,t,X(u,v)+dx,Y(u,v,z)+dy]);
-  // 구역은 뒤에서 앞으로 쌓는다.
-  lane('storage',transfer,()=>{floor(192,264,690,416)});
-  lane('directory',routing,()=>{floor(0,264,174,416)});
-  lane('nextzone',every,()=>{floor(450,0,690,246);baseWord('ZONE V2',467,12,34)});
-  lane('oldzone',transfer,()=>{floor(192,0,432,246);baseWord('ZONE V1',209,12,34)});
-  lane('clients',every,()=>{floor(0,0,174,246);baseWord('CLIENT',14,12,30)});
+  // 구역은 뒤에서 앞으로 쌓는다. en-* 는 등장 차례를 잡는 이름이다(enter.js).
+  lane('storage en-floor',transfer,()=>{floor(192,264,690,416)});
+  lane('directory en-floor',routing,()=>{floor(0,264,174,416)});
+  lane('nextzone en-floor',every,()=>{floor(450,0,690,246);baseWord('ZONE V2',467,12,34)});
+  lane('oldzone en-floor',transfer,()=>{floor(192,0,432,246);baseWord('ZONE V1',209,12,34)});
+  lane('clients en-floor',every,()=>{floor(0,0,174,246);baseWord('CLIENT',14,12,30)});
 
   // 캐릭터 서버가 입장할 존을 알려 주면 클라이언트가 그 존에 직접 접속한다.
-  lane('directory lookup',routing,()=>{
+  lane('directory lookup en-wire',routing,()=>{
     link(routing,43,246,133,264);
     [-29,-12,12,29].forEach((k,i)=>{
       const p=[[87+k,200],[87+k,232],[87+k*.74,241],[87+k*.74,308]];
@@ -35,7 +35,7 @@
       via(87+k,200);
     });
   });
-  lane('to-game',every,()=>{
+  lane('to-game en-wire',every,()=>{
     link(every,174,48,192,85);link(every,432,48,450,85);
     line([[196,65],[429,65]],'stroke="#0b1625" stroke-width="23"');
     [0,1,2].forEach(i=>{
@@ -47,7 +47,7 @@
     raw('<g transform="translate('+xy(430,65)+') rotate(-19.1)" class="direct-mark"><path d="M-14 -11 0 0-14 11M0-11 14 0 0 11" stroke="#0b1625" stroke-width="9" stroke-linejoin="round" fill="none"/><path d="M-14-11 0 0 -14 11M0 -11 14 0 0 11" stroke="#a6e1ff" stroke-width="4.6" stroke-linejoin="round" fill="none"/></g>');
   });
   // 두 존 모두 한 DB에 연결한다.
-  lane('storage data-links',transfer,()=>{
+  lane('storage data-links en-wire',transfer,()=>{
     link(transfer,286,246,333,264);
     link(transfer,548,246,600,264);
     [-12,0,12].forEach((k,i)=>{
@@ -55,29 +55,29 @@
       trace([[309,375+k*.8],[333,399+k*.8],[537+k,399+k*.8],[574+k,362+k*.8],[574+k,194]],i+4,159);
     });
   });
-  lane('join',transfer,()=>{
+  lane('join en-wire',transfer,()=>{
     link(transfer,432,127,450,173);
     for(let j=0;j<3;j++) trace([[363,137+j*13],[518,137+j*13]],j+2,139);
   });
-  lane('storage',transfer,()=>{
+  lane('storage en-chip',transfer,()=>{
     chip(289,350,42,3);
     for (let d of [-14,0,14])pin(331,350+d-2,9,4);
   });
-  lane('directory',routing,()=>chip(87,352,43,3));
-  lane('nextzone',every,()=>chip(570,152,61,1));
-  lane('oldzone',transfer,()=>chip(312,152,61,1));
+  lane('directory en-chip',routing,()=>chip(87,352,43,3));
+  lane('nextzone en-chip',every,()=>chip(570,152,61,1));
+  lane('oldzone en-chip',transfer,()=>chip(312,152,61,1));
   raw('<g class="ru-power" transform="translate('+xy(312,152,20)+') scale(1 .61)" stroke="#74777f" stroke-width="5.1" stroke-linecap="round" fill="none"><path d="M-10 -15a18 18 0 1 0 20 0M0-22V-3"/></g>');
   lane('clients',every,()=>{
     const seats=far(Array.from({length:5},(_,i)=>[0,1,2,3].map(j=>[35+26*i,111+24*j,i,j])).flat());
     for(const [u,v,i,j] of seats){
-      if(i===4&&j===0)group('class="one-user"',()=>prism(u-8,v-8,16,16,0,20,['#ade3ff','#3a90c4','#64bbf3']));
-      else pawn(u,v,1.38);
+      if(i===4&&j===0)group('class="one-user en-seat"',()=>prism(u-8,v-8,16,16,0,20,['#ade3ff','#3a90c4','#64bbf3']));
+      else group('class="en-seat"',()=>pawn(u,v,1.38));
     }
   });
 
   // 초록색 자물쇠는 전사의 저장 권한을 나타낸다.
   const actor=(name,ref,u,v,s)=>{
-    raw('<g transform="translate('+xy(u,v,21)+') scale('+s+')"><g class="ru-actor '+name+'"><use href="#ru-'+ref+'"/></g></g>');
+    raw('<g class="en-actor" transform="translate('+xy(u,v,21)+') scale('+s+')"><g class="ru-actor '+name+'"><use href="#ru-'+ref+'"/></g></g>');
   };
   actor('ru-healer','heal-f',570,152,1.15);
   actor('ru-warrior','war-r',312,152,1.16);

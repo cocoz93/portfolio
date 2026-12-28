@@ -87,7 +87,7 @@ function enter(){
    판의 hidden 을 보는 아래 MutationObserver 에는 안 얹는다: 그쪽은 tabs.js 가 hidden 을
    내리는 순간 따로 한 번 더 돌아서, 얹으면 같은 애니가 두 번 시작한다. */
 /* ── 탭 진입은 '장전' 만 한다 ──
-   판은 1-2 맨 아래 결과 판이라(2026-10-27 · 그 전엔 1-1 구조도 아래 · 12-18 부터 2D MMO 의 따로 선 보기) 탭에 들어온 순간 화면 밖이었다.
+   판은 1-2 맨 아래 결과 판이라(2026-10-27 · 그 전엔 1-1 구조도 아래 · 12-18 2D MMO 의 따로 선 보기 · 12-29 부터 2D MMO 소개 아래) 탭에 들어온 순간 화면 밖이었다.
    그때 재생·진입 애니를 걸면 영상 둘이 안 보이는 데서 디코딩하며 위 병목 지도 전환 애니와 겹치고,
    진입 애니는 내려왔을 땐 이미 끝나 있다. 그래서 탭 진입은 '장전' 만 하고, 판이 화면에 걸리는 순간
    (threshold 0 — 첫 줄이 들어오자마자) 재생과 진입을 같이 건다.
@@ -119,4 +119,17 @@ vids.forEach(function(v){ v.addEventListener("click",function(){ if(v.paused) ki
    그때의 paint() 는 __crenderPlay 를 아직 못 찾는다 — wave.js 가 같은 이유로 스스로 한 번
    재생하는 것과 같은 자리다. */
 if(!pane.hidden) window.__crenderPlay();
+
+/* 내려가는 단추(12-29) — 이 판이 아직 화면 아래쪽에 있을 때만 켠다. 자리는 본문 가운데(왼쪽 목차를 뺀 폭)다 */
+var intro=document.getElementById("p-intro"), dn=document.getElementById("mm-dn"), go=dn.querySelector("button");
+function cue(){
+  var on=!intro.hidden && pane.getBoundingClientRect().top>innerHeight*.72;
+  dn.classList.toggle("on",on);
+  if(on){ var r=intro.getBoundingClientRect(); go.style.left=(r.left+r.width/2)+"px"; }
+}
+go.addEventListener("click",function(){ pane.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"}); });
+addEventListener("scroll",cue,{passive:true});
+new ResizeObserver(cue).observe(intro);   /* 창 크기와 판 여닫기를 함께 받는다 — 숨으면 폭이 0 이 된다 */
+addEventListener("resize",cue);
+cue();
 })();

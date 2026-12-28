@@ -52,6 +52,22 @@
      폭 1600 · 1500 · 1400 에서 834 · 789 · 744). 판 높이 = 액자 높이 + 177(위 여백 10 + 제목 30·70·22 + 꼬리줄 29 + 아래 16)이
      화면 높이를 안 넘는 폭 = (100vh − 177 − 114) ÷ .45 — 1920×940 에서 1,442px(콘솔 글씨도 1할 작아진다).
      하한 1400 은 위 10-29 주석의 그 값(그 밑은 머리줄 「문자로 그린다」가 접힌다) — 그보다 낮은 화면(노트북 730)은 줄이지 않고 스크롤을 둔다. */
+/* 12-29 2D MMO 소개 아래로 이었다 — 넓은 화면에서는 소개가 첫 화면을 다 채우고 이 판은 그 밑에서 시작한다(소개가 짧은 창에서 제목만 걸쳐 보이지 않게).
+   내려가는 단추는 AI 맵 화면의 #dn(ai-content.css)과 같은 꼴이고, 무엇이 있는지 이름을 붙였다. 움직임(aicDown)도 거기 것을 쓴다. */
+.mm-dn{display:none}
+@media (min-width:1280px){
+  #p-intro:not([hidden]){min-height:calc(100dvh - var(--nav-h) - 24px)}
+  #p-crender{margin-top:28px}
+  .mm-dn{display:block; position:fixed; z-index:8; left:0; right:0; bottom:0; height:96px; pointer-events:none; background:linear-gradient(rgba(13,18,32,0),rgba(13,18,32,.86) 70%);
+    opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s}
+  .mm-dn.on{opacity:1; visibility:visible}
+  .mm-dn button{all:unset; box-sizing:border-box; position:absolute; bottom:12px; transform:translateX(-50%); height:44px; padding:0 18px 0 14px; display:flex; align-items:center; gap:8px; overflow:hidden;
+    border:1px solid #4b8fc4; border-radius:22px; background:#12253df2; cursor:pointer; pointer-events:auto; color:#d5ecff; font:700 15px/1 var(--sans); letter-spacing:-.03em}
+  .mm-dn button:hover{background:#1c3d62; border-color:#80d2ff}
+  .mm-dn button:focus-visible{outline:2px solid #80d2ff; outline-offset:3px}
+  .mm-dn svg{width:24px; height:24px; color:#8fd8ff; animation:aicDown 1.5s cubic-bezier(.45,0,.4,1) infinite}
+}
+@media (prefers-reduced-motion:reduce){ .mm-dn svg{animation:none} }
 @media (min-width:1280px){
   #p-crender{padding-bottom:16px}
   #p-crender>.cr-title, #p-crender .cr-frame, #p-crender .cr-footclip{

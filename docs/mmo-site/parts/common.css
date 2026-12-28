@@ -142,12 +142,10 @@ html{scroll-padding-top:var(--nav-h)}
   .chapter:hover{color:white}
   .chapter[aria-current]{color:#91d6ff;font-weight:730;background:linear-gradient(95deg,#224566,#19304b)}
   .chapter[aria-current]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:3px;background:#72c6ff}
-  #mm-intro .mm-live{background:#162d46;color:#a2d9ff;border-color:#41729b}
 }
 @media(min-width:1280px) and (prefers-reduced-motion:no-preference){
   .tabrow.slide::after{transition:transform .24s ease, width .24s ease}
 }
-@media(max-width:1279px){#mm-intro .mm-live{display:none}}
 /* 하위 탭 — 상위 탭(MMO 서버) 안에서만 뜬다. 이 둘은 나란한 선택지가 아니라 순서다:
    만들었다(전체 구조) → 재서 고쳤다(병목 개선).
    두 층은 같은 말을 쓴다: '화면 끝까지 가는 가로선 한 줄 + 켜진 항목 아래만 파랗게'.

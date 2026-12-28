@@ -8,7 +8,7 @@
 | 갈래 | 조각 |
 |---|---|
 | **서버** — 설계 탭 + 병목 탭 + 핵심 최적화(병목 탭 아래 판) + 무점검 업데이트 | `common.css` `bneck.css` `bneck-tail.css` `optimization.css` `panel-build.html` `panel-bneck.html` `panel-optimization.html` `scene.js` `wave.js` `bneck.js` `optimization.js` `panel-rollout.html` `rollout.js` `rollout.css` |
-| **클라** — 2D MMO 「실서버 화면」 = 실행 화면 녹화(옛 클라이언트 2-1 · 12-18 까지 1-2 맨 아래) | `client.css` `panel-client.html` `client-render.js` |
+| **클라** — 2D MMO 소개 아래 「실서버 화면」 = 실행 화면 녹화(옛 클라이언트 2-1 · 12-18 까지 1-2 맨 아래) | `client.css` `panel-client.html` `client-render.js` |
 | **공통** — 단독 작업만 | 셸 `mmo.src.html` · `tabs.js` · 상단 탭과 왼쪽 목차(`common.css` 의 1280 블록) |
 | **MO 서버** — 상위 탭 「MO 게임」(12-18 전 이름 「MO」 · NOX · 슈팅 · 12-03 두 탭을 합침) | `mo.css` `panel-mo.html` `mo.js` `mo-player.js` `mo-tech.js` |
 | **소개 판** — MMORPG 첫 하위 탭(목록 · 그림 · 카드) + 슈팅 서버 판 마크업 + MO 게임 소개 판 짜임(`intro.css` 끝 블록) | `intro.css` `intro.js` `panel-intro.html` `panel-shooter.html` |
@@ -57,7 +57,7 @@ MMORPG 첫 화면이 소개가 되면서 `#p-build` 는 **숨은 채 로드된�
 포폴 홈 정지 컷을 뽑는 `docs/home/sync-scene.ps1` 도 그래서 `#build` 로 연다.
 
 상단 탭은 프로젝트 · MMORPG · MO · AI 파이프라인 · 프로토타입 순서로 고정한다. 1280px 이상에서는 프로젝트 첫 화면을 제외하고 왼쪽에 목차를 둔다(목차 맨 위의 상단 탭 이름은 상단 파란 밑줄과 같은 말이라 12-18 에 뺐다). 상단 탭은 파란 밑줄로, 왼쪽 목차는 파란 배경과 왼쪽 세로선으로 선택을 표시한다. 목차 제목은 고정하고 하위 항목만 누를 수 있다. 좁은 화면의 탭과 이름이 다르면 탭의 `data-chapter`에 목차 문구를 둔다.
-MMORPG는 게임 소개(2D MMO · 3D MMO)와 서버(전체 구조 · 병목 지도 · 핵심 최적화 · 무점검 업데이트) 두 묶음을 펼친다. 실서버 화면은 2D MMO에서 연다. 수치는 2D MMO의 측정값이다. 좁은 화면에서는 `#mmosel`로 묶음을 고르고, `#subtabs`에는 그 묶음의 단추(`data-in` = 묶음의 `data-mmo`)만 보인다.
+MMORPG는 게임 소개(2D MMO · 3D MMO)와 서버(전체 구조 · 병목 지도 · 핵심 최적화 · 무점검 업데이트) 두 묶음을 펼친다. 실서버 화면은 2D MMO 소개 바로 아래에 이어진다(12-29). 수치는 2D MMO의 측정값이다. 좁은 화면에서는 `#mmosel`로 묶음을 고르고, `#subtabs`에는 그 묶음의 단추(`data-in` = 묶음의 `data-mmo`)만 보인다.
 두 묶음 모두 `top="mmo"`를 쓰며 3D 게임 소개는 `sub="projecth"`로 기존 `#projecth` 주소를 유지한다.
 스크롤 위치와 목차의 높이는 상단 탭 한 줄의 높이인 `--nav-h`를 기준으로 계산한다.
 `tabs.js`의 `addGroup`이 원래 단추를 읽어 목차를 구성하고 `syncChapters`가 선택 항목의 `aria-current`를 맞춘다.
@@ -65,9 +65,10 @@ AI 파이프라인(`panel-ai.html` · `ai.css`)의 왼쪽 목차는 파이프라
 무점검 업데이트(`#rollout`)는 `panel-rollout.html`, `rollout.css`, `rollout.js`에서 관리한다. 두 그림의 투영과 회로는 `circuit-board.js`가 그린다. 128명 시험 수치는 MMO_Zone의 `Tools/Rollout/LIVE_PLAN.md`에 기록된 단일 PC 결과다.
 
 MMO 성능 공정의 입체 그림과 단계 넘기기는 `ai-mmo.js`, 색과 짜임은 `ai-mmo.css`(접두어 `.amc-*`)가 맡는다. 단계 글과 실측 회차는 `panel-ai.html`의 `.amc-step` · `.amc-res`에 있다. `data-on`은 켜지는 단계, `data-show`는 그 단계에만 보이는 것이다. 개선에 들어올 때마다 다음 소스 파일이 솟고, 개선 다음은 실측으로 돌아간다. 그림 비율(1.8167)은 `ai-mmo.css`에도 적혀 있어 구역 크기를 바꾸면 함께 고친다.
-서버의 병목 지도와 핵심 최적화는 `sections`에서 하나씩 만들고 `data-bn`으로 판을 바꾼다. 좁은 화면은 병목 개선 탭에 두 판을 이어 둔다. 실서버 화면은 `sub="crender"`(주소 `#crender`)인 따로 선 보기다.
+무점검 업데이트 · MO 전체 구조(NOX · 슈팅) · NOX 병목 개선 · AI 성능 최적화 · AI 구현 및 검증은 들어올 때마다 바닥 → 회로 → 서버 → 이름표 차례로 선다. 차례와 시간은 `enter.js`의 표 하나에 있고, 블록 높이가 값인 NOX 병목 개선만 `mo.js`의 `play`가 맡는다.
+서버의 병목 지도와 핵심 최적화는 `sections`에서 하나씩 만들고 `data-bn`으로 판을 바꾼다. 좁은 화면은 병목 개선 탭에 두 판을 이어 둔다. 실서버 화면(`#p-crender`)은 2D MMO 소개(`#p-intro`)와 함께 열리고, 옛 주소 `#crender`는 그 자리까지 내려 준다(12-29 — 그 전엔 따로 선 보기였다).
 MO는 게임 소개(NOX · 슈팅)와 서버(전체 구조 · NOX 병목 개선)로 나뉜다. 프로토타입은 게임 소개(전체 영상 · 인디게임)와 아트 R&D(FPS · 2D Belt)로 나뉜다. 첫 화면은 전체 영상(`#development` · 판 `#dev-overview` · 영상과 그림 `media/overview-loop/` · 규칙은 `development.css` 끝 · 재생은 `development.js` 끝)이다. 소개는 큰 화면 하나에 아홉 편을 차례로 틀고 아래 그림 줄에서 고른다. 게임을 더하면 이 줄에도 이름 · 기획 한 줄 · 5초 안팎 영상 · 첫 그림을 같이 넣는다.
-R&D 는 두 화면이다(12-27) — FPS(`#fps` · `#dev-fps`)와 벨트스크롤(`#belt` · `#dev-belt`). 왼쪽 목차는 `game` 값으로 둘 중 한 항목만 강조한다. 좁은 화면에서는 `#devsub`의 R&D 한 줄로 묶고(`data-with="fps"`), 제목 옆 단추(`.sv-sw` · `data-to`)로 바꾼다. 벨트스크롤은 영상 판(`.bb-theatre`)의 공용 재생 코드를 쓰되 분위기 칸 넷(`.bw-sc`)을 `development.js` 가 영상 안 재생 줄로 옮긴다. 공개 배포에는 영상과 포스터만 넣는다. 배경 재료에 Poly Haven(CC0) 모델이 있어 「모델 파일 없이」라고 쓰지 않는다.
+R&D 는 두 화면이다(12-27) — FPS(`#fps` · `#dev-fps`)와 벨트스크롤(`#belt` · `#dev-belt`). 왼쪽 목차는 `game` 값으로 둘 중 한 항목만 강조한다. 좁은 화면에서도 `#devsub`에 FPS와 2D Belt를 따로 둔다(12-29 — 그 전엔 R&D 한 줄로 묶고 제목 옆 단추로 바꿨다). 벨트스크롤은 영상 판(`.bb-theatre`)의 공용 재생 코드를 쓰되 분위기 칸 넷(`.bw-sc`)을 `development.js` 가 영상 안 재생 줄로 옮긴다. 공개 배포에는 영상과 포스터만 넣는다. 배경 재료에 Poly Haven(CC0) 모델이 있어 「모델 파일 없이」라고 쓰지 않는다.
 인디게임(`#indie` · 판 `#dev-indie`)은 게임 다섯을 한 줄에 셋씩 같이 튼다. 칸의 영상은 소개 영상에서 플레이 구간만 잘라 소리 없이 줄인 `media/indie-loop/`이고, 누르면 소개 영상 전체(`data-full`)가 네모 창으로 뜬다. 창 밖 · ✕ · Esc 로 닫는다. 게임별 주소(`#burrowbound` · `#snow-derby` · `#over-the-fence` · `#wintergame` · `#zoo-break` = 칸의 `data-key`)는 홈과 히스토리에서 걸어 둔 것이라 살려 두었고, 열면 그 게임 창이 바로 뜬다.
 FPS는 media/fps-rnd의 fps.mp4 한 편으로 시작한다. 네 편 비교를 누르면 sub, zen, toy, bot을 함께 재생한다. 구간 버튼의 data-sec는 합본의 시작 시각이다. 전환은 development.js, 배치는 fps.css에서 맡는다. 영상을 바꾸면 해당 파일의 ?v= 값도 갱신한다. 지하철 걸음은 100STYLE(CC BY 4.0)을 편집했으므로 출처를 유지한다.
 MO는 화면 폭과 관계없이 `paintMo`가 `moPage`에 맞는 본문 하나만 연다. 보기를 추가할 때는 `#mosub`의 단추와 `moPages` 표를 함께 고친다(주소는 표에서 저절로 열린다).

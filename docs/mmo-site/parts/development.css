@@ -115,11 +115,9 @@
 @media(min-width:1280px){.chapter-list[data-project=development] h3 button{position:relative;width:calc(100% - 18px);margin-inline:9px;padding-left:calc(var(--chapter-inset) - 9px);border-radius:7px}}
 @media(max-width:780px){.fq-three .fq-g{grid-template-columns:1fr;max-width:none}}
 
-/* R&D 두 화면(FPS · 벨트스크롤)의 제목 줄 — 제목 옆 단추는 mo.css 의 .sv-sw */
-#devsub [data-with]{display:none}
+/* R&D 두 화면(FPS · 벨트스크롤)의 제목 줄 */
 #p-development .rd-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:clamp(12px,1.8vh,18px)}
 #p-development .rd-hd h1{margin:0;font:820 clamp(32px,2.7vw,46px)/1.1 var(--sans);letter-spacing:-.05em;color:#f1f5ff}
-#p-development .rd-hd .sv-sw button{font:700 15px/1.2 var(--sans)}   /* 영상 판의 단추 규칙(.bb-theatre button)이 글꼴을 되돌려 두 화면의 단추 크기가 달랐다 */
 #p-development .rd-hd>p{margin:0;font:620 clamp(15px,1.25vw,20px)/1.4 var(--sans);letter-spacing:-.03em;color:#c3cfdf;word-break:keep-all}
 /* 벨트스크롤 — 영상 폭 = 창 높이에서 상단 메뉴와 제목 줄을 뺀 만큼. */
 #p-development>.bw{max-width:min(1450px,max(640px,calc((100svh - var(--nav-h,78px) - 122px)*1.7778)));margin:0;padding-top:clamp(16px,2.4vh,30px)}

@@ -1,15 +1,15 @@
 (function(){
   /* 상단 탭으로 분류를 고른다. 넓은 화면에서는 프로젝트 첫 화면(work)을 제외하고 목차를 왼쪽에 둔다.
-     MMORPG는 2D MMO(intro · crender) · 3D MMO(projecth) · 서버(build · bneck · rollout) 세 묶음이고 기존 주소를 그대로 sub로 쓴다(12-18 · mmoGroups).
+     MMORPG는 2D MMO(intro) · 3D MMO(projecth) · 서버(build · bneck · rollout) 세 묶음이고 기존 주소를 그대로 sub로 쓴다(12-18 · mmoGroups).
      (옛 상위 mo(NOX 서버) · shooter(슈팅 서버)의 하위 줄은 각자 판 안에서 mo.js · intro.js 가 열었다 — 12-03 까지.)
      MO 도 같은 짜임이다(12-18) — NOX(mo) · 슈팅(shooter) · 서버(mo-tech · shooter-tech 전체 구조 · mo-bneck 병목 개선). 보기 이름이 곧 주소라 값 하나(moPage)로 든다.
      (12-03 ~ 12-18 은 프로젝트 · 보기 두 값이었고 전체 구조 · 병목 개선이 게임마다 있었다.
      12-07 녹스 구조 · 개선을 둘로 나눴다 — 사용자 「한번에 한페이지만 노출되게끔」)
-     1-2(bneck)는 판 둘이 같이 열린다 — 병목 지도(p-bneck) · 핵심 최적화(p-optimization). 결과(p-crender)는 12-18 에 2D MMO 로 떼어 냈다.
+     1-2(bneck)는 판 둘이 같이 열린다 — 병목 지도(p-bneck) · 핵심 최적화(p-optimization). 결과(p-crender)는 12-18 에 2D MMO 로 떼어 냈고, 12-29 부터 소개(p-intro) 바로 아래에 이어진다.
      (넓은 화면은 2026-11-20 부터 그중 하나만 보인다 — 아래 showBn)
      (옛 하위 optimization(1-3 핵심 최적화)은 2026-10-27 에 1-2 아래로 내렸다.)
      한때 상위 탭 'dummy'(클라이언트)와 그 아래 2-1~2-3 하위 줄이 따로 있었다. 지금은 2-1 실행 화면
-     녹화(p-crender)만 남았다(10-23~27 1-1 구조도 아래 → 12-18 까지 1-2 맨 아래 → 2D MMO 「실서버 화면」 보기).
+     녹화(p-crender)만 남았다(10-23~27 1-1 구조도 아래 → 12-18 까지 1-2 맨 아래 → 2D MMO 「실서버 화면」 보기 → 12-29 부터 2D MMO 소개 아래).
      패널은 전부 그대로 형제로 두고 보이기만 두 값의 조합으로 정한다 —
      패널을 그룹 div 로 감싸면 p-build.hidden 이 false 인 채 부모만 숨어서
      칩 애니(pBuild.hidden 검사)가 안 보이는 화면에서 계속 돈다. */
@@ -139,7 +139,7 @@
     chapters.append(group);
     groups.push({key,group,items});
   }
-  /* 좁은 화면의 프로젝트 단추를 그대로 연결해 실서버 화면에서도 2D MMO를 표시한다. */
+  /* 좁은 화면의 프로젝트 단추를 그대로 연결한다. */
   const gamesMMO=mmoGroups.filter(g=>g.button.dataset.mmo!=="build").map(g=>g.button);
   const serverMMO=mmoGroups.find(g=>g.button.dataset.mmo==="build");
   addGroup("mmo","게임 소개",gamesMMO);
@@ -158,9 +158,7 @@
       group.hidden=key!==top;
       if(group.hidden) continue;
       for(const {button,source,panel} of items){
-        /* 좁은 화면은 R&D로 묶지만 왼쪽 목차는 FPS와 2D Belt를 따로 표시한다. */
-        const on=key==="development" ? source.dataset.game===game
-          : source.classList.contains("act") && (!panel || panel===wrapEl.dataset.bn);
+        const on=source.classList.contains("act") && (!panel || panel===wrapEl.dataset.bn);
         if(on) button.setAttribute("aria-current","page");
         else button.removeAttribute("aria-current");
       }
@@ -239,7 +237,7 @@
     document.getElementById("p-build").hidden = !(top==="mmo" && sub==="build");
     document.getElementById("p-bneck").hidden = !(top==="mmo" && sub==="bneck");
     document.getElementById("p-optimization").hidden = !(top==="mmo" && sub==="bneck");   /* 1-2 아래 */
-    document.getElementById("p-crender").hidden = !(top==="mmo" && sub==="crender");
+    document.getElementById("p-crender").hidden = !(top==="mmo" && sub==="intro");   /* 2D MMO 소개 아래 */
     if(top==="mmo" && sub==="bneck") wrapEl.dataset.bn=bn;
     document.getElementById("p-intro").hidden = !(top==="mmo" && sub==="intro");
     paintMo();
@@ -249,7 +247,6 @@
     markParent(cases,"case");
     document.getElementById("p-development").hidden = (top!=="development");
     selectPage(games,"game",game);
-    markParent(games,"game");
     document.getElementById("p-work").hidden  = (top!=="work");   /* 히스토리(12-07 · 처음 이름 작업 현황) */
     syncChapters();
     alignTabs();   /* 활성 탭이 방금 바뀌었으니 하위 줄 들여쓰기도 그 탭에 맞춘다(12-03 판 여닫기 뒤로 옮김 — 넘침은 보이는 하위 줄로 잰다) */
@@ -270,9 +267,11 @@
        설계 씬이 있던 자리를 넘겨줘야 그 자리에 그대로 겹친 채 시작한다(위에서 숨기기 전에 재 뒀다) */
     if(top==="mmo" && sub==="bneck" && window.playBneckIntro) window.playBneckIntro(fromRect);
     /* 두 실행 녹화는 숨은 동안 멈춰 있다(화면에 없는 그림을 디코딩할 이유가 없다).
-       실서버 화면으로 들어올 때 장전해 두면, 판이 화면에 걸리는 순간
+       2D MMO 로 들어올 때 장전해 두면, 판이 화면에 걸리는 순간
        client-render.js 가 재생과 진입 애니를 건다. */
-    if(top==="mmo" && sub==="crender" && window.__crenderPlay) window.__crenderPlay();
+    if(top==="mmo" && sub==="intro" && window.__crenderPlay) window.__crenderPlay();
+    /* 무점검 업데이트 · MO 전체 구조 · NOX 병목 개선의 등장 — 지금 보이는 그림만 스스로 고른다(enter.js) */
+    if(window.__enterPlay) window.__enterPlay();
     syncHash();
   }
   function selectPage(buttons,key,value){
@@ -283,7 +282,7 @@
       document.getElementById(button.getAttribute("aria-controls")).hidden=!on;
     }
   }
-  /* 제목 옆 단추로 여는 화면(data-with)이면 하위 탭의 부모 줄도 켠다 — 맵 / 스킬 · R&D 의 벨트스크롤 */
+  /* 제목 옆 단추로 여는 화면(data-with)이면 하위 탭의 부모 줄도 켠다 — 맵 / 스킬 */
   function markParent(buttons,key){
     for(const b of buttons) if(b.dataset.with && b.classList.contains("act")){
       const m=buttons.find(c=>c.dataset[key]===b.dataset.with); m.classList.add("act"); m.setAttribute("aria-current","page");
@@ -304,8 +303,6 @@
   cases.forEach(button=>button.addEventListener("click",()=>{top="ai"; aiCase=button.dataset.case; paint();}));
   /* 맵 / 스킬 제목 옆 단추 — data-to = 하위 탭 data-case. 개요 화면의 줄 누르기는 ai-overview.js */
   document.querySelectorAll("#p-ai .sv-sw [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="ai"; aiCase=b.dataset.to; paint();}));
-  /* R&D 제목 옆 단추 — FPS · 벨트스크롤 */
-  document.querySelectorAll("#p-development .sv-sw [data-to]").forEach(b=>b.addEventListener("click",()=>{scrollTo(0,0); top="development"; game=b.dataset.to; paint();}));
   /* 묶음 · 보기 · 전체 구조 안의 NOX · 슈팅 단추 모두 제 data-mo 를 연다. */
   for(const button of [...moTops,...moSubs,...moSwitch]) button.addEventListener("click",function(){
     if(scrollY>0) scrollTo(0,0);
@@ -317,7 +314,7 @@
     if(location.hash==="#snowball-derby") history.replaceState(history.state, "", "#snow-derby");
     const h0=(location.hash||"").replace("#","");
     top="work"; sub="intro"; moPage="mo";   /* 주소 없음 = 프로젝트 */
-    let toOpt=false;
+    let toOpt=false, toLive=false;
     if(h0==="intro"||h0==="build"||h0==="bneck"||h0==="rollout"||h0==="projecth"){ top="mmo"; sub=h0; }
     /* 옛 1-3 컨텐츠 주소(#content)는 소개 판으로 — 11-17 에 소개와 합쳐졌다 */
     else if(h0==="content"){ top="mmo"; sub="intro"; }
@@ -339,12 +336,12 @@
     }
     /* #work와 옛 #misc(링크 모음 · 12-07 뺌)는 기본값인 첫 화면으로 간다. */
     /* 옛 클라이언트 탭 주소(#dummy · #crender · #csafe · #cload · #cenv)는 노션 등에 걸려 있을 수 있어
-       전부 2D MMO 의 실서버 화면(실행 화면 녹화)으로 연다. #csafe·#cload·#cenv 는 뺀 자리였다 */
-    else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="crender"; }
-    const target=toOpt ? "p-optimization" : undefined;
-    paint(target);
-    /* 좁은 화면은 병목 개선의 두 판을 이어 붙이므로 글꼴과 그림이 올라온 뒤 해당 위치로 이동한다. */
-    if(target && !SPLIT.matches){
+       전부 2D MMO 를 열고 그 아래 실서버 화면(실행 화면 녹화)까지 내려 준다. #csafe·#cload·#cenv 는 뺀 자리였다 */
+    else if(h0==="dummy"||h0==="crender"||h0==="csafe"||h0==="cload"||h0==="cenv"){ top="mmo"; sub="intro"; toLive=true; }
+    const target=toOpt ? "p-optimization" : toLive ? "p-crender" : undefined;
+    paint(toOpt ? target : undefined);
+    /* 좁은 화면은 병목 개선의 두 판을 이어 붙이고 실서버 화면은 폭과 관계없이 소개 아래에 있으므로, 글꼴과 그림이 올라온 뒤 해당 위치로 이동한다. */
+    if(target && (toLive || !SPLIT.matches)){
       const scrollToTarget=()=>document.getElementById(target).scrollIntoView({block:"start"});
       if(document.readyState==="complete") scrollToTarget();
       else addEventListener("load", scrollToTarget, {once:true});

@@ -1,5 +1,5 @@
 <section class="panel" id="p-development" role="tabpanel" aria-label="프로토타입" hidden>
-<div class="subtabs" id="devsub"><nav class="subnav" aria-label="프로토타입"><button class="subtab act" type="button" data-game="development" data-chapter="전체 영상" aria-controls="dev-overview" aria-current="page">소개</button><button class="subtab" type="button" data-game="indie" aria-controls="dev-indie">인디게임</button><button class="subtab" type="button" data-game="fps" data-chapter="FPS" aria-controls="dev-fps" lang="en">R&amp;D</button><button class="subtab" type="button" data-game="belt" data-chapter="2D Belt" data-with="fps" aria-controls="dev-belt">벨트스크롤</button></nav></div>
+<div class="subtabs" id="devsub"><nav class="subnav" aria-label="프로토타입"><button class="subtab act" type="button" data-game="development" data-chapter="전체 영상" aria-controls="dev-overview" aria-current="page">소개</button><button class="subtab" type="button" data-game="indie" aria-controls="dev-indie">인디게임</button><button class="subtab" type="button" data-game="fps" data-chapter="FPS" aria-controls="dev-fps" lang="en">FPS</button><button class="subtab" type="button" data-game="belt" data-chapter="2D Belt" aria-controls="dev-belt" lang="en">2D Belt</button></nav></div>
 <!-- 소개(12-25) — 큰 화면 하나에 열 편(인디게임 다섯 · R&D 다섯)을 차례로 틀고, 아래 그림 줄에서 고른다. 큰 화면은 누르지 않는다 — 자세히 보기는 왼쪽 「인디게임」 · 「R&D」에서.
      영상은 게임마다 5초 안팎으로 잘라 소리를 뺀 것(media/overview-loop). 바꾸면 ?v=(md5 앞 10자리)도 고친다 -->
 <section id="dev-overview" aria-label="프로토타입 소개">
@@ -41,7 +41,7 @@
 <!-- R&D 는 두 화면(FPS · 벨트스크롤)이고 제목 옆 단추로 바꾼다(12-27 · AI 탭의 맵 / 스킬과 같은 방식) -->
 <!-- R&D · FPS(12-24) — 사격 영상의 그림체 네 가지를 이어 보거나 한 화면에서 비교한다. 걸음 동작 출처 줄은 라이선스 조건이라 빼지 말 것 -->
 <section id="dev-fps" class="bb-theatre bw" data-duration="16" hidden aria-label="코드로 그린 FPS">
-<header class="rd-hd"><h1 lang="en">R&amp;D</h1><div class="sv-sw" role="group" aria-label="화면 선택"><button type="button" data-to="fps" aria-pressed="true">FPS</button><button type="button" data-to="belt" aria-pressed="false">벨트스크롤</button></div><p>모델 파일 없이 코드로 그린 네 가지 그림체</p>
+<header class="rd-hd"><h1 lang="en">R&amp;D</h1><p>모델 파일 없이 코드로 그린 네 가지 그림체</p>
   <button type="button" id="fps-layout" aria-pressed="false" aria-controls="fps-player fps-grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg><span>네 편 비교</span></button>
 </header>
 <div class="bb-player" id="fps-player"><video id="fps-film" width="1280" height="720" preload="none" controls playsinline muted loop data-silent poster="media/fps-rnd/fps.webp?v=5a64196b61" src="media/fps-rnd/fps.mp4?v=eb06d7896f" aria-label="실사풍, 애니풍, 장난감풍, 만화풍 사격 장면, 무음"></video></div>
@@ -59,8 +59,7 @@
 </section>
 <!-- R&D · 벨트스크롤(12-27) — 영상 하나를 크게 튼다. 분위기 넷은 영상 안 재생 줄에 둔다(칸 = 그 분위기의 재생 막대 · data-sec = 영상 초). -->
 <article id="dev-belt" class="bb-theatre bw" data-duration="28.833" hidden aria-label="벨트스크롤 싸움 영상">
-<header class="rd-hd"><h1 lang="en">R&amp;D</h1><div class="sv-sw" role="group" aria-label="화면 선택"><button type="button" data-to="fps" aria-pressed="false">FPS</button><button type="button" data-to="belt" aria-pressed="true">벨트스크롤</button></div><p>같은 싸움을 빛과 적만 바꿔 네 가지 분위기로</p>
-</header>
+<header class="rd-hd"><h1 lang="en">R&amp;D</h1></header>
 <div class="bb-player"><video id="belt-film" width="1600" height="900" preload="none" controls playsinline muted data-silent poster="media/belt/poster.webp?v=15a13d0c0f" aria-label="벨트스크롤 싸움 영상, 무음" src="media/belt/belt.mp4?v=0331c6437d"></video></div>
 <nav class="bw-sc" aria-label="분위기 선택"><button type="button" data-sec="0"><b>노을</b><i></i></button><button type="button" data-sec="7.4"><b>밤</b><i></i></button><button type="button" data-sec="14.4"><b>새벽</b><i></i></button><button type="button" data-sec="21.4"><b>낮</b><i></i></button></nav>
 </article>

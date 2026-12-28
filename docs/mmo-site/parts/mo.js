@@ -105,13 +105,13 @@
     b.onclick = n.onclick = () => go(i);
     strip.insertBefore(b, tag); nums.append(n);
   });
-  function ring(pct) {
+  function ring(pct, whole) {
     const N = 40, k = Math.round(pct / 100 * N), p = (r, a) => { const t = (a - 90) * Math.PI / 180; return (90 + r * Math.cos(t)).toFixed(2) + ' ' + (90 + r * Math.sin(t)).toFixed(2); };
     let h = '<svg class="bx-ring" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="79" fill="none" stroke="#3a4863" stroke-width="1.2"/><circle cx="90" cy="90" r="53" fill="none" stroke="#2a3650"/>';
     for (let i = 0; i < N; i++) h += `<path d="M${p(66, i * 9 + 1.7)} A66 66 0 0 1 ${p(66, i * 9 + 7.3)}" fill="none" stroke="${i < k ? '#46b1ff' : '#2e3b56'}" stroke-width="17"/>`;
     const a = (k * 9 - 90) * Math.PI / 180;
     h += `<line x1="${90 + 53 * Math.cos(a)}" y1="${90 + 53 * Math.sin(a)}" x2="${90 + 79 * Math.cos(a)}" y2="${90 + 79 * Math.sin(a)}" stroke="#e8eef7" stroke-width="1.6"/>`;
-    return h + `<text x="90" y="99" text-anchor="middle" style="fill:#46b1ff;font:800 27px var(--sans);letter-spacing:-.03em">−${pct >= 50 ? Math.round(pct) : f(pct)}%</text></svg>`;
+    return h + `<text x="90" y="99" text-anchor="middle" style="fill:#46b1ff;font:800 27px var(--sans);letter-spacing:-.03em">−${whole || pct >= 50 ? Math.round(pct) : f(pct)}%</text></svg>`;
   }
 
   /* 표 — 한 줄에 한 차수. 처음 줄을 누르면 전체 결과 */
@@ -129,7 +129,7 @@
   const sw = [...root.querySelectorAll('.mbk-sw button')];
   sw.forEach(b => { b.onclick = () => { view.classList.toggle('tab', b.dataset.view === 'tab'); sw.forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
 
-  let now = -1, shown = bars(D[0]), raf = 0;
+  let now = -1, shown = bars(D[0]), raf = 0, cur;
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   function go(i) {
     if (i < 0 || i > LAST || i === now) return;
@@ -150,6 +150,7 @@
     small.textContent = all ? '처음 192방 · 2026.11.18 측정' : d.roomNote || (d.rooms ? `${i}차 뒤 다시 잰 한계` : `${measured(i) ? measured(i) + '차 뒤에' : '처음'} 잰 값 · ${i}차 뒤에는 안 쟀다`);
     /* 카드 */
     const [x, y] = d.busy && !all ? d.busy : [from.tick, d.tick];
+    cur = { h, b, cut, hit, r0, r1, x, y };
     q('.bx-rw').innerHTML = ring((1 - y / x) * 100);
     q('.bx-st').textContent = all ? '1차 ~ 7차' : i + '차';
     q('.bx-nm').textContent = all ? '7번 고친 결과' : d.name;
@@ -173,6 +174,44 @@
     tag.style.cssText = `--h:1;--x:${cx.toFixed(1)}%;--tx:${i === 0 ? '0' : i === LAST ? '-78%' : '-50%'}`;
     tag.innerHTML = all ? '틱 합 <b>288.4 → 117.5</b>' : `틱 합 <b>${f(d.tick)}</b>`;
   }
+  /* 등장(12-29) — 고치기 전 값만큼 블록이 솟은 뒤 지금 값으로 내려앉는다. 방 칸 · 방 수 · 줄어든 비율도 같은 박자로 센다.
+     고른 차수는 그대로 두고 그 차수를 다시 보여 준다. 도중에 다른 차수를 누르면 go 가 끊고 바로 그 값으로 간다. */
+  const UP = 640, DOWN = 720, ease = v => 1 - Math.pow(1 - Math.min(1, Math.max(0, v)), 3);
+  function play() {
+    if (still.matches || !root.getClientRects().length) return;
+    const k0 = now; now = -1; go(k0); cancelAnimationFrame(raf);
+    const c = cur, on = tiles.map(t => t.classList.contains('on')), nw = tiles.map(t => t.classList.contains('new'));
+    const rooms = r => { big.innerHTML = (r > c.r0 ? `<i>+${r - c.r0}</i>` : '') + r; };
+    const card0 = p => { q('.bx-rw').innerHTML = ring((1 - c.y / c.x) * 100 * p, true); q('.bx-ba b').textContent = f(c.x + (c.y - c.x) * p); };
+    labs.forEach(l => l.classList.remove('hit', 'all'));
+    tiles.forEach(t => { t.style.transition = 'none'; t.classList.remove('on', 'new'); });
+    board.getBoundingClientRect();   /* 빈 칸을 한 번 그린 것으로 쳐야 채워지는 것이 보인다 */
+    tiles.forEach((t, i) => { t.style.transition = ''; if (on[i] && !nw[i]) { t.style.setProperty('--w', t.dataset.c * 28 + 'ms'); t.classList.add('on'); } });
+    [...strip.querySelectorAll('i')].forEach((e, k) => e.animate([{ transform: 'scaleY(0)', transformOrigin: '50% 100%' }, { transform: 'none', transformOrigin: '50% 100%' }], { duration: 360, delay: 120 + k * 45, easing: 'cubic-bezier(.22,.9,.3,1)', fill: 'backwards' }));
+    table.querySelectorAll('.tr b').forEach((e, k) => e.animate([{ width: 0 }, {}], { duration: 420, delay: k * 45, easing: 'cubic-bezier(.22,.9,.3,1)', fill: 'backwards' }));
+    const t0 = performance.now(); let fell = false;
+    const step = t => {
+      const ms = Math.max(0, t - t0);
+      if (ms < UP) {
+        shown = c.b.map((v, k) => v * ease((ms - k * 50) / (UP - 200)));
+        draw(shown, [0, 0, 0, 0, 0], [0, 1, 2, 3, 4]); card0(0); rooms(Math.round(c.r0 * ease(ms / UP)));
+        labs.forEach((l, k) => { l.querySelector('b').textContent = f(shown[k]); });
+      } else {
+        const p = ease((ms - UP) / DOWN);
+        if (!fell) { fell = true;
+          labs.forEach((l, k) => { l.classList.toggle('hit', c.hit.includes(k)); l.classList.toggle('all', now === 0); });
+          tiles.forEach((t, i) => { if (nw[i]) { t.style.setProperty('--w', (t.dataset.c - c.r0 / 16) * 35 + 'ms'); t.classList.add('on', 'new'); } });
+        }
+        shown = c.h.map((v, k) => c.b[k] + (v - c.b[k]) * p);
+        draw(shown, c.cut, c.hit); card0(p); rooms(Math.round(c.r0 + (c.r1 - c.r0) * p));
+        labs.forEach((l, k) => { l.querySelector('b').innerHTML = c.hit.includes(k) ? `<s>${f(c.b[k])}</s> ${f(shown[k])}` : f(shown[k]); });
+        if (p === 1) { q('.bx-rw').innerHTML = ring((1 - c.y / c.x) * 100); return; }
+      }
+      raf = requestAnimationFrame(step);
+    };
+    step(t0);
+  }
+  window.__mbkPlay = play;
   q('.bx-pg .p').onclick = () => go(now - 1);
   q('.bx-pg .n').onclick = () => go(now + 1);
   document.addEventListener('keydown', e => {

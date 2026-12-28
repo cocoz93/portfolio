@@ -1,33 +1,34 @@
 <!-- MMORPG의 3D MMO 게임 소개 — MyGit/ProjectH(언리얼 5.8 탑다운 3D MMORPG). 기존 상위 탭(12-01)의 판 제목 · 제작 표기와 주소를 유지한다.
      짜임은 「개발 중」 탭의 Burrow Bound 판(.bb-theatre · .bb-screening)을 다시 쓴다 — 영상 한 편 + 오른쪽 장면 카드. 재생 조작도
      development.js 가 같이 맡는다(그 파일의 선택자에 #p-projecth 를 더했다). 이 판만의 모양은 projecth.css.
-     영상 = media/projecth/projecth-reel.mp4(82.733초 · 1280×720 · 무음). 표지는 ProjectH/Saved/QA/Portfolio3D/edit 원본을 쓴다.
-     2초 표지 뒤 성기사 658장, 궁수 522장, 마법사 651장, 검사 591장을 30fps로 재생한다. -->
+     영상 = media/projecth/projecth-reel.mp4(80.733초 · 1280×720 · 무음).
+     맨 앞 2초의 성기사 원화 표지는 12-29 에 잘랐다(다시 압축하지 않음) — 게임 화면과 그림체가 달랐다. 표지 그림도 영상 0.9초 장면이다.
+     성기사 658장, 궁수 522장, 마법사 651장, 검사 591장을 30fps로 재생한다. -->
 <section class="panel" id="p-projecth" role="tabpanel" aria-label="3D MMORPG" hidden>
-<article id="ph-reel" class="bb-theatre" data-duration="82.733" aria-label="ProjectH 소개 영상">
+<article id="ph-reel" class="bb-theatre" data-duration="80.733" aria-label="ProjectH 소개 영상">
 <header><div class="bb-titleline"><h1>ProjectH</h1><span class="bb-byline" lang="en">UNREAL ENGINE 5.8</span></div>
 <p class="bb-intro">핵앤슬래시 3D MMORPG</p></header>
 <div class="bb-screening">
   <div class="bb-film-column">
-    <div class="bb-player"><video id="ph-film" width="1280" height="720" preload="none" controls playsinline muted data-silent poster="media/projecth/poster.webp?v=50981f1b34" aria-label="ProjectH 성기사·궁수·마법사·검사 스킬 소개 영상, 무음" src="media/projecth/projecth-reel.mp4?v=fcd24aa2e3"></video></div>
+    <div class="bb-player"><video id="ph-film" width="1280" height="720" preload="none" controls playsinline muted data-silent poster="media/projecth/poster.webp?v=50aaa9fbf0" aria-label="ProjectH 성기사·궁수·마법사·검사 스킬 소개 영상, 무음" src="media/projecth/projecth-reel.mp4?v=41a11b1e90"></video></div>
     <p class="ph-credit">캐릭터 모델·애니메이션 = Epic Games Paragon(무료) · 스킬 판정·연출 · 시험의 탑 · 서버는 직접 구현</p>
   </div>
   <nav class="bb-chapters" aria-label="직업 선택">
     <h2>직업 골라보기</h2>
-    <button type="button" data-sec="2.000">
-      <span class="bb-thumb"><img src="media/projecth/paladin.webp?v=d957b57a2a" loading="lazy" alt="" width="432" height="243"><time>0:02</time></span>
+    <button type="button" data-sec="0">
+      <span class="bb-thumb"><img src="media/projecth/paladin.webp?v=d957b57a2a" loading="lazy" alt="" width="432" height="243"><time>0:00</time></span>
       <span class="bb-card-copy"><strong>성기사</strong><small>스킬 일곱 · <span class="ph-keys">Q S D F E W V</span></small></span>
     </button>
-    <button type="button" data-sec="23.933">
-      <span class="bb-thumb"><img src="media/projecth/archer-salvo.webp?v=5469ee81af" loading="lazy" alt="" width="432" height="243"><time>0:23</time></span>
+    <button type="button" data-sec="21.933">
+      <span class="bb-thumb"><img src="media/projecth/archer-salvo.webp?v=5469ee81af" loading="lazy" alt="" width="432" height="243"><time>0:21</time></span>
       <span class="bb-card-copy"><strong>궁수</strong><small>스킬 여섯 · <span class="ph-keys">W D Space S Q R</span></small></span>
     </button>
-    <button type="button" data-sec="41.333">
-      <span class="bb-thumb"><img src="media/projecth/mage-black-hole.webp?v=2d6d6cfb87" loading="lazy" alt="" width="432" height="243"><time>0:41</time></span>
+    <button type="button" data-sec="39.333">
+      <span class="bb-thumb"><img src="media/projecth/mage-black-hole.webp?v=2d6d6cfb87" loading="lazy" alt="" width="432" height="243"><time>0:39</time></span>
       <span class="bb-card-copy"><strong>마법사</strong><small>스킬 다섯 · <span class="ph-keys">S E F D V</span></small></span>
     </button>
-    <button type="button" data-sec="63.033">
-      <span class="bb-thumb"><img src="media/projecth/swordsman-frost.webp?v=59b2d88153" loading="lazy" alt="" width="432" height="243"><time>1:03</time></span>
+    <button type="button" data-sec="61.033">
+      <span class="bb-thumb"><img src="media/projecth/swordsman-frost.webp?v=59b2d88153" loading="lazy" alt="" width="432" height="243"><time>1:01</time></span>
       <span class="bb-card-copy"><strong>검사</strong><small>기본 공격 → <span class="ph-keys">R A S W E V</span></small></span>
     </button>
   </nav>

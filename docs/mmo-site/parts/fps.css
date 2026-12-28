@@ -28,7 +28,6 @@
 @media(max-width:560px){
  #p-development #dev-fps .rd-hd{gap:10px 8px}
  #p-development #dev-fps .rd-hd h1{font-size:26px}
- #p-development #dev-fps .rd-hd .sv-sw button{font-size:13px;min-width:0;padding:8px 10px}
  #p-development #dev-fps .rd-hd>p{font-size:14px}
  #fps-player .bb-controls{height:51px;gap:5px;padding:0 5px}
  #fps-player .bw-sc{gap:6px}
@@ -42,7 +41,7 @@
  #fps-grid .fq-n svg{width:12px;height:12px}
  #dev-fps .fq-src{font-size:11px;word-break:keep-all}
 }
-@media(max-width:365px){#fps-layout svg{display:none}#p-development #dev-fps .rd-hd .sv-sw button{padding-inline:6px}}
+@media(max-width:365px){#fps-layout svg{display:none}}
 @media (max-width:560px) and (orientation:portrait) and (min-height:680px) and (max-aspect-ratio: 63/100) {
  #fps-player:not(:fullscreen) .bb-controls{display:grid;grid-template-columns:1fr 1fr;gap:2px 0;height:auto;padding:0 10px 11px}
  #fps-player:not(:fullscreen) .bb-btn{height:34px;width:34px}
@@ -65,7 +64,6 @@
  #p-development>#dev-fps:not([hidden]){max-width:min(100%,calc((100svh - var(--nav-h) - 121px)*1.77778 + 195px));display:grid;grid-template-columns:minmax(0,1fr) 179px;gap:0 16px;padding:0}
  #p-development #dev-fps .rd-hd{grid-area:1/2;align-content:center;align-items:flex-start;align-self:center;margin:0;gap:12px}
  #p-development #dev-fps .rd-hd h1{font-size:25px;width:100%}
- #p-development #dev-fps .rd-hd .sv-sw button{font-size:13px;min-width:0;padding:8px 12px}
  #p-development #dev-fps .rd-hd>p{order:2;font-size:14px}
  #fps-layout{order:3;margin:0;padding:7px 11px;font-size:13px}
  #fps-player,#fps-grid{grid-area:1/1;align-self:center}
