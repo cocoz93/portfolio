@@ -32,6 +32,8 @@
        사람 손 없이 다리 촬영 각본 모드(-MOBTake)로 찍었다(MO_Shooter Saved/MOB/vt_take.sh · vt_web.sh, 계획 web-video-takes-plan). 같은 이름 jpg 는 영상 첫 장면으로 바꿨다(영상이 시작될 때 그림이 안 튀게) —
        그래서 아래 사진 출처 줄(pf_*)은 걷기(이동 단추) · 순간이동 · 수류탄 사진에만 맞는다. 개요 · 사격 · 점프대는 두 판을 잘라 이었다(전환 효과 없음).
        수류탄은 세 판 다 폭발과 상대가 한 화면에 안 잡혀 사진 · 「영상 준비 중」 그대로다.
+       12-29 수류탄도 영상으로 바꿨다 — vt_gren_try1 의 1.75초부터 3초(맞는 상대는 안 나온다. 더 늘리면 시선이 딴 데로 돈다).
+       12-29 근접을 다시 찍었다 — 옛것은 난간에 막혀 제자리에서 뛰고, 키를 4초 누르고 있어 일곱 번 휘둘렀다. 새 각본 = -MOBTake=weapon:1:1;pitch:-8;seek:40:1700;rec;hold:1.5;seek:5:430;melee:0.5;hold:2.2 (봇 1 --push).
        사진 = 다리 판 자동 촬영 1920×1080(화면 메시지 끔 DisableAllScreenMessages · 움직임 흐림 끔 r.MotionBlurQuality 0)을 자르지 않고 1280×720 으로 줄였다.
        판 = MO_Shooter Client/Lyra/Saved/MOB/pf_shots.ps1(서버 --debug + 다리 하나, 전투 판만 봇 9).
        개요 pf_cb2_36(봇 9 · 자동 조준 판 36초) · 걷기 pf_cb2_48 · 사격 pf_cb2_hit_1(맞힌 순간 사진) · 대시 pf_ds_15(대시 직후 · 붉은 잔상) ·
@@ -86,8 +88,8 @@
           </article>
           <article class="gi-card gi-bare" hidden>   <!-- 02 전투 -->
             <div class="gi-sub" data-label="사격" data-img="media/sh-shoot.jpg" data-vid="media/sh-shoot.mp4" data-alt="사격 — 계단과 홀에서 상대를 쏘아 맞히고 쓰러뜨리는 영상"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v4H3z"/><path d="M6.5 10.5 5 19h4l1-5h3.5v-3.5"/></svg></div>
-            <div class="gi-sub" data-label="근접" data-img="media/sh-melee.jpg" data-vid="media/sh-melee.mp4" data-alt="근접 — 계단을 내려와 붙은 상대를 근접 공격 한 번에 쓰러뜨리는 영상" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><path d="M4 13 13 4"/><path d="M11 20 20 11"/></svg></div>
-            <div class="gi-sub" data-label="수류탄" data-img="media/sh-grenade.jpg" data-wip="영상 준비 중" data-alt="수류탄 — 홀 바닥에서 터진 수류탄 연기" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.4" rx="6.05" ry="6.6"/><path d="M9.25 9.14V6.06h5.5v3.08"/><path d="M14.75 6.83h2.2a1.76 1.76 0 0 1 1.76 1.76v5.17"/><circle cx="7.82" cy="3.75" r="1.76"/></svg></div>
+            <div class="gi-sub" data-label="근접" data-img="media/sh-melee.jpg?v=cf2ff487de" data-vid="media/sh-melee.mp4?v=d947c49719" data-alt="근접 — 계단을 내려오는 상대를 기다렸다가 근접 공격 한 번에 날려 보내는 영상" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><path d="M4 13 13 4"/><path d="M11 20 20 11"/></svg></div>
+            <div class="gi-sub" data-label="수류탄" data-img="media/sh-grenade.jpg?v=cbd126f9c8" data-vid="media/sh-grenade.mp4?v=470b9f0fdc" data-alt="수류탄 — 계단 위로 던진 수류탄이 터지는 영상" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.4" rx="6.05" ry="6.6"/><path d="M9.25 9.14V6.06h5.5v3.08"/><path d="M14.75 6.83h2.2a1.76 1.76 0 0 1 1.76 1.76v5.17"/><circle cx="7.82" cy="3.75" r="1.76"/></svg></div>
           </article>
         </div>
       </div>
