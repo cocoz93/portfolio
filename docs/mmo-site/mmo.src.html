@@ -36,13 +36,252 @@
 <!--#include work-film.css -->
 <!--#include fps.css -->
 </style>
-</head>
+<style id="three-sites">
+
+
+.triptych{--t-accent:#70c6ff;--t-text:#b9c8dd;--t-line:#35415a;display:inline-flex;gap:clamp(15px,1.65vw,27px);flex:0 0 auto;align-items:center;white-space:nowrap;font-family:var(--sans,Pret),sans-serif;letter-spacing:-.026em}
+.triptych a{display:inline-flex;align-items:center;position:relative;min-height:36px;color:var(--t-text);font:650 clamp(14px,1.05vw,16px)/1.3 var(--sans,Pret),sans-serif;letter-spacing:-.026em;white-space:nowrap;text-decoration:none;transition:color .15s ease}
+.triptych a[aria-current],.triptych a:hover,.triptych a:focus-visible{color:var(--t-accent)}
+.triptych a[aria-current]{font-weight:770}
+.triptych a[aria-current]::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:3px;bottom:2px;background:var(--t-accent)}
+.triptych a:focus-visible,.intro-ways a:focus-visible{outline:2px solid var(--t-accent,#65bfff);outline-offset:4px;border-radius:3px}
+.triptych::before{content:"";height:16px;width:1px;background:var(--t-line)}
+@media(max-width:1040px){
+ .triptych{gap:15px}
+ .triptych a{font-size:14px}
+}
+@media(max-width:700px){
+ .triptych{gap:14px}
+ .triptych::before{display:none}
+ .triptych a{font-size:13px;min-height:34px}
+}
+@media(max-width:380px){.triptych{gap:11px}.triptych a{font-size:12.5px}}
+@media(max-width:345px){.triptych{gap:9px}.triptych a{font-size:12px}}
+
+
+
+
+:root{--page-edge:max(clamp(28px,4vw,44px), (100% - 1516px) / 2)}
+@media(max-width:1060px){:root{--page-edge:18px}}
+@media(max-width:840px){:root{--page-edge:20px}}
+@media(max-width:520px){:root{--page-edge:clamp(10px,3.6vw,18px)}}
+
+.tabrow .triptych{--t-accent:var(--net,#6ac3ff);--t-text:#afc2da}
+.tabrow .tr-log{font-size:clamp(12px,.9vw,14px);font-weight:580;white-space:nowrap;margin-left:auto}
+@media(min-width:841px){
+ .tabrow{gap:clamp(13px,1.6vw,26px)}
+ .tabrow .tabs{gap:clamp(18px,2.25vw,43px)}
+ .tabrow .triptych{gap:clamp(14px,1.5vw,28px)}
+}
+@media(min-width:841px) and (max-width:1060px){
+ .tabrow{gap:12px;padding-inline:18px}
+ .tabrow .tabs{gap:16px}
+ .tabrow .tab b{font-size:15px}
+ .tabrow .triptych{gap:13px}
+ .tabrow .triptych a{font-size:13px}
+ .tabrow .tr-log{gap:4px}
+}
+@media(max-width:840px){
+ .tabrow .triptych{grid-area:1 / 2;justify-self:end}
+ .tabrow .triptych a{min-height:32px;font-size:13px}
+ .tabrow .triptych a[aria-current]::after{bottom:0}
+ .tabrow .tr-log{grid-area:1 / 1;margin:0;justify-self:start}
+ .tabrow .triptych::before{display:none}
+}
+@media(max-width:520px){
+ .tabrow{gap:0 10px}
+ .tabrow .tr-log{justify-self:end;min-width:28px;min-height:32px;justify-content:center;gap:4px}
+ .tabrow .tr-log span{font-size:11px}
+ .tabrow .tr-log{gap:4px}
+
+ .tabrow .triptych{gap:14px}
+ .tabrow .triptych a{font-size:12.5px}
+}
+@media(max-width:360px){.tabrow{gap:0 5px}.tabrow .triptych{gap:10px}.tabrow .triptych a{font-size:12px}}
+
+@media(max-width:375px){.tabrow .tr-log span{display:none}}
+
+</style>
+<style id="pf-navigation">/* Scoped to the top of the three existing pages. */
+.pf-bar{
+ --pf-height:clamp(62px,5vw,78px);--pf-gap:clamp(17px,1.7vw,30px);
+ --pf-font:"Pretendard",Pret,"Malgun Gothic",sans-serif;
+ --pf-mark:#58bcff;--pf-ink:#f0f5ff;--pf-fg:#bdcae0;--pf-hint:#9aaac3;
+ --pf-button:#193756;--pf-active:#81ceff;--pf-divide:#314057;--pf-line:#2e4564;
+ --pf-hover:#19283d;--pf-paper:#0d1220;--pf-pressed:#204064;
+}
+.pf-bar.pf-light{
+ --pf-mark:#254ff4;--pf-ink:#121926;--pf-fg:#475570;--pf-hint:#667288;
+ --pf-button:#e5edff;--pf-active:#1c46da;--pf-divide:#cdd6e4;
+ --pf-hover:#edf2f9;--pf-paper:#fff;--pf-pressed:#dbe6ff;--pf-line:#bacaf3
+}
+@media(min-width:1280px){.pf-bar{--pf-height:clamp(66px,5.1vw,80px)}}
+@media(max-width:960px){.pf-bar{--pf-height:58px;--pf-gap:13px}}
+@media(max-width:840px){.pf-bar{--pf-height:46px}}
+.nav>.wrap.pf-bar,.project-nav>.tabrow.pf-bar,header>.head.pf-bar{
+ width:100%;max-width:none;margin:0;box-sizing:border-box;height:var(--pf-height);
+ padding:0 var(--page-edge);display:flex;justify-content:flex-start;gap:var(--pf-gap);
+ align-items:center;position:relative
+}
+.nav .pf-bar .brand,.pf-bar .pf-logo,.pf-bar.head .mark{
+ font:820 21px/1.1 var(--pf-font);color:var(--pf-ink);text-decoration:none;letter-spacing:-.055em;
+ display:inline-flex;align-items:center;gap:10px;margin:0 auto 0 0;white-space:nowrap;flex:0 0 auto;
+ min-height:38px;align-self:center
+}
+.pf-logo svg{width:32px;height:32px;flex:none;display:block}
+.pf-bar .pf-logo svg path:first-child{fill:var(--pf-mark)}
+.pf-bar .pf-logo svg path:nth-child(2){stroke:var(--pf-paper)}
+.pf-bar .pf-logo:hover{color:var(--pf-mark)}
+.pf-bar .pf-logo:focus-visible,.pf-bar button:focus-visible,.pf-bar a:focus-visible{outline:2px solid var(--pf-mark);outline-offset:3px}
+.pf-bar .pf-logo small,.nav .pf-bar .brand small,.pf-bar.head .mark small{
+ font:530 14px/1.25 var(--pf-font);letter-spacing:-.025em;color:var(--pf-hint);
+ padding-left:14px;border-left:1px solid var(--pf-divide);margin-left:4px
+}
+.pf-bar .right-head{display:contents}
+.pf-bar.pf-bar .triptych{
+ box-sizing:border-box;display:inline-flex;flex:0 0 auto;gap:3px;
+ height:100%;align-items:center;align-self:center;margin:0;
+ padding:0 0 0 var(--pf-gap);position:relative;
+}
+.pf-bar.pf-bar .triptych::before{content:"";display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:19px;background:var(--pf-divide)}
+.pf-bar.pf-bar .triptych>a{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:36px;box-sizing:border-box;padding:0 clamp(11px,1vw,16px);
+ color:var(--pf-fg);background:none;font:650 clamp(14px,1.1vw,16px)/1.2 var(--pf-font);letter-spacing:-.027em;
+ white-space:nowrap;transition:color .16s,background-color .16s;position:relative;text-decoration:none;border:0;border-radius:8px
+}
+.pf-bar.pf-bar .triptych>a:hover,.pf-bar.pf-bar .triptych>a:focus-visible{color:var(--pf-ink);background:var(--pf-hover)}
+.pf-bar.pf-bar .triptych>a[aria-current=page]{font-weight:750;color:var(--pf-active);background:var(--pf-button);box-shadow:inset 0 0 0 1px var(--pf-line)}
+.pf-bar.pf-bar .triptych>a[aria-current]::after{display:none}
+.pf-bar .navlinks,.pf-bar.head .nav,.pf-bar .tabs{gap:clamp(17px,1.65vw,29px)}
+.pf-bar .navlinks a,.nav .pf-bar .navlinks a,.pf-bar .tabs .tab b,.pf-bar .nav button{
+ font:620 clamp(14px,1.04vw,16px)/1.25 var(--pf-font);letter-spacing:-.03em
+}
+.nav .pf-bar .navlinks a{padding:7px 0}
+.pf-bar .navlinks a:not(.act),.nav .pf-bar .navlinks a[href="#contact"],.pf-bar .tabs .tab:not(.act),.pf-bar .tr-log,.pf-bar .nav button{color:var(--pf-fg)}
+.nav .pf-bar .navlinks a:hover{color:var(--pf-mark);background:transparent}
+.pf-bar .tabs .tab.act b{font-weight:730;color:var(--pf-ink)}
+.pf-bar .tabs .tab:hover b{color:var(--pf-active)}
+.pf-bar .tabs .tab:before,.pf-bar .tabs .tab svg{display:none}
+.pf-bar .tabs .tab:after{inset:auto 0 0;height:2px}
+.pf-bar .tr-log,.pf-bar.head .git{margin:0;gap:6px;font:600 13px/1.25 var(--pf-font);letter-spacing:-.01em;color:var(--pf-fg);padding:7px 10px;border-radius:7px;border:1px solid var(--pf-divide)}
+.pf-bar .tr-log:hover,.pf-bar.head .git:hover{color:var(--pf-active);border-color:var(--pf-mark)}
+.pf-bar .tr-log svg.lg{width:15px;height:15px}
+.pf-bar.head .nav button:hover{color:var(--pf-active)}
+.pf-bar .nav .list-icon{display:none}
+@media(min-width:1280px){
+ .project-nav .pf-bar.tabrow:after{height:3px;background:var(--pf-mark)}
+ .pf-bar .tabs .tab:after{display:none}
+}
+@media(max-width:1220px){
+ .pf-bar .pf-logo small,.nav .pf-bar .brand small,.pf-bar.head .mark small{display:none}
+ .pf-bar .navlinks,.pf-bar.head .nav,.pf-bar .tabs{gap:clamp(13px,1.38vw,18px)}
+}
+@media(max-width:1050px){
+ .pf-bar{--pf-gap:13px}
+ .pf-bar.pf-bar .triptych>a{padding-inline:10px;font-size:14px}
+ .pf-bar .tr-log,.pf-bar.head .git{padding:6px 8px}
+ .pf-bar .tabs .tab b,.nav .pf-bar .navlinks a{font-size:13.5px}
+ .pf-bar .tr-log span{display:none}
+}
+@media(max-width:915px){
+ .pf-bar .navlinks,.pf-bar.head .nav,.pf-bar .tabs{gap:12px}
+ .pf-bar .tr-log{border:0;padding-inline:3px}
+ .pf-bar .tabs .tab b,.nav .pf-bar .navlinks a{font-size:13px}
+ .pf-bar.pf-bar .triptych>a{padding-inline:9px}
+}
+@media(max-width:840px){
+ .pf-bar{--pf-gap:12px}
+ .nav .pf-bar .brand,.pf-bar .pf-logo,.pf-bar.head .mark{font-size:18px;gap:7px}
+ .pf-bar .pf-logo svg{width:27px;height:27px}
+ .pf-bar.pf-bar .triptych{padding-left:0;gap:1px}
+ .pf-bar.pf-bar .triptych:before{display:none}
+ .pf-bar.pf-bar .triptych>a{padding-inline:10px;min-height:32px;border-radius:7px;font-size:14px}
+ .project-nav .pf-bar.tabrow{height:var(--nav-h);display:grid;grid-template-rows:var(--pf-height) 1fr;grid-template-columns:1fr auto auto;gap:0 var(--pf-gap)}
+ .pf-bar .pf-logo{grid-area:1 / 1}
+ .tabrow.pf-bar .triptych{grid-area:1 / 3}
+ .pf-bar .tr-log{grid-area:1 / 2;height:32px;min-width:32px;display:flex;align-items:center;justify-content:center}
+ .pf-bar .tr-log svg.lg{width:17px;height:17px}
+ .pf-bar .tabs{grid-area:2 / 1 / 3 / -1;gap:0;display:flex;justify-content:space-between;border-top:1px solid #24324b}
+ .pf-bar .tabs .tab[data-tab=work]{position:relative;inset:auto;height:100%}
+ .pf-bar .tabs .tab b{font-size:clamp(12px,3.28vw,14px)}
+ .pf-bar .navlinks,.pf-bar.head .nav{gap:12px}
+ .pf-bar.head .nav{display:flex}
+ .nav .pf-bar .navtoggle{order:0;display:inline-flex;margin:0;width:32px;height:32px;border:0;background:none;color:var(--pf-fg);cursor:pointer}
+ .nav .pf-bar .navtoggle svg{width:21px;height:21px}
+ .nav .pf-bar .navlinks{position:absolute;inset:100% 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#101828;border-bottom:1px solid var(--pf-divide);padding:11px var(--page-edge) 14px;z-index:61;opacity:0;pointer-events:none;visibility:hidden;transform:translateY(-6px);transition:.15s}
+ .nav .pf-bar .navlinks.open{visibility:visible;pointer-events:auto;transform:none;opacity:1}
+ .nav .pf-bar .navlinks a{font-size:14px;text-align:center;padding:10px 0}
+ .nav .pf-bar .navlinks a.act{background:var(--pf-button)}
+}
+@media(max-width:625px){
+ .pf-bar{--pf-gap:7px}
+ .pf-bar.pf-bar .triptych>a{font-size:13px;min-height:32px;padding-inline:8px}
+ .pf-bar.head .nav .git{display:none}
+ .pf-bar.head .nav .all-stories{height:32px;width:32px;justify-content:center;font-size:0;gap:0}
+ .pf-bar.head .nav .all-stories span{display:none}
+ .pf-bar.head .nav .all-stories .list-icon{display:block;width:20px;height:20px}
+}
+@media(max-width:380px){
+ .pf-bar{--pf-gap:5px}
+ .nav .pf-bar .brand,.pf-bar .pf-logo,.pf-bar.head .mark{font-size:16px;gap:5px}
+ .pf-bar .pf-logo svg{width:23px;height:23px}
+ .pf-bar.pf-bar .triptych>a{font-size:12.5px;padding-inline:6px}
+}
+@media(max-width:346px){
+ .pf-bar{--pf-gap:3px}
+ .pf-bar.pf-bar .triptych>a{font-size:12px;padding-inline:5px}
+ .pf-bar .tabs .tab b{font-size:11.5px;letter-spacing:-.045em}
+}
+</style><script src="../films.js"></script>
+<style>
+#film-view{box-sizing:border-box;position:fixed;inset:0;padding:0;margin:auto;border-radius:17px;overflow:auto;overscroll-behavior:contain;border:1px solid #38485c;color:#f3f7ff;background:#0f1828;box-shadow:0 26px 110px #010617a0;width:min(1140px,94vw,calc((100dvh - 204px)*1.778));min-width:min(94vw,580px);max-width:96vw;max-height:96dvh;font-family:var(--sans,sans-serif);text-align:left;letter-spacing:-.022em;color-scheme:dark}
+#film-view:not([open]),#film-view [hidden]{display:none!important}
+#film-view::backdrop{background:rgba(2,8,18,.86);backdrop-filter:blur(10px)}
+html:has(#film-view[open]){overflow:hidden}
+#film-view .movie-head,#film-view .movie-foot,#film-view .movie-choices{display:flex;align-items:center;gap:14px;padding:13px 22px}
+#film-view h2{color:#f3f7ff;font:710 clamp(17px,1.55vw,22px)/1.38 var(--sans,sans-serif);letter-spacing:-.035em;margin:0;word-break:keep-all}
+#film-view .movie-kicker{display:inline-flex;align-items:center;flex:none;gap:6px;letter-spacing:-.018em;color:#7ac5ff;font-weight:660;font-size:14px;padding-right:14px;border-right:1px solid #344661}
+#film-view .movie-kicker svg{width:15px;height:15px;fill:currentColor}
+#film-view button,#film-view a{cursor:pointer;border:none;background:transparent;padding:0;letter-spacing:-.015em;text-decoration:none;color:#bfcee2;font:560 14px/1.5 var(--sans,sans-serif)}
+#film-view button:hover,#film-view a:hover{color:white}
+#film-view .movie-exit{margin-left:auto;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#233149;color:#e2edff}
+#film-view .movie-exit svg{width:21px;height:21px;stroke:currentColor;stroke-linecap:round;stroke-width:1.9}
+#film-view .movie-exit:hover{background:#314863}
+#film-view :focus-visible{outline:2px solid #64bcff;outline-offset:2px}
+#film-view #film-player{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(96dvh - 192px);min-height:150px;object-fit:contain;background:#04080f}
+#film-view .movie-choices{gap:7px;padding-top:16px;padding-bottom:4px;flex-wrap:wrap}
+#film-view .movie-choices button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#1d2a40;color:#c1cee1;border-radius:8px;white-space:nowrap;padding:8px 13px}
+#film-view .movie-choices button:hover{background:#283c55;color:#fff}
+#film-view .movie-choices button[aria-pressed=true]{background:#153858;color:#92d5ff;box-shadow:inset 0 0 0 1px #365e82}
+#film-view .movie-choices time{font-size:12px;opacity:.83;font-variant-numeric:tabular-nums}
+#film-view .movie-foot{justify-content:space-between;padding-block:15px 18px}
+#film-view .movie-more{color:#8cd2ff}
+@media(max-width:760px){
+ #film-view{border-radius:13px}
+ #film-view .movie-head,#film-view .movie-foot,#film-view .movie-choices{gap:7px;padding:11px 13px}
+ #film-view .movie-choices{padding-bottom:4px}
+ #film-view .movie-kicker{font-size:12px;gap:4px;padding-right:8px}
+ #film-view .movie-kicker svg{width:11px;height:11px}
+ #film-view .movie-exit{width:31px;height:31px}
+ #film-view .movie-head h2{font-size:16px}
+ #film-view .movie-choices button{padding:7px 9px;font-size:13px;gap:5px}
+ #film-view .movie-choices time{font-size:11.5px}
+ #film-view .movie-foot a,#film-view .movie-foot button{font-size:13px}
+}
+@media(max-width:359px){#film-view .movie-kicker{display:none}#film-view .movie-foot a,#film-view .movie-foot button{font-size:12px}}
+@media(max-height:500px) and (min-width:560px){
+ #film-view .movie-head,#film-view .movie-foot,#film-view .movie-choices{padding-block:6px}
+ #film-view #film-player{max-height:calc(96dvh - 137px)}
+}
+
+</style><link rel="stylesheet" href="../navigation.css"></head>
 <body>
 <!-- 밖으로 나가는 링크 앞에 다는 로고(12-23) — 쓰는 법은 common.css 의 .lnk 주석 -->
 <svg style="display:none" aria-hidden="true"><symbol id="lg-notion" viewBox="0 0 24 24"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></symbol><symbol id="lg-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol><symbol id="lg-home" viewBox="0 0 24 24"><path d="M3 11.6 12 4l9 7.6M5.6 9.8V20h12.8V9.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <header class="project-nav">
-  <div class="tabrow">
+  <div class="tabrow pf-bar"><a class="pf-home pf-logo" href="../" aria-label="주우진 소개"><svg width="35" height="35" viewBox="0 0 32 32" aria-hidden="true"><path fill="#244bf4" d="M4 5h10v4h4V5h10v4h3v17h-7v-4H8v4H1V9h3Z"/><path stroke="white" stroke-width="3" d="M5 14h10m-5-5v10m9-3h3m1-4h3"/></svg><span>주우진</span><small>게임 서버 프로그래머</small></a>
     <nav class="tabs" role="tablist" aria-label="섹션">
       <!-- 개발이력(12-08 · 12-07 히스토리 · 처음 이름은 작업 현황) — 맨 위 탭 · 첫 화면(12-07 같은 날 맨 끝에서 올렸다 — 사용자 「게임소개랑 히스토리를 같은페이지에 … 탭맨위로」).
            포폴 홈 「PROJECTS」가 이 페이지 첫 화면으로 오고, 모든 프로젝트를 한눈에 보는 곳이 여기뿐이라서다(홈은 MMO 서버만 다룬다).
@@ -65,8 +304,8 @@
       <button class="tab" data-tab="ai" role="tab" aria-controls="p-ai" aria-selected="false"><b>AI 파이프라인</b></button>
       <button class="tab" data-tab="development" role="tab" aria-controls="p-development" aria-selected="false"><b>프로토타입</b></button>
     </nav>
-    <a class="tr-log" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg>DEV LOG</a>
-    <a class="tr-home" href="https://cocoz93.github.io/portfolio/" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-home"/></svg>포트폴리오 홈</a>
+    <a class="tr-log" aria-label="개발 기록" title="개발 기록" href="https://feline-vacation-d6d.notion.site/DEV-LOG-26-2db16a0b9f598196a471d53775ab4223" target="_blank" rel="noopener"><svg class="lg" aria-hidden="true"><use href="#lg-notion"/></svg><span>DEV LOG</span></a>
+    <div class="triptych" role="navigation" aria-label="포트폴리오"><a href="../">소개</a><a href="./" aria-current="page">게임과 구조</a><a href="../cases.html">문제 해결</a></div>
     <!-- 스택 한 줄(C++17 · Windows IOCP)이 여기 있었다. 뺀 까닭은 줄이 안 맞아서다 —
          이 줄은 페이지 폭(.wrap)을 쓰고 바로 아래 소탭 줄의 문은 클라 판 폭(1700)에 묶여 있어,
          붙어 있는 두 줄의 오른쪽 끝이 80px 어긋났다(1920 창). 셋을 한 선에 세울 방법이 없어
@@ -219,5 +458,116 @@
 </script>
 <!-- 옛 2-2 안전성 계단(safe-scene.js · client.js)과 그 편집기 mmo-safe-edit.html 은 지웠다(2026-10-23).
      되살릴 때는 git 이력에서 셋을 같이 꺼내고 이 자리에 include 두 줄을 다시 넣는다. -->
+<script>(()=>{
+ const dest=new URLSearchParams(location.search).get('evidence')
+ if(!dest)return
+ const row=[{"key":"net","hash":"build","context":"#zone-detail-net"},{"key":"shot","hash":"shooter-tech","context":"#sh-build .mo-card[data-n=\"game\"]"},{"key":"move","hash":"rollout","context":"#ru-case .amc-card"},{"key":"bag","hash":"ai-content","context":"#ac-case .amc-res"},{"key":"bug","hash":"ai-content","context":"#ac-case .amc-step.on"},{"key":"hunt","hash":"ai","context":"#ai-mmo-case .amc-card"},{"key":"nox","hash":"mo-tech","context":"#ms-card"}].find(x=>x.key===dest)
+ if(!row||location.hash!=='#'+row.hash)return
+ function focusTopic(){
+  const q=s=>document.querySelector(s)
+  if(dest==='net'){
+   const el=q('#p-build .zn-it[data-z="net"]')
+   if(el?.getAttribute('aria-expanded')!=='true')el?.click()
+  }else if(dest==='move')q('#ru-case button[data-go="2"]')?.click()
+  else if(dest==='nox')q('#ms-card .ms-zr[data-k="4"]')?.click()
+  else if(dest==='shot')q('#sh-build .ms-fig .nd[data-n="game"]')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))
+  else if(dest==='bag'||dest==='bug')q('#ac-case button[data-go="'+(dest==='bag'?3:2)+'"]')?.click()
+  const bringIntoView=()=>{
+   if(location.hash!=='#'+row.hash)return
+   const el=q(row.context)
+   if(!el)return
+   let box=el.getBoundingClientRect()
+   if(box.height&&(box.bottom>innerHeight-14||box.top<84))el.scrollIntoView({behavior:'instant',block:'center'})
+  }
+  setTimeout(bringIntoView,510)
+ }
+ requestAnimationFrame(()=>requestAnimationFrame(focusTopic))
+})();
+
+</script><dialog id="film-view" aria-labelledby="film-title">
+  <div class="movie-shell">
+    <div class="movie-head">
+      <span class="movie-kicker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z"/></svg>전체 영상</span>
+      <h2 id="film-title"></h2>
+      <button class="movie-exit" aria-label="전체 영상 닫기" title="닫기 (Esc)" type="button" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <video id="film-player" muted playsinline controls preload="none"></video>
+    <div class="movie-choices" role="group" aria-label="장면 선택"></div>
+    <div class="movie-foot"><a class="movie-back" href="../#rnd">하이라이트로 돌아가기</a><button type="button" class="movie-more">프로젝트 보기 →</button></div>
+  </div>
+</dialog>
+
+<script>
+(()=>{
+ const {films}=window.portfolioFilms
+ const requested=new URLSearchParams(location.search).get('film')
+ if(!Object.hasOwn(films,requested))return
+ const box=document.getElementById('film-view'),q=s=>box.querySelector(s)
+ const player=q('#film-player'),choices=q('.movie-choices')
+ const times=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+ const group=Object.values(films).filter(f=>f.group===films[requested].group)
+ const background=new Set()
+ let now=null
+ function stopOther(v){
+   if(v!==player&&v instanceof HTMLVideoElement&&!v.paused&&box.open){background.add(v);v.pause()}
+ }
+ function block(e){stopOther(e.target)}
+ function highlight(){
+   if(!now.chapters)return
+   let n=0
+   now.chapters.forEach(([s],i)=>{if(s<=player.currentTime+.03)n=i})
+   Array.from(choices.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+ }
+ function choose(film){
+   now=film
+   q('#film-title').textContent=film.title
+   player.setAttribute('aria-label',film.title+' 전체 영상')
+   player.poster=film.poster
+   player.src=film.src;player.muted=true
+   player.play().catch(()=>{})
+   const chapters=film.chapters
+   choices.hidden=!chapters&&group.length===1
+   choices.setAttribute('aria-label',chapters?'장면 선택':'영상 선택')
+   const rows=chapters||group.map(f=>[0,f.title.replace('슈팅 서버 · ','').replace(' 호환 서버 · 대전',' 대전')])
+   choices.replaceChildren(...rows.map(([sec,name],i)=>{
+     const button=document.createElement('button')
+     button.type='button';button.textContent=name
+     if(chapters){const t=document.createElement('time');t.textContent=times(sec);button.append(t)}
+     button.setAttribute('aria-pressed',String(chapters?i===0:group[i].id===film.id))
+     button.onclick=()=>{
+       if(chapters){player.currentTime=sec;highlight();player.play().catch(()=>{});return}
+       choose(group[i]);choices.children[i]?.focus({preventScroll:true})
+     }
+     return button
+   }))
+   q('.movie-back').href='../?project='+film.group+'&clip='+film.id+'#rnd'
+   q('.movie-more').textContent=({mmo:'게임 소개',projecth:'장면별 소개',mo:'서버 소개',ai:'AI 파이프라인',indie:'인디게임',art:'아트 R&D'})[film.group]+' 보기 →'
+   const dest=new URL(location.href)
+   dest.searchParams.set('film',film.id)
+   dest.hash=film.tab
+   if(location.href!==dest.href)history.replaceState(history.state,'',dest)
+ }
+ function close(){
+   if(box.open)box.close()
+   player.pause();player.removeAttribute('src');player.load()
+   document.removeEventListener('play',block,true)
+   const url=new URL(location.href);url.searchParams.delete('film')
+   url.hash=now.tab;history.replaceState(history.state,'',url)
+   window.dispatchEvent(new Event('hashchange'))
+   background.forEach(v=>{if(!v.closest('[hidden]')&&v.getBoundingClientRect().width&&v.muted)v.play().catch(()=>{})})
+   background.clear()
+ }
+ player.addEventListener('timeupdate',highlight)
+ box.addEventListener('cancel',e=>{e.preventDefault();close()})
+ box.addEventListener('click',e=>{if(e.target===box)close()})
+ q('.movie-exit').onclick=close;q('.movie-more').onclick=close
+ box.showModal()
+ document.addEventListener('play',block,true)
+ document.querySelectorAll('video').forEach(stopOther)
+ choose(films[requested])
+})()
+
+</script>
+<script src="../navigation.js"></script>
 </body>
 </html>
